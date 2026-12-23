@@ -48,7 +48,7 @@ describe("constellation graph pure builder and actions", () => {
 
   test("groups satellites under their parent hubs and resolves copy/external/internal actions", () => {
     const groups = groupConstellationByHub(ENTRIES);
-    expect(groups.map((g) => g.hub.id)).toEqual(["hub-streaming", "hub-perso", "hub-gaming", "hub-creatif"]);
+    expect(groups.map((g) => g.hub.id)).toEqual(["hub-streaming", "hub-perso", "hub-gaming", "hub-creative"]);
 
     expect(resolveSatelliteAction({ copyText: "porkyoot" })).toEqual({ kind: "copy", text: "porkyoot" });
     expect(resolveSatelliteAction({ url: "https://twitch.tv/porkyoot" })).toEqual({

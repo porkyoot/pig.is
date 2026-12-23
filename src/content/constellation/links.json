@@ -33,11 +33,11 @@
     }
   },
   {
-    "id": "hub-creatif",
+    "id": "hub-creative",
     "kind": "hub",
     "label": { "fr": "CRÉATIF", "en": "CREATIVE" },
-    "hubTone": "creatif",
-    "group": "creatif",
+    "hubTone": "creative",
+    "group": "creative",
     "description": {
       "fr": "Shaders 3D, galeries 2D & Vibecode",
       "en": "3D shaders, 2D galleries & Vibecode"
@@ -61,7 +61,7 @@
     "url": "https://youtube.com/@porkyoot",
     "brandKey": "youtube",
     "parentHub": "hub-streaming",
-    "secondaryHubs": ["hub-creatif"],
+    "secondaryHubs": ["hub-creative"],
     "group": "streaming"
   },
   {
@@ -152,8 +152,8 @@
     "handle": "@porkyoot",
     "url": "https://porkyoot.gumroad.com",
     "brandKey": "gumroad",
-    "parentHub": "hub-creatif",
-    "group": "creatif"
+    "parentHub": "hub-creative",
+    "group": "creative"
   },
   {
     "id": "sat-deviantart",
@@ -162,8 +162,8 @@
     "handle": "@porkyoot",
     "url": "https://www.deviantart.com/porkyoot",
     "brandKey": "deviantart",
-    "parentHub": "hub-creatif",
-    "group": "creatif"
+    "parentHub": "hub-creative",
+    "group": "creative"
   },
   {
     "id": "sat-furaffinity",
@@ -172,8 +172,8 @@
     "handle": "@porkyoot",
     "url": "https://www.furaffinity.net/user/porkyoot",
     "brandKey": "furaffinity",
-    "parentHub": "hub-creatif",
-    "group": "creatif"
+    "parentHub": "hub-creative",
+    "group": "creative"
   },
   {
     "id": "sat-github",
@@ -183,8 +183,8 @@
     "url": "https://github.com/porkyoot",
     "secondaryUrl": "/tech/",
     "brandKey": "github",
-    "parentHub": "hub-creatif",
+    "parentHub": "hub-creative",
     "secondaryHubs": ["hub-perso"],
-    "group": "creatif"
+    "group": "creative"
   }
 ]

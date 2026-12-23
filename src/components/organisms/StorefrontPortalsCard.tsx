@@ -1,6 +1,6 @@
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import { STOREFRONT_PORTALS, type StorefrontPortalItem } from "../../domain/creatif";
+import { STOREFRONT_PORTALS, type StorefrontPortalItem } from "../../domain/creative";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
@@ -34,11 +34,11 @@ function renderPortalItem(portal: StorefrontPortalItem, locale: Locale) {
         href={portal.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="pig-creatif-portalLink"
+        className="pig-creative-portalLink"
         aria-label={`${title} (${portal.handle})`}
       >
         <span className={rowMainStyle}>
-          <span className="pig-creatif-portalIcon" aria-hidden="true">
+          <span className="pig-creative-portalIcon" aria-hidden="true">
             <BrandIcon brandKey={portal.brandKey} useBrandColor size="md" />
           </span>
           <span className={textColStyle}>
@@ -67,10 +67,10 @@ export function StorefrontPortalsCard({ initialLocale = "fr" }: { readonly initi
         <div className="hub-profile__chipsRow">
           <Chip label={t(COPY.vibecodeBadge, locale)} iconName="bolt" tone="accent" selected />
         </div>
-        <ul className="pig-creatif-portalList" aria-label={t(COPY.portalsAria, locale)}>
+        <ul className="pig-creative-portalList" aria-label={t(COPY.portalsAria, locale)}>
           {STOREFRONT_PORTALS.map((portal) => renderPortalItem(portal, locale))}
         </ul>
-        <div className="pig-creatif-techBox">
+        <div className="pig-creative-techBox">
           <h3 className={typography({ role: "title" })}>{t(COPY.aboutTechHeading, locale)}</h3>
           <p className={`${typography({ role: "body" })} ${mutedStyle}`}>{t(COPY.aboutTechBody, locale)}</p>
         </div>

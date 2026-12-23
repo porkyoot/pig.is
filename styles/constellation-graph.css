@@ -84,8 +84,8 @@
 .hub-constellation__groupDot[data-tone="gaming"] {
   background: var(--hub-group-gaming);
 }
-.hub-constellation__groupDot[data-tone="creatif"] {
-  background: var(--hub-group-creatif);
+.hub-constellation__groupDot[data-tone="creative"] {
+  background: var(--hub-group-creative);
 }
 
 .hub-constellation__haloGrid {

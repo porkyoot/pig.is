@@ -63,16 +63,16 @@ const HUB_INITIAL_POSITIONS: Readonly<Record<string, { readonly x: number; reado
   "hub-streaming": { x: -56, y: -44 },
   "hub-perso": { x: 56, y: -44 },
   "hub-gaming": { x: 56, y: 44 },
-  "hub-creatif": { x: -56, y: 44 },
+  "hub-creative": { x: -56, y: 44 },
 };
 
 const HUB_BACKBONE_PAIRS: readonly (readonly [string, string])[] = [
   ["hub-streaming", "hub-perso"],
   ["hub-perso", "hub-gaming"],
-  ["hub-gaming", "hub-creatif"],
-  ["hub-creatif", "hub-streaming"],
+  ["hub-gaming", "hub-creative"],
+  ["hub-creative", "hub-streaming"],
   ["hub-streaming", "hub-gaming"],
-  ["hub-perso", "hub-creatif"],
+  ["hub-perso", "hub-creative"],
 ];
 
 function computeInitialCoords(

@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import { type ArtworkFilter, type ArtworkItem, filterArtworks } from "../../domain/creatif";
+import { type ArtworkFilter, type ArtworkItem, filterArtworks } from "../../domain/creative";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { syncModalOpenState } from "../../runtime/dialogModal";
@@ -57,11 +57,11 @@ function renderArtworkTile(item: ArtworkItem, idx: number, locale: Locale, onOpe
     <button
       key={item.id}
       type="button"
-      className="pig-creatif-artTile"
+      className="pig-creative-artTile"
       aria-label={`${t(COPY.openPrefix, locale)}: ${title}`}
       onClick={() => onOpen(idx)}
     >
-      <img src={item.imageSrc} alt={title} className="pig-creatif-artThumb" loading="lazy" />
+      <img src={item.imageSrc} alt={title} className="pig-creative-artThumb" loading="lazy" />
       <div className={metaRowStyle}>
         <strong className={typography({ role: "label" })}>{title}</strong>
         <BrandIcon brandKey={item.platform} useBrandColor size="xs" />
@@ -91,7 +91,7 @@ function renderLightboxFooter(args: {
         href={args.item.originalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="pig-creatif-gumroadBtn"
+        className="pig-creative-gumroadBtn"
       >
         <BrandIcon brandKey={args.item.platform} size="sm" />
         <span>{t(cta, args.locale)}</span>
@@ -202,7 +202,7 @@ export function ArtGalleryShowcase({
           setFilter(next);
           setSelectedIndex(null);
         })}
-        <div className="pig-creatif-galleryGrid">
+        <div className="pig-creative-galleryGrid">
           {visible.map((item, idx) => renderArtworkTile(item, idx, locale, setSelectedIndex))}
         </div>
       </div>

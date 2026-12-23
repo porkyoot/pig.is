@@ -89,7 +89,7 @@ export const gamingArchiveSchema = z.object({
   vibe: localizedTextSchema,
 });
 
-export const creatifGumroadSchema = z.object({
+export const creativeGumroadSchema = z.object({
   id: z.string().min(1),
   category: z.enum(["shader", "animation-vfx", "props-3d"]),
   isFree: z.boolean(),
@@ -102,7 +102,7 @@ export const creatifGumroadSchema = z.object({
   techTags: z.array(z.string().min(1)).min(1),
 });
 
-export const creatifArtworkSchema = z.object({
+export const creativeArtworkSchema = z.object({
   id: z.string().min(1),
   category: z.enum(["character-art", "friends-fanart", "logos-badges"]),
   platform: z.enum(["furaffinity", "deviantart"]),

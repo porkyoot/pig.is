@@ -2,7 +2,7 @@ import "./bento-home.css";
 import "./ref-page.css";
 import "./ref-pins.css";
 import "./gaming-page.css";
-import "./creatif-page.css";
+import "./creative-page.css";
 import "./tech-page.css";
 import "./tech-media.css";
 import "./setup-page.css";

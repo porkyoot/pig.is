@@ -3,8 +3,8 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import {
   brandKeySchema,
-  creatifArtworkSchema,
-  creatifGumroadSchema,
+  creativeArtworkSchema,
+  creativeGumroadSchema,
   gamingArchiveSchema,
   gamingNintendoSchema,
   gamingProfilesSchema,
@@ -49,8 +49,8 @@ const constellation = defineCollection({
     parentHub: z.string().min(1).optional(),
     secondaryHubs: z.array(z.string().min(1)).optional(),
     secondaryUrl: linkHrefSchema.optional(),
-    hubTone: z.enum(["streaming", "perso", "gaming", "creatif"]).optional(),
-    group: z.enum(["streaming", "perso", "gaming", "creatif"]),
+    hubTone: z.enum(["streaming", "perso", "gaming", "creative"]).optional(),
+    group: z.enum(["streaming", "perso", "gaming", "creative"]),
     description: localizedTextSchema.optional(),
   }),
 });
@@ -75,14 +75,14 @@ const gamingArchive = defineCollection({
   schema: gamingArchiveSchema,
 });
 
-const creatifGumroad = defineCollection({
-  loader: file("./src/content/creatif/gumroad.yaml"),
-  schema: creatifGumroadSchema,
+const creativeGumroad = defineCollection({
+  loader: file("./src/content/creative/gumroad.yaml"),
+  schema: creativeGumroadSchema,
 });
 
-const creatifArtwork = defineCollection({
-  loader: file("./src/content/creatif/artwork.yaml"),
-  schema: creatifArtworkSchema,
+const creativeArtwork = defineCollection({
+  loader: file("./src/content/creative/artwork.yaml"),
+  schema: creativeArtworkSchema,
 });
 
 const techIot = defineCollection({
@@ -127,8 +127,8 @@ export const collections = {
   gamingNintendo,
   gamingProfiles,
   gamingArchive,
-  creatifGumroad,
-  creatifArtwork,
+  creativeGumroad,
+  creativeArtwork,
   techIot,
   techHomelab,
   techProjects,

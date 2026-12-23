@@ -21,7 +21,7 @@ import { Switch } from "../atoms/Switch";
 import { TwitchLiveIndicator } from "../atoms/TwitchLiveIndicator";
 import { CandyXpTaskbar, type TaskbarNavItem } from "./CandyXpTaskbar";
 
-export type ActiveRouteId = "home" | "ref" | "gaming" | "creatif" | "tech" | "setup" | "about";
+export type ActiveRouteId = "home" | "ref" | "gaming" | "creative" | "tech" | "setup" | "about";
 
 const trayControlsStyle = css({
   display: "inline-flex",
@@ -43,7 +43,7 @@ const AURORA_FX_ARIA: LocalizedString = {
 const NAV_COPY = {
   ref: { fr: "Ref Sheet", en: "Ref Sheet" },
   gaming: { fr: "Gaming", en: "Gaming" },
-  creatif: { fr: "Créatif", en: "Creative" },
+  creative: { fr: "Créatif", en: "Creative" },
   tech: { fr: "Tech & Labo", en: "Tech & Lab" },
   setup: { fr: "Setup & VR", en: "Setup & VR" },
 } as const satisfies Record<string, LocalizedString>;
@@ -116,7 +116,7 @@ function buildTaskbarNavItems(locale: Locale): readonly TaskbarNavItem[] {
   return [
     { id: "ref", label: t(NAV_COPY.ref, locale), iconName: "palette", href: "/ref/" },
     { id: "gaming", label: t(NAV_COPY.gaming, locale), iconName: "sports_esports", href: "/gaming/" },
-    { id: "creatif", label: t(NAV_COPY.creatif, locale), iconName: "brush", href: "/creatif/" },
+    { id: "creative", label: t(NAV_COPY.creative, locale), iconName: "brush", href: "/creative/" },
     { id: "tech", label: t(NAV_COPY.tech, locale), iconName: "terminal", href: "/tech/", separator: true },
     { id: "setup", label: t(NAV_COPY.setup, locale), iconName: "desk", href: "/setup/" },
   ];

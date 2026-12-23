@@ -10,7 +10,7 @@ import {
   filterGumroadAssets,
   type GumroadAssetItem,
   STOREFRONT_PORTALS,
-} from "../src/domain/creatif";
+} from "../src/domain/creative";
 import { initUiStore, setLocale } from "../src/stores/uiStore";
 
 const SAMPLE_ASSETS: readonly GumroadAssetItem[] = [
@@ -19,7 +19,7 @@ const SAMPLE_ASSETS: readonly GumroadAssetItem[] = [
     category: "shader",
     isFree: true,
     priceLabel: "$0+ (Free / PWYW)",
-    previewImage: "/images/creatif/shader-blackhole.svg",
+    previewImage: "/images/creative/shader-blackhole.svg",
     gumroadUrl: "https://porkyoot.gumroad.com",
     title: {
       fr: "Relativistic Black Hole & Wormhole Shader",
@@ -79,7 +79,7 @@ afterEach(() => {
   cleanup();
 });
 
-describe("Creatif domain filters & portals", () => {
+describe("Creative domain filters & portals", () => {
   it("filters Gumroad assets by category and free status and filters artworks by category", () => {
     expect(filterGumroadAssets(SAMPLE_ASSETS, "all")).toHaveLength(2);
     expect(filterGumroadAssets(SAMPLE_ASSETS, "shader").map((i) => i.id)).toEqual(["bh"]);
@@ -97,7 +97,7 @@ describe("Creatif domain filters & portals", () => {
   });
 });
 
-describe("Creatif Workshop interactive components", () => {
+describe("Creative Workshop interactive components", () => {
   it("renders banner, filters Gumroad assets, renders 4 storefront portals, and opens artwork lightbox", () => {
     initUiStore();
     setLocale("fr");

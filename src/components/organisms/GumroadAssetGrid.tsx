@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import { filterGumroadAssets, type GumroadAssetItem, type GumroadFilter } from "../../domain/creatif";
+import { filterGumroadAssets, type GumroadAssetItem, type GumroadFilter } from "../../domain/creative";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { Locale } from "../../i18n/translator";
@@ -46,14 +46,14 @@ function AssetCardPreview(args: {
 
   return (
     <div
-      className="pig-creatif-mediaWrap"
+      className="pig-creative-mediaWrap"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
       {showVideo ? (
         <video
           src={args.item.previewVideoUrl}
-          className="pig-creatif-mediaVideo"
+          className="pig-creative-mediaVideo"
           autoPlay
           muted
           loop
@@ -62,9 +62,9 @@ function AssetCardPreview(args: {
           <track kind="captions" />
         </video>
       ) : (
-        <img src={args.item.previewImage} alt={args.title} className="pig-creatif-mediaImg" loading="lazy" />
+        <img src={args.item.previewImage} alt={args.title} className="pig-creative-mediaImg" loading="lazy" />
       )}
-      <span className="pig-creatif-pricePill" data-free={String(args.item.isFree)}>
+      <span className="pig-creative-pricePill" data-free={String(args.item.isFree)}>
         {args.item.priceLabel}
       </span>
     </div>
@@ -74,9 +74,9 @@ function AssetCardPreview(args: {
 function renderAssetCard(item: GumroadAssetItem, locale: Locale, reducedMotion: boolean) {
   const title = t(item.title, locale);
   return (
-    <li key={item.id} className="pig-creatif-assetCard">
+    <li key={item.id} className="pig-creative-assetCard">
       <AssetCardPreview item={item} title={title} reducedMotion={reducedMotion} />
-      <div className="pig-creatif-cardBody">
+      <div className="pig-creative-cardBody">
         <h3 className={typography({ role: "title" })}>{title}</h3>
         <p className={`${typography({ role: "body" })} ${summaryStyle}`}>{t(item.summary, locale)}</p>
         <div className="hub-profile__chipsRow">
@@ -88,7 +88,7 @@ function renderAssetCard(item: GumroadAssetItem, locale: Locale, reducedMotion: 
           href={item.gumroadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="pig-creatif-gumroadBtn"
+          className="pig-creative-gumroadBtn"
           aria-label={`${t(COPY.downloadCta, locale)} — ${title}`}
         >
           <BrandIcon brandKey="gumroad" size="sm" />
@@ -134,7 +134,7 @@ export function GumroadAssetGrid({
         {visibleAssets.length === 0 ? (
           <p className={typography({ role: "body" })}>{t(COPY.emptyState, locale)}</p>
         ) : (
-          <ul className="pig-creatif-assetGrid">
+          <ul className="pig-creative-assetGrid">
             {visibleAssets.map((item) => renderAssetCard(item, locale, reducedMotion))}
           </ul>
         )}

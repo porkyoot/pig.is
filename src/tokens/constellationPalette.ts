@@ -1,6 +1,6 @@
 import type { ThemeMode } from "../domain/preferences";
 
-export type HubTone = "streaming" | "perso" | "gaming" | "creatif";
+export type HubTone = "streaming" | "perso" | "gaming" | "creative";
 
 export type HubOrbPalette = {
   readonly base: string;
@@ -41,7 +41,7 @@ const HUB_ORBS: Readonly<Record<HubTone, HubOrbPalette>> = {
     edge: "#2E7D32",
     ink: "#132917",
   },
-  creatif: {
+  creative: {
     base: "#FFC438",
     highlight: "#FFF4CC",
     edge: "#C77D0A",

@@ -18,7 +18,7 @@ export const Default: Story = {
         category: "shader",
         isFree: true,
         priceLabel: "$0+ (Free / PWYW)",
-        previewImage: "/images/creatif/shader-blackhole.svg",
+        previewImage: "/images/creative/shader-blackhole.svg",
         gumroadUrl: "https://porkyoot.gumroad.com",
         title: {
           fr: "Relativistic Black Hole & Wormhole Shader",
@@ -35,7 +35,7 @@ export const Default: Story = {
         category: "shader",
         isFree: true,
         priceLabel: "$0+",
-        previewImage: "/images/creatif/shader-aurora-water.svg",
+        previewImage: "/images/creative/shader-aurora-water.svg",
         gumroadUrl: "https://porkyoot.gumroad.com",
         title: { fr: "Celestial Aurora & Water Shaders", en: "Celestial Aurora & Water Shaders" },
         summary: {

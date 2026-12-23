@@ -1,0 +1,36 @@
+/* Creative Workshop Tokens — Gumroad Asset Cards, Storefront Portals & Lightbox Gallery */
+
+:root {
+  --creative-card-bg: rgba(255, 255, 255, 0.78);
+  --creative-card-bg-hover: rgba(255, 246, 252, 0.96);
+  --creative-card-border: rgba(30, 35, 66, 0.14);
+  --creative-media-bg: radial-gradient(
+    circle at 50% 42%,
+    rgba(38, 127, 212, 0.24) 0%,
+    #141834 62%,
+    #0b0e23 100%
+  );
+  --creative-price-free-bg: #75c960;
+  --creative-price-free-ink: #172714;
+  --creative-price-paid-bg: #ffc438;
+  --creative-price-paid-ink: #241b35;
+  --creative-gumroad-cta-bg: linear-gradient(180deg, #ff99d6 0%, #f472b6 55%, #db4c98 100%);
+  --creative-gumroad-cta-ink: #241b35;
+  --creative-gumroad-cta-shadow: 0 4px 14px rgba(219, 76, 152, 0.34);
+  --creative-portal-bg: rgba(255, 255, 255, 0.76);
+  --creative-portal-bg-hover: rgba(255, 248, 254, 0.98);
+  --creative-portal-icon-bg: rgba(255, 255, 255, 0.92);
+  --creative-tech-box-bg: rgba(168, 244, 255, 0.16);
+  --creative-tech-box-border: rgba(38, 127, 212, 0.28);
+}
+
+[data-theme="dark"],
+.dark {
+  --creative-card-bg: rgba(24, 27, 56, 0.78);
+  --creative-card-bg-hover: rgba(38, 42, 82, 0.94);
+  --creative-card-border: rgba(168, 244, 255, 0.22);
+  --creative-portal-bg: rgba(24, 27, 56, 0.78);
+  --creative-portal-bg-hover: rgba(42, 46, 88, 0.94);
+  --creative-tech-box-bg: rgba(168, 244, 255, 0.08);
+  --creative-tech-box-border: rgba(168, 244, 255, 0.26);
+}

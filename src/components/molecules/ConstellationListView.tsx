@@ -15,7 +15,7 @@ const HUB_GRADIENTS: Readonly<Record<HubTone, SocialHaloGradient>> = {
   streaming: "candy",
   perso: "aurora",
   gaming: "mint",
-  creatif: "sunset",
+  creative: "sunset",
 };
 
 const TECH_BRIDGE_LABEL: LocalizedString = {
