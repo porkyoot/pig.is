@@ -88,3 +88,27 @@ export const gamingArchiveSchema = z.object({
   genre: localizedTextSchema,
   vibe: localizedTextSchema,
 });
+
+export const creatifGumroadSchema = z.object({
+  id: z.string().min(1),
+  category: z.enum(["shader", "animation-vfx", "props-3d"]),
+  isFree: z.boolean(),
+  priceLabel: z.string().min(1),
+  previewImage: z.string().min(1),
+  previewVideoUrl: z.string().min(1).optional(),
+  gumroadUrl: z.url(),
+  title: localizedTextSchema,
+  summary: localizedTextSchema,
+  techTags: z.array(z.string().min(1)).min(1),
+});
+
+export const creatifArtworkSchema = z.object({
+  id: z.string().min(1),
+  category: z.enum(["character-art", "friends-fanart", "logos-badges"]),
+  platform: z.enum(["furaffinity", "deviantart"]),
+  imageSrc: z.string().min(1),
+  originalUrl: z.url(),
+  artist: z.string().min(1),
+  title: localizedTextSchema,
+  caption: localizedTextSchema,
+});

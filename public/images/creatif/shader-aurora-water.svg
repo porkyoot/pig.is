@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Celestial Aurora and Water HLSL Shader Preview</title>
+  <defs>
+    <linearGradient id="aw-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1030" />
+      <stop offset="55%" stop-color="#192356" />
+      <stop offset="100%" stop-color="#122749" />
+    </linearGradient>
+    <linearGradient id="aw-ribbon1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58d5e8" stop-opacity="0.1" />
+      <stop offset="35%" stop-color="#75c960" stop-opacity="0.78" />
+      <stop offset="70%" stop-color="#a8f4ff" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#f49ec5" stop-opacity="0.12" />
+    </linearGradient>
+    <linearGradient id="aw-ribbon2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f49ec5" stop-opacity="0.12" />
+      <stop offset="45%" stop-color="#f49ec5" stop-opacity="0.72" />
+      <stop offset="80%" stop-color="#58d5e8" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ffc438" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="aw-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#267fd4" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#0e1a3a" stop-opacity="0.96" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#aw-sky)" />
+  <path d="M 0 132 Q 160 44 320 112 T 640 76 L 640 164 Q 480 120 320 176 T 0 198 Z" fill="url(#aw-ribbon1)" />
+  <path d="M 0 174 Q 180 96 360 156 T 640 118 L 640 202 Q 460 172 290 212 T 0 226 Z" fill="url(#aw-ribbon2)" />
+  <rect y="228" width="640" height="132" fill="url(#aw-water)" />
+  <g stroke="#a8f4ff" stroke-linecap="round" opacity="0.65">
+    <line x1="68" y1="258" x2="210" y2="258" stroke-width="4" />
+    <line x1="280" y1="276" x2="460" y2="276" stroke-width="3.5" />
+    <line x1="120" y1="302" x2="340" y2="302" stroke-width="3" />
+    <line x1="390" y1="322" x2="572" y2="322" stroke-width="3" />
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="110" cy="48" r="2.2" />
+    <circle cx="264" cy="36" r="1.8" />
+    <circle cx="486" cy="52" r="2.4" />
+    <circle cx="564" cy="94" r="1.7" />
+  </g>
+</svg>

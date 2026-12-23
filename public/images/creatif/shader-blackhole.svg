@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Relativistic Black Hole and Wormhole HLSL Shader Preview</title>
+  <defs>
+    <radialGradient id="bh-space" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1c1646" />
+      <stop offset="55%" stop-color="#0d102a" />
+      <stop offset="100%" stop-color="#060816" />
+    </radialGradient>
+    <radialGradient id="bh-lens" cx="50%" cy="50%" r="50%">
+      <stop offset="34%" stop-color="#000000" stop-opacity="1" />
+      <stop offset="44%" stop-color="#a8f4ff" stop-opacity="0.95" />
+      <stop offset="58%" stop-color="#f49ec5" stop-opacity="0.65" />
+      <stop offset="76%" stop-color="#ffc438" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0d102a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bh-disk" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#58d5e8" />
+      <stop offset="35%" stop-color="#a8f4ff" />
+      <stop offset="65%" stop-color="#ffc438" />
+      <stop offset="100%" stop-color="#f49ec5" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bh-space)" />
+  <g fill="#ffffff" opacity="0.72">
+    <circle cx="84" cy="64" r="2.2" />
+    <circle cx="148" cy="112" r="1.5" />
+    <circle cx="532" cy="78" r="2.4" />
+    <circle cx="574" cy="156" r="1.6" />
+    <circle cx="96" cy="292" r="2" />
+    <circle cx="510" cy="288" r="2.1" />
+    <circle cx="212" cy="48" r="1.4" />
+    <circle cx="446" cy="46" r="1.8" />
+  </g>
+  <circle cx="320" cy="180" r="144" fill="url(#bh-lens)" />
+  <ellipse cx="320" cy="180" rx="210" ry="40" fill="none" stroke="url(#bh-disk)" stroke-width="14" opacity="0.88" transform="rotate(-10 320 180)" />
+  <ellipse cx="320" cy="180" rx="174" ry="26" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.75" transform="rotate(-10 320 180)" />
+  <circle cx="320" cy="180" r="64" fill="#05050d" stroke="#a8f4ff" stroke-width="3" />
+  <path d="M 118 196 Q 320 242 522 162" fill="none" stroke="url(#bh-disk)" stroke-width="10" stroke-linecap="round" opacity="0.92" />
+</svg>

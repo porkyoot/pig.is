@@ -1,0 +1,80 @@
+---
+import { getCollection } from "astro:content";
+import { ArtGalleryShowcase } from "../../components/organisms/ArtGalleryShowcase";
+import { GumroadAssetGrid } from "../../components/organisms/GumroadAssetGrid";
+import { PageHeroBanner } from "../../components/organisms/PageHeroBanner";
+import { StorefrontPortalsCard } from "../../components/organisms/StorefrontPortalsCard";
+import type { ArtworkItem, GumroadAssetItem } from "../../domain/creatif";
+import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
+
+const gumroadRaw = await getCollection("creatifGumroad");
+const artworkRaw = await getCollection("creatifArtwork");
+
+const GUMROAD_ORDER: Readonly<Record<string, number>> = {
+  "relativistic-black-hole-shader": 0,
+  "celestial-aurora-water-shaders": 1,
+  "anim-vfx-expressions-pack": 2,
+  "starry-3d-accessories-props": 3,
+};
+
+const ARTWORK_ORDER: Readonly<Record<string, number>> = {
+  "art-etoile-cutepose": 0,
+  "art-etoile-gargoyle": 1,
+  "art-starry-wings-study": 2,
+  "art-star-eyes-sticker": 3,
+  "art-pig-badge-88x31": 4,
+  "art-star-pig-emblem": 5,
+};
+
+const gumroadAssets: readonly GumroadAssetItem[] = gumroadRaw
+  .map((entry) => entry.data)
+  .sort((a, b) => (GUMROAD_ORDER[a.id] ?? 99) - (GUMROAD_ORDER[b.id] ?? 99));
+
+const artworks: readonly ArtworkItem[] = artworkRaw
+  .map((entry) => entry.data)
+  .sort((a, b) => (ARTWORK_ORDER[a.id] ?? 99) - (ARTWORK_ORDER[b.id] ?? 99));
+
+const BANNER = {
+  title: {
+    fr: "ÉTOILE'S CREATIVE WORKSHOP & ASSETS",
+    en: "ÉTOILE'S CREATIVE WORKSHOP & ASSETS",
+  },
+  subtitle: {
+    fr: "Shaders HLSL relativistes & aurores, packs d'animations/VFX, accessoires 3D & galerie 2D",
+    en: "Relativistic & aurora HLSL shaders, animation/VFX packs, 3D accessories & 2D art gallery",
+  },
+  badge: {
+    fr: "Vibecode · $0+",
+    en: "Vibecode · $0+",
+  },
+} as const;
+---
+
+<BaseDesktopLayout
+  title="ÉTOILE'S CREATIVE WORKSHOP & ASSETS — pig.is"
+  description="Shaders HLSL Unity/VRChat (trou noir relativiste, aurores célestes), packs d'animations & VFX Gumroad, accessoires 3D et galerie 2D FurAffinity / deviantArt."
+  activePath="/creatif/"
+  initialLocale="fr"
+>
+  <div class="pig-creatif-shell">
+    <PageHeroBanner
+      title={BANNER.title}
+      subtitle={BANNER.subtitle}
+      badgeLabel={BANNER.badge}
+      badgeTone="accent"
+      initialLocale="fr"
+      client:visible
+    />
+
+    <div class="pig-creatif-grid">
+      <div class="pig-creatif-mainCol">
+        <GumroadAssetGrid assets={gumroadAssets} initialLocale="fr" client:visible />
+        <ArtGalleryShowcase artworks={artworks} initialLocale="fr" client:visible />
+      </div>
+
+      <aside class="pig-creatif-sideCol">
+        <StorefrontPortalsCard initialLocale="fr" client:visible />
+      </aside>
+    </div>
+  </div>
+</BaseDesktopLayout>

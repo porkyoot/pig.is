@@ -1,0 +1,77 @@
+- id: art-etoile-cutepose
+  category: character-art
+  platform: furaffinity
+  imageSrc: /images/etoile/portrait-cutepose.png
+  originalUrl: "https://www.furaffinity.net/user/porkyoot"
+  artist: "@porkyoot"
+  title:
+    fr: "Étoile — Cutepose Cosmique"
+    en: "Étoile — Cosmic Cutepose"
+  caption:
+    fr: "Illustration signature d'Étoile le Snorklin avec ailes constellées et sourire complice."
+    en: "Signature illustration of Étoile the Snorklin with starry translucent wings and playful smirk."
+
+- id: art-etoile-gargoyle
+  category: character-art
+  platform: deviantart
+  imageSrc: /images/ref/turnaround/gargoyle.png
+  originalUrl: "https://www.deviantart.com/porkyoot"
+  artist: "@porkyoot"
+  title:
+    fr: "Étoile — Pose Gargouille"
+    en: "Étoile — Gargoyle Perch"
+  caption:
+    fr: "Pose accroupie de petite gargouille cosmique, ailes déployées et foulard LED espiègle."
+    en: "Perched pocket-gargoyle crouch with spread aurora wings and cheeky LED scarf."
+
+- id: art-starry-wings-study
+  category: friends-fanart
+  platform: furaffinity
+  imageSrc: /images/ref/turnaround/back.png
+  originalUrl: "https://www.furaffinity.net/user/porkyoot"
+  artist: "@porkyoot & friends"
+  title:
+    fr: "Ailes Constellées — Vue Dos"
+    en: "Starry Wings — Back Wave"
+  caption:
+    fr: "Étude d'ailes translucides et de constellations lumineuses pour commissions et fanarts."
+    en: "Translucent starry wing and bioluminescent constellation showcase for commissions and fanart."
+
+- id: art-star-eyes-sticker
+  category: friends-fanart
+  platform: deviantart
+  imageSrc: /images/ref/expressions/03_smirk.png
+  originalUrl: "https://www.deviantart.com/porkyoot"
+  artist: "@porkyoot"
+  title:
+    fr: "Sticker Telegram — Smirk"
+    en: "Telegram Sticker — Smirk"
+  caption:
+    fr: "Pack d'expressions et stickers pour Telegram, Discord et soirées stream."
+    en: "Expressive sticker pack artwork crafted for Telegram, Discord, and stream overlays."
+
+- id: art-pig-badge-88x31
+  category: logos-badges
+  platform: deviantart
+  imageSrc: /badge-88x31.svg
+  originalUrl: "https://www.deviantart.com/porkyoot"
+  artist: "@porkyoot"
+  title:
+    fr: "Badge Indie Web 88x31 pig.is"
+    en: "pig.is 88x31 Indie Web Badge"
+  caption:
+    fr: "Bouton rétro Frutiger Aero / Candy XP conçu pour les échanges de liens Indie Web."
+    en: "Glossy Candy XP / Frutiger Aero 88x31 button crafted for Indie Web link exchanges."
+
+- id: art-star-pig-emblem
+  category: logos-badges
+  platform: furaffinity
+  imageSrc: /icons/star-pig-orb.svg
+  originalUrl: "https://www.furaffinity.net/user/porkyoot"
+  artist: "@porkyoot"
+  title:
+    fr: "Emblème Étoile-Cochon"
+    en: "Star-Pig Mascot Emblem"
+  caption:
+    fr: "Icône vectorielle de l'étoile rose rondouillette à groin servant de bouton Démarrer sur pig.is."
+    en: "Plump 5-point pink star-pig vector mascot powering the pig.is taskbar Start button."

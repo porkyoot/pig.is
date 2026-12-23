@@ -1,0 +1,71 @@
+- id: relativistic-black-hole-shader
+  category: shader
+  isFree: true
+  priceLabel: "$0+ (Free / PWYW)"
+  previewImage: /images/creatif/shader-blackhole.svg
+  gumroadUrl: "https://porkyoot.gumroad.com"
+  title:
+    fr: "Relativistic Black Hole & Wormhole Shader"
+    en: "Relativistic Black Hole & Wormhole Shader"
+  summary:
+    fr: "Shader HLSL Unity/VRChat ultra-optimisé implémentant la relativité générale : lentille gravitationnelle de trou noir, trou de ver (wormhole), décalage Doppler relativiste et vitesse de la lumière ralentie selon l'approche ou l'éloignement."
+    en: "Ultra-optimized Unity/VRChat HLSL shader implementing General Relativity: black hole gravitational lensing, traversable wormholes, relativistic Doppler shift, and slowed speed-of-light visual aberration as objects approach or recede."
+  techTags:
+    - "HLSL / Cg"
+    - "General Relativity"
+    - "Doppler & Lensing"
+    - "VRChat PC"
+
+- id: celestial-aurora-water-shaders
+  category: shader
+  isFree: true
+  priceLabel: "$0+"
+  previewImage: /images/creatif/shader-aurora-water.svg
+  gumroadUrl: "https://porkyoot.gumroad.com"
+  title:
+    fr: "Celestial Aurora & Water Shaders"
+    en: "Celestial Aurora & Water Shaders"
+  summary:
+    fr: "Shaders d'aurores célestes et d'eau performants pour mondes et avatars VRChat/Unity, développés en vibecode et profilés pour un framerate fluide."
+    en: "High-performance celestial aurora and stylized water shaders for VRChat/Unity worlds and avatars, crafted via vibecode and profiled for smooth framerates."
+  techTags:
+    - "HLSL"
+    - "Unity URP / Built-in"
+    - "Vibecode"
+    - "VRChat Optimized"
+
+- id: anim-vfx-expressions-pack
+  category: animation-vfx
+  isFree: true
+  priceLabel: "$0+"
+  previewImage: /images/ref/expressions/04_star_eyes.png
+  gumroadUrl: "https://porkyoot.gumroad.com"
+  title:
+    fr: "Animation & VFX Pack: Expressions & Gestures"
+    en: "Animation & VFX Pack: Expressions & Gestures"
+  summary:
+    fr: "Pack d'animations d'avatar, d'expressions faciales réactives, d'emotes et d'effets de particules étoilées prêts pour VRChat."
+    en: "VRChat-ready avatar animations, reactive facial expressions, emotes, and starry particle VFX loops."
+  techTags:
+    - "VRChat FX Layer"
+    - "Particle VFX"
+    - "Blendshapes"
+    - "Free / PWYW"
+
+- id: starry-3d-accessories-props
+  category: props-3d
+  isFree: false
+  priceLabel: "$5"
+  previewImage: /images/ref/details/ribbon-bell.png
+  gumroadUrl: "https://porkyoot.gumroad.com"
+  title:
+    fr: "3D Starry Accessories & Props Pack"
+    en: "3D Starry Accessories & Props Pack"
+  summary:
+    fr: "Accessoires cosmiques, rubans, grelots étoilés et props 3D basse géométrie optimisés PC & Quest."
+    en: "Low-poly starry accessories, bows, jingle bells, and cosmic 3D props optimized for both PC & Quest."
+  techTags:
+    - "FBX / UnityPackage"
+    - "PC & Quest"
+    - "Low-Poly"
+    - "PhysBones Ready"

@@ -3,6 +3,8 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import {
   brandKeySchema,
+  creatifArtworkSchema,
+  creatifGumroadSchema,
   gamingArchiveSchema,
   gamingNintendoSchema,
   gamingProfilesSchema,
@@ -66,32 +68,14 @@ const gamingArchive = defineCollection({
   schema: gamingArchiveSchema,
 });
 
-const creatif = defineCollection({
-  loader: glob({ pattern: "*.json", base: "./src/content/creatif" }),
-  schema: z.object({
-    title: localizedTextSchema,
-    gumroadAssets: z.array(
-      z.object({
-        id: z.string().min(1),
-        title: localizedTextSchema,
-        category: z.enum(["shader", "animation-pack", "prop-3d"]),
-        price: z.string().min(1),
-        url: z.url(),
-        brandKey: brandKeySchema,
-        summary: localizedTextSchema,
-      }),
-    ),
-    gallery2d: z.array(
-      z.object({
-        id: z.string().min(1),
-        title: localizedTextSchema,
-        platform: z.enum(["furaffinity", "deviantart"]),
-        brandKey: brandKeySchema,
-        url: z.url(),
-        artist: z.string().min(1).optional(),
-      }),
-    ),
-  }),
+const creatifGumroad = defineCollection({
+  loader: file("./src/content/creatif/gumroad.yaml"),
+  schema: creatifGumroadSchema,
+});
+
+const creatifArtwork = defineCollection({
+  loader: file("./src/content/creatif/artwork.yaml"),
+  schema: creatifArtworkSchema,
 });
 
 const tech = defineCollection({
@@ -180,7 +164,8 @@ export const collections = {
   gamingNintendo,
   gamingProfiles,
   gamingArchive,
-  creatif,
+  creatifGumroad,
+  creatifArtwork,
   tech,
   setup,
 };
