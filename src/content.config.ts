@@ -10,6 +10,11 @@ import {
   gamingProfilesSchema,
   gamingShowcaseSchema,
   localizedTextSchema,
+  techHomelabSchema,
+  techIotSchema,
+  techProjectSchema,
+  techSpaceSchema,
+  techYoutubeSchema,
 } from "./config/contentSchemas";
 
 const linkHrefSchema = z
@@ -78,53 +83,29 @@ const creatifArtwork = defineCollection({
   schema: creatifArtworkSchema,
 });
 
-const tech = defineCollection({
-  loader: glob({ pattern: "*.json", base: "./src/content/tech" }),
-  schema: z.object({
-    title: localizedTextSchema,
-    iotProjects: z.array(
-      z.object({
-        id: z.string().min(1),
-        name: localizedTextSchema,
-        hardware: z.string().min(1),
-        summary: localizedTextSchema,
-      }),
-    ),
-    homelabServices: z.array(
-      z.object({
-        id: z.string().min(1),
-        name: z.string().min(1),
-        role: localizedTextSchema,
-        status: z.enum(["online", "wip", "planned"]),
-      }),
-    ),
-    githubRepos: z.array(
-      z.object({
-        id: z.string().min(1),
-        name: z.string().min(1),
-        url: z.url(),
-        brandKey: brandKeySchema,
-        description: localizedTextSchema,
-      }),
-    ),
-    spaceFinds: z.array(
-      z.object({
-        id: z.string().min(1),
-        mission: z.enum(["JWST", "Roman", "Other"]),
-        title: localizedTextSchema,
-        summary: localizedTextSchema,
-      }),
-    ),
-    youtubeRadar: z.array(
-      z.object({
-        id: z.string().min(1),
-        channel: z.string().min(1),
-        brandKey: brandKeySchema,
-        url: z.url(),
-        topic: localizedTextSchema,
-      }),
-    ),
-  }),
+const techIot = defineCollection({
+  loader: glob({ pattern: "iot.yaml", base: "./src/content/tech" }),
+  schema: techIotSchema,
+});
+
+const techHomelab = defineCollection({
+  loader: file("./src/content/tech/homelab.yaml"),
+  schema: techHomelabSchema,
+});
+
+const techProjects = defineCollection({
+  loader: file("./src/content/tech/projects.yaml"),
+  schema: techProjectSchema,
+});
+
+const techSpace = defineCollection({
+  loader: file("./src/content/tech/space_curations.yaml"),
+  schema: techSpaceSchema,
+});
+
+const techYoutube = defineCollection({
+  loader: file("./src/content/tech/youtube_radar.yaml"),
+  schema: techYoutubeSchema,
 });
 
 const setup = defineCollection({
@@ -166,6 +147,10 @@ export const collections = {
   gamingArchive,
   creatifGumroad,
   creatifArtwork,
-  tech,
+  techIot,
+  techHomelab,
+  techProjects,
+  techSpace,
+  techYoutube,
   setup,
 };

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>James Webb Space Telescope Deep Field Illustration</title>
+  <defs>
+    <radialGradient id="jwst-bg" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#22184c" />
+      <stop offset="55%" stop-color="#0d112b" />
+      <stop offset="100%" stop-color="#050714" />
+    </radialGradient>
+    <radialGradient id="jwst-neb" cx="35%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#f49ec5" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#267fd4" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0d112b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="jwst-gold" cx="72%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#ffc438" stop-opacity="0.54" />
+      <stop offset="60%" stop-color="#c64976" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0d112b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#jwst-bg)" />
+  <rect width="640" height="360" fill="url(#jwst-neb)" />
+  <rect width="640" height="360" fill="url(#jwst-gold)" />
+  <g stroke="#a8f4ff" stroke-width="2.5" opacity="0.9">
+    <line x1="210" y1="74" x2="210" y2="210" />
+    <line x1="150" y1="108" x2="270" y2="176" />
+    <line x1="270" y1="108" x2="150" y2="176" />
+  </g>
+  <circle cx="210" cy="142" r="14" fill="#ffffff" />
+  <g stroke="#ffc438" stroke-width="2" opacity="0.88">
+    <line x1="454" y1="106" x2="454" y2="214" />
+    <line x1="406" y1="132" x2="502" y2="188" />
+    <line x1="502" y1="132" x2="406" y2="188" />
+  </g>
+  <circle cx="454" cy="160" r="10" fill="#fff6d6" />
+  <g fill="none" stroke="#f49ec5" stroke-width="3" opacity="0.72">
+    <path d="M 284 252 Q 338 228 386 266" />
+    <path d="M 262 276 Q 340 244 410 288" />
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="96" cy="72" r="2.2" /><circle cx="140" cy="288" r="2.4" />
+    <circle cx="328" cy="96" r="2.8" /><circle cx="546" cy="84" r="2.2" />
+    <circle cx="566" cy="274" r="2.6" /><circle cx="332" cy="196" r="3.4" />
+  </g>
+</svg>

@@ -3,6 +3,8 @@ import "./ref-page.css";
 import "./ref-pins.css";
 import "./gaming-page.css";
 import "./creatif-page.css";
+import "./tech-page.css";
+import "./tech-media.css";
 import "./night-sky.css";
 import "./candy-desktop.css";
 import "./hub-bento.css";

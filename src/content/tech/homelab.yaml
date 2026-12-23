@@ -1,0 +1,35 @@
+- id: svc-home-assistant
+  name: home-assistant
+  image: "ghcr.io/home-assistant/home-assistant:stable"
+  status: "Up 18 days (healthy)"
+  role:
+    fr: "Automatisation domotique & capteurs locaux"
+    en: "Local smart-home automation & sensors"
+- id: svc-caddy
+  name: caddy-reverse-proxy
+  image: "caddy:2-alpine"
+  status: "Up 18 days (healthy)"
+  role:
+    fr: "Reverse proxy TLS interne & certificats auto"
+    en: "Internal TLS reverse proxy & auto certs"
+- id: svc-gitea
+  name: gitea-forge
+  image: "gitea/gitea:rootless"
+  status: "Up 18 days"
+  role:
+    fr: "Forge Git privée & miroirs de dépôts"
+    en: "Private Git forge & repo mirrors"
+- id: svc-esphome
+  name: esphome-builder
+  image: "ghcr.io/esphome/esphome:stable"
+  status: "Up 11 days"
+  role:
+    fr: "Compilation OTA des firmwares ESP32"
+    en: "OTA compilation for ESP32 firmwares"
+- id: svc-media
+  name: media-vault
+  image: "jellyfin/jellyfin:latest"
+  status: "Up 18 days"
+  role:
+    fr: "Serveur médias & archives de streams"
+    en: "Media library & stream VOD archive"

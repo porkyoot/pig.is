@@ -1,0 +1,194 @@
+/* Tech Lab 2x2 Bento Grid, ESP32 Sensors, Solarized Terminal, GitHub, Space & YouTube */
+
+.pig-tech-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+}
+
+.pig-tech-bento2x2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+  align-items: stretch;
+}
+
+@media (min-width: 68rem) {
+  .pig-tech-bento2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pig-tech-espBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--tech-card-border);
+  background: var(--tech-card-bg);
+  transition: box-shadow var(--durations-medium) var(--easings-springEffectsDefault);
+}
+
+.pig-tech-espBox[data-neon="on"] {
+  border-color: var(--tech-neon-border-on);
+  background: var(--tech-neon-bg-on);
+  box-shadow: var(--tech-neon-shadow-on);
+}
+
+.pig-tech-espImg {
+  inline-size: 100%;
+  max-block-size: 8.5rem;
+  object-fit: contain;
+  display: block;
+}
+
+.pig-tech-sensorGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.pig-tech-sensorTile {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-hairline) solid var(--tech-card-border);
+  background: var(--tech-card-bg);
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+}
+
+.pig-tech-sensorBtn {
+  cursor: pointer;
+  inline-size: 100%;
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-tech-sensorBtn:hover {
+  transform: translateY(-0.1rem);
+}
+
+.pig-tech-sensorBtn[data-neon="on"] {
+  background: var(--tech-sensor-active-bg);
+  color: var(--tech-sensor-active-ink);
+  border-color: var(--tech-neon-border-on);
+}
+
+.pig-tech-sensorBtn[data-neon="on"] strong {
+  color: var(--tech-sensor-active-ink);
+}
+
+/* Solarized Dark Docker Terminal */
+.pig-tech-terminal {
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--tech-solarized-border);
+  background: var(--tech-solarized-bg);
+  color: var(--tech-solarized-ink);
+  padding: 0.9rem;
+  font-family: var(--fonts-mono);
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-x: auto;
+}
+
+.pig-tech-terminal__prompt {
+  color: var(--tech-solarized-green);
+  margin: 0;
+}
+
+.pig-tech-terminal__cmd {
+  color: var(--tech-solarized-cyan);
+}
+
+.pig-tech-dockerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pig-tech-dockerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding-block-end: 0.4rem;
+  border-block-end: var(--border-widths-hairline) solid var(--tech-solarized-border);
+}
+
+.pig-tech-dockerName {
+  color: var(--tech-solarized-cyan);
+  font-weight: 700;
+}
+
+.pig-tech-dockerStatus {
+  color: var(--tech-solarized-green);
+}
+
+.pig-tech-dockerRole {
+  color: var(--tech-solarized-bright);
+  inline-size: 100%;
+}
+
+/* GitHub Repo Cards */
+.pig-tech-repoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pig-tech-repoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--tech-card-border);
+  background: var(--tech-card-bg);
+}
+
+.pig-tech-repoLink {
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.pig-tech-repoLink:hover {
+  text-decoration: underline;
+}
+
+.pig-tech-githubBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  inline-size: 100%;
+  min-block-size: 2.85rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radii-full);
+  background: var(--tech-github-btn-bg);
+  color: var(--tech-github-btn-ink);
+  font-family: var(--fonts-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-tech-espBox,
+  .pig-tech-sensorBtn {
+    transition: none;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Nancy Grace Roman Space Telescope Wide-Field Survey Illustration</title>
+  <defs>
+    <linearGradient id="rom-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09132e" />
+      <stop offset="55%" stop-color="#14234a" />
+      <stop offset="100%" stop-color="#1e153c" />
+    </linearGradient>
+    <radialGradient id="rom-gal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a8f4ff" stop-opacity="0.92" />
+      <stop offset="45%" stop-color="#58d5e8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#09132e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#rom-bg)" />
+  <g stroke="#58d5e8" stroke-width="1.2" opacity="0.28" fill="none">
+    <rect x="64" y="42" width="160" height="128" rx="8" />
+    <rect x="240" y="42" width="160" height="128" rx="8" />
+    <rect x="416" y="42" width="160" height="128" rx="8" />
+    <rect x="64" y="190" width="160" height="128" rx="8" />
+    <rect x="240" y="190" width="160" height="128" rx="8" />
+    <rect x="416" y="190" width="160" height="128" rx="8" />
+  </g>
+  <ellipse cx="320" cy="180" rx="132" ry="52" fill="url(#rom-gal)" transform="rotate(-18 320 180)" />
+  <ellipse cx="144" cy="108" rx="46" ry="20" fill="url(#rom-gal)" transform="rotate(24 144 108)" />
+  <ellipse cx="496" cy="252" rx="54" ry="22" fill="url(#rom-gal)" transform="rotate(-32 496 252)" />
+  <circle cx="320" cy="180" r="14" fill="#ffffff" />
+  <circle cx="144" cy="108" r="6" fill="#ffc438" />
+  <circle cx="496" cy="252" r="7" fill="#f49ec5" />
+  <g fill="#ffffff" opacity="0.86">
+    <circle cx="96" cy="244" r="2.2" /><circle cx="294" cy="84" r="2.4" />
+    <circle cx="470" cy="96" r="2.5" /><circle cx="534" cy="128" r="1.9" />
+    <circle cx="212" cy="278" r="2.1" /><circle cx="378" cy="284" r="2.4" />
+  </g>
+</svg>

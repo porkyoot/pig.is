@@ -1,0 +1,44 @@
+boardTitle:
+  fr: "ESP32 & Home Assistant"
+  en: "ESP32 & Home Assistant"
+boardSubtitle:
+  fr: "Capteurs locaux, ESPHome & éclairage ambiant"
+  en: "Local sensors, ESPHome & ambient desk lighting"
+boardImage: /images/tech/esp32-board.svg
+sensors:
+  - id: zigbee-mesh
+    iconName: sensors
+    label:
+      fr: "Zigbee Mesh"
+      en: "Zigbee Mesh"
+    value:
+      fr: "24 nœuds · LQI 98%"
+      en: "24 nodes · 98% LQI"
+    interactive: false
+  - id: ble-esphome
+    iconName: bluetooth
+    label:
+      fr: "BLE / ESPHome"
+      en: "BLE / ESPHome"
+    value:
+      fr: "Proxy ESP32 · Actif"
+      en: "ESP32 Proxy · Active"
+    interactive: false
+  - id: mqtt-local
+    iconName: lan
+    label:
+      fr: "MQTT Local"
+      en: "Local MQTT"
+    value:
+      fr: "100% LAN · Zéro cloud"
+      en: "100% LAN · Zero cloud"
+    interactive: false
+  - id: etoile-neon-sign
+    iconName: tungsten
+    label:
+      fr: "Étoile Neon Sign"
+      en: "Étoile Neon Sign"
+    value:
+      fr: "ON"
+      en: "ON"
+    interactive: true

@@ -112,3 +112,58 @@ export const creatifArtworkSchema = z.object({
   title: localizedTextSchema,
   caption: localizedTextSchema,
 });
+
+export const techIotSchema = z.object({
+  boardTitle: localizedTextSchema,
+  boardSubtitle: localizedTextSchema,
+  boardImage: z.string().min(1),
+  sensors: z.array(
+    z.object({
+      id: z.string().min(1),
+      iconName: z.string().min(1),
+      label: localizedTextSchema,
+      value: localizedTextSchema,
+      interactive: z.boolean(),
+    }),
+  ),
+});
+
+export const techHomelabSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  image: z.string().min(1),
+  status: z.string().min(1),
+  role: localizedTextSchema,
+});
+
+export const techProjectSchema = z.object({
+  id: z.string().min(1),
+  repoName: z.string().min(1),
+  url: z.url(),
+  languages: z.array(z.string().min(1)).min(1),
+  fallbackStars: z.number().int().nonnegative(),
+  fallbackUpdated: z.string().min(1),
+  summary: localizedTextSchema,
+});
+
+export const techSpaceSchema = z.object({
+  id: z.string().min(1),
+  observatory: z.string().min(1),
+  image: z.string().min(1),
+  officialUrl: z.url(),
+  credit: z.string().min(1),
+  title: localizedTextSchema,
+  commentary: localizedTextSchema,
+  tags: z.array(z.string().min(1)).min(1),
+});
+
+export const techYoutubeSchema = z.object({
+  id: z.string().min(1),
+  url: z.url(),
+  videoId: z.string().min(1),
+  tag: z.string().min(1),
+  fallbackChannel: z.string().min(1),
+  fallbackTitle: z.string().min(1),
+  fallbackThumbnail: z.string().min(1),
+  note: localizedTextSchema,
+});

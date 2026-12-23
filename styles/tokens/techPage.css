@@ -1,0 +1,34 @@
+/* Tech Lab & Science Radar Tokens — ESP32 Neon Glow, Solarized Terminal & YouTube Play Overlay */
+
+:root {
+  --tech-card-bg: rgba(255, 255, 255, 0.78);
+  --tech-card-bg-hover: rgba(255, 247, 253, 0.96);
+  --tech-card-border: rgba(30, 35, 66, 0.14);
+
+  --tech-neon-border-on: #f49ec5;
+  --tech-neon-shadow-on: 0 0 24px rgba(244, 158, 197, 0.52), 0 0 12px rgba(88, 213, 232, 0.42);
+  --tech-neon-bg-on: linear-gradient(135deg, rgba(244, 158, 197, 0.24) 0%, rgba(88, 213, 232, 0.2) 100%);
+  --tech-sensor-active-bg: linear-gradient(135deg, #f49ec5 0%, #ffc438 100%);
+  --tech-sensor-active-ink: #241b35;
+
+  --tech-solarized-bg: #002b36;
+  --tech-solarized-border: #073642;
+  --tech-solarized-ink: #839496;
+  --tech-solarized-bright: #93a1a1;
+  --tech-solarized-cyan: #2aa198;
+  --tech-solarized-green: #859900;
+  --tech-solarized-yellow: #b58900;
+
+  --tech-yt-play-bg: rgba(15, 18, 42, 0.86);
+  --tech-yt-play-border: rgba(255, 255, 255, 0.72);
+  --tech-yt-play-ink: #ffffff;
+  --tech-github-btn-bg: linear-gradient(180deg, #323956 0%, #1d2238 100%);
+  --tech-github-btn-ink: #f4f7ff;
+}
+
+[data-theme="dark"],
+.dark {
+  --tech-card-bg: rgba(24, 27, 56, 0.78);
+  --tech-card-bg-hover: rgba(38, 42, 82, 0.94);
+  --tech-card-border: rgba(168, 244, 255, 0.22);
+}

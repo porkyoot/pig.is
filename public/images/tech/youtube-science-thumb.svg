@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Science and AI YouTube Radar Fallback Thumbnail</title>
+  <defs>
+    <linearGradient id="yt-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13173a" />
+      <stop offset="50%" stop-color="#22194a" />
+      <stop offset="100%" stop-color="#0c2640" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#yt-bg)" />
+  <circle cx="170" cy="180" r="96" fill="none" stroke="#58d5e8" stroke-width="3" opacity="0.45" />
+  <circle cx="470" cy="180" r="96" fill="none" stroke="#f49ec5" stroke-width="3" opacity="0.45" />
+  <path d="M 120 240 Q 320 90 520 220" fill="none" stroke="#ffc438" stroke-width="4" opacity="0.7" />
+  <g fill="#a8f4ff" opacity="0.85">
+    <circle cx="120" cy="96" r="3" /><circle cx="320" cy="72" r="3.5" />
+    <circle cx="520" cy="104" r="3" /><circle cx="240" cy="292" r="2.8" />
+    <circle cx="420" cy="284" r="2.8" />
+  </g>
+</svg>
