@@ -1,0 +1,66 @@
+- id: game-vrchat
+  name: "VRChat"
+  platform: "PCVR"
+  iconName: vrpano
+  tone: primary
+  genre:
+    fr: "Social VR & Mondes"
+    en: "Social VR & Worlds"
+  vibe:
+    fr: "Explorations cosy & tests shaders"
+    en: "Cozy explorations & shader labs"
+- id: game-minecraft
+  name: "Minecraft"
+  platform: "Java Fabric"
+  iconName: deployed_code
+  tone: tertiary
+  genre:
+    fr: "Sandbox & Redstone"
+    en: "Sandbox & Redstone"
+  vibe:
+    fr: "Constructions chill & mods"
+    en: "Chill builds & modded chaos"
+- id: game-acnh
+  name: "Animal Crossing: New Horizons"
+  platform: "Switch"
+  iconName: park
+  tone: accent
+  genre:
+    fr: "Vie insulaire & Déco"
+    en: "Island Life & Decor"
+  vibe:
+    fr: "Déco pastel & visites d'îles"
+    en: "Pastel decor & island visits"
+- id: game-mariokart
+  name: "Mario Kart 8 Deluxe"
+  platform: "Switch"
+  iconName: sports_score
+  tone: secondary
+  genre:
+    fr: "Course Arcade"
+    en: "Arcade Racing"
+  vibe:
+    fr: "Carapaces bleues & soirées communauté"
+    en: "Blue shells & community nights"
+- id: game-lethal
+  name: "Lethal Company"
+  platform: "Steam Co-op"
+  iconName: warning
+  tone: primary
+  genre:
+    fr: "Co-op Chaotique"
+    en: "Chaotic Co-op"
+  vibe:
+    fr: "Cris de gargouille & quotas impossibles"
+    en: "Gargoyle screams & doomed quotas"
+- id: game-stardew
+  name: "Stardew Valley"
+  platform: "PC / Switch"
+  iconName: agriculture
+  tone: tertiary
+  genre:
+    fr: "Ferme Cosy"
+    en: "Cozy Farming"
+  vibe:
+    fr: "Multi détendu & citrons dorés"
+    en: "Relaxed co-op & golden crops"

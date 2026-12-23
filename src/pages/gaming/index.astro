@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import { ArcadeStreamArchiveCard } from "../../components/organisms/ArcadeStreamArchiveCard";
+import { GamingBanner } from "../../components/organisms/GamingBanner";
+import { GamingHandlesCard } from "../../components/organisms/GamingHandlesCard";
+import { Hub3DShowcase } from "../../components/organisms/Hub3DShowcase";
+import { NintendoSwitchConnectCard } from "../../components/organisms/NintendoSwitchConnectCard";
+import {
+  type GamingArchiveItem,
+  type GamingNintendoData,
+  type GamingPlaystyleTag,
+  type GamingProfileItem,
+  type GamingShowcaseEntry,
+  resolveAvailableModelUrl,
+} from "../../domain/gaming";
+import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
+
+const showcasesRaw = await getCollection("gamingShowcases");
+const nintendoRaw = await getCollection("gamingNintendo");
+const profilesRaw = await getCollection("gamingProfiles");
+const archiveRaw = await getCollection("gamingArchive");
+
+const SHOWCASE_ORDER: Readonly<Record<string, number>> = {
+  vrchat: 0,
+  minecraft: 1,
+  acnh: 2,
+};
+
+const showcases: readonly GamingShowcaseEntry[] = showcasesRaw
+  .map((entry) => entry.data)
+  .sort((a, b) => (SHOWCASE_ORDER[a.anchorId] ?? 99) - (SHOWCASE_ORDER[b.anchorId] ?? 99));
+const nintendoData: GamingNintendoData = nintendoRaw[0]?.data ?? {
+  handle: "Porc Cute",
+  friendCode: "SW-0000-0000-0000",
+  islandName: "Snorklyn",
+  dreamAddress: "DA-0000-0000-0000",
+  nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
+  statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
+};
+const profiles: readonly GamingProfileItem[] = profilesRaw[0]?.data.profiles ?? [];
+const playstyleTags: readonly GamingPlaystyleTag[] = profilesRaw[0]?.data.playstyleTags ?? [];
+const archiveGames: readonly GamingArchiveItem[] = archiveRaw.map((entry) => entry.data);
+
+const existingModelPaths = new Set(
+  Object.keys(import.meta.glob("/public/models/*.glb")).map((p) => p.replace(/^\/public/, "")),
+);
+
+const resolvedShowcases = showcases.map((item) => ({
+  ...item,
+  resolvedModelUrl: resolveAvailableModelUrl(item.modelPath, item.fallbackModelPath, existingModelPaths),
+}));
+---
+
+<BaseDesktopLayout
+  title="ÉTOILE'S ARCADE & GAMING CORNER — pig.is"
+  description="Avatars 3D interactifs (VRChat, Minecraft, Animal Crossing), profils Porc Cute, Code Ami Nintendo Switch et jeux de stream."
+  activePath="/gaming/"
+  initialLocale="fr"
+>
+  <div class="pig-gaming-shell">
+    <GamingBanner initialLocale="fr" client:visible />
+
+    <section class="pig-gaming-row3" aria-label="Vitrines 3D Gaming">
+      {
+        resolvedShowcases.map((showcase) => (
+          <div id={showcase.anchorId} class="pig-gaming-anchor">
+            <Hub3DShowcase
+              initialLocale="fr"
+              defaultModelId={showcase.presetId}
+              modelUrl={showcase.resolvedModelUrl}
+              expectedModelPath={showcase.modelPath}
+              placeholderNote={showcase.placeholderNote}
+              frameloop="demand"
+              showSceneControls={true}
+              showSwitcher={false}
+              windowTitle={showcase.title}
+              windowSubtitle={showcase.subtitle}
+              windowIcon={showcase.iconName}
+              windowTone={showcase.tone}
+              chips={showcase.chips}
+              client:visible
+            />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="pig-gaming-row3" aria-label="Profils & Archive Gaming">
+      <div id="nintendo" class="pig-gaming-anchor">
+        <NintendoSwitchConnectCard data={nintendoData} initialLocale="fr" client:visible />
+      </div>
+      <div class="pig-gaming-anchor">
+        <GamingHandlesCard
+          profiles={profiles}
+          playstyleTags={playstyleTags}
+          initialLocale="fr"
+          client:visible
+        />
+      </div>
+      <div class="pig-gaming-anchor">
+        <ArcadeStreamArchiveCard games={archiveGames} initialLocale="fr" client:visible />
+      </div>
+    </section>
+  </div>
+</BaseDesktopLayout>

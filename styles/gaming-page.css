@@ -1,0 +1,228 @@
+/* Gaming Corner Layout, Pastel Switch Console Card, Profiles & Arcade Grid */
+
+.pig-gaming-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+}
+
+.pig-gaming-row3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+  align-items: stretch;
+}
+
+@media (min-width: 56rem) {
+  .pig-gaming-row3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 74rem) {
+  .pig-gaming-row3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pig-gaming-anchor {
+  scroll-margin-top: 6rem;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pig-gaming-anchor > * {
+  flex: 1 1 auto;
+}
+
+/* Pastel Nintendo Switch Console */
+.pig-switch-console {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) 3.1rem;
+  align-items: stretch;
+  border-radius: var(--radii-extraExtraLarge);
+  box-shadow: var(--gaming-switch-shadow);
+  overflow: hidden;
+  inline-size: 100%;
+  min-block-size: 15.5rem;
+}
+
+.pig-switch-joycon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0.35rem;
+  color: var(--gaming-joycon-ink);
+  box-shadow: var(--gaming-joycon-highlight);
+}
+
+.pig-switch-joycon--left {
+  background: var(--gaming-joycon-mint-bg);
+}
+
+.pig-switch-joycon--right {
+  background: var(--gaming-joycon-pink-bg);
+}
+
+.pig-switch-stick {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  border-radius: var(--radii-full);
+  background: var(--gaming-joycon-stick);
+  border: var(--border-widths-thick) solid var(--gaming-joycon-stick-ring);
+}
+
+.pig-switch-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 0.52rem);
+  grid-template-rows: repeat(3, 0.52rem);
+  gap: 0.14rem;
+}
+
+.pig-switch-btnDot {
+  inline-size: 0.52rem;
+  block-size: 0.52rem;
+  border-radius: var(--radii-full);
+  background: var(--gaming-joycon-stick);
+}
+
+.pig-switch-btnDot--top {
+  grid-column: 2;
+  grid-row: 1;
+}
+.pig-switch-btnDot--left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.pig-switch-btnDot--right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.pig-switch-btnDot--bottom {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.pig-switch-symbol {
+  font-family: var(--fonts-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pig-switch-bezel {
+  background: var(--gaming-switch-bezel);
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.pig-switch-screen {
+  flex: 1 1 auto;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--gaming-switch-screen-border);
+  background: var(--gaming-switch-screen-bg);
+  color: var(--gaming-switch-screen-ink);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.pig-switch-screen strong {
+  color: var(--gaming-switch-screen-ink);
+}
+
+.pig-switch-screen__muted {
+  color: var(--gaming-switch-screen-muted);
+  margin: 0;
+}
+
+.pig-switch-codeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  inline-size: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-hairline) solid var(--gaming-switch-code-border);
+  background: var(--gaming-switch-code-bg);
+  color: var(--gaming-switch-screen-ink);
+  font-family: var(--fonts-mono);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-switch-codeBtn:hover {
+  transform: translateY(-0.1rem);
+}
+
+/* Gaming Handles & Arcade Tiles */
+.pig-gaming-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pig-gaming-profileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--gaming-tile-border);
+  background: var(--gaming-tile-bg);
+}
+
+.pig-gaming-profileMain {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+
+.pig-gaming-archiveGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+@media (min-width: 34rem) {
+  .pig-gaming-archiveGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pig-gaming-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--gaming-tile-border);
+  background: var(--gaming-tile-bg);
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-gaming-tile:hover {
+  background: var(--gaming-tile-bg-hover);
+  transform: translateY(-0.12rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-switch-codeBtn,
+  .pig-gaming-tile {
+    transition: none;
+  }
+}

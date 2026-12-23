@@ -1,0 +1,69 @@
+profiles:
+  - id: profile-vrchat
+    platform: "VRChat"
+    brandKey: vrchat
+    iconName: vrpano
+    handle: "Porc Cute"
+    copyValue: "Porc Cute"
+    url: "https://vrchat.com"
+    note:
+      fr: "Social VR, mondes cosy & avatars DIY"
+      en: "Social VR, cozy worlds & DIY avatars"
+  - id: profile-minecraft
+    platform: "Minecraft"
+    iconName: deployed_code
+    handle: "Porc Cute"
+    copyValue: "Porc Cute"
+    note:
+      fr: "Java Fabric / Quilt · Redstone & builds"
+      en: "Java Fabric / Quilt · Redstone & builds"
+  - id: profile-steam
+    platform: "Steam"
+    brandKey: steam
+    iconName: sports_esports
+    handle: "@porkyoot / Porc Cute"
+    copyValue: "porkyoot"
+    url: "https://steamcommunity.com"
+    note:
+      fr: "Indés, co-op chaotique & sandbox"
+      en: "Indies, chaotic co-op & sandbox"
+  - id: profile-nintendo
+    platform: "Nintendo Switch"
+    brandKey: nintendoSwitch
+    iconName: stadia_controller
+    handle: "Porc Cute"
+    copyValue: "SW-0000-0000-0000"
+    note:
+      fr: "Animal Crossing, Mario Kart & Splatoon"
+      en: "Animal Crossing, Mario Kart & Splatoon"
+playstyleTags:
+  - id: cozy-sandbox
+    iconName: cottage
+    tone: tertiary
+    label:
+      fr: "Cozy Sandbox"
+      en: "Cozy Sandbox"
+  - id: social-vr
+    iconName: vrpano
+    tone: secondary
+    label:
+      fr: "Social VR"
+      en: "Social VR"
+  - id: creative-builder
+    iconName: architecture
+    tone: accent
+    label:
+      fr: "Creative Builder"
+      en: "Creative Builder"
+  - id: chaotic-menace
+    iconName: bolt
+    tone: primary
+    label:
+      fr: "Chaotic Menace"
+      en: "Chaotic Menace"
+  - id: coop-nights
+    iconName: groups
+    tone: secondary
+    label:
+      fr: "Co-op Nights"
+      en: "Co-op Nights"

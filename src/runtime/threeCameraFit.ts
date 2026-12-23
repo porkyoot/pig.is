@@ -21,6 +21,7 @@ const DEPTH_BIAS = 0.24;
 export function measureModelWithPedestal(
   scene: THREE.Object3D,
   pedestalOuterRadius: number,
+  pedestalBottomY = -0.02,
 ): ModelBoundsSummary {
   scene.updateWorldMatrix(true, true);
   const box = new THREE.Box3().setFromObject(scene);
@@ -33,7 +34,7 @@ export function measureModelWithPedestal(
   }
 
   const starSpan = pedestalOuterRadius * 0.96;
-  box.expandByPoint(new THREE.Vector3(-starSpan, -0.02, -starSpan));
+  box.expandByPoint(new THREE.Vector3(-starSpan, pedestalBottomY, -starSpan));
   box.expandByPoint(new THREE.Vector3(starSpan, 0.02, starSpan));
 
   const center = box.getCenter(new THREE.Vector3());

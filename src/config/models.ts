@@ -6,7 +6,10 @@ export type Vec3Spec = {
   readonly z: number;
 };
 
+type PedestalStyle = "neon-star" | "sift-grass";
+
 export type PedestalSpec = {
+  readonly style: PedestalStyle;
   readonly topRadius: number;
   readonly bottomRadius: number;
   readonly height: number;
@@ -43,6 +46,7 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     pixelArt: false,
     hasLanternLight: false,
     pedestal: {
+      style: "neon-star",
       topRadius: 0.38,
       bottomRadius: 0.42,
       height: 0.05,
@@ -63,6 +67,7 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     pixelArt: false,
     hasLanternLight: false,
     pedestal: {
+      style: "neon-star",
       topRadius: 0.54,
       bottomRadius: 0.6,
       height: 0.04,
@@ -83,11 +88,12 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     pixelArt: true,
     hasLanternLight: true,
     pedestal: {
+      style: "sift-grass",
       topRadius: 0.44,
-      bottomRadius: 0.48,
-      height: 0.06,
+      bottomRadius: 0.44,
+      height: 0.88,
       ringInner: 0.39,
-      ringOuter: 0.42,
+      ringOuter: 0.44,
     },
   },
 };

@@ -6,15 +6,16 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ModelPreset, PedestalSpec } from "../config/models";
 import { buildNeonStarGeometries, disposeNeonStarGeometries } from "./neonStarPedestal";
+import { SiftGrassPedestal } from "./SiftGrassPedestal";
 import { computeFittedCamera, type ModelBoundsSummary, measureModelWithPedestal } from "./threeCameraFit";
 import { configureMeshMaterials, toVec3 } from "./threeMaterials";
 
 type OrbitControlsHandle = ComponentRef<typeof OrbitControls>;
 
-function SoulLanternLight({ paused }: { readonly paused: boolean }) {
+function SoulLanternLight({ animated }: { readonly animated: boolean }) {
   const lightRef = useRef<THREE.PointLight | null>(null);
   useFrame((state) => {
-    if (lightRef.current === null || paused) {
+    if (lightRef.current === null || !animated) {
       return;
     }
     const t = state.clock.elapsedTime;
@@ -63,12 +64,14 @@ function NeonStarPedestal({ spec }: { readonly spec: PedestalSpec }) {
 function RotatingModel(args: {
   readonly modelUrl: string;
   readonly pixelArt: boolean;
-  readonly paused: boolean;
-  readonly pedestalOuter: number;
+  readonly animated: boolean;
+  readonly onDemand: boolean;
+  readonly pedestal: PedestalSpec;
   readonly onBoundsMeasured: (bounds: ModelBoundsSummary) => void;
 }) {
-  const { modelUrl, pixelArt, paused, pedestalOuter, onBoundsMeasured } = args;
+  const { modelUrl, pixelArt, animated, onDemand, pedestal, onBoundsMeasured } = args;
   const groupRef = useRef<THREE.Group | null>(null);
+  const invalidate = useThree((state) => state.invalidate);
   const gltf = useLoader(GLTFLoader, modelUrl, (loader) => {
     loader.register((parser) => new MToonMaterialLoaderPlugin(parser));
   });
@@ -76,23 +79,34 @@ function RotatingModel(args: {
   const prepared = useMemo(() => {
     const clonedScene = gltf.scene.clone(true);
     const mtoonMaterials = configureMeshMaterials(clonedScene, pixelArt);
-    const bounds = measureModelWithPedestal(clonedScene, pedestalOuter);
+    const bottomY = pedestal.style === "sift-grass" ? -pedestal.height : -0.02;
+    const bounds = measureModelWithPedestal(clonedScene, pedestal.ringOuter, bottomY);
     return { clonedScene, mtoonMaterials, bounds };
-  }, [gltf.scene, pixelArt, pedestalOuter]);
+  }, [gltf.scene, pixelArt, pedestal]);
 
   useEffect(() => {
     onBoundsMeasured(prepared.bounds);
-  }, [prepared.bounds, onBoundsMeasured]);
+    invalidate();
+  }, [prepared.bounds, onBoundsMeasured, invalidate]);
+
+  useEffect(() => {
+    if (animated && onDemand) {
+      invalidate();
+    }
+  }, [animated, onDemand, invalidate]);
 
   useFrame((state, delta) => {
     for (const mat of prepared.mtoonMaterials) {
       mat.update(delta);
     }
-    if (groupRef.current === null || paused) {
+    if (groupRef.current === null || !animated) {
       return;
     }
     groupRef.current.rotation.y += delta * 0.42;
     groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.8) * 0.014 + 0.016;
+    if (onDemand) {
+      invalidate();
+    }
   });
 
   return (
@@ -110,16 +124,34 @@ function resolveViewDirection(preset: ModelPreset) {
   };
 }
 
+function applyFittedCamera(
+  camera: THREE.Camera,
+  controls: OrbitControlsHandle | null,
+  fitted: ReturnType<typeof computeFittedCamera>,
+): void {
+  camera.position.set(fitted.position.x, fitted.position.y, fitted.position.z);
+  if ("updateProjectionMatrix" in camera && typeof camera.updateProjectionMatrix === "function") {
+    camera.updateProjectionMatrix();
+  }
+  if (controls !== null) {
+    controls.target.set(fitted.target.x, fitted.target.y, fitted.target.z);
+    controls.update();
+  }
+}
+
 function DynamicCameraRig({
   preset,
   bounds,
+  resetSignal,
 }: {
   readonly preset: ModelPreset;
   readonly bounds: ModelBoundsSummary | null;
+  readonly resetSignal: number;
 }) {
   const controlsRef = useRef<OrbitControlsHandle | null>(null);
   const camera = useThree((state) => state.camera);
   const viewport = useThree((state) => state.size);
+  const invalidate = useThree((state) => state.invalidate);
 
   const fitted = useMemo(() => {
     if (bounds === null || viewport.height <= 0) {
@@ -137,13 +169,10 @@ function DynamicCameraRig({
     if (fitted === null) {
       return;
     }
-    camera.position.set(fitted.position.x, fitted.position.y, fitted.position.z);
-    camera.updateProjectionMatrix();
-    if (controlsRef.current !== null) {
-      controlsRef.current.target.set(fitted.target.x, fitted.target.y, fitted.target.z);
-      controlsRef.current.update();
-    }
-  }, [camera, fitted]);
+    void resetSignal;
+    applyFittedCamera(camera, controlsRef.current, fitted);
+    invalidate();
+  }, [camera, fitted, resetSignal, invalidate]);
 
   const target = fitted !== null ? fitted.target : preset.target;
   return (
@@ -155,16 +184,34 @@ function DynamicCameraRig({
       maxDistance={fitted !== null ? fitted.maxDistance : preset.maxDistance}
       minPolarAngle={Math.PI * 0.15}
       maxPolarAngle={Math.PI * 0.62}
+      onChange={() => invalidate()}
     />
   );
 }
 
+function renderPedestal(spec: PedestalSpec) {
+  if (spec.style === "sift-grass") {
+    return (
+      <Suspense fallback={null}>
+        <SiftGrassPedestal spec={spec} />
+      </Suspense>
+    );
+  }
+  return <NeonStarPedestal spec={spec} />;
+}
+
 export function Showcase3DScene({
   preset,
-  paused,
+  modelUrl,
+  animated,
+  onDemand,
+  resetSignal,
 }: {
   readonly preset: ModelPreset;
-  readonly paused: boolean;
+  readonly modelUrl: string;
+  readonly animated: boolean;
+  readonly onDemand: boolean;
+  readonly resetSignal: number;
 }) {
   const [bounds, setBounds] = useState<ModelBoundsSummary | null>(null);
   const keyPos = useMemo(() => toVec3(preset.keyPos), [preset.keyPos]);
@@ -175,19 +222,27 @@ export function Showcase3DScene({
       <ambientLight intensity={0.76} />
       <directionalLight position={keyPos} intensity={1.48} />
       <directionalLight position={rimPos} intensity={0.45} />
-      {preset.hasLanternLight ? <SoulLanternLight paused={paused} /> : null}
-      <NeonStarPedestal spec={preset.pedestal} />
+      {preset.hasLanternLight ? <SoulLanternLight animated={animated} /> : null}
+      {renderPedestal(preset.pedestal)}
       <Suspense fallback={null}>
         <RotatingModel
-          modelUrl={preset.assetPath}
+          modelUrl={modelUrl}
           pixelArt={preset.pixelArt}
-          paused={paused}
-          pedestalOuter={preset.pedestal.ringOuter}
+          animated={animated}
+          onDemand={onDemand}
+          pedestal={preset.pedestal}
           onBoundsMeasured={setBounds}
         />
       </Suspense>
-      <ContactShadows opacity={0.35} scale={1.6} blur={2.1} far={1.4} />
-      <DynamicCameraRig preset={preset} bounds={bounds} />
+      <ContactShadows
+        position={[0, 0.002, 0]}
+        opacity={0.35}
+        scale={1.6}
+        blur={2.1}
+        far={1.4}
+        frames={onDemand ? 1 : Number.POSITIVE_INFINITY}
+      />
+      <DynamicCameraRig preset={preset} bounds={bounds} resetSignal={resetSignal} />
     </>
   );
 }

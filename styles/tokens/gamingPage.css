@@ -1,0 +1,35 @@
+/* Gaming Corner Tokens — Pastel Nintendo Switch Joy-Cons, Console Screen & Arcade Tiles */
+
+:root {
+  --gaming-joycon-mint-bg: linear-gradient(180deg, #a7e698 0%, #75c960 65%, #5eb14a 100%);
+  --gaming-joycon-pink-bg: linear-gradient(180deg, #fbc2dc 0%, #f49ec5 65%, #de7ba8 100%);
+  --gaming-joycon-ink: #241b35;
+  --gaming-joycon-stick: #2c2842;
+  --gaming-joycon-stick-ring: rgba(255, 255, 255, 0.55);
+  --gaming-joycon-highlight: inset 0 2px 4px rgba(255, 255, 255, 0.55);
+
+  --gaming-switch-bezel: #1b1e34;
+  --gaming-switch-screen-bg: radial-gradient(
+    circle at 50% 20%,
+    rgba(58, 181, 232, 0.24) 0%,
+    #141831 58%,
+    #0c0f22 100%
+  );
+  --gaming-switch-screen-border: rgba(168, 244, 255, 0.32);
+  --gaming-switch-screen-ink: #f4f7ff;
+  --gaming-switch-screen-muted: #b8c4e8;
+  --gaming-switch-code-bg: rgba(168, 244, 255, 0.14);
+  --gaming-switch-code-border: rgba(168, 244, 255, 0.45);
+  --gaming-switch-shadow: 0 12px 28px rgba(15, 13, 38, 0.34);
+
+  --gaming-tile-bg: rgba(255, 255, 255, 0.72);
+  --gaming-tile-bg-hover: rgba(255, 247, 252, 0.96);
+  --gaming-tile-border: rgba(30, 35, 66, 0.14);
+}
+
+[data-theme="dark"],
+.dark {
+  --gaming-tile-bg: rgba(26, 29, 58, 0.76);
+  --gaming-tile-bg-hover: rgba(42, 46, 88, 0.92);
+  --gaming-tile-border: rgba(168, 244, 255, 0.22);
+}

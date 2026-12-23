@@ -1,29 +1,14 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
-
-const localizedText = z.object({
-  fr: z.string().min(1),
-  en: z.string().min(1),
-});
-
-const brandKeySchema = z.enum([
-  "twitch",
-  "youtube",
-  "tiktok",
-  "bluesky",
-  "x",
-  "telegram",
-  "discord",
-  "github",
-  "gumroad",
-  "deviantart",
-  "furaffinity",
-  "vrchat",
-  "steam",
-  "minecraft",
-  "nintendoSwitch",
-]);
+import {
+  brandKeySchema,
+  gamingArchiveSchema,
+  gamingNintendoSchema,
+  gamingProfilesSchema,
+  gamingShowcaseSchema,
+  localizedTextSchema,
+} from "./config/contentSchemas";
 
 const linkHrefSchema = z
   .string()
@@ -47,7 +32,7 @@ const constellation = defineCollection({
   schema: z.object({
     id: z.string().min(1),
     kind: z.enum(["hub", "satellite"]),
-    label: localizedText,
+    label: localizedTextSchema,
     handle: z.string().min(1).optional(),
     url: linkHrefSchema.optional(),
     copyText: z.string().min(1).optional(),
@@ -57,63 +42,49 @@ const constellation = defineCollection({
     secondaryUrl: linkHrefSchema.optional(),
     hubTone: z.enum(["streaming", "perso", "gaming", "creatif"]).optional(),
     group: z.enum(["streaming", "perso", "gaming", "creatif"]),
-    description: localizedText.optional(),
+    description: localizedTextSchema.optional(),
   }),
 });
 
-const gaming = defineCollection({
-  loader: glob({ pattern: "*.json", base: "./src/content/gaming" }),
-  schema: z.object({
-    title: localizedText,
-    showcases3d: z.array(
-      z.object({
-        id: z.string().min(1),
-        label: localizedText,
-        modelPath: z.string().min(1),
-        platform: z.string().min(1),
-        description: localizedText,
-      }),
-    ),
-    profiles: z.array(
-      z.object({
-        id: z.string().min(1),
-        platform: z.string().min(1),
-        brandKey: brandKeySchema,
-        handle: z.string().min(1),
-        friendCode: z.string().min(1).optional(),
-        url: z.url().optional(),
-      }),
-    ),
-    streamedGames: z.array(
-      z.object({
-        id: z.string().min(1),
-        name: z.string().min(1),
-        genre: localizedText,
-        vibe: localizedText,
-      }),
-    ),
-  }),
+const gamingShowcases = defineCollection({
+  loader: file("./src/content/gaming/showcases.yaml"),
+  schema: gamingShowcaseSchema,
+});
+
+const gamingNintendo = defineCollection({
+  loader: glob({ pattern: "nintendo.yaml", base: "./src/content/gaming" }),
+  schema: gamingNintendoSchema,
+});
+
+const gamingProfiles = defineCollection({
+  loader: glob({ pattern: "profiles.yaml", base: "./src/content/gaming" }),
+  schema: gamingProfilesSchema,
+});
+
+const gamingArchive = defineCollection({
+  loader: file("./src/content/gaming/games.yaml"),
+  schema: gamingArchiveSchema,
 });
 
 const creatif = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/creatif" }),
   schema: z.object({
-    title: localizedText,
+    title: localizedTextSchema,
     gumroadAssets: z.array(
       z.object({
         id: z.string().min(1),
-        title: localizedText,
+        title: localizedTextSchema,
         category: z.enum(["shader", "animation-pack", "prop-3d"]),
         price: z.string().min(1),
         url: z.url(),
         brandKey: brandKeySchema,
-        summary: localizedText,
+        summary: localizedTextSchema,
       }),
     ),
     gallery2d: z.array(
       z.object({
         id: z.string().min(1),
-        title: localizedText,
+        title: localizedTextSchema,
         platform: z.enum(["furaffinity", "deviantart"]),
         brandKey: brandKeySchema,
         url: z.url(),
@@ -126,20 +97,20 @@ const creatif = defineCollection({
 const tech = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/tech" }),
   schema: z.object({
-    title: localizedText,
+    title: localizedTextSchema,
     iotProjects: z.array(
       z.object({
         id: z.string().min(1),
-        name: localizedText,
+        name: localizedTextSchema,
         hardware: z.string().min(1),
-        summary: localizedText,
+        summary: localizedTextSchema,
       }),
     ),
     homelabServices: z.array(
       z.object({
         id: z.string().min(1),
         name: z.string().min(1),
-        role: localizedText,
+        role: localizedTextSchema,
         status: z.enum(["online", "wip", "planned"]),
       }),
     ),
@@ -149,15 +120,15 @@ const tech = defineCollection({
         name: z.string().min(1),
         url: z.url(),
         brandKey: brandKeySchema,
-        description: localizedText,
+        description: localizedTextSchema,
       }),
     ),
     spaceFinds: z.array(
       z.object({
         id: z.string().min(1),
         mission: z.enum(["JWST", "Roman", "Other"]),
-        title: localizedText,
-        summary: localizedText,
+        title: localizedTextSchema,
+        summary: localizedTextSchema,
       }),
     ),
     youtubeRadar: z.array(
@@ -166,7 +137,7 @@ const tech = defineCollection({
         channel: z.string().min(1),
         brandKey: brandKeySchema,
         url: z.url(),
-        topic: localizedText,
+        topic: localizedTextSchema,
       }),
     ),
   }),
@@ -176,7 +147,7 @@ const setup = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/setup" }),
   schema: z.object({
     section: z.enum(["desk", "vr-linux"]),
-    title: localizedText,
+    title: localizedTextSchema,
     items: z
       .array(
         z.object({
@@ -194,7 +165,7 @@ const setup = defineCollection({
         z.object({
           id: z.string().min(1),
           category: z.enum(["vr", "linux", "workstation"]),
-          label: localizedText,
+          label: localizedTextSchema,
           value: z.string().min(1),
         }),
       )
@@ -205,7 +176,10 @@ const setup = defineCollection({
 export const collections = {
   pages,
   constellation,
-  gaming,
+  gamingShowcases,
+  gamingNintendo,
+  gamingProfiles,
+  gamingArchive,
   creatif,
   tech,
   setup,

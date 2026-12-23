@@ -1,0 +1,94 @@
+- id: vrchat-etoile
+  anchorId: vrchat
+  presetId: etoile5-cutepose
+  tone: primary
+  iconName: vrpano
+  title:
+    fr: "VRChat 3D Showcase (Porc Cute)"
+    en: "VRChat 3D Showcase (Porc Cute)"
+  subtitle:
+    fr: "Avatar Snorklyn VRChat · MToon 1.0"
+    en: "VRChat Snorklyn Avatar · MToon 1.0"
+  modelPath: /models/etoile-vrchat.glb
+  fallbackModelPath: /models/Etoile5_Cutepose.glb
+  placeholderNote:
+    fr: "Déposer /public/models/etoile-vrchat.glb pour afficher cet avatar 3D."
+    en: "Drop /public/models/etoile-vrchat.glb to display this 3D avatar."
+  chips:
+    - id: vrchat-base
+      iconName: deployed_code
+      label:
+        fr: "Base: AmaamaDaifukuDragons v1.0.3"
+        en: "Base: AmaamaDaifukuDragons v1.0.3"
+    - id: vrchat-ft
+      iconName: face
+      label:
+        fr: "Face Tracking (Project Babble)"
+        en: "Face Tracking (Project Babble)"
+    - id: vrchat-handle
+      iconName: badge
+      label:
+        fr: "Porc Cute"
+        en: "Porc Cute"
+
+- id: minecraft-etoile
+  anchorId: minecraft
+  presetId: etoile-minecraft-lantern
+  tone: tertiary
+  iconName: grid_view
+  title:
+    fr: "Minecraft 3D Showcase"
+    en: "Minecraft 3D Showcase"
+  subtitle:
+    fr: "Skin & modèle CPM 2.1 · Lanterne des âmes"
+    en: "CPM 2.1 Voxel Model · Soul Lantern"
+  modelPath: /models/etoile-minecraft.glb
+  fallbackModelPath: /models/Etoile_Minecraft_Lantern.glb
+  placeholderNote:
+    fr: "Déposer /public/models/etoile-minecraft.glb pour afficher cet avatar voxel."
+    en: "Drop /public/models/etoile-minecraft.glb to display this voxel avatar."
+  chips:
+    - id: mc-voxel
+      iconName: view_in_ar
+      label:
+        fr: "Custom Voxel Skin & Model"
+        en: "Custom Voxel Skin & Model"
+    - id: mc-modded
+      iconName: extension
+      label:
+        fr: "Fabric / Quilt Modded"
+        en: "Fabric / Quilt Modded"
+    - id: mc-handle
+      iconName: badge
+      label:
+        fr: "Porc Cute"
+        en: "Porc Cute"
+
+- id: acnh-etoile
+  anchorId: acnh
+  presetId: etoile5-cutepose
+  tone: accent
+  iconName: park
+  title:
+    fr: "Animal Crossing: New Horizons 3D"
+    en: "Animal Crossing: New Horizons 3D"
+  subtitle:
+    fr: "Habitant 3D extrait · Île cosy"
+    en: "Extracted 3D Villager · Cozy Island"
+  modelPath: /models/etoile-acnh.glb
+  dreamAddress: "DA-0000-0000-0000"
+  placeholderNote:
+    fr: "Modèle 3D Animal Crossing en préparation — déposer /public/models/etoile-acnh.glb."
+    en: "Animal Crossing 3D villager coming soon — drop /public/models/etoile-acnh.glb."
+  chips:
+    - id: acnh-asset
+      iconName: forest
+      label:
+        fr: "Extracted 3D Villager Asset"
+        en: "Extracted 3D Villager Asset"
+    - id: acnh-dream
+      iconName: bedtime
+      copyValue: "DA-0000-0000-0000"
+      label:
+        fr: "Code Onirique : DA-0000-0000-0000"
+        en: "Dream Address: DA-0000-0000-0000"
