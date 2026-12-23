@@ -5,6 +5,7 @@
       "**",
       "!AGENTS.md",
       "!**/*.astro",
+      "!**/.agents/refs",
       "!**/.agents/skills",
       "!**/node_modules",
       "!**/dist",

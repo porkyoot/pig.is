@@ -1,201 +1,147 @@
-import { useState } from "react";
+import { useStore } from "@nanostores/react";
+import { type ReactNode, useEffect, useState } from "react";
 import { css } from "../../../styled-system/css";
-import { SITE_CONTENT } from "../../config/siteCatalog";
-import { pickLocalized, pickLocalizedList } from "../../domain/siteContent";
-import { getRefCopy, type RefCopy } from "../../i18n/refCopy";
+import { OFFICIAL_PALETTE, REF_BANNER_COPY } from "../../config/refSheetCatalog";
 import type { Locale } from "../../i18n/translator";
-import { copyTextToClipboard, usePreferences } from "../../runtime/browserShell";
+import { copyTextToClipboard } from "../../runtime/browserShell";
+import { $locale, initUiStore, type LocalizedString, t } from "../../stores/uiStore";
 import { Badge } from "../atoms/Badge";
-import { BentoDecorator } from "../atoms/BentoDecorator";
-import { Button } from "../atoms/Button";
-import { Chip } from "../atoms/Chip";
 import { ColorPaletteStars } from "../atoms/ColorPaletteStars";
+import { Icon } from "../atoms/Icon";
 import { RefTurnaroundViewer } from "../molecules/RefTurnaroundViewer";
+import { ExpressionsGridCard } from "./ExpressionsGridCard";
+import { FanartCreditsCard } from "./FanartCreditsCard";
+import { MarkingsAndAccessoriesCard } from "./MarkingsAndAccessoriesCard";
 import { WindowCard } from "./WindowCard";
 
-const stackStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "4",
-});
+const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
+const toastRowStyle = css({ minHeight: "targetMin", display: "flex", alignItems: "center" });
 
-const heroHeaderStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "4",
-  padding: "6",
-});
+const COPY = {
+  turnaroundTitle: { fr: "RefTurnaroundViewer.exe", en: "RefTurnaroundViewer.exe" },
+  paletteTitle: { fr: "ColorPaletteStars.exe", en: "ColorPaletteStars.exe" },
+  turnaroundSubtitle: {
+    fr: "Vues Face, Profil, Dos & Gargoyle · Zoom & annotations",
+    en: "Front, Side, Back & Gargoyle views · Zoom & annotations",
+  },
+  paletteSubtitle: {
+    fr: "7 couleurs officielles — cliquer sur une étoile pour copier le HEX",
+    en: "7 official colors — click any star to copy HEX",
+  },
+  paletteAria: { fr: "Palette officielle des 7 couleurs d'Étoile", en: "Étoile's 7 official colors" },
+  copyPrefix: { fr: "Copier", en: "Copy" },
+  copiedToast: { fr: "Couleur HEX copiée :", en: "HEX color copied:" },
+} as const satisfies Record<string, LocalizedString>;
 
-const h1Style = css({
-  margin: "0",
-  textStyle: "displayEmphasized",
-  color: "onSurface",
-});
+const TOAST_MS = 2400;
 
-const subStyle = css({
-  margin: "0",
-  textStyle: "body",
-  color: "onSurfaceVariant",
-});
-
-const controlsBarStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "3",
-});
-
-const rulesListStyle = css({
-  margin: "0",
-  paddingInlineStart: "5",
-  display: "flex",
-  flexDirection: "column",
-  gap: "2",
-  textStyle: "body",
-  color: "onSurface",
-});
-
-const sectionTitleStyle = css({
-  margin: "0",
-  textStyle: "titleEmphasized",
-  color: "onSurface",
-});
-
-function renderPaletteAndConstellations(args: {
-  readonly locale: Locale;
-  readonly copy: RefCopy;
-  readonly copiedHex: string | null;
-  readonly onCopyHex: (hexLabel: string) => void;
-}) {
-  const refData = SITE_CONTENT.characterRef;
-  return (
-    <>
-      <WindowCard title={args.copy.paletteTitle} iconName="palette" tone="accent">
-        <div className={stackStyle}>
-          <p className={subStyle}>{args.copy.paletteSubtitle}</p>
-          <ColorPaletteStars
-            ariaLabel={args.copy.paletteTitle}
-            variant="labeled"
-            copyPrefix={args.copy.copySwatchPrefix}
-            copiedHex={args.copiedHex}
-            onSelectSwatch={(swatch) => args.onCopyHex(swatch.hexLabel)}
-          />
-          <BentoDecorator flow="chips" gap="sm" ariaLabel={args.copy.paletteTitle}>
-            {refData.palette.map((swatch) => (
-              <Chip
-                key={swatch.id}
-                label={`${pickLocalized(swatch.label, args.locale)} (${swatch.hex})`}
-                tone="accent"
-                iconName="star"
-              />
-            ))}
-          </BentoDecorator>
-        </div>
-      </WindowCard>
-
-      <WindowCard title={args.copy.constellationsTitle} iconName="auto_awesome" tone="secondary">
-        <div className={stackStyle}>
-          <p className={subStyle}>{args.copy.constellationsSubtitle}</p>
-          <BentoDecorator flow="chips" gap="sm" ariaLabel={args.copy.constellationsTitle}>
-            {refData.constellations.map((zone) => (
-              <Chip
-                key={zone.id}
-                label={`${pickLocalized(zone.name, args.locale)} — ${pickLocalized(zone.detail, args.locale)}`}
-                tone="secondary"
-                iconName="flare"
-              />
-            ))}
-          </BentoDecorator>
-        </div>
-      </WindowCard>
-    </>
-  );
+function buildPaletteCaptions(locale: Locale): Readonly<Record<string, string>> {
+  const entries = OFFICIAL_PALETTE.map((item) => [item.swatchId, t(item.label, locale)] as const);
+  return Object.fromEntries(entries);
 }
 
-function renderBoundariesAndCredits(locale: Locale, copy: RefCopy) {
-  const refData = SITE_CONTENT.characterRef;
+function useCopiedHexState() {
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  useEffect(() => {
+    if (copiedHex === null) {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setCopiedHex(null), TOAST_MS);
+    return () => window.clearTimeout(timer);
+  }, [copiedHex]);
+  const copyHex = (hex: string) => {
+    void copyTextToClipboard(hex).then((ok) => {
+      if (ok) {
+        setCopiedHex(hex);
+      }
+    });
+  };
+  return { copiedHex, copyHex };
+}
+
+function renderPaletteWindow(args: {
+  readonly locale: Locale;
+  readonly copiedHex: string | null;
+  readonly onCopyHex: (hex: string) => void;
+}) {
+  const { locale, copiedHex, onCopyHex } = args;
   return (
-    <WindowCard title={copy.boundariesTitle} iconName="verified_user" tone="tertiary">
+    <WindowCard
+      title={t(COPY.paletteTitle, locale)}
+      subtitle={t(COPY.paletteSubtitle, locale)}
+      iconName="palette"
+      tone="accent"
+    >
       <div className={stackStyle}>
-        <h3 className={sectionTitleStyle}>{copy.rulesHeading}</h3>
-        <ul className={rulesListStyle}>
-          {pickLocalizedList(refData.fanartRules, locale).map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-        <h3 className={sectionTitleStyle}>{copy.creditsHeading}</h3>
-        <BentoDecorator flow="chips" gap="sm" ariaLabel={copy.creditsHeading}>
-          {refData.artistCredits.map((credit) => {
-            const roleLabel = pickLocalized(credit.role, locale);
-            const detail = credit.artistName ?? pickLocalized(credit.placeholder, locale);
-            return credit.artistUrl !== null ? (
-              <Button
-                key={credit.id}
-                label={`${roleLabel}: ${detail}`}
-                ariaLabel={`${copy.creditOpen}: ${detail}`}
-                variant="tonal"
-                href={credit.artistUrl}
-                target="_blank"
-              />
-            ) : (
-              <Chip key={credit.id} label={`${roleLabel}: ${detail}`} tone="primary" iconName="brush" />
-            );
-          })}
-        </BentoDecorator>
+        <ColorPaletteStars
+          ariaLabel={t(COPY.paletteAria, locale)}
+          variant="labeled"
+          captionById={buildPaletteCaptions(locale)}
+          copyPrefix={t(COPY.copyPrefix, locale)}
+          copiedHex={copiedHex}
+          onSelectSwatch={(swatch) => onCopyHex(swatch.hexLabel)}
+        />
+        {copiedHex !== null && (
+          <div className={toastRowStyle}>
+            <output className="pig-ref-toast" aria-live="polite">
+              <Icon name="check_circle" size="sm" filled />
+              <span>{`${t(COPY.copiedToast, locale)} ${copiedHex}`}</span>
+            </output>
+          </div>
+        )}
       </div>
     </WindowCard>
   );
 }
 
-export function CharacterRefSheet({ initialLocale = "en" }: { readonly initialLocale?: Locale }) {
-  const prefs = usePreferences(initialLocale);
-  const activeLocale = prefs.locale;
-  const copy = getRefCopy(activeLocale);
-  const refData = SITE_CONTENT.characterRef;
-  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+export function CharacterRefSheet({
+  initialLocale = "fr",
+  children,
+}: {
+  readonly initialLocale?: Locale;
+  readonly children?: ReactNode;
+}) {
+  const storeLocale = useStore($locale);
+  const [hydrated, setHydrated] = useState(false);
+  const { copiedHex, copyHex } = useCopiedHexState();
 
-  const handleCopyHex = async (hexLabel: string) => {
-    const ok = await copyTextToClipboard(hexLabel);
-    if (ok) {
-      setCopiedHex(hexLabel);
-    }
-  };
+  useEffect(() => {
+    initUiStore();
+    setHydrated(true);
+  }, []);
+
+  const locale: Locale = hydrated ? storeLocale : initialLocale;
 
   return (
-    <div className="pig-ref-grid">
-      <section className={`pig-glass-card pig-ref-span-full ${heroHeaderStyle}`}>
+    <div className="pig-ref-shell">
+      <section className="pig-glass-card pig-ref-banner">
         <div>
-          <h1 className={`pig-display ${h1Style}`}>{copy.pageTitle}</h1>
-          <p className={subStyle}>{copy.pageSubtitle}</p>
+          <h1 className="pig-ref-banner__title">{REF_BANNER_COPY.title}</h1>
+          <p className="pig-ref-banner__subtitle">{t(REF_BANNER_COPY.subtitle, locale)}</p>
         </div>
-        <div className={controlsBarStyle}>
-          <Badge label={refData.fanartTag} tone="accent" variant="glass" />
-          <Button
-            label={copy.backHub}
-            ariaLabel={copy.backHub}
-            variant="candy"
-            iconName="arrow_back"
-            href="/"
-          />
-        </div>
+        <Badge label="#EtoileArt" tone="accent" variant="glass" />
       </section>
 
-      <div className="pig-ref-span-full">
-        <RefTurnaroundViewer locale={activeLocale} copy={copy} />
+      <div className="pig-ref-grid">
+        <div className="pig-ref-col">
+          <WindowCard
+            title={t(COPY.turnaroundTitle, locale)}
+            subtitle={t(COPY.turnaroundSubtitle, locale)}
+            iconName="accessibility_new"
+            tone="primary"
+          >
+            <RefTurnaroundViewer locale={locale} />
+          </WindowCard>
+          <ExpressionsGridCard locale={locale} />
+        </div>
+
+        <div className="pig-ref-col">
+          {renderPaletteWindow({ locale, copiedHex, onCopyHex: copyHex })}
+          {children}
+          <MarkingsAndAccessoriesCard locale={locale} />
+          <FanartCreditsCard locale={locale} />
+        </div>
       </div>
-
-      {renderPaletteAndConstellations({
-        locale: activeLocale,
-        copy,
-        copiedHex,
-        onCopyHex: (hexLabel) => {
-          void handleCopyHex(hexLabel);
-        },
-      })}
-
-      <div className="pig-ref-span-full">{renderBoundariesAndCredits(activeLocale, copy)}</div>
     </div>
   );
 }

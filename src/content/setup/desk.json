@@ -1,0 +1,161 @@
+{
+  "section": "desk",
+  "title": {
+    "fr": "Équipements Bureau",
+    "en": "Desk Equipment"
+  },
+  "items": [
+    {
+      "id": "ampligame-sc3-gaming-audio-mixer-white",
+      "productName": "AmpliGame SC3 Gaming Audio Mixer (White)",
+      "brand": "FIFINE",
+      "mainFeatures": "XLR microphone interface with 48V phantom power; 4 independent channel faders; customizable RGB lighting; voice changer and 4 custom sound pads",
+      "productUrl": "https://www.amazon.fr/dp/B0D1TQ998P",
+      "imageUrl": "https://m.media-amazon.com/images/I/71ZTX3I-O2L._AC_SL1500_.jpg"
+    },
+    {
+      "id": "ampligame-am8-dynamic-microphone-white",
+      "productName": "AmpliGame AM8 Dynamic Microphone (White)",
+      "brand": "FIFINE",
+      "mainFeatures": "Dual USB-C and XLR connectivity; cardioid dynamic capsule; tap-to-mute button; gain knob and headphone monitoring jack; controllable RGB ring",
+      "productUrl": "https://www.amazon.fr/dp/B0CTQCP2MT",
+      "imageUrl": "https://m.media-amazon.com/images/I/61t5CuFugjL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "mx-master-4-wireless-mouse-pale-grey",
+      "productName": "MX Master 4 Wireless Mouse (Pale Grey)",
+      "brand": "Logitech",
+      "mainFeatures": "Ergonomic sculpted wireless mouse; haptic feedback thumb pad; MagSpeed electromagnetic scroll wheel; side thumb wheel; USB-C fast charging",
+      "productUrl": "https://www.amazon.fr/dp/B0FHHV6CQK",
+      "imageUrl": "https://m.media-amazon.com/images/I/6142IGQaA5L._AC_SL1500_.jpg"
+    },
+    {
+      "id": "howlinghub-7-port-usb-3-0-rgb-hub-pink",
+      "productName": "HowlingHUB 7-Port USB 3.0 RGB Hub (Pink)",
+      "brand": "JoyReken",
+      "mainFeatures": "7 high-speed USB 3.0 ports up to 5 Gbps; tree-of-life RGB ambient light; triangular desktop design; 0.6 m USB cable; plug-and-play",
+      "productUrl": "https://www.amazon.fr/dp/B0F8ZR9MQM",
+      "imageUrl": "https://m.media-amazon.com/images/I/817-5sMZcAL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "hecate-g2000-pro-2-0-gaming-speakers-white",
+      "productName": "HECATE G2000 Pro 2.0 Gaming Speakers (White)",
+      "brand": "Edifier",
+      "mainFeatures": "32W RMS (64W peak) 3-inch drivers; 270-degree transparent TempoFlow RGB lighting; virtual 7.1 surround sound via USB-C; Bluetooth 5.4 and 3.5mm AUX",
+      "productUrl": "https://www.amazon.fr/dp/B0F8HP8PH9",
+      "imageUrl": "https://m.media-amazon.com/images/I/61+-hTqPZAL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "headphone-1-wireless-anc-headphones-white",
+      "productName": "Headphone (1) Wireless ANC Headphones (White)",
+      "brand": "Nothing",
+      "mainFeatures": "Over-ear Bluetooth headphones with Sound by KEF; adaptive ANC up to 42 dB; Hi-Res Audio; transparent industrial design",
+      "productUrl": "https://www.amazon.fr/dp/B0F66XD5LF",
+      "imageUrl": "https://m.media-amazon.com/images/I/61R18Pj6c9L._AC_SL1500_.jpg"
+    },
+    {
+      "id": "single-monitor-gas-spring-arm-white",
+      "productName": "Single Monitor Gas Spring Arm (White)",
+      "brand": "Suptek",
+      "mainFeatures": "Supports 17 to 35 inch monitors up to 11 kg; VESA 75x75 and 100x100 mm; full-motion gas spring height tilt swivel and rotation; C-clamp mount",
+      "productUrl": "https://www.amazon.fr/dp/B0C12ZB92W",
+      "imageUrl": "https://m.media-amazon.com/images/I/614EOd80CDL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "vesa-laptop-mount-tray-black",
+      "productName": "VESA Laptop Mount Tray (Black)",
+      "brand": "WORLDLIFT",
+      "mainFeatures": "Universal ventilated steel tray for 12 to 17 inch laptops; VESA 75x75 and 100x100 mm monitor arm adapter; adjustable side clamps and safety lip",
+      "productUrl": "https://www.amazon.fr/dp/B0CJR5K866",
+      "imageUrl": "https://m.media-amazon.com/images/I/61YfSg1H1jL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "lizard-low-profile-microphone-boom-arm-white",
+      "productName": "Lizard Low-Profile Microphone Boom Arm (White)",
+      "brand": "IXTECH",
+      "mainFeatures": "Low-profile stainless steel boom arm; 360-degree swivel rotation; integrated cable management channels; heavy-duty desk clamp",
+      "productUrl": "https://www.amazon.fr/dp/B0CW3MF8PX",
+      "imageUrl": "https://m.media-amazon.com/images/I/51sxzazqeWL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "129-key-pbt-pudding-keycap-set-white",
+      "productName": "129-Key PBT Pudding Keycap Set (White)",
+      "brand": "Generic",
+      "mainFeatures": "129 translucent pudding PBT keycaps; OEM profile; Cherry MX stem compatible; RGB shine-through legends; fits 65% to full-size layouts",
+      "productUrl": "https://fr.aliexpress.com/item/1005005511564922.html",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S8bb0e7887bdf4862a29bf1b8a85eeb34G.jpg"
+    },
+    {
+      "id": "ergonomic-silicone-cat-paw-mouse-wrist-rest-pink",
+      "productName": "Ergonomic Silicone Cat Paw Mouse Wrist Rest (Pink)",
+      "brand": "EXCO",
+      "mainFeatures": "Soft transparent silicone gel cushion; cat paw ergonomic contour; non-slip base; washable surface for mouse wrist support",
+      "productUrl": "https://fr.aliexpress.com/item/1005006728518340.html",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfbfeb974fbf749308605540880609200u.jpg"
+    },
+    {
+      "id": "times-gate-smart-pixel-art-display-pink",
+      "productName": "Times Gate Smart Pixel Art Display (Pink)",
+      "brand": "Divoom",
+      "mainFeatures": "5 independent 1.44-inch IPS LCD screens; customizable pixel art clock weather and live widgets via Wi-Fi app; dual-edge RGB ambient lighting",
+      "productUrl": "https://www.aliexpress.com/item/1005007628292475.html",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0570e182e1bb4b348abb23c6b0b870a4O.jpg"
+    },
+    {
+      "id": "ampligame-d6-macro-stream-controller-white",
+      "productName": "AmpliGame D6 Macro Stream Controller (White)",
+      "brand": "FIFINE",
+      "mainFeatures": "15 programmable LCD macro keys; app-triggered actions for OBS Twitch and YouTube; integrated RGB base lighting; plug-and-play USB",
+      "productUrl": "https://fr.aliexpress.com/item/1005008740686425.html",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbea6df0ffd254652b98b86bd9701a78fe.jpg"
+    },
+    {
+      "id": "zen-65-quick-release-mechanical-keyboard-ultra-p",
+      "productName": "Zen 65 Quick-Release Mechanical Keyboard (Ultra Pink Gold)",
+      "brand": "WOBKEY",
+      "mainFeatures": "65% CNC aluminum case with ball-catch quick-release; tri-mode 2.4GHz Bluetooth and USB-C; FR4 plate; 6000mAh battery; Kailh Luna switches; VIA support",
+      "productUrl": "https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/654f47a612794c9257bb926cc32ffed8.jpg"
+    },
+    {
+      "id": "cassandra-silver-gaming-desk-white-oak",
+      "productName": "Cassandra / Silver Gaming Desk (White & Oak)",
+      "brand": "Parisot",
+      "mainFeatures": "178 x 88 x 68 cm white gloss and oak-decor gaming desk; raised 3-monitor shelf; dedicated PC tower bay; 1 drawer and 1 cupboard; remote-controlled RGB LED strip",
+      "productUrl": "https://www.meubles.fr/p/b1f7da213e4f21bf186081d68738019e",
+      "imageUrl": "https://static.leenbakker.be/products/960x960/1000149348.jpg"
+    },
+    {
+      "id": "omen-17-ck2000nf-gaming-laptop-black-upgraded-2t",
+      "productName": "OMEN 17-ck2000nf Gaming Laptop (Black, Upgraded 2TB)",
+      "brand": "HP",
+      "mainFeatures": "17.3-inch QHD 240Hz IPS anti-glare display; Intel Core i9-13900HX (24-core); NVIDIA GeForce RTX 4090 Laptop GPU 16GB; 32GB DDR5 RAM; Samsung 990 PRO 2TB NVMe PCIe 4.0 SSD; Thunderbolt 4 HDMI 2.1 Mini-DP RJ-45 Wi-Fi 6E; 330W AC adapter",
+      "productUrl": "https://www.comparez-malin.fr/informatique/pc-portable/hp-omen-17-ck2000nf.html",
+      "imageUrl": "https://cdn.comparez-malin.fr/img/hp/2023/33488/hp-omen-17-w11-rgb-1.jpg"
+    },
+    {
+      "id": "odyssey-g55t-34-inch-wqhd-165hz-curved-gaming-mo",
+      "productName": "Odyssey G55T 34-Inch WQHD 165Hz Curved Gaming Monitor (Black)",
+      "brand": "Samsung",
+      "mainFeatures": "34-inch UWQHD 3440x1440 21:9 ultrawide VA panel; 1000R curvature; 165Hz refresh rate and 1ms MPRT response time; HDR10 and AMD FreeSync Premium",
+      "productUrl": "https://www.amazon.fr/dp/B0BRL8B5L5",
+      "imageUrl": "https://m.media-amazon.com/images/I/81zYO5NI1ZL._AC_SL1500_.jpg"
+    },
+    {
+      "id": "u28h750uqu-27-9-inch-4k-uhd-qled-flat-monitor-bl",
+      "productName": "U28H750UQU 27.9-Inch 4K UHD QLED Flat Monitor (Black)",
+      "brand": "Samsung",
+      "mainFeatures": "27.9-inch (70.9 cm) flat TN LED QLED Quantum Dot panel; 4K Ultra HD 3840x2160 resolution; 1 ms response time; 300 cd/m2 brightness; AMD FreeSync; DisplayPort and dual HDMI; VESA arm mounted",
+      "productUrl": "https://www.amazon.fr/dp/B0711S2JHQ",
+      "imageUrl": "https://m.media-amazon.com/images/I/610Qa1SCLQL._AC_SL1280_.jpg"
+    },
+    {
+      "id": "custom-etoile-star-cursive-led-neon-wall-sign-wa",
+      "productName": "Custom Etoile Star Cursive LED Neon Wall Sign (Warm Amber)",
+      "brand": "Custom",
+      "mainFeatures": "Bespoke acrylic-backed cursive Etoile and 5-pointed star LED neon wall sign; warm golden-amber glow mounted above the multi-monitor setup",
+      "productUrl": "https://pig.is",
+      "imageUrl": "https://pig.is/setup/etoile-neon-sign-01.png"
+    }
+  ]
+}

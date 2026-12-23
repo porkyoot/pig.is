@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { getRefCopy } from "../../i18n/refCopy";
 import { RefTurnaroundViewer } from "./RefTurnaroundViewer";
 
 const meta: Meta<typeof RefTurnaroundViewer> = {
@@ -10,6 +9,10 @@ const meta: Meta<typeof RefTurnaroundViewer> = {
 export default meta;
 type Story = StoryObj<typeof RefTurnaroundViewer>;
 
-export const Default: Story = {
-  args: { locale: "en", copy: getRefCopy("en") },
+export const French: Story = {
+  args: { locale: "fr" },
+};
+
+export const English: Story = {
+  args: { locale: "en" },
 };

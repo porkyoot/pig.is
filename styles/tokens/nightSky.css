@@ -1,0 +1,54 @@
+/* NightSky Celestial System Tokens — SSR Gradients, Constellations & Controls */
+
+:root {
+  /* SSR Zero-FOUC Sky Gradients (Night vs Pastel Dawn Morning) */
+  --night-sky-bg-night: linear-gradient(165deg, #07091e 0%, #0e1336 38%, #131842 68%, #1b1740 100%);
+  --night-sky-bg-morning: linear-gradient(180deg, #6889e0 0%, #9ab5f5 36%, #dcd3f8 72%, #f7dce8 100%);
+
+  /* Constellation Vector Palette (Night Electric Cyan-White vs Morning Pearl) */
+  --night-sky-constellation-line-night: rgba(186, 232, 255, 0.56);
+  --night-sky-constellation-line-morning: rgba(255, 250, 255, 0.48);
+  --night-sky-constellation-star-night: #f0f9ff;
+  --night-sky-constellation-star-morning: #fffbfe;
+  --night-sky-constellation-glow-night: drop-shadow(0 0 6px rgba(125, 211, 252, 0.85))
+    drop-shadow(0 0 14px rgba(167, 139, 250, 0.5));
+  --night-sky-constellation-glow-morning: drop-shadow(0 0 4px rgba(255, 250, 255, 0.65));
+
+  /* Constellation Geometry & Motion */
+  --night-sky-line-width: 1.15px;
+  --night-sky-twinkle-duration: 3.8s;
+  --night-sky-twinkle-duration-slow: 5.2s;
+  --night-sky-twinkle-duration-fast: 2.9s;
+  --night-sky-pulse-duration: 6.4s;
+  --night-sky-fade-duration: 420ms;
+  --night-sky-mode-bg-duration: 1400ms;
+
+  /* Adaptive Glassmorphism Panel Tokens */
+  --night-sky-panel-bg-night: rgba(15, 20, 52, 0.72);
+  --night-sky-panel-border-night: rgba(165, 216, 255, 0.28);
+  --night-sky-panel-ink-night: #eef4ff;
+  --night-sky-panel-muted-night: #b9c9ef;
+  --night-sky-panel-accent-night: #5eead4;
+
+  --night-sky-panel-bg-morning: rgba(250, 245, 255, 0.76);
+  --night-sky-panel-border-morning: rgba(104, 137, 224, 0.34);
+  --night-sky-panel-ink-morning: #21224a;
+  --night-sky-panel-muted-morning: #4b5082;
+  --night-sky-panel-accent-morning: #6889e0;
+
+  --night-sky-panel-blur: 16px;
+  --night-sky-panel-width: 18.5rem;
+  --night-sky-panel-offset: 1.25rem;
+  --night-sky-panel-shadow-night: 0 18px 42px -12px rgba(4, 6, 24, 0.72);
+  --night-sky-panel-shadow-morning: 0 16px 36px -12px rgba(72, 92, 168, 0.26);
+
+  /* Demo Showcase Layout Tokens */
+  --night-sky-demo-card-max: 34rem;
+  --night-sky-slider-track-height: 0.375rem;
+  --night-sky-slider-thumb-size: 1.125rem;
+  --night-sky-star-4-mask: url("/images/night-sky-star-4pt.svg");
+  --night-sky-star-5-mask: url("/images/night-sky-star-5pt.svg");
+  --night-sky-glyph-sm: 1.125rem;
+  --night-sky-glyph-md: 1.5rem;
+  --night-sky-glyph-lg: 2rem;
+}

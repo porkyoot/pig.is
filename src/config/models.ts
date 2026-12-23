@@ -1,4 +1,4 @@
-export type ModelId = "etoile5-cutepose" | "etoile-minecraft-lantern";
+export type ModelId = "etoile5-cutepose" | "etoile5-tpose" | "etoile-minecraft-lantern";
 
 export type Vec3Spec = {
   readonly x: number;
@@ -48,6 +48,26 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
       height: 0.05,
       ringInner: 0.34,
       ringOuter: 0.365,
+    },
+  },
+  "etoile5-tpose": {
+    id: "etoile5-tpose",
+    assetPath: "/models/Etoile5_TPose.glb",
+    fov: 34,
+    cameraPos: { x: 0, y: 0.62, z: 1.72 },
+    target: { x: 0, y: 0.3, z: 0 },
+    minDistance: 0.85,
+    maxDistance: 3.0,
+    keyPos: { x: 1.6, y: 2.6, z: 2.6 },
+    rimPos: { x: -1.6, y: 1.3, z: -1.6 },
+    pixelArt: false,
+    hasLanternLight: false,
+    pedestal: {
+      topRadius: 0.54,
+      bottomRadius: 0.6,
+      height: 0.04,
+      ringInner: 0.44,
+      ringOuter: 0.56,
     },
   },
   "etoile-minecraft-lantern": {

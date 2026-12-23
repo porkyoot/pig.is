@@ -5,11 +5,13 @@ import { candyXpTaskbarRecipe } from "./styles/recipes/candyTaskbar";
 import { fancyBorderRecipe, splitChipRecipe, switchControlRecipe } from "./styles/recipes/decorators";
 import { bentoDecoratorRecipe, shapeDecoratorRecipe } from "./styles/recipes/layoutDecorators";
 import { badgeRecipe, cardRecipe, chipRecipe, iconRecipe } from "./styles/recipes/m3e";
+import { nightSkyControlsRecipe, nightSkyRecipe } from "./styles/recipes/nightSky";
 import {
   setupDetailDialogRecipe,
   setupHotspotSlotRecipe,
   setupMapLayoutRecipe,
 } from "./styles/recipes/setup";
+import { typographyRecipe } from "./styles/recipes/typography";
 import { semanticColors } from "./styles/tokens/colors";
 
 export default defineConfig({
@@ -44,6 +46,14 @@ export default defineConfig({
         "0%": { backgroundPosition: "-100% center" },
         "100%": { backgroundPosition: "100% center" },
       },
+      starTwinkle: {
+        "0%, 100%": { opacity: "0.78", transform: "scale(0.92)" },
+        "50%": { opacity: "1", transform: "scale(1.06)" },
+      },
+      constellationLinePulse: {
+        "0%, 100%": { opacity: "0.52" },
+        "50%": { opacity: "0.88" },
+      },
     },
     slotRecipes: {
       fancyBorder: fancyBorderRecipe,
@@ -55,6 +65,8 @@ export default defineConfig({
       windowCard: windowCardRecipe,
       candyXpTaskbar: candyXpTaskbarRecipe,
       setupDetailDialog: setupDetailDialogRecipe,
+      nightSky: nightSkyRecipe,
+      nightSkyControls: nightSkyControlsRecipe,
     },
     recipes: {
       icon: iconRecipe,
@@ -65,6 +77,7 @@ export default defineConfig({
       shapeDecorator: shapeDecoratorRecipe,
       setupHotspotSlot: setupHotspotSlotRecipe,
       setupMapLayout: setupMapLayoutRecipe,
+      typography: typographyRecipe,
     },
     tokens: {
       spacing: {
@@ -85,6 +98,7 @@ export default defineConfig({
         hotspotPin: { value: "1.5rem" },
         hotspotDot: { value: "2rem" },
         full: { value: "100%" },
+        viewportFull: { value: "100dvh" },
         targetMin: { value: "3rem" },
         iconXs: { value: "0.875rem" },
         iconSm: { value: "1.125rem" },
@@ -174,16 +188,14 @@ export default defineConfig({
       },
       fonts: {
         display: {
-          value:
-            "'Fredoka Variable', 'Fredoka', 'Sniglet', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif",
+          value: "'Pacifico', cursive, sans-serif",
         },
         heading: {
-          value:
-            "'Fredoka Variable', 'Fredoka', 'Sniglet', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif",
+          value: "'Sniglet', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif",
         },
         body: {
           value:
-            "'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            "'Boogaloo', ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         },
         mono: {
           value:
@@ -200,25 +212,25 @@ export default defineConfig({
     },
     textStyles: {
       display: {
-        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "600" },
+        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.2", fontWeight: "400" },
       },
       displayEmphasized: {
-        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "700" },
+        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.2", fontWeight: "400" },
       },
       headline: {
-        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "600" },
+        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "400" },
       },
       headlineEmphasized: {
-        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "700" },
+        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "800" },
       },
-      title: { value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.35", fontWeight: "600" } },
+      title: { value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.3", fontWeight: "400" } },
       titleEmphasized: {
-        value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.35", fontWeight: "700" },
+        value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.3", fontWeight: "800" },
       },
-      body: { value: { fontFamily: "body", fontSize: "1rem", lineHeight: "1.6", fontWeight: "400" } },
-      label: { value: { fontFamily: "body", fontSize: "0.875rem", lineHeight: "1.4", fontWeight: "500" } },
+      body: { value: { fontFamily: "body", fontSize: "1.0625rem", lineHeight: "1.5", fontWeight: "400" } },
+      label: { value: { fontFamily: "body", fontSize: "0.95rem", lineHeight: "1.35", fontWeight: "400" } },
       labelEmphasized: {
-        value: { fontFamily: "body", fontSize: "0.875rem", lineHeight: "1.4", fontWeight: "600" },
+        value: { fontFamily: "body", fontSize: "0.95rem", lineHeight: "1.35", fontWeight: "400" },
       },
     },
   },

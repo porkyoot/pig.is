@@ -1,0 +1,65 @@
+/* Ref Sheet Tokens — Dark Grid Canvas, Element-Colored Annotation Pins & Expression Modal */
+
+:root {
+  --ref-dark-grid-bg: #10142c;
+  --ref-dark-grid-line: rgba(168, 244, 255, 0.14);
+  --ref-dark-grid-border: rgba(168, 244, 255, 0.34);
+  --ref-dark-grid-size: 1.5rem;
+  --ref-dark-grid-pattern:
+    linear-gradient(to right, var(--ref-dark-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ref-dark-grid-line) 1px, transparent 1px);
+
+  --ref-stage-bg: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(218, 232, 255, 0.44) 68%,
+    rgba(244, 158, 197, 0.22) 100%
+  );
+
+  --ref-pin-border: #ffffff;
+  --ref-pin-shadow: 0 4px 12px rgba(20, 14, 38, 0.45);
+  --ref-pin-shadow-active: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 6px 18px rgba(18, 12, 36, 0.58);
+  --ref-pin-pill-bg: rgba(255, 255, 255, 0.76);
+  --ref-pin-pill-border: rgba(30, 35, 66, 0.16);
+
+  /* Official 7-HEX element colors with WCAG AA/AAA ink */
+  --ref-pin-snout-bg: #c64976;
+  --ref-pin-snout-ink: #ffffff;
+  --ref-pin-ears-bg: #f49ec5;
+  --ref-pin-ears-ink: #241b35;
+  --ref-pin-wings-bg: #a8f4ff;
+  --ref-pin-wings-ink: #241b35;
+  --ref-pin-belly-bg: #58d5e8;
+  --ref-pin-belly-ink: #241b35;
+  --ref-pin-scarf-bg: #75c960;
+  --ref-pin-scarf-ink: #241b35;
+  --ref-pin-tail-bg: #ffc438;
+  --ref-pin-tail-ink: #241b35;
+  --ref-pin-paws-bg: #267fd4;
+  --ref-pin-paws-ink: #ffffff;
+
+  --ref-expr-card-bg: rgba(255, 255, 255, 0.74);
+  --ref-expr-card-bg-hover: rgba(255, 245, 251, 0.96);
+  --ref-expr-card-border: rgba(30, 35, 66, 0.14);
+
+  --ref-dialog-backdrop: rgba(11, 14, 35, 0.72);
+  --ref-dialog-bg: rgba(250, 244, 249, 0.96);
+  --ref-dialog-border: rgba(244, 158, 195, 0.65);
+}
+
+[data-theme="dark"],
+.dark {
+  --ref-stage-bg: radial-gradient(
+    circle at 50% 42%,
+    rgba(59, 181, 232, 0.18) 0%,
+    rgba(26, 28, 62, 0.68) 68%,
+    rgba(11, 14, 35, 0.85) 100%
+  );
+  --ref-pin-pill-bg: rgba(24, 27, 56, 0.78);
+  --ref-pin-pill-border: rgba(168, 244, 255, 0.24);
+  --ref-expr-card-bg: rgba(28, 31, 62, 0.74);
+  --ref-expr-card-bg-hover: rgba(44, 48, 92, 0.92);
+  --ref-expr-card-border: rgba(168, 244, 255, 0.24);
+  --ref-dialog-bg: rgba(26, 25, 52, 0.96);
+  --ref-dialog-border: rgba(168, 244, 255, 0.42);
+}

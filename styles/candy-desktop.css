@@ -1,0 +1,162 @@
+/* Candy Desktop Shell — Top Taskbar Shell, TwitchLiveIndicator, Badge88x31 & Solarized Dark */
+
+.candy-desktop {
+  inline-size: 100%;
+  max-inline-size: var(--hub-bento-max-width);
+  margin-inline: auto;
+  padding: 0.5rem 1.25rem 2rem;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.candy-desktop__topbar {
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: visible;
+}
+
+.candy-desktop__content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+@media (min-width: 75rem) {
+  .candy-desktop--fit {
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    overflow: hidden;
+    padding-block: 0.25rem 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .candy-desktop--fit .candy-xp-taskbar__root[data-orientation="horizontal"] {
+    margin-block: 0.75rem 0.25rem;
+  }
+
+  .candy-desktop--fit .candy-desktop__content {
+    flex: 1 1 0;
+    min-block-size: 0;
+    display: flex;
+  }
+
+  .candy-desktop--fit footer {
+    padding-block: 0.25rem;
+  }
+}
+
+.candy-sidebar__livePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radii-full);
+  background: var(--twitch-offline-bg);
+  color: var(--twitch-offline-ink);
+  font-family: var(--fonts-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.candy-sidebar__livePill[data-live="true"] {
+  background: var(--twitch-live-bg);
+  color: var(--twitch-live-ink);
+}
+
+.candy-sidebar__liveDot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radii-full);
+  background: var(--twitch-offline-dot);
+}
+
+.candy-sidebar__livePill[data-live="true"] .candy-sidebar__liveDot {
+  background: var(--twitch-live-dot);
+}
+
+/* Badge 88x31 Button + Candy XP Toast */
+.pig-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pig-badge-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radii-small);
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-badge-button:hover {
+  transform: scale(1.06);
+}
+
+.pig-badge-toast {
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--badge-toast-border);
+  background: var(--badge-toast-bg);
+  color: var(--badge-toast-ink);
+  box-shadow: var(--badge-toast-shadow);
+  font-family: var(--fonts-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: var(--z-index-toast);
+}
+
+/* Solarized Dark WindowCard Variant for Linux Terminal Windows */
+.candy-window-card--solarized-dark {
+  background: var(--solarized-bg);
+  border: var(--border-widths-thick) solid var(--solarized-border);
+  color: var(--solarized-text);
+  --m3e-card-container-color: transparent;
+}
+
+.candy-window-card--solarized-dark .candy-window-card__titlebar {
+  background: var(--solarized-border);
+  color: var(--solarized-emphasis);
+  border-block-end-color: var(--solarized-cyan);
+}
+
+.candy-window-card--solarized-dark .candy-window-card__titleIcon {
+  background: var(--solarized-bg);
+  color: var(--solarized-green);
+}
+
+.candy-window-card--solarized-dark .candy-window-card__body {
+  background: var(--solarized-bg);
+  color: var(--solarized-text);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 48rem) {
+  .candy-desktop {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-badge-button {
+    transition: none;
+  }
+}

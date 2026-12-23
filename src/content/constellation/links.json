@@ -1,0 +1,190 @@
+[
+  {
+    "id": "hub-streaming",
+    "kind": "hub",
+    "label": { "fr": "STREAMING", "en": "STREAMING" },
+    "hubTone": "streaming",
+    "group": "streaming",
+    "description": {
+      "fr": "Lives cosy, VODs & extraits courts",
+      "en": "Cozy streams, VODs & short clips"
+    }
+  },
+  {
+    "id": "hub-perso",
+    "kind": "hub",
+    "label": { "fr": "PERSO", "en": "SOCIAL" },
+    "hubTone": "perso",
+    "group": "perso",
+    "description": {
+      "fr": "Réseaux, microblog & communauté",
+      "en": "Socials, microblog & community"
+    }
+  },
+  {
+    "id": "hub-gaming",
+    "kind": "hub",
+    "label": { "fr": "GAMING", "en": "GAMING" },
+    "hubTone": "gaming",
+    "group": "gaming",
+    "description": {
+      "fr": "VRChat, Minecraft & Nintendo",
+      "en": "VRChat, Minecraft & Nintendo"
+    }
+  },
+  {
+    "id": "hub-creatif",
+    "kind": "hub",
+    "label": { "fr": "CRÉATIF", "en": "CREATIVE" },
+    "hubTone": "creatif",
+    "group": "creatif",
+    "description": {
+      "fr": "Shaders 3D, galeries 2D & Vibecode",
+      "en": "3D shaders, 2D galleries & Vibecode"
+    }
+  },
+  {
+    "id": "sat-twitch",
+    "kind": "satellite",
+    "label": { "fr": "Twitch", "en": "Twitch" },
+    "handle": "@porkyoot",
+    "url": "https://twitch.tv/porkyoot",
+    "brandKey": "twitch",
+    "parentHub": "hub-streaming",
+    "group": "streaming"
+  },
+  {
+    "id": "sat-youtube",
+    "kind": "satellite",
+    "label": { "fr": "YouTube", "en": "YouTube" },
+    "handle": "@porkyoot",
+    "url": "https://youtube.com/@porkyoot",
+    "brandKey": "youtube",
+    "parentHub": "hub-streaming",
+    "secondaryHubs": ["hub-creatif"],
+    "group": "streaming"
+  },
+  {
+    "id": "sat-tiktok",
+    "kind": "satellite",
+    "label": { "fr": "TikTok", "en": "TikTok" },
+    "handle": "@porkyoot",
+    "url": "https://tiktok.com/@porkyoot",
+    "brandKey": "tiktok",
+    "parentHub": "hub-streaming",
+    "group": "streaming"
+  },
+  {
+    "id": "sat-bluesky",
+    "kind": "satellite",
+    "label": { "fr": "Bluesky", "en": "Bluesky" },
+    "handle": "@porkyoot.bsky.social",
+    "url": "https://bsky.app/profile/porkyoot.bsky.social",
+    "brandKey": "bluesky",
+    "parentHub": "hub-perso",
+    "group": "perso"
+  },
+  {
+    "id": "sat-x",
+    "kind": "satellite",
+    "label": { "fr": "X / Twitter", "en": "X / Twitter" },
+    "handle": "@porkyoot",
+    "url": "https://x.com/porkyoot",
+    "brandKey": "x",
+    "parentHub": "hub-perso",
+    "group": "perso"
+  },
+  {
+    "id": "sat-telegram",
+    "kind": "satellite",
+    "label": { "fr": "Telegram + Stickers", "en": "Telegram + Stickers" },
+    "handle": "@porkyoot",
+    "url": "https://t.me/porkyoot",
+    "brandKey": "telegram",
+    "parentHub": "hub-perso",
+    "group": "perso"
+  },
+  {
+    "id": "sat-discord",
+    "kind": "satellite",
+    "label": { "fr": "Discord", "en": "Discord" },
+    "handle": "porkyoot",
+    "copyText": "porkyoot",
+    "brandKey": "discord",
+    "parentHub": "hub-perso",
+    "secondaryHubs": ["hub-gaming"],
+    "group": "perso"
+  },
+  {
+    "id": "sat-vrchat",
+    "kind": "satellite",
+    "label": { "fr": "VRChat", "en": "VRChat" },
+    "handle": "@porkyoot",
+    "url": "/gaming/#vrchat",
+    "brandKey": "vrchat",
+    "parentHub": "hub-gaming",
+    "group": "gaming"
+  },
+  {
+    "id": "sat-minecraft",
+    "kind": "satellite",
+    "label": { "fr": "Minecraft", "en": "Minecraft" },
+    "handle": "@porkyoot",
+    "url": "/gaming/#minecraft",
+    "brandKey": "minecraft",
+    "parentHub": "hub-gaming",
+    "group": "gaming"
+  },
+  {
+    "id": "sat-nintendo",
+    "kind": "satellite",
+    "label": { "fr": "Nintendo / Animal Crossing", "en": "Nintendo / Animal Crossing" },
+    "handle": "@porkyoot",
+    "url": "/gaming/#nintendo",
+    "brandKey": "nintendoSwitch",
+    "parentHub": "hub-gaming",
+    "group": "gaming"
+  },
+  {
+    "id": "sat-gumroad",
+    "kind": "satellite",
+    "label": { "fr": "Gumroad Shaders & 3D", "en": "Gumroad Shaders & 3D" },
+    "handle": "@porkyoot",
+    "url": "https://porkyoot.gumroad.com",
+    "brandKey": "gumroad",
+    "parentHub": "hub-creatif",
+    "group": "creatif"
+  },
+  {
+    "id": "sat-deviantart",
+    "kind": "satellite",
+    "label": { "fr": "deviantArt", "en": "deviantArt" },
+    "handle": "@porkyoot",
+    "url": "https://www.deviantart.com/porkyoot",
+    "brandKey": "deviantart",
+    "parentHub": "hub-creatif",
+    "group": "creatif"
+  },
+  {
+    "id": "sat-furaffinity",
+    "kind": "satellite",
+    "label": { "fr": "FurAffinity", "en": "FurAffinity" },
+    "handle": "@porkyoot",
+    "url": "https://www.furaffinity.net/user/porkyoot",
+    "brandKey": "furaffinity",
+    "parentHub": "hub-creatif",
+    "group": "creatif"
+  },
+  {
+    "id": "sat-github",
+    "kind": "satellite",
+    "label": { "fr": "GitHub Vibecode", "en": "GitHub Vibecode" },
+    "handle": "@porkyoot",
+    "url": "https://github.com/porkyoot",
+    "secondaryUrl": "/tech/",
+    "brandKey": "github",
+    "parentHub": "hub-creatif",
+    "secondaryHubs": ["hub-perso"],
+    "group": "creatif"
+  }
+]

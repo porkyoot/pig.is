@@ -36,6 +36,8 @@
   --xp-start-shadow-active:
     inset 0 2px 5px rgba(20, 62, 18, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.35);
   --xp-start-text-shadow: 0 1px 2px rgba(18, 64, 16, 0.45);
+  --xp-start-star-shadow: drop-shadow(0 5px 10px rgba(199, 75, 131, 0.42))
+    drop-shadow(0 2px 3px rgba(36, 27, 53, 0.25));
   --xp-start-radius-docked: 0 9999px 9999px 0;
 
   /* Quick Launch & Ridged Separator */

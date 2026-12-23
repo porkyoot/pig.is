@@ -79,9 +79,12 @@ function negotiateClientDomSnapshot(root: HTMLElement): PreferencesSnapshot {
     browserLanguages: window.navigator.languages,
     fallback: serverHint,
   });
+  const storedTheme = readStorage(PREFERENCE_KEYS.theme);
+  const domTheme =
+    root.dataset.theme === "dark" || root.dataset.theme === "light" ? root.dataset.theme : null;
   const prefersDark =
     typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const theme = resolveInitialTheme(readStorage(PREFERENCE_KEYS.theme), prefersDark);
+  const theme = resolveInitialTheme(storedTheme ?? domTheme, prefersDark);
   const vibe = resolveInitialVibe(readStorage(PREFERENCE_KEYS.vibe));
   return lookupSnapshot(locale, theme, vibe);
 }
@@ -114,11 +117,17 @@ function subscribePreferences(listener: () => void): () => void {
 
 export function usePreferences(ssrLocale: Locale = DEFAULT_LOCALE): PreferencesSnapshot {
   const snapshot = useSyncExternalStore(subscribePreferences, readClientSnapshot, () =>
-    lookupSnapshot(ssrLocale, "light", "cozy"),
+    lookupSnapshot(ssrLocale, "dark", "cozy"),
   );
   useEffect(() => {
-    applyDomPreferences(snapshot);
-  }, [snapshot]);
+    if (typeof document === "undefined") {
+      return;
+    }
+    const root = document.documentElement;
+    if (root.dataset.prefsReady !== "true") {
+      emitPreferences(negotiateClientDomSnapshot(root));
+    }
+  }, []);
   return snapshot;
 }
 

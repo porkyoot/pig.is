@@ -73,6 +73,49 @@
   transform: scale(0.96);
 }
 
+.candy-xp-taskbar__starPig {
+  inline-size: 3.1rem;
+  block-size: 3.1rem;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: var(--z-index-hotspot);
+  filter: var(--xp-start-star-shadow);
+}
+
+.candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb {
+  --m3e-button-small-container-height: 4.9rem;
+  --m3e-button-small-label-text-line-height: 4.9rem;
+  inline-size: 4.9rem;
+  block-size: 4.9rem;
+  margin-block: -1.1rem;
+  margin-inline-start: -0.4rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb::before {
+  display: none;
+}
+
+.candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb:hover {
+  background: transparent;
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb:active {
+  background: transparent;
+  box-shadow: none;
+  transform: scale(0.95);
+}
+
+.candy-xp-taskbar__starOrb .candy-xp-taskbar__starPig {
+  inline-size: 4.9rem;
+  block-size: 4.9rem;
+}
+
 .candy-xp-taskbar__root[data-orientation="vertical"] .candy-xp-taskbar__vistaOrb {
   margin-block: -1rem 0.5rem;
   margin-inline: -0.75rem;
@@ -192,12 +235,4 @@
 .candy-xp-taskbar__root[data-orientation="vertical"] .candy-xp-taskbar__clock {
   font-size: 0.6875rem;
   padding-inline: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .candy-xp-taskbar__vistaOrb,
-  .candy-xp-taskbar__inlineLabel,
-  .candy-xp-taskbar__pill {
-    transition: none;
-  }
 }

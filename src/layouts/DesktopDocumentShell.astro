@@ -1,0 +1,48 @@
+---
+import "../../styles/theme-entry";
+import { SiteFooter } from "../components/organisms/SiteFooter";
+import { type ActiveRouteId, SiteTaskbar } from "../components/organisms/SiteTaskbar";
+import { ALL_NIGHT_SKY_FEATURES } from "../domain/nightSky";
+import { getSiteCopy } from "../i18n/siteCopy";
+import type { Locale } from "../i18n/translator";
+import NightSkyBackground from "./NightSkyBackground.astro";
+
+type Props = {
+  readonly locale: Locale;
+  readonly title: string;
+  readonly description: string;
+  readonly canonicalUrl: string;
+  readonly activeRoute: ActiveRouteId;
+  readonly fitViewport: boolean;
+};
+
+const { locale, title, description, canonicalUrl, activeRoute, fitViewport } = Astro.props;
+const siteCopy = getSiteCopy(locale);
+const desktopClass = fitViewport ? "candy-desktop candy-desktop--fit" : "candy-desktop";
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
+  <NightSkyBackground backdrop="fixed" syncTheme features={ALL_NIGHT_SKY_FEATURES}>
+    <div class={desktopClass}>
+      <header class="candy-desktop__topbar">
+        <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:idle />
+      </header>
+      <main id="main-content" class="candy-desktop__content">
+        <slot />
+      </main>
+      <SiteFooter initialLocale={locale} client:visible />
+    </div>
+  </NightSkyBackground>
+  <script>
+    import { initUiStore } from "../stores/uiStore";
+    initUiStore();
+  </script>
+</body>

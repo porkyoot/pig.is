@@ -1,0 +1,74 @@
+/* Hub Bento Tokens — Rainbow Gradient, 3-Column Layout & Cards */
+
+:root {
+  /* Rich dark rainbow for high readability on light opalescent glass */
+  --etoile-rainbow-gradient: linear-gradient(
+    95deg,
+    #9b1b5d 0%,
+    #6d28a8 20%,
+    #1b4f9c 40%,
+    #0e7469 60%,
+    #a85609 80%,
+    #9b1b5d 100%
+  );
+  --etoile-rainbow-shadow: 0 2px 10px rgba(109, 40, 168, 0.16);
+
+  --hub-bento-max-width: 96rem;
+  --hub-bento-gap: 1.125rem;
+  --hub-col-left: minmax(18rem, 22.5rem);
+  --hub-col-center: minmax(0, 1.45fr);
+  --hub-col-right: minmax(17.5rem, 22rem);
+
+  --hub-constellation-min-h: 35rem;
+  --hub-constellation-mobile-h: 24rem;
+  --hub-constellation-bg: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(199, 215, 247, 0.18) 68%,
+    rgba(230, 218, 248, 0.14) 100%
+  );
+
+  --hub-portrait-size: 9rem;
+  --hub-portrait-bg: radial-gradient(circle at 50% 35%, #fff3f8 0%, #dbeeff 72%, #e6daf8 100%);
+  --hub-portrait-border: rgba(255, 255, 255, 0.9);
+  --hub-portrait-shadow: 0 10px 26px -10px rgba(30, 35, 66, 0.28);
+
+  --hub-feed-item-bg: rgba(255, 255, 255, 0.74);
+  --hub-feed-item-bg-hover: rgba(255, 255, 255, 0.94);
+  --hub-feed-item-border: rgba(30, 35, 66, 0.12);
+
+  --hub-group-streaming: #f49ec5;
+  --hub-group-perso: #58d5e8;
+  --hub-group-gaming: #75c960;
+  --hub-group-creatif: #ffc438;
+}
+
+[data-theme="dark"],
+.dark {
+  /* Soft pastel rainbow for glowing legibility on dark cosmic glass */
+  --etoile-rainbow-gradient: linear-gradient(
+    95deg,
+    #ffb8dc 0%,
+    #dcc2ff 20%,
+    #a8f4ff 40%,
+    #b7f7c9 60%,
+    #ffe699 80%,
+    #ffb8dc 100%
+  );
+  --etoile-rainbow-shadow: 0 0 18px rgba(244, 158, 195, 0.28);
+
+  --hub-constellation-bg: radial-gradient(
+    circle at 50% 42%,
+    rgba(59, 181, 232, 0.12) 0%,
+    rgba(23, 26, 58, 0.56) 66%,
+    rgba(11, 14, 35, 0.78) 100%
+  );
+
+  --hub-portrait-bg: radial-gradient(circle at 50% 35%, #312752 0%, #1d2346 72%, #131632 100%);
+  --hub-portrait-border: rgba(244, 158, 195, 0.6);
+  --hub-portrait-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.62);
+
+  --hub-feed-item-bg: rgba(24, 27, 54, 0.74);
+  --hub-feed-item-bg-hover: rgba(36, 40, 76, 0.9);
+  --hub-feed-item-border: rgba(168, 244, 255, 0.22);
+}

@@ -21,7 +21,13 @@ export type BrandGlyphId =
   | "exco"
   | "divoom"
   | "wobkey"
-  | "parisot";
+  | "parisot"
+  | "github"
+  | "gumroad"
+  | "deviantart"
+  | "steam"
+  | "minecraft"
+  | "nintendo-switch";
 
 const LIBRARY_BRAND_IDS: ReadonlySet<BrandGlyphId> = new Set([
   "hp",
@@ -35,6 +41,12 @@ const LIBRARY_BRAND_IDS: ReadonlySet<BrandGlyphId> = new Set([
   "x",
   "furaffinity",
   "vrchat",
+  "github",
+  "gumroad",
+  "deviantart",
+  "steam",
+  "minecraft",
+  "nintendo-switch",
 ]);
 
 const BRAND_ASSET_BY_ID: Readonly<Record<BrandGlyphId, string>> = {
@@ -61,6 +73,12 @@ const BRAND_ASSET_BY_ID: Readonly<Record<BrandGlyphId, string>> = {
   divoom: "/icons/brands/divoom.svg",
   wobkey: "/icons/brands/wobkey.svg",
   parisot: "/icons/brands/parisot.svg",
+  github: "/icons/brands/github.svg",
+  gumroad: "/icons/brands/gumroad.svg",
+  deviantart: "/icons/brands/deviantart.svg",
+  steam: "/icons/brands/steam.svg",
+  minecraft: "/icons/brands/minecraft.svg",
+  "nintendo-switch": "/icons/brands/nintendo-switch.svg",
 };
 
 export function isBrandGlyphId(value: string): value is BrandGlyphId {

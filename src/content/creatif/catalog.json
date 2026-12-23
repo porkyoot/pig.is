@@ -1,0 +1,57 @@
+{
+  "title": { "fr": "Créatif — Assets & Galerie 2D", "en": "Creative — Assets & 2D Gallery" },
+  "gumroadAssets": [
+    {
+      "id": "asset-aurora-shader",
+      "title": { "fr": "Shader Aurore Céleste", "en": "Celestial Aurora Shader" },
+      "category": "shader",
+      "price": "WIP",
+      "url": "https://porkyoot.gumroad.com",
+      "brandKey": "gumroad",
+      "summary": {
+        "fr": "Shader pastel inspiré Frutiger Aero pour avatars et mondes VRChat.",
+        "en": "Pastel Frutiger Aero-inspired shader for VRChat avatars and worlds."
+      }
+    },
+    {
+      "id": "asset-star-anims",
+      "title": { "fr": "Pack d'animations étoilées", "en": "Starry Animation Pack" },
+      "category": "animation-pack",
+      "price": "WIP",
+      "url": "https://porkyoot.gumroad.com",
+      "brandKey": "gumroad",
+      "summary": {
+        "fr": "Poses et transitions expressives pour personnages stylisés.",
+        "en": "Expressive poses and transitions for stylized characters."
+      }
+    },
+    {
+      "id": "asset-candy-props",
+      "title": { "fr": "Props 3D Candy XP", "en": "Candy XP 3D Props" },
+      "category": "prop-3d",
+      "price": "WIP",
+      "url": "https://porkyoot.gumroad.com",
+      "brandKey": "gumroad",
+      "summary": {
+        "fr": "Accessoires brillants et étoiles décoratives prêts pour Unity.",
+        "en": "Glossy accessories and decorative stars ready for Unity."
+      }
+    }
+  ],
+  "gallery2d": [
+    {
+      "id": "art-fa-profile",
+      "title": { "fr": "Galerie FurAffinity", "en": "FurAffinity Gallery" },
+      "platform": "furaffinity",
+      "brandKey": "furaffinity",
+      "url": "https://furaffinity.net/user/porkyoot"
+    },
+    {
+      "id": "art-da-profile",
+      "title": { "fr": "Galerie DeviantArt", "en": "DeviantArt Gallery" },
+      "platform": "deviantart",
+      "brandKey": "deviantart",
+      "url": "https://deviantart.com/porkyoot"
+    }
+  ]
+}

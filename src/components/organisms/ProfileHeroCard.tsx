@@ -1,231 +1,141 @@
-import { useState } from "react";
+import { useStore } from "@nanostores/react";
+import { useEffect, useState } from "react";
 import { css } from "../../../styled-system/css";
-import { getLocalizedSiteMeta, SITE_CONTENT } from "../../config/siteCatalog";
-import { pickRandomIndex } from "../../domain/hub";
-import { getHubCopy } from "../../i18n/hubCopy";
+import { typography } from "../../../styled-system/recipes";
+import { HUB_PROFILE_DATA, type ProfileChipItem } from "../../config/hubProfile";
 import type { Locale } from "../../i18n/translator";
-import { copyTextToClipboard, usePreferences } from "../../runtime/browserShell";
-import { Badge, type BadgeTone } from "../atoms/Badge";
-import { BentoDecorator } from "../atoms/BentoDecorator";
-import { Button } from "../atoms/Button";
+import { copyTextToClipboard } from "../../runtime/browserShell";
+import { $locale, initUiStore, t } from "../../stores/uiStore";
 import { Card } from "../atoms/Card";
 import { Chip } from "../atoms/Chip";
-import { Icon } from "../atoms/Icon";
 import { SnoutButton } from "../molecules/SnoutButton";
 
 const cardBodyStyle = css({
   display: "flex",
   flexDirection: "column",
-  gap: "5",
-  padding: "6",
+  gap: "4",
+  padding: "5",
 });
 
-const heroRowStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "5",
-});
-
-const avatarColumnStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "2",
-});
-
-const textColumnStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "3",
-  flex: "1",
-  minWidth: "0",
-});
-
-const nameRowStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "3",
-});
-
-const headingStyle = css({
-  margin: "0",
-  textStyle: "displayEmphasized",
-  color: "onSurface",
-});
-
-const bioStyle = css({
-  margin: "0",
-  textStyle: "body",
-  color: "onSurface",
-});
-
-const scheduleStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "2",
-  margin: "0",
-  textStyle: "label",
-  color: "onSurfaceVariant",
-});
-
-const topicBoxStyle = css({
+const headerRowStyle = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
-  padding: "3",
-  borderRadius: "large",
-  backgroundColor: "surfaceContainerLow",
+  gap: "2",
 });
 
-const topicTextStyle = css({
-  margin: "0",
-  textStyle: "labelEmphasized",
-  color: "onSurface",
-});
+const bioStyle = typography({ role: "body" });
 
-const BADGE_TONES: readonly BadgeTone[] = [
-  "primary",
-  "secondary",
-  "accent",
-  "tertiary",
-  "secondary",
-  "primary",
-];
+const COPY_RESET_MS = 2200;
 
-function renderIdentityBadges(locale: Locale, badgesAria: string) {
+function renderChipGroup(items: readonly ProfileChipItem[], locale: Locale) {
   return (
-    <BentoDecorator flow="chips" gap="sm" ariaLabel={badgesAria}>
-      {SITE_CONTENT.identity.badges.map((badge, idx) => (
-        <Badge
-          key={badge.id}
-          tone={BADGE_TONES[idx] ?? "surface"}
-          variant="glass"
-          leading={<span aria-hidden="true">{badge.emoji}</span>}
-          label={badge.label[locale]}
-        />
+    <div className="hub-profile__chipsRow">
+      {items.map((item) => (
+        <Chip key={item.id} label={t(item.label, locale)} iconName={item.iconName} tone={item.tone} />
       ))}
-    </BentoDecorator>
+    </div>
   );
 }
 
-function renderHeroMainRow(args: {
+function renderProfileHeader(args: {
   readonly locale: Locale;
-  readonly smirkActive: boolean;
-  readonly handleCopyLabel: string;
-  readonly onToggleSmirk: () => void;
-  readonly onCopyUrl: () => void;
+  readonly copiedKey: "handle" | "domain" | null;
+  readonly onCopy: (kind: "handle" | "domain", value: string) => void;
 }) {
-  const meta = getLocalizedSiteMeta(args.locale);
-  const copy = getHubCopy(args.locale);
+  const { locale, copiedKey, onCopy } = args;
+  const suffix = t(HUB_PROFILE_DATA.copiedLabel, locale);
+  const handleLabel =
+    copiedKey === "handle" ? `${HUB_PROFILE_DATA.handle} ${suffix}` : HUB_PROFILE_DATA.handle;
+  const domainLabel =
+    copiedKey === "domain" ? `${HUB_PROFILE_DATA.domain} ${suffix}` : HUB_PROFILE_DATA.domain;
 
   return (
-    <div className={heroRowStyle}>
-      <div className={avatarColumnStyle}>
-        <SnoutButton boopAriaLabel={copy.boopAria} boopLabel={copy.boopLabel} />
+    <div className={headerRowStyle}>
+      <h1
+        id="profile-hero-title"
+        className={`${typography({ role: "displayRainbow" })} hub-profile__etoileTitle`}
+      >
+        {HUB_PROFILE_DATA.name}
+      </h1>
+      <div className="hub-profile__chipsRow">
         <Chip
-          label={args.smirkActive ? copy.toggleSmirk : copy.toggleNormal}
-          selected={args.smirkActive}
-          tone="tertiary"
-          iconName={args.smirkActive ? "mood" : "sentiment_satisfied"}
-          ariaLabel={copy.toggleExpressionAria}
-          onClick={args.onToggleSmirk}
+          label={handleLabel}
+          tone="primary"
+          iconName="content_copy"
+          ariaLabel={t(HUB_PROFILE_DATA.copyHandleAria, locale)}
+          onClick={() => onCopy("handle", HUB_PROFILE_DATA.handle)}
         />
-      </div>
-      <div className={textColumnStyle}>
-        <div className={nameRowStyle}>
-          <h1 id="profile-hero-title" className={`pig-display ${headingStyle}`}>
-            {meta.name}
-          </h1>
-          <Chip
-            label={args.handleCopyLabel}
-            tone="primary"
-            iconName="content_copy"
-            ariaLabel={copy.copyUrlAria}
-            onClick={args.onCopyUrl}
-          />
-        </div>
-        {renderIdentityBadges(args.locale, copy.badgesAria)}
-        <p className={bioStyle}>{meta.mediumBio}</p>
-        <p className={scheduleStyle}>
-          <Icon name="notifications_active" size="sm" filled />
-          <span>{meta.streamSchedule}</span>
-        </p>
+        <Chip
+          label={domainLabel}
+          tone="secondary"
+          iconName="content_copy"
+          ariaLabel={t(HUB_PROFILE_DATA.copyDomainAria, locale)}
+          onClick={() => onCopy("domain", HUB_PROFILE_DATA.domain)}
+        />
       </div>
     </div>
   );
 }
 
-function renderAskTopicBar(args: {
-  readonly title: string;
-  readonly currentTopic: string;
-  readonly rollLabel: string;
-  readonly rollAria: string;
-  readonly onRoll: () => void;
-}) {
+function renderProfileVisual(locale: Locale) {
   return (
-    <div className={topicBoxStyle}>
-      <div>
-        <Badge label={args.title} tone="accent" variant="glass" />
-        <p className={topicTextStyle} role="status" aria-live="polite">
-          {args.currentTopic}
-        </p>
+    <div className="hub-profile__visualRow">
+      <div className="hub-profile__portraitFrame">
+        <img
+          src={HUB_PROFILE_DATA.portraitSrc}
+          alt={t(HUB_PROFILE_DATA.portraitAlt, locale)}
+          className="hub-profile__portraitImg"
+          width={152}
+          height={152}
+        />
       </div>
-      <Button
-        label={args.rollLabel}
-        ariaLabel={args.rollAria}
-        variant="candy"
-        iconName="casino"
-        onClick={args.onRoll}
+      <SnoutButton
+        boopAriaLabel={t(HUB_PROFILE_DATA.snoutAria, locale)}
+        boopLabel={t(HUB_PROFILE_DATA.snoutCountUnit, locale)}
+        ctaLabel={t(HUB_PROFILE_DATA.snoutCta, locale)}
       />
     </div>
   );
 }
 
-export function ProfileHeroCard({ locale = "en" }: { readonly locale?: Locale }) {
-  const prefs = usePreferences(locale);
-  const activeLocale = prefs.locale;
-  const meta = getLocalizedSiteMeta(activeLocale);
-  const copy = getHubCopy(activeLocale);
-  const [smirkActive, setSmirkActive] = useState(false);
-  const [urlCopied, setUrlCopied] = useState(false);
-  const [topicIdx, setTopicIdx] = useState(0);
+export function ProfileHeroCard({ locale }: { readonly locale?: Locale }) {
+  const storeLocale = useStore($locale);
+  const [hydrated, setHydrated] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<"handle" | "domain" | null>(null);
 
-  const topics = meta.askMeAboutTopics;
-  const currentTopic = topics[topicIdx] ?? topics[0] ?? "";
-  const handleCopyLabel = urlCopied
-    ? `${meta.domain} ${copy.copiedSuffix}`
-    : `${meta.handle} · ${meta.domain}`;
+  useEffect(() => {
+    initUiStore();
+    setHydrated(true);
+  }, []);
 
-  const handleCopyUrl = async () => {
-    const ok = await copyTextToClipboard(`https://${meta.domain} (${meta.handle})`);
-    if (ok) {
-      setUrlCopied(true);
+  useEffect(() => {
+    if (copiedKey === null) {
+      return undefined;
     }
+    const timer = window.setTimeout(() => setCopiedKey(null), COPY_RESET_MS);
+    return () => window.clearTimeout(timer);
+  }, [copiedKey]);
+
+  const activeLocale: Locale = hydrated ? storeLocale : (locale ?? storeLocale);
+
+  const handleCopy = (kind: "handle" | "domain", value: string) => {
+    void copyTextToClipboard(value).then((ok) => {
+      if (ok) {
+        setCopiedKey(kind);
+      }
+    });
   };
 
   return (
     <Card variant="glass" ariaLabelledBy="profile-hero-title">
       <div className={cardBodyStyle}>
-        {renderHeroMainRow({
-          locale: activeLocale,
-          smirkActive,
-          handleCopyLabel,
-          onToggleSmirk: () => setSmirkActive((prev) => !prev),
-          onCopyUrl: () => {
-            void handleCopyUrl();
-          },
-        })}
-        {renderAskTopicBar({
-          title: meta.askMeAboutTitle,
-          currentTopic,
-          rollLabel: copy.askRoll,
-          rollAria: copy.askRollAria,
-          onRoll: () => setTopicIdx((prev) => pickRandomIndex(topics.length, prev, Math.random())),
-        })}
+        {renderProfileHeader({ locale: activeLocale, copiedKey, onCopy: handleCopy })}
+        {renderProfileVisual(activeLocale)}
+        {renderChipGroup(HUB_PROFILE_DATA.pronounBadges, activeLocale)}
+        {renderChipGroup(HUB_PROFILE_DATA.identityBadges, activeLocale)}
+        <p className={bioStyle}>{t(HUB_PROFILE_DATA.bio, activeLocale)}</p>
       </div>
     </Card>
   );

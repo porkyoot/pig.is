@@ -1,6 +1,9 @@
 ---
+import { CharacterRefSheet } from "../components/organisms/CharacterRefSheet";
+import { Hub3DShowcase } from "../components/organisms/Hub3DShowcase";
+import { REF_BANNER_COPY } from "../config/refSheetCatalog";
 import type { Locale } from "../i18n/translator";
-import PigRefBody from "./PigRefBody.astro";
+import BaseDesktopLayout from "./BaseDesktopLayout.astro";
 
 type Props = {
   readonly locale: Locale;
@@ -8,17 +11,20 @@ type Props = {
 };
 
 const { locale, canonicalPath } = Astro.props;
+const title = `${REF_BANNER_COPY.title} — pig.is`;
+const description = REF_BANNER_COPY.subtitle[locale];
 ---
 
-<!doctype html>
-{
-  locale === "fr" ? (
-    <html lang="fr" data-locale="fr" data-theme="light" data-vibe="cozy">
-      <PigRefBody locale="fr" canonicalPath={canonicalPath} />
-    </html>
-  ) : (
-    <html lang="en" data-locale="en" data-theme="light" data-vibe="cozy">
-      <PigRefBody locale="en" canonicalPath={canonicalPath} />
-    </html>
-  )
-}
+<BaseDesktopLayout title={title} description={description} activePath={canonicalPath} initialLocale={locale}>
+  <div class="pig-ref-shell">
+    <CharacterRefSheet initialLocale={locale} client:visible>
+      <Hub3DShowcase
+        initialLocale={locale}
+        defaultModelId="etoile5-tpose"
+        showSwitcher={false}
+        windowTitle="Etoile5_TPose.glb"
+        client:visible
+      />
+    </CharacterRefSheet>
+  </div>
+</BaseDesktopLayout>

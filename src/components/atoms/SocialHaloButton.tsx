@@ -14,6 +14,13 @@ const GRADIENT_BORDER_COLORS: Record<SocialHaloGradient, readonly FancyBorderSem
   aurora: ["secondary", "primary", "tertiary"],
 };
 
+function buildButtonActionProps(href?: string, onClick?: () => void) {
+  const targetProps = href?.startsWith("http") === true ? { target: "_blank" as const } : {};
+  const linkProps = href !== undefined ? { href, ...targetProps } : {};
+  const clickProps = onClick !== undefined ? { onClick } : {};
+  return { ...linkProps, ...clickProps };
+}
+
 export function SocialHaloButton({
   label,
   iconName,
@@ -32,10 +39,7 @@ export function SocialHaloButton({
   readonly onClick?: () => void;
 }) {
   const styles = socialHalo({ gradient });
-  const optionalProps = {
-    ...(href !== undefined ? { href, target: "_blank" as const } : {}),
-    ...(onClick !== undefined ? { onClick } : {}),
-  };
+  const optionalProps = buildButtonActionProps(href, onClick);
 
   return (
     <div className={`${styles.root} candy-social-halo--${gradient}`}>

@@ -1,0 +1,31 @@
+---
+import "../../styles/theme-entry";
+import { NightSkyShowcase } from "../components/organisms/NightSkyShowcase";
+import { getNightSkyCopy } from "../i18n/nightSkyCopy";
+import { getSiteCopy } from "../i18n/siteCopy";
+import { DEFAULT_LOCALE } from "../i18n/translator";
+import NightSkyBackground from "../layouts/NightSkyBackground.astro";
+
+const locale = DEFAULT_LOCALE;
+const copy = getNightSkyCopy(locale);
+const siteCopy = getSiteCopy(locale);
+const canonicalUrl = new URL("/night-sky/", Astro.site ?? "https://pig.is").href;
+---
+
+<!doctype html>
+<html lang="en" data-locale="en" data-theme="dark" data-vibe="cozy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.pageTitle}</title>
+    <meta name="description" content={copy.pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
+    <NightSkyBackground mode="night" backdrop="fixed" syncChannel>
+      <NightSkyShowcase initialLocale={locale} initialMode="night" standalone={false} client:idle />
+    </NightSkyBackground>
+  </body>
+</html>

@@ -1,6 +1,13 @@
 ---
+import { getCollection } from "astro:content";
+import { BlueskyMicroblogFeed } from "../components/organisms/BlueskyMicroblogFeed";
+import { ConstellationForceGraph } from "../components/organisms/ConstellationForceGraph";
+import { ProfileHeroCard } from "../components/organisms/ProfileHeroCard";
+import { HUB_PROFILE_DATA } from "../config/hubProfile";
+import type { ConstellationEntry } from "../domain/constellationGraph";
 import type { Locale } from "../i18n/translator";
-import PigHomeBody from "./PigHomeBody.astro";
+import { fetchInitialBlueskyPosts } from "../runtime/blueskyClient";
+import BaseDesktopLayout from "./BaseDesktopLayout.astro";
 
 type Props = {
   readonly locale: Locale;
@@ -8,17 +15,34 @@ type Props = {
 };
 
 const { locale, canonicalPath } = Astro.props;
+const rawCollection = await getCollection("constellation");
+const constellationEntries: readonly ConstellationEntry[] = rawCollection.map((entry) => entry.data);
+const initialPosts = await fetchInitialBlueskyPosts();
+
+const pageTitle = "ÉTOILE'S HUB — pig.is (@porkyoot)";
+const pageDescription = HUB_PROFILE_DATA.bio[locale];
 ---
 
-<!doctype html>
-{
-  locale === "fr" ? (
-    <html lang="fr" data-locale="fr" data-theme="light" data-vibe="cozy">
-      <PigHomeBody locale="fr" canonicalPath={canonicalPath} />
-    </html>
-  ) : (
-    <html lang="en" data-locale="en" data-theme="light" data-vibe="cozy">
-      <PigHomeBody locale="en" canonicalPath={canonicalPath} />
-    </html>
-  )
-}
+<BaseDesktopLayout
+  title={pageTitle}
+  description={pageDescription}
+  activePath={canonicalPath}
+  initialLocale={locale}
+  fitViewport
+>
+  <div class="hub-bento">
+    <div class="hub-bento__col">
+      <ProfileHeroCard locale={locale} client:visible />
+    </div>
+    <div class="hub-bento__col">
+      <ConstellationForceGraph
+        entries={constellationEntries}
+        initialLocale={locale}
+        client:only="react"
+      />
+    </div>
+    <div class="hub-bento__col">
+      <BlueskyMicroblogFeed initialPosts={initialPosts} initialLocale={locale} client:visible />
+    </div>
+  </div>
+</BaseDesktopLayout>

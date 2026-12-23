@@ -8,7 +8,7 @@ const swatchButtonStyle = css({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  justifyContent: "center",
+  justifyContent: "flex-start",
   minWidth: "targetMin",
   minHeight: "targetMin",
   padding: "1",
@@ -19,12 +19,20 @@ const swatchButtonStyle = css({
   cursor: "pointer",
 });
 
+const captionStyle = css({
+  marginBlockStart: "1",
+  textAlign: "center",
+  textStyle: "label",
+  color: "onSurfaceVariant",
+});
+
 function renderStarContent(args: {
   readonly swatch: CandyStarSwatch;
   readonly starClass: string;
   readonly labelClass: string;
   readonly showLabel: boolean;
   readonly copiedHex: string | null;
+  readonly caption?: string;
 }) {
   const displayLabel =
     args.copiedHex === args.swatch.hexLabel ? `✓ ${args.swatch.hexLabel}` : args.swatch.hexLabel;
@@ -34,7 +42,50 @@ function renderStarContent(args: {
         <span data-swatch={args.swatch.id} className="candy-star-shape candy-star-drop" />
       </span>
       {args.showLabel ? <span className={args.labelClass}>{displayLabel}</span> : null}
+      {args.showLabel && args.caption !== undefined ? (
+        <span className={captionStyle}>{args.caption}</span>
+      ) : null}
     </>
+  );
+}
+
+function renderSwatchItem(args: {
+  readonly swatch: CandyStarSwatch;
+  readonly styles: ReturnType<typeof colorStars>;
+  readonly showLabel: boolean;
+  readonly caption?: string;
+  readonly copyPrefix?: string;
+  readonly copiedHex: string | null;
+  readonly onSelectSwatch?: (swatch: CandyStarSwatch) => void;
+}) {
+  const { swatch, styles, showLabel, caption, copyPrefix, copiedHex, onSelectSwatch } = args;
+  const baseLabel = copyPrefix ? `${copyPrefix} ${swatch.hexLabel}` : swatch.hexLabel;
+  const itemLabel = caption !== undefined ? `${baseLabel} — ${caption}` : baseLabel;
+  const inner = renderStarContent({
+    swatch,
+    starClass: styles.star,
+    labelClass: styles.label,
+    showLabel,
+    copiedHex,
+    ...(caption !== undefined ? { caption } : {}),
+  });
+
+  return (
+    <li key={swatch.id} className={styles.item}>
+      {onSelectSwatch !== undefined ? (
+        <button
+          type="button"
+          title={itemLabel}
+          aria-label={itemLabel}
+          className={swatchButtonStyle}
+          onClick={() => onSelectSwatch(swatch)}
+        >
+          {inner}
+        </button>
+      ) : (
+        <span title={itemLabel}>{inner}</span>
+      )}
+    </li>
   );
 }
 
@@ -42,6 +93,7 @@ export function ColorPaletteStars({
   ariaLabel,
   variant = "labeled",
   swatches = CANDY_XP_STAR_SWATCHES,
+  captionById,
   copyPrefix,
   copiedHex = null,
   onSelectSwatch,
@@ -49,6 +101,7 @@ export function ColorPaletteStars({
   readonly ariaLabel: string;
   readonly variant?: ColorPaletteStarsVariant;
   readonly swatches?: readonly CandyStarSwatch[];
+  readonly captionById?: Readonly<Record<string, string>>;
   readonly copyPrefix?: string;
   readonly copiedHex?: string | null;
   readonly onSelectSwatch?: (swatch: CandyStarSwatch) => void;
@@ -59,31 +112,16 @@ export function ColorPaletteStars({
   return (
     <ul aria-label={ariaLabel} className={styles.list}>
       {swatches.map((swatch) => {
-        const itemLabel = copyPrefix ? `${copyPrefix} ${swatch.hexLabel}` : swatch.hexLabel;
-        const inner = renderStarContent({
+        const caption = captionById?.[swatch.id];
+        return renderSwatchItem({
           swatch,
-          starClass: styles.star,
-          labelClass: styles.label,
+          styles,
           showLabel,
           copiedHex,
+          ...(caption !== undefined ? { caption } : {}),
+          ...(copyPrefix !== undefined ? { copyPrefix } : {}),
+          ...(onSelectSwatch !== undefined ? { onSelectSwatch } : {}),
         });
-        return (
-          <li key={swatch.id} className={styles.item}>
-            {onSelectSwatch !== undefined ? (
-              <button
-                type="button"
-                title={itemLabel}
-                aria-label={itemLabel}
-                className={swatchButtonStyle}
-                onClick={() => onSelectSwatch(swatch)}
-              >
-                {inner}
-              </button>
-            ) : (
-              <span title={swatch.hexLabel}>{inner}</span>
-            )}
-          </li>
-        );
       })}
     </ul>
   );

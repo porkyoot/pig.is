@@ -1,0 +1,231 @@
+/* Element-Colored & Per-Pose Adaptive Turnaround Annotation Pins */
+
+.pig-ref-pin,
+.pig-ref-pinPill,
+.pig-ref-callout {
+  --pin-bg: var(--ref-pin-snout-bg);
+  --pin-ink: var(--ref-pin-snout-ink);
+}
+
+[data-pin="snout"] {
+  --pin-bg: var(--ref-pin-snout-bg);
+  --pin-ink: var(--ref-pin-snout-ink);
+}
+
+[data-pin="ears"] {
+  --pin-bg: var(--ref-pin-ears-bg);
+  --pin-ink: var(--ref-pin-ears-ink);
+}
+
+[data-pin="wings"] {
+  --pin-bg: var(--ref-pin-wings-bg);
+  --pin-ink: var(--ref-pin-wings-ink);
+}
+
+[data-pin="belly"] {
+  --pin-bg: var(--ref-pin-belly-bg);
+  --pin-ink: var(--ref-pin-belly-ink);
+}
+
+[data-pin="scarf"] {
+  --pin-bg: var(--ref-pin-scarf-bg);
+  --pin-ink: var(--ref-pin-scarf-ink);
+}
+
+[data-pin="tail"] {
+  --pin-bg: var(--ref-pin-tail-bg);
+  --pin-ink: var(--ref-pin-tail-ink);
+}
+
+[data-pin="paws"] {
+  --pin-bg: var(--ref-pin-paws-bg);
+  --pin-ink: var(--ref-pin-paws-ink);
+}
+
+.pig-ref-pin {
+  position: absolute;
+  inline-size: 2rem;
+  block-size: 2rem;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-thick) solid var(--ref-pin-border);
+  background: var(--pin-bg);
+  color: var(--pin-ink);
+  box-shadow: var(--ref-pin-shadow);
+  font-family: var(--fonts-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-ref-pin[data-active="true"] {
+  box-shadow: var(--ref-pin-shadow-active);
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: var(--z-index-hotspot-active);
+}
+
+/* Front (A-Pose) coordinates */
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="snout"] {
+  inset-inline-start: 50%;
+  inset-block-start: 30%;
+}
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="ears"] {
+  inset-inline-start: 20%;
+  inset-block-start: 34%;
+}
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="wings"] {
+  inset-inline-start: 84%;
+  inset-block-start: 20%;
+}
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="belly"] {
+  inset-inline-start: 50%;
+  inset-block-start: 69%;
+}
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="scarf"] {
+  inset-inline-start: 50%;
+  inset-block-start: 46%;
+}
+.pig-ref-media[data-pose="front"] .pig-ref-pin[data-pin="paws"] {
+  inset-inline-start: 35%;
+  inset-block-start: 91%;
+}
+
+/* Side (T-Pose) coordinates */
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="snout"] {
+  inset-inline-start: 8%;
+  inset-block-start: 35%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="ears"] {
+  inset-inline-start: 35%;
+  inset-block-start: 36%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="wings"] {
+  inset-inline-start: 68%;
+  inset-block-start: 32%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="belly"] {
+  inset-inline-start: 6%;
+  inset-block-start: 69%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="scarf"] {
+  inset-inline-start: 11%;
+  inset-block-start: 48%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="tail"] {
+  inset-inline-start: 74%;
+  inset-block-start: 72%;
+}
+.pig-ref-media[data-pose="side"] .pig-ref-pin[data-pin="paws"] {
+  inset-inline-start: 22%;
+  inset-block-start: 91%;
+}
+
+/* Back (Waving) coordinates */
+.pig-ref-media[data-pose="back"] .pig-ref-pin[data-pin="ears"] {
+  inset-inline-start: 34%;
+  inset-block-start: 38%;
+}
+.pig-ref-media[data-pose="back"] .pig-ref-pin[data-pin="wings"] {
+  inset-inline-start: 22%;
+  inset-block-start: 30%;
+}
+.pig-ref-media[data-pose="back"] .pig-ref-pin[data-pin="tail"] {
+  inset-inline-start: 58%;
+  inset-block-start: 75%;
+}
+.pig-ref-media[data-pose="back"] .pig-ref-pin[data-pin="paws"] {
+  inset-inline-start: 83%;
+  inset-block-start: 44%;
+}
+
+/* Gargoyle crouch coordinates */
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="snout"] {
+  inset-inline-start: 58%;
+  inset-block-start: 56%;
+}
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="ears"] {
+  inset-inline-start: 27%;
+  inset-block-start: 54%;
+}
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="wings"] {
+  inset-inline-start: 22%;
+  inset-block-start: 28%;
+}
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="belly"] {
+  inset-inline-start: 57%;
+  inset-block-start: 78%;
+}
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="scarf"] {
+  inset-inline-start: 56%;
+  inset-block-start: 69%;
+}
+.pig-ref-media[data-pose="gargoyle"] .pig-ref-pin[data-pin="paws"] {
+  inset-inline-start: 39%;
+  inset-block-start: 86%;
+}
+
+/* Element-colored annotation legend pills */
+.pig-ref-pinPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.25rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-thick) solid var(--pin-bg);
+  background: var(--ref-pin-pill-bg);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--fonts-body);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-ref-pinPill[data-active="true"] {
+  background: var(--pin-bg);
+  color: var(--pin-ink);
+  box-shadow: var(--ref-pin-shadow);
+  transform: translateY(-0.1rem);
+}
+
+.pig-ref-pinPill[data-visible="false"] {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+.pig-ref-pinPill__dot {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  border-radius: var(--radii-full);
+  background: var(--pin-bg);
+  color: var(--pin-ink);
+  font-family: var(--fonts-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pig-ref-pinPill[data-active="true"] .pig-ref-pinPill__dot {
+  background: var(--pin-ink);
+  color: var(--pin-bg);
+}
+
+.pig-ref-callout {
+  border-inline-start: 0.35rem solid var(--pin-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-ref-pin,
+  .pig-ref-pinPill {
+    transition: none;
+  }
+}

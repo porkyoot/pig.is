@@ -7,7 +7,7 @@ export const colorStarsRecipe = defineSlotRecipe({
     list: {
       display: "inline-flex",
       flexWrap: "wrap",
-      alignItems: "flex-end",
+      alignItems: "flex-start",
       paddingBlock: "1",
       paddingInline: "0",
       margin: "0",

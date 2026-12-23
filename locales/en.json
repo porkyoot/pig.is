@@ -125,5 +125,29 @@
     "rules_heading": "Fanart Rules",
     "credits_heading": "Artist & Technical Credits",
     "credit_open": "Visit artist page"
+  },
+  "night_sky": {
+    "page_title": "Night Sky — Celestial Shader Showcase",
+    "page_description": "Interactive WebGL2 aurora, diagonal nebula, twinkling starfield, parallel meteors, and corner constellations.",
+    "demo_heading": "Celestial Night Sky",
+    "demo_subtitle": "Zero-dependency WebGL2 aurora & nebula, Canvas 2D starfield & parallel meteors, and corner constellations with smooth night-to-dawn transition.",
+    "demo_back_home": "Back to pig.is hub",
+    "controls_aria": "Night Sky visual controls",
+    "controls_title": "Sky Controls",
+    "controls_collapse": "Hide controls",
+    "controls_expand": "Show controls",
+    "mode_label": "Sky mode",
+    "mode_night": "Night",
+    "mode_morning": "Morning",
+    "progress_label": "Morning progress",
+    "progress_reset": "Auto",
+    "features_label": "Layers & effects",
+    "feature_nebula": "Nebula",
+    "feature_aurora": "Aurora",
+    "feature_stars": "Stars",
+    "feature_meteors": "Meteors",
+    "feature_constellations": "Constellations",
+    "feature_twinkle": "Twinkle",
+    "feature_parallax": "Parallax"
   }
 }

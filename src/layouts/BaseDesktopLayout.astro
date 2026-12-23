@@ -1,0 +1,78 @@
+---
+import type { ActiveRouteId } from "../components/organisms/SiteTaskbar";
+import type { Locale } from "../i18n/translator";
+import DesktopDocumentShell from "./DesktopDocumentShell.astro";
+
+type Props = {
+  readonly title: string;
+  readonly description: string;
+  readonly activePath?: string;
+  readonly initialLocale?: Locale;
+  readonly fitViewport?: boolean;
+};
+
+const {
+  title,
+  description,
+  activePath = Astro.url.pathname,
+  initialLocale = "fr",
+  fitViewport = false,
+} = Astro.props;
+
+function resolveActiveRoute(pathname: string): ActiveRouteId {
+  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  if (normalized.startsWith("/ref/")) {
+    return "ref";
+  }
+  if (normalized.startsWith("/gaming/")) {
+    return "gaming";
+  }
+  if (normalized.startsWith("/creatif/")) {
+    return "creatif";
+  }
+  if (normalized.startsWith("/tech/")) {
+    return "tech";
+  }
+  if (normalized.startsWith("/setup/")) {
+    return "setup";
+  }
+  if (normalized.startsWith("/about/")) {
+    return "about";
+  }
+  return "home";
+}
+
+const activeRoute = resolveActiveRoute(activePath);
+const canonicalUrl = new URL(activePath, Astro.site ?? "https://pig.is").href;
+---
+
+<!doctype html>
+{
+  initialLocale === "en" ? (
+    <html lang="en" data-locale="en" data-theme="dark" data-vibe="cozy" data-aurora-fx="on">
+      <DesktopDocumentShell
+        locale="en"
+        title={title}
+        description={description}
+        canonicalUrl={canonicalUrl}
+        activeRoute={activeRoute}
+        fitViewport={fitViewport}
+      >
+        <slot />
+      </DesktopDocumentShell>
+    </html>
+  ) : (
+    <html lang="fr" data-locale="fr" data-theme="dark" data-vibe="cozy" data-aurora-fx="on">
+      <DesktopDocumentShell
+        locale="fr"
+        title={title}
+        description={description}
+        canonicalUrl={canonicalUrl}
+        activeRoute={activeRoute}
+        fitViewport={fitViewport}
+      >
+        <slot />
+      </DesktopDocumentShell>
+    </html>
+  )
+}

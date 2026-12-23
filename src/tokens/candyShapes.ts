@@ -7,11 +7,11 @@ export type CandyStarSwatch = {
 };
 
 const SWATCH_BY_ID: Readonly<Record<CandyStarSwatchId, CandyStarSwatch>> = {
-  pink: { id: "pink", hexLabel: "#F49EC3", fillVar: "var(--candy-swatch-pink)" },
+  pink: { id: "pink", hexLabel: "#F49EC5", fillVar: "var(--candy-swatch-pink)" },
   rose: { id: "rose", hexLabel: "#C64976", fillVar: "var(--candy-swatch-rose)" },
-  sky: { id: "sky", hexLabel: "#3BB5E8", fillVar: "var(--candy-swatch-sky)" },
+  sky: { id: "sky", hexLabel: "#58D5E8", fillVar: "var(--candy-swatch-sky)" },
   blue: { id: "blue", hexLabel: "#267FD4", fillVar: "var(--candy-swatch-blue)" },
-  green: { id: "green", hexLabel: "#75C968", fillVar: "var(--candy-swatch-green)" },
+  green: { id: "green", hexLabel: "#75C960", fillVar: "var(--candy-swatch-green)" },
   gold: { id: "gold", hexLabel: "#FFC438", fillVar: "var(--candy-swatch-gold)" },
   cyan: { id: "cyan", hexLabel: "#A8F4FF", fillVar: "var(--candy-swatch-cyan)" },
 };

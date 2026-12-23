@@ -102,3 +102,95 @@
   -webkit-mask-image: url("/icons/brands/parisot.svg");
   mask-image: url("/icons/brands/parisot.svg");
 }
+.pig-brand-glyph[data-brand="github"] {
+  -webkit-mask-image: url("/icons/brands/github.svg");
+  mask-image: url("/icons/brands/github.svg");
+}
+.pig-brand-glyph[data-brand="gumroad"] {
+  -webkit-mask-image: url("/icons/brands/gumroad.svg");
+  mask-image: url("/icons/brands/gumroad.svg");
+}
+.pig-brand-glyph[data-brand="deviantart"] {
+  -webkit-mask-image: url("/icons/brands/deviantart.svg");
+  mask-image: url("/icons/brands/deviantart.svg");
+}
+.pig-brand-glyph[data-brand="steam"] {
+  -webkit-mask-image: url("/icons/brands/steam.svg");
+  mask-image: url("/icons/brands/steam.svg");
+}
+.pig-brand-glyph[data-brand="minecraft"] {
+  -webkit-mask-image: url("/icons/brands/minecraft.svg");
+  mask-image: url("/icons/brands/minecraft.svg");
+}
+.pig-brand-glyph[data-brand="nintendo-switch"] {
+  -webkit-mask-image: url("/icons/brands/nintendo-switch.svg");
+  mask-image: url("/icons/brands/nintendo-switch.svg");
+}
+
+/* Optional official brand color tinting when useBrandColor is enabled */
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="twitch"] {
+  background-color: #9146ff;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="youtube"] {
+  background-color: #ff0000;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="tiktok"] {
+  background-color: #000000;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="bluesky"] {
+  background-color: #1185fe;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="x"] {
+  background-color: #000000;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="telegram"] {
+  background-color: #26a5e4;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="discord"] {
+  background-color: #5865f2;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="github"] {
+  background-color: #181717;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="gumroad"] {
+  background-color: #ff90e8;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="deviantart"] {
+  background-color: #05cc47;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="furaffinity"] {
+  background-color: #36566f;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="vrchat"] {
+  background-color: #000000;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="steam"] {
+  background-color: #000000;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="minecraft"] {
+  background-color: #5b9e47;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="nintendo-switch"] {
+  background-color: #e60012;
+}
+
+.pig-brand-glyph[data-size="xs"] {
+  inline-size: var(--sizes-icon-xs, 0.875rem);
+  block-size: var(--sizes-icon-xs, 0.875rem);
+}
+.pig-brand-glyph[data-size="sm"] {
+  inline-size: var(--sizes-icon-sm, 1.125rem);
+  block-size: var(--sizes-icon-sm, 1.125rem);
+}
+.pig-brand-glyph[data-size="md"] {
+  inline-size: var(--sizes-icon-md, 1.5rem);
+  block-size: var(--sizes-icon-md, 1.5rem);
+}
+.pig-brand-glyph[data-size="lg"] {
+  inline-size: var(--sizes-icon-lg, 2rem);
+  block-size: var(--sizes-icon-lg, 2rem);
+}
+.pig-brand-glyph[data-size="xl"] {
+  inline-size: var(--sizes-icon-xl, 2.5rem);
+  block-size: var(--sizes-icon-xl, 2.5rem);
+}

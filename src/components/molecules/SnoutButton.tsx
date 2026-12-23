@@ -29,13 +29,25 @@ const counterStyle = css({
   fontFamily: "mono",
 });
 
+function formatSnoutStatus(ctaLabel: string | undefined, boops: number, boopLabel: string): string {
+  if (ctaLabel === undefined) {
+    return `${boops} ${boopLabel}`;
+  }
+  if (boops === 0) {
+    return ctaLabel;
+  }
+  return `${ctaLabel} (${boops} ${boopLabel})`;
+}
+
 export function SnoutButton({
   boopAriaLabel,
   boopLabel,
+  ctaLabel,
   onBoop,
 }: {
   readonly boopAriaLabel: string;
   readonly boopLabel: string;
+  readonly ctaLabel?: string;
   readonly onBoop?: (count: number) => void;
 }) {
   const [boops, setBoops] = useState(0);
@@ -45,6 +57,8 @@ export function SnoutButton({
     setBoops(next);
     onBoop?.(next);
   };
+
+  const statusText = formatSnoutStatus(ctaLabel, boops, boopLabel);
 
   return (
     <div className={wrapStyle}>
@@ -57,7 +71,7 @@ export function SnoutButton({
         </Button>
       </FancyBorder>
       <span role="status" aria-live="polite" className={counterStyle}>
-        {`${boops} ${boopLabel}`}
+        {statusText}
       </span>
     </div>
   );

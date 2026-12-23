@@ -143,6 +143,9 @@ type CandyXpTaskbarProps = {
   readonly startAriaLabel: string;
   readonly startHref?: string;
   readonly startIconName?: string;
+  readonly startContent?: ReactNode;
+  readonly startFrameless?: boolean;
+  readonly startActive?: boolean;
   readonly startOpen?: boolean;
   readonly onStartClick?: () => void;
   readonly items: readonly TaskbarNavItem[];
@@ -170,15 +173,14 @@ export function CandyXpTaskbar(props: CandyXpTaskbarProps) {
     isCompact: mode === "compact",
   };
 
+  const orbClass = props.startFrameless ? `${styles.vistaOrb} candy-xp-taskbar__starOrb` : styles.vistaOrb;
+
   return (
     <nav aria-label={props.ariaLabel} className={styles.root} data-orientation={orientation} data-mode={mode}>
-      <Button
-        ariaLabel={props.startAriaLabel}
-        variant="text"
-        className={styles.vistaOrb}
-        {...optionalStartProps}
-      >
-        <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
+      <Button ariaLabel={props.startAriaLabel} variant="text" className={orbClass} {...optionalStartProps}>
+        {props.startContent ?? (
+          <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
+        )}
       </Button>
       {renderNavRail(props.items, state, props.onSelect)}
       {renderTaskbarTray({

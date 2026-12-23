@@ -1,0 +1,30 @@
+{
+  "section": "vr-linux",
+  "title": { "fr": "VR & Système Linux", "en": "VR & Linux System" },
+  "specs": [
+    {
+      "id": "linux-os",
+      "category": "linux",
+      "label": { "fr": "Système d'exploitation", "en": "Operating System" },
+      "value": "Linux (Hyprland Wayland)"
+    },
+    {
+      "id": "linux-toolchain",
+      "category": "linux",
+      "label": { "fr": "Gestion des outils", "en": "Toolchain Manager" },
+      "value": "mise + pnpm"
+    },
+    {
+      "id": "workstation-laptop",
+      "category": "workstation",
+      "label": { "fr": "Machine principale", "en": "Primary Workstation" },
+      "value": "HP OMEN 17-ck2000nf (i9-13900HX · RTX 4090 Laptop 16GB · 32GB DDR5 · 2TB NVMe)"
+    },
+    {
+      "id": "vr-platform",
+      "category": "vr",
+      "label": { "fr": "Usage VR", "en": "VR Usage" },
+      "value": "VRChat · Social VR & Shader Testing"
+    }
+  ]
+}

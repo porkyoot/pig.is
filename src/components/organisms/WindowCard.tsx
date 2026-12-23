@@ -4,12 +4,14 @@ import { Card } from "../atoms/Card";
 import { Icon } from "../atoms/Icon";
 
 type WindowCardTone = "primary" | "secondary" | "tertiary" | "accent";
+type WindowCardVariant = "glass" | "solarized-dark";
 
 export function WindowCard({
   title,
   subtitle,
   iconName,
   tone = "primary",
+  variant = "glass",
   trailing,
   children,
 }: {
@@ -17,6 +19,7 @@ export function WindowCard({
   readonly subtitle?: string;
   readonly iconName?: string;
   readonly tone?: WindowCardTone;
+  readonly variant?: WindowCardVariant;
   readonly trailing?: ReactNode;
   readonly children: ReactNode;
 }) {
@@ -39,8 +42,11 @@ export function WindowCard({
     </header>
   );
 
+  const rootClass =
+    variant === "solarized-dark" ? `${styles.root} candy-window-card--solarized-dark` : styles.root;
+
   return (
-    <Card variant="glass" className={styles.root} header={titlebar}>
+    <Card variant="glass" className={rootClass} header={titlebar}>
       <div className={styles.body}>{children}</div>
     </Card>
   );

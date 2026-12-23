@@ -10,7 +10,7 @@ describe("tokens: candyShapes, brandIcons, fancyBorder, and animationPresets", (
   it("resolves all 7 official character palette star swatches exhaustively", () => {
     expect(CANDY_XP_STAR_SWATCHES).toHaveLength(7);
     expect(CANDY_STAR_ORDER).toEqual(["pink", "rose", "sky", "blue", "green", "gold", "cyan"]);
-    expect(resolveCandyStarSwatch("sky").hexLabel).toBe("#3BB5E8");
+    expect(resolveCandyStarSwatch("sky").hexLabel).toBe("#58D5E8");
 
     for (const swatch of CANDY_XP_STAR_SWATCHES) {
       expect(resolveCandyStarSwatch(swatch.id)).toEqual(swatch);

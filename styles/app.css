@@ -145,6 +145,15 @@
   max-height: 100%;
 }
 
+[data-aurora-fx="off"] body::before,
+[data-aurora-fx="off"] .hub-profile__etoileTitle,
+[data-aurora-fx="off"] .night-sky__svgLayer *,
+[data-aurora-fx="off"] .pig-badge-pulsing,
+[data-aurora-fx="off"] .fancy-border__glow,
+[data-aurora-fx="off"] .fancy-border__drop {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before {
     animation: none;

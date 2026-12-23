@@ -1,0 +1,66 @@
+---
+import { nightSky } from "../../styled-system/recipes";
+import { NightSky } from "../components/organisms/NightSky";
+import {
+  NIGHT_SKY_DEFAULTS,
+  type NightSkyBackdrop,
+  type NightSkyFeatures,
+  resolveVisualMode,
+  type SkyMode,
+} from "../domain/nightSky";
+
+type Props = {
+  readonly mode?: SkyMode;
+  readonly morningProgressOverride?: number;
+  readonly features?: NightSkyFeatures;
+  readonly starDensity?: number;
+  readonly meteorFrequency?: number;
+  readonly meteorAngleDeg?: number;
+  readonly auroraIntensity?: number;
+  readonly transitionDurationMs?: number;
+  readonly backdrop?: NightSkyBackdrop;
+  readonly syncChannel?: boolean;
+  readonly syncTheme?: boolean;
+  readonly className?: string;
+};
+
+const {
+  mode = NIGHT_SKY_DEFAULTS.mode,
+  morningProgressOverride,
+  features,
+  starDensity = NIGHT_SKY_DEFAULTS.starDensity,
+  meteorFrequency = NIGHT_SKY_DEFAULTS.meteorFrequency,
+  meteorAngleDeg = NIGHT_SKY_DEFAULTS.meteorAngleDeg,
+  auroraIntensity = NIGHT_SKY_DEFAULTS.auroraIntensity,
+  transitionDurationMs = NIGHT_SKY_DEFAULTS.transitionDurationMs,
+  backdrop = NIGHT_SKY_DEFAULTS.backdrop,
+  syncChannel = false,
+  syncTheme = false,
+  className,
+} = Astro.props;
+
+const initialVisualMode =
+  morningProgressOverride !== undefined ? resolveVisualMode(morningProgressOverride) : mode;
+const styles = nightSky({ mode: initialVisualMode, backdrop });
+const rootClass = className !== undefined ? `${styles.root} ${className}` : styles.root;
+---
+
+<div class={rootClass} data-sky-mode={initialVisualMode} data-sync-theme={syncTheme ? "true" : undefined}>
+  <NightSky
+    client:idle
+    mode={mode}
+    {...(morningProgressOverride !== undefined ? { morningProgressOverride } : {})}
+    {...(features !== undefined ? { features } : {})}
+    starDensity={starDensity}
+    meteorFrequency={meteorFrequency}
+    meteorAngleDeg={meteorAngleDeg}
+    auroraIntensity={auroraIntensity}
+    transitionDurationMs={transitionDurationMs}
+    backdrop={backdrop}
+    syncChannel={syncChannel}
+    syncTheme={syncTheme}
+  />
+  <div class={styles.content}>
+    <slot />
+  </div>
+</div>

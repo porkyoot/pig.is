@@ -74,6 +74,8 @@
   --md-sys-icon-lg: 2rem;
   --md-sys-icon-xl: 2.5rem;
   --md-icon-size: var(--md-sys-icon-md);
+  --md-ref-typeface-brand: var(--fonts-heading);
+  --md-ref-typeface-plain: var(--fonts-body);
   --md-sys-font-spec-variation: "MONO" 1, "CASL" 1, "slnt" -15, "CRSV" 1;
 
   /* Reapti Decoration & Fancy Switch Tokens */
@@ -141,12 +143,12 @@
   --anim-z-content: 2;
 
   /* Candy XP Expressive Surface, Gloss, Halo & Swatch Tokens */
-  --candy-swatch-pink: #f49ec3;
+  --candy-swatch-pink: #f49ec5;
   --candy-swatch-rose: #c64976;
-  --candy-swatch-sky: #3bb5e8;
+  --candy-swatch-sky: #58d5e8;
   --candy-swatch-cyan: #a8f4ff;
   --candy-swatch-blue: #267fd4;
-  --candy-swatch-green: #75c968;
+  --candy-swatch-green: #75c960;
   --candy-swatch-gold: #ffc438;
   --candy-star-clip: polygon(
     50% 6%,

@@ -125,5 +125,29 @@
     "rules_heading": "Règles Fanart & Respect",
     "credits_heading": "Crédits Artistes & Technique",
     "credit_open": "Voir la page de l'artiste"
+  },
+  "night_sky": {
+    "page_title": "Ciel Étoilé — Vitrine Shader Céleste",
+    "page_description": "Aurore WebGL2 interactive, nébuleuse diagonale, champ d'étoiles scintillantes, météores parallèles et constellations d'angle.",
+    "demo_heading": "Ciel Céleste Animé",
+    "demo_subtitle": "Aurore et nébuleuse WebGL2 sans dépendance, champ d'étoiles et météores parallèles Canvas 2D, et constellations d'angle avec transition nuit vers l'aube.",
+    "demo_back_home": "Retour au hub pig.is",
+    "controls_aria": "Contrôles visuels du ciel étoilé",
+    "controls_title": "Contrôles du ciel",
+    "controls_collapse": "Replier",
+    "controls_expand": "Déplier",
+    "mode_label": "Mode du ciel",
+    "mode_night": "Nuit",
+    "mode_morning": "Matin",
+    "progress_label": "Progression aube",
+    "progress_reset": "Automatique",
+    "features_label": "Calques & effets",
+    "feature_nebula": "Nébuleuse",
+    "feature_aurora": "Aurore",
+    "feature_stars": "Étoiles",
+    "feature_meteors": "Météores",
+    "feature_constellations": "Tracé astral",
+    "feature_twinkle": "Scintillement",
+    "feature_parallax": "Parallaxe"
   }
 }

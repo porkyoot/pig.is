@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { css } from "../../../styled-system/css";
-import { SITE_CONTENT } from "../../config/siteCatalog";
-import { buildIndieBadgeSnippet } from "../../domain/siteContent";
 import { getFooterCopy } from "../../i18n/footerCopy";
 import { getSiteCopy } from "../../i18n/siteCopy";
 import { getAlternateLocale, type Locale } from "../../i18n/translator";
-import { copyTextToClipboard, setLocalePreference, usePreferences } from "../../runtime/browserShell";
+import { setLocalePreference, usePreferences } from "../../runtime/browserShell";
+import { setLocale } from "../../stores/uiStore";
+import { Badge88x31 } from "../atoms/Badge88x31";
 import { SplitChip } from "../molecules/SplitChip";
 
 const footerWrapStyle = css({
@@ -21,15 +20,6 @@ export function SiteFooter({ initialLocale = "en" }: { readonly initialLocale?: 
   const prefs = usePreferences(initialLocale);
   const footerCopy = getFooterCopy(prefs.locale);
   const siteCopy = getSiteCopy(prefs.locale);
-  const [badgeCopied, setBadgeCopied] = useState(false);
-
-  const handleCopyBadge = async () => {
-    const snippet = buildIndieBadgeSnippet(SITE_CONTENT.identity.domain, SITE_CONTENT.identity.name);
-    const ok = await copyTextToClipboard(snippet);
-    if (ok) {
-      setBadgeCopied(true);
-    }
-  };
 
   const segments = [
     { id: "notice", label: footerCopy.notice, iconName: "cloud_done" },
@@ -42,23 +32,18 @@ export function SiteFooter({ initialLocale = "en" }: { readonly initialLocale?: 
       label: siteCopy.switchLocale,
       iconName: "translate",
       ariaLabel: siteCopy.switchLocaleAria,
-      onClick: () => setLocalePreference(getAlternateLocale(prefs.locale)),
+      onClick: () => {
+        const nextLocale = getAlternateLocale(prefs.locale);
+        setLocalePreference(nextLocale);
+        setLocale(nextLocale);
+      },
     },
   ];
 
   return (
     <footer className={footerWrapStyle}>
       <SplitChip segments={segments} tone="secondary" ariaLabel={footerCopy.navAria} showDividers />
-      <button
-        type="button"
-        className="pig-badge-88x31"
-        aria-label={footerCopy.badgeCopyAria}
-        onClick={() => {
-          void handleCopyBadge();
-        }}
-      >
-        {badgeCopied ? footerCopy.badgeCopied : footerCopy.badgeLabel}
-      </button>
+      <Badge88x31 />
     </footer>
   );
 }

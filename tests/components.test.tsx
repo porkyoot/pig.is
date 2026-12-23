@@ -56,7 +56,7 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
     for (const id of ["pink", "rose", "sky", "blue", "green", "gold", "cyan"]) {
       expect(ssrHtml).toContain(`data-swatch="${id}"`);
     }
-    expect(ssrHtml).toContain("#3BB5E8");
+    expect(ssrHtml).toContain("#58D5E8");
     expect(ssrHtml).toContain('data-brand="twitch"');
     expect(ssrHtml).toContain('data-fancy-palette="mint"');
     expect(ssrHtml).toContain('data-preset="celestial-sky"');
@@ -100,13 +100,13 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
       <ColorPaletteStars
         ariaLabel="Interactive palette"
         copyPrefix="Copy color"
-        copiedHex="#3BB5E8"
+        copiedHex="#58D5E8"
         onSelectSwatch={onSelect}
       />,
     );
 
-    const skyButton = screen.getByRole("button", { name: "Copy color #3BB5E8" });
-    expect(skyButton.textContent).toContain("✓ #3BB5E8");
+    const skyButton = screen.getByRole("button", { name: "Copy color #58D5E8" });
+    expect(skyButton.textContent).toContain("✓ #58D5E8");
     fireEvent.click(skyButton);
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect.mock.calls[0]?.[0]?.id).toBe("sky");

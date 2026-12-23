@@ -1,3 +1,4 @@
+import { useStore } from "@nanostores/react";
 import { useEffect, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { SITE_CONTENT } from "../../config/siteCatalog";
@@ -5,18 +6,22 @@ import { formatParisTime } from "../../domain/hub";
 import { getHubCopy } from "../../i18n/hubCopy";
 import { getSiteCopy } from "../../i18n/siteCopy";
 import type { Locale } from "../../i18n/translator";
+import { setLocalePreference, setThemePreference, usePreferences } from "../../runtime/browserShell";
 import {
-  setLocalePreference,
-  setThemePreference,
-  setVibePreference,
-  usePreferences,
-} from "../../runtime/browserShell";
+  $auroraFx,
+  initUiStore,
+  type LocalizedString,
+  setAuroraFx,
+  setLocale,
+  setTheme,
+  t,
+} from "../../stores/uiStore";
 import { AnimationDecorator } from "../atoms/AnimationDecorator";
-import { Badge } from "../atoms/Badge";
 import { Switch } from "../atoms/Switch";
+import { TwitchLiveIndicator } from "../atoms/TwitchLiveIndicator";
 import { CandyXpTaskbar, type TaskbarNavItem } from "./CandyXpTaskbar";
 
-export type ActiveRouteId = "home" | "ref" | "about";
+export type ActiveRouteId = "home" | "ref" | "gaming" | "creatif" | "tech" | "setup" | "about";
 
 const trayControlsStyle = css({
   display: "inline-flex",
@@ -25,12 +30,30 @@ const trayControlsStyle = css({
   gap: "2",
 });
 
+const START_HOME_ARIA: LocalizedString = {
+  fr: "Étoile — Retour à l'accueil",
+  en: "Étoile — Back to Home",
+};
+
+const AURORA_FX_ARIA: LocalizedString = {
+  fr: "Activer ou désactiver le fond WebGL et les animations lourdes",
+  en: "Toggle WebGL aurora background and heavy animations",
+};
+
+const NAV_COPY = {
+  ref: { fr: "Ref Sheet", en: "Ref Sheet" },
+  gaming: { fr: "Gaming", en: "Gaming" },
+  creatif: { fr: "Créatif", en: "Creative" },
+  tech: { fr: "Tech & Labo", en: "Tech & Lab" },
+  setup: { fr: "Setup & VR", en: "Setup & VR" },
+} as const satisfies Record<string, LocalizedString>;
+
 function useParisClock(timeZone: string, locale: Locale): string {
-  const [clock, setClock] = useState<string>("--:--:--");
+  const [clock, setClock] = useState<string>("--:--");
   useEffect(() => {
-    const update = () => setClock(formatParisTime(new Date(), timeZone, locale));
+    const update = () => setClock(formatParisTime(new Date(), timeZone, locale).slice(0, 5));
     update();
-    const handle = window.setInterval(update, 1000);
+    const handle = window.setInterval(update, 15_000);
     return () => window.clearInterval(handle);
   }, [timeZone, locale]);
   return clock;
@@ -39,37 +62,43 @@ function useParisClock(timeZone: string, locale: Locale): string {
 function TaskbarTraySwitches({
   locale,
   isDark,
-  isGremlin,
+  auroraFx,
 }: {
   readonly locale: Locale;
   readonly isDark: boolean;
-  readonly isGremlin: boolean;
+  readonly auroraFx: boolean;
 }) {
   const siteCopy = getSiteCopy(locale);
-  const hubCopy = getHubCopy(locale);
   const isFrench = locale === "fr";
+
+  const handleThemeChange = (dark: boolean) => {
+    const next = dark ? "dark" : "light";
+    setThemePreference(next);
+    setTheme(next);
+  };
+
+  const handleLocaleChange = (fr: boolean) => {
+    const next: Locale = fr ? "fr" : "en";
+    setLocalePreference(next);
+    setLocale(next);
+  };
 
   return (
     <div className={trayControlsStyle}>
-      <Badge
-        label={isGremlin ? hubCopy.vibeGremlin : hubCopy.statusLive}
-        tone="tertiary"
-        variant="glass"
-        pulsing
-      />
+      <TwitchLiveIndicator />
       <Switch
         checked={isDark}
         ariaLabel={isDark ? siteCopy.toggleToLight : siteCopy.toggleToDark}
         background={<AnimationDecorator preset="celestial-sky" active={isDark} />}
         handleContent={<AnimationDecorator preset="celestial-orb" active={isDark} />}
-        onChange={(dark) => setThemePreference(dark ? "dark" : "light")}
+        onChange={handleThemeChange}
       />
       <Switch
-        checked={isGremlin}
-        ariaLabel={hubCopy.vibeToggleAria}
-        background={<AnimationDecorator preset="aurora-waves" active={isGremlin} />}
-        handleContent={<AnimationDecorator preset="sparkle-burst" active={isGremlin} />}
-        onChange={(gremlin) => setVibePreference(gremlin ? "gremlin" : "cozy")}
+        checked={auroraFx}
+        ariaLabel={t(AURORA_FX_ARIA, locale)}
+        background={<AnimationDecorator preset="aurora-waves" active={auroraFx} />}
+        handleContent={<AnimationDecorator preset="sparkle-burst" active={auroraFx} />}
+        onChange={(enabled) => setAuroraFx(enabled)}
       />
       <Switch
         checked={isFrench}
@@ -77,11 +106,32 @@ function TaskbarTraySwitches({
         background={<AnimationDecorator preset="channel-map" active={isFrench} />}
         handleContent={<AnimationDecorator preset="locale-flag-orb" active={isFrench} speed="fast" />}
         transitionHandleContent={<AnimationDecorator preset="channel-plane" active={isFrench} speed="fast" />}
-        onChange={(fr) => setLocalePreference(fr ? "fr" : "en")}
+        onChange={handleLocaleChange}
       />
     </div>
   );
 }
+
+function buildTaskbarNavItems(locale: Locale): readonly TaskbarNavItem[] {
+  return [
+    { id: "ref", label: t(NAV_COPY.ref, locale), iconName: "palette", href: "/ref/" },
+    { id: "gaming", label: t(NAV_COPY.gaming, locale), iconName: "sports_esports", href: "/gaming/" },
+    { id: "creatif", label: t(NAV_COPY.creatif, locale), iconName: "brush", href: "/creatif/" },
+    { id: "tech", label: t(NAV_COPY.tech, locale), iconName: "terminal", href: "/tech/", separator: true },
+    { id: "setup", label: t(NAV_COPY.setup, locale), iconName: "desk", href: "/setup/" },
+  ];
+}
+
+const STAR_PIG_ORB = (
+  <img
+    src="/icons/star-pig-orb.svg"
+    alt=""
+    aria-hidden="true"
+    className="candy-xp-taskbar__starPig"
+    width={64}
+    height={64}
+  />
+);
 
 export function SiteTaskbar({
   activeRoute = "home",
@@ -91,31 +141,28 @@ export function SiteTaskbar({
   readonly initialLocale?: Locale;
 }) {
   const prefs = usePreferences(initialLocale);
+  const auroraFx = useStore($auroraFx);
   const siteCopy = getSiteCopy(prefs.locale);
   const hubCopy = getHubCopy(prefs.locale);
   const clockLabel = useParisClock(SITE_CONTENT.identity.timeZone, prefs.locale);
 
-  const items: readonly TaskbarNavItem[] = [
-    { id: "home", label: siteCopy.home, iconName: "home", href: "/" },
-    { id: "ref", label: siteCopy.ref, iconName: "palette", href: "/ref/" },
-    { id: "setup", label: siteCopy.setup, iconName: "desk", href: "/#setup", separator: true },
-    { id: "about", label: siteCopy.about, iconName: "info", href: "/about/" },
-  ];
+  useEffect(() => {
+    initUiStore();
+  }, []);
 
   return (
     <CandyXpTaskbar
       ariaLabel={siteCopy.navLabel}
-      startAriaLabel={siteCopy.startAria}
+      startAriaLabel={t(START_HOME_ARIA, prefs.locale)}
       startHref="/"
+      startContent={STAR_PIG_ORB}
+      startFrameless
+      startActive={activeRoute === "home"}
       mode="expanded"
-      items={items}
+      items={buildTaskbarNavItems(prefs.locale)}
       activeId={activeRoute}
       traySlot={
-        <TaskbarTraySwitches
-          locale={prefs.locale}
-          isDark={prefs.theme === "dark"}
-          isGremlin={prefs.vibe === "gremlin"}
-        />
+        <TaskbarTraySwitches locale={prefs.locale} isDark={prefs.theme === "dark"} auroraFx={auroraFx} />
       }
       clockLabel={clockLabel}
       clockAriaLabel={hubCopy.clockAria}

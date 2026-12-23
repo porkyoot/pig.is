@@ -1,76 +1,221 @@
-/* Dedicated /ref Character Sheet & Short Redirect Styles */
+/* Official Reference Sheet Layout, Turnaround Stage, Dark Grid Markings & Expressions Modal */
+
+.pig-ref-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+}
+
+.pig-ref-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.pig-ref-banner__title {
+  margin: 0;
+  font-family: var(--fonts-heading);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--md-sys-color-on-surface);
+}
+
+.pig-ref-banner__subtitle {
+  margin: 0.25rem 0 0;
+  font-family: var(--fonts-body);
+  font-size: 1.05rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
 
 .pig-ref-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--pig-bento-gap);
-  width: 100%;
-  min-width: 0;
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+  align-items: start;
 }
 
-@media (min-width: 64rem) {
-  .pig-ref-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.pig-ref-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-bento-gap);
+  min-inline-size: 0;
+}
 
-  .pig-ref-span-full {
-    grid-column: 1 / -1;
+@media (min-width: 68rem) {
+  .pig-ref-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   }
 }
 
 .pig-ref-viewport {
   position: relative;
-  width: 100%;
-  aspect-ratio: var(--pig-stage-aspect);
-  border-radius: var(--pig-radius-subblock);
+  inline-size: 100%;
+  min-block-size: 24rem;
+  max-block-size: 36rem;
+  border-radius: var(--radii-large);
   overflow: hidden;
-  background: var(--pig-bg-cosmic), var(--md-sys-color-surface-container-low);
-  border: var(--pig-glass-border-width) solid var(--pig-glass-border);
+  background: var(--ref-stage-bg);
+  border: var(--border-widths-hairline) solid var(--pig-glass-border);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--md-sys-space-2);
 }
 
 .pig-ref-media {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease);
+  max-inline-size: 100%;
+  max-block-size: 34rem;
+  transition: transform var(--durations-medium) var(--easings-springSpatialDefault);
 }
 
 .pig-ref-media[data-zoom="1"] {
   transform: scale(1);
 }
-
 .pig-ref-media[data-zoom="1.5"] {
   transform: scale(1.45);
 }
-
 .pig-ref-media[data-zoom="2"] {
   transform: scale(1.9);
 }
 
-.pig-ref-media[data-focus="smirk"] {
-  transform-origin: 50% 28%;
+.pig-ref-turnaroundImg {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 32rem;
+  object-fit: contain;
 }
 
-.pig-ref-media[data-focus="belly"] {
-  transform-origin: 50% 62%;
+.pig-ref-darkGrid {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 16rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-dark-grid-border);
+  background-color: var(--ref-dark-grid-bg);
+  background-image: var(--ref-dark-grid-pattern);
+  background-size: var(--ref-dark-grid-size) var(--ref-dark-grid-size);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
-.pig-ref-media[data-focus="tail"] {
-  transform-origin: 68% 78%;
+.pig-ref-darkGrid__img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 14rem;
+  object-fit: contain;
+  transition: transform var(--durations-medium) var(--easings-springSpatialDefault);
 }
 
-.pig-redirect-card {
-  padding: var(--md-sys-space-6);
-  text-align: center;
+.pig-ref-darkGrid__img[data-zoom="1.5"] {
+  transform: scale(1.4);
+}
+.pig-ref-darkGrid__img[data-zoom="2"] {
+  transform: scale(1.85);
+}
+
+.pig-ref-exprGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .pig-ref-exprGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .pig-ref-exprGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pig-ref-exprCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-expr-card-border);
+  background: var(--ref-expr-card-bg);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--fonts-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+}
+
+.pig-ref-exprCard:hover {
+  background: var(--ref-expr-card-bg-hover);
+  transform: translateY(-0.15rem);
+}
+
+.pig-ref-exprCard__img {
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radii-medium);
+  display: block;
+}
+
+.pig-ref-dialog {
+  padding: 0;
+  border-radius: var(--radii-extraLarge);
+  border: var(--border-widths-thick) solid var(--ref-dialog-border);
+  background: var(--ref-dialog-bg);
+  color: var(--md-sys-color-on-surface);
+  max-inline-size: 32rem;
+  inline-size: calc(100% - 2rem);
+}
+
+.pig-ref-dialog::backdrop {
+  background: var(--ref-dialog-backdrop);
+  backdrop-filter: blur(0.35rem);
+}
+
+.pig-ref-dialog__img {
+  inline-size: 100%;
+  max-block-size: 24rem;
+  object-fit: contain;
+  border-radius: var(--radii-large);
+  display: block;
+}
+
+.pig-ref-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--badge-toast-border);
+  background: var(--badge-toast-bg);
+  color: var(--badge-toast-ink);
+  box-shadow: var(--badge-toast-shadow);
+  font-family: var(--fonts-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pig-ref-media {
+  .pig-ref-media,
+  .pig-ref-darkGrid__img,
+  .pig-ref-exprCard {
     transition: none;
   }
 }

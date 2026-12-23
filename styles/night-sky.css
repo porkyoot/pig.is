@@ -1,0 +1,189 @@
+/* NightSky Layer & Adaptive Control Styling (Token-Only, Zero Raw Values) */
+
+.night-sky__root[data-sky-mode="night"] {
+  background-image: var(--night-sky-bg-night);
+}
+
+.night-sky__root[data-sky-mode="morning"],
+[data-theme="light"] .night-sky__root[data-sync-theme="true"] {
+  background-image: var(--night-sky-bg-morning);
+}
+
+[data-theme="dark"] .night-sky__root[data-sync-theme="true"] {
+  background-image: var(--night-sky-bg-night);
+}
+
+.night-sky__svgLayer {
+  transition-property: opacity;
+  transition-duration: var(--night-sky-fade-duration);
+  transition-timing-function: var(--easings-spring-effects-default);
+}
+
+.night-sky__svgLayer[data-visible="false"] {
+  opacity: var(--opacity-0);
+}
+
+.night-sky__svgLayer[data-visible="true"] {
+  opacity: var(--opacity-1);
+}
+
+.night-sky__starGlyph {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--night-sky-glyph-md);
+  height: var(--night-sky-glyph-md);
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-image: var(--night-sky-star-4-mask);
+}
+
+.night-sky__starGlyph[data-points="5"] {
+  mask-image: var(--night-sky-star-5-mask);
+}
+
+.night-sky__starGlyph[data-size="sm"] {
+  width: var(--night-sky-glyph-sm);
+  height: var(--night-sky-glyph-sm);
+}
+
+.night-sky__starGlyph[data-size="lg"] {
+  width: var(--night-sky-glyph-lg);
+  height: var(--night-sky-glyph-lg);
+}
+
+.night-sky__constellationLine {
+  fill: none;
+  stroke: var(--night-sky-constellation-line-night);
+  stroke-width: var(--night-sky-line-width);
+  stroke-linecap: round;
+  transition-property: stroke, opacity;
+  transition-duration: var(--night-sky-fade-duration);
+  transition-timing-function: var(--easings-spring-effects-default);
+}
+
+.night-sky__svgLayer[data-sky-mode="morning"] .night-sky__constellationLine {
+  stroke: var(--night-sky-constellation-line-morning);
+}
+
+.night-sky__svgLayer[data-twinkle="true"] .night-sky__constellationLine {
+  animation-name: constellationLinePulse;
+  animation-duration: var(--night-sky-pulse-duration);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.night-sky__starNode {
+  fill: var(--night-sky-constellation-star-night);
+  filter: var(--night-sky-constellation-glow-night);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-property: fill, filter, opacity;
+  transition-duration: var(--night-sky-fade-duration);
+  transition-timing-function: var(--easings-spring-effects-default);
+}
+
+.night-sky__svgLayer[data-sky-mode="morning"] .night-sky__starNode {
+  fill: var(--night-sky-constellation-star-morning);
+  filter: var(--night-sky-constellation-glow-morning);
+}
+
+.night-sky__svgLayer[data-twinkle="true"] .night-sky__starNode {
+  animation-name: starTwinkle;
+  animation-duration: var(--night-sky-twinkle-duration);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.night-sky__svgLayer[data-twinkle="true"] .night-sky__starNode[data-phase="slow"] {
+  animation-duration: var(--night-sky-twinkle-duration-slow);
+}
+
+.night-sky__svgLayer[data-twinkle="true"] .night-sky__starNode[data-phase="fast"] {
+  animation-duration: var(--night-sky-twinkle-duration-fast);
+}
+
+/* Adaptive Glassmorphism Control Panel */
+.night-sky-controls__panel {
+  width: var(--night-sky-panel-width);
+  backdrop-filter: blur(var(--night-sky-panel-blur));
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--durations-long);
+  transition-timing-function: var(--easings-spring-effects-default);
+}
+
+.night-sky-controls__panel[data-sky-mode="night"] {
+  background-color: var(--night-sky-panel-bg-night);
+  border-color: var(--night-sky-panel-border-night);
+  color: var(--night-sky-panel-ink-night);
+  box-shadow: var(--night-sky-panel-shadow-night);
+}
+
+.night-sky-controls__panel[data-sky-mode="morning"] {
+  background-color: var(--night-sky-panel-bg-morning);
+  border-color: var(--night-sky-panel-border-morning);
+  color: var(--night-sky-panel-ink-morning);
+  box-shadow: var(--night-sky-panel-shadow-morning);
+}
+
+.night-sky-controls__modeButton[data-active="true"] {
+  border-color: var(--night-sky-panel-accent-night);
+  background-color: var(--night-sky-panel-border-night);
+}
+
+.night-sky-controls__panel[data-sky-mode="morning"] .night-sky-controls__modeButton[data-active="true"] {
+  border-color: var(--night-sky-panel-accent-morning);
+  background-color: var(--night-sky-panel-border-morning);
+}
+
+.night-sky-controls__slider {
+  width: 100%;
+  min-height: var(--md-sys-target-min);
+  accent-color: var(--night-sky-panel-accent-night);
+  cursor: pointer;
+}
+
+.night-sky-controls__panel[data-sky-mode="morning"] .night-sky-controls__slider {
+  accent-color: var(--night-sky-panel-accent-morning);
+}
+
+.night-sky-controls__checkbox {
+  width: var(--md-sys-icon-sm);
+  height: var(--md-sys-icon-sm);
+  accent-color: var(--night-sky-panel-accent-night);
+  cursor: pointer;
+}
+
+.night-sky-controls__panel[data-sky-mode="morning"] .night-sky-controls__checkbox {
+  accent-color: var(--night-sky-panel-accent-morning);
+}
+
+.night-sky-demo__hero {
+  max-width: var(--night-sky-demo-card-max);
+  backdrop-filter: blur(var(--night-sky-panel-blur));
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--durations-long);
+  transition-timing-function: var(--easings-spring-effects-default);
+}
+
+.night-sky-demo__hero[data-sky-mode="night"] {
+  background-color: var(--night-sky-panel-bg-night);
+  border-color: var(--night-sky-panel-border-night);
+  color: var(--night-sky-panel-ink-night);
+  box-shadow: var(--night-sky-panel-shadow-night);
+}
+
+.night-sky-demo__hero[data-sky-mode="morning"] {
+  background-color: var(--night-sky-panel-bg-morning);
+  border-color: var(--night-sky-panel-border-morning);
+  color: var(--night-sky-panel-ink-morning);
+  box-shadow: var(--night-sky-panel-shadow-morning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-sky__svgLayer[data-twinkle="true"] .night-sky__starNode,
+  .night-sky__svgLayer[data-twinkle="true"] .night-sky__constellationLine {
+    animation: none;
+  }
+}

@@ -1,0 +1,107 @@
+/* Candy XP Taskbar — Responsive Breakpoints & Reduced Motion */
+
+@media (max-width: 74rem) {
+  .candy-xp-taskbar__root[data-orientation="horizontal"] {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding-block: 0.5rem;
+    border-radius: var(--radii-extraLarge);
+  }
+
+  .candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb {
+    inline-size: 3.9rem;
+    block-size: 3.9rem;
+    --m3e-button-small-container-height: 3.9rem;
+    --m3e-button-small-label-text-line-height: 3.9rem;
+    margin-block: -0.55rem;
+    margin-inline-start: -0.25rem;
+  }
+
+  .candy-xp-taskbar__starOrb .candy-xp-taskbar__starPig {
+    inline-size: 3.9rem;
+    block-size: 3.9rem;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__rail {
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__tray {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 48rem) {
+  .candy-xp-taskbar__root[data-orientation="horizontal"] {
+    margin-block: 0.75rem;
+    padding-inline: 0.625rem;
+    justify-content: space-between;
+    gap: 0.375rem;
+  }
+
+  .candy-xp-taskbar__vistaOrb {
+    inline-size: 3.4rem;
+    block-size: 3.4rem;
+    --m3e-button-small-container-height: 3.4rem;
+    --m3e-button-small-label-text-line-height: 3.4rem;
+    margin-block: -0.25rem;
+  }
+
+  .candy-xp-taskbar__starPig {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+  }
+
+  .candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb {
+    inline-size: 3.9rem;
+    block-size: 3.9rem;
+    --m3e-button-small-container-height: 3.9rem;
+    --m3e-button-small-label-text-line-height: 3.9rem;
+    margin-block: -0.55rem;
+    margin-inline-start: -0.25rem;
+  }
+
+  .candy-xp-taskbar__starOrb .candy-xp-taskbar__starPig {
+    inline-size: 3.9rem;
+    block-size: 3.9rem;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__rail {
+    --m3e-horizontal-nav-item-padding: 0.35rem;
+    --m3e-nav-bar-horizontal-nav-item-leading-space: 0.125rem;
+    --m3e-nav-bar-horizontal-nav-item-trailing-space: 0.125rem;
+    --m3e-nav-item-spacing: 0;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    gap: 0.125rem;
+    justify-content: space-evenly;
+    overflow: hidden;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__entry {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__inlineLabel,
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__divider {
+    display: none;
+  }
+
+  .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__tray {
+    inline-size: 100%;
+    margin-inline-start: 0;
+    border-radius: var(--radii-large);
+    padding-block: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy-xp-taskbar__vistaOrb,
+  .candy-xp-taskbar__inlineLabel,
+  .candy-xp-taskbar__pill {
+    transition: none;
+  }
+}

@@ -1,0 +1,73 @@
+/* Candy Desktop Layout Tokens — Cosmic Background, Solarized Dark, Sidebar & Badge 88x31 */
+
+:root {
+  /* Solarized Dark Terminal Window Tokens */
+  --solarized-bg: #002b36;
+  --solarized-border: #073642;
+  --solarized-text: #839496;
+  --solarized-emphasis: #93a1a1;
+  --solarized-cyan: #2aa198;
+  --solarized-green: #859900;
+
+  /* Vertical Candy Sidebar Dimensions */
+  --sidebar-width: 15rem;
+  --sidebar-mobile-height: 3.75rem;
+  --sidebar-z-index: 40;
+  --sidebar-popover-z: 50;
+
+  /* Cosmic Background — Light Dawn Palette (default for [data-theme="light"]) */
+  --cosmic-bg-gradient: linear-gradient(160deg, #c7d7f7 0%, #e6daf8 52%, #fce4ec 100%);
+  --cosmic-ink: #1e2342;
+  --cosmic-aurora-a: rgba(255, 255, 255, 0.52);
+  --cosmic-aurora-b: rgba(199, 215, 247, 0.62);
+  --cosmic-aurora-c: rgba(252, 228, 236, 0.58);
+  --cosmic-constellation-opacity: 0.34;
+  --cosmic-meteor-color: #ffe082;
+  --cosmic-meteor-glow: rgba(255, 224, 130, 0.72);
+  --cosmic-constellation-filter: invert(16%) sepia(34%) saturate(1350%) hue-rotate(210deg) brightness(90%);
+
+  /* Badge 88x31 Dimensions & Toast */
+  --badge-88x31-w: 88px;
+  --badge-88x31-h: 31px;
+  --badge-toast-bg: linear-gradient(180deg, #fff0f7 0%, #e4f4ff 100%);
+  --badge-toast-border: #f49ec3;
+  --badge-toast-ink: #241b35;
+  --badge-toast-shadow: 0 8px 20px -6px rgba(36, 27, 53, 0.28);
+
+  /* Twitch Live Status Pill Tokens */
+  --twitch-live-bg: #246e1f;
+  --twitch-live-dot: #75c968;
+  --twitch-live-ink: #f5fcf4;
+  --twitch-offline-bg: rgba(78, 68, 102, 0.16);
+  --twitch-offline-dot: #9e90b5;
+  --twitch-offline-ink: #241b35;
+
+  /* Glossy Pink Star Start Button */
+  --star-start-bg: linear-gradient(180deg, #ffb6d9 0%, #f06ba6 48%, #c93b7b 100%);
+  --star-start-bg-hover: linear-gradient(180deg, #ffc7e2 0%, #f57db2 48%, #d64888 100%);
+  --star-start-border: rgba(255, 255, 255, 0.88);
+  --star-start-ink: #fdf7fa;
+  --star-start-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.72), inset 0 -2px 4px rgba(125, 32, 69, 0.32),
+    0 6px 16px -4px rgba(201, 59, 123, 0.42);
+}
+
+[data-theme="dark"],
+.dark {
+  --cosmic-bg-gradient: linear-gradient(165deg, #0b0e23 0%, #111530 52%, #171a3a 100%);
+  --cosmic-ink: #eef4ff;
+  --cosmic-aurora-a: rgba(59, 181, 232, 0.24);
+  --cosmic-aurora-b: rgba(244, 158, 195, 0.22);
+  --cosmic-aurora-c: rgba(42, 161, 152, 0.2);
+  --cosmic-constellation-opacity: 0.48;
+  --cosmic-meteor-color: #a8f4ff;
+  --cosmic-meteor-glow: rgba(168, 244, 255, 0.78);
+  --cosmic-constellation-filter: none;
+
+  --badge-toast-bg: linear-gradient(180deg, #2a2544 0%, #1f1b33 100%);
+  --badge-toast-border: #f49ec3;
+  --badge-toast-ink: #faf4f9;
+
+  --twitch-offline-bg: rgba(207, 198, 227, 0.14);
+  --twitch-offline-ink: #faf4f9;
+}
