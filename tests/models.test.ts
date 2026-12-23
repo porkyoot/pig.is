@@ -1,0 +1,13 @@
+import { describe, expect, test } from "vitest";
+import { MODEL_CATALOG, getModelPreset } from "../src/config/models";
+
+describe("3D model catalog", () => {
+  test("resolves registered GLB presets", () => {
+    const cutepose = getModelPreset("etoile5-cutepose");
+    const lantern = getModelPreset("etoile-minecraft-lantern");
+
+    expect(cutepose.assetPath).toBe("/models/Etoile5_Cutepose.glb");
+    expect(lantern.assetPath).toBe("/models/Etoile_Minecraft_Lantern.glb");
+    expect(Object.keys(MODEL_CATALOG)).toHaveLength(2);
+  });
+});

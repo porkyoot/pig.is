@@ -1,0 +1,244 @@
+/* Candy XP Expressive Taskbar Tokens — Soft Pastel Luna Gloss (Light & Dark) */
+:root {
+  /* Main Taskbar Rail: pillowy cotton-candy sky gradient with XP top specular lip */
+  --xp-bar-bg: linear-gradient(
+    180deg,
+    rgba(255, 224, 240, 0.96) 0%,
+    rgba(196, 238, 255, 0.94) 9%,
+    rgba(154, 221, 255, 0.92) 48%,
+    rgba(168, 206, 255, 0.94) 88%,
+    rgba(202, 184, 252, 0.96) 100%
+  );
+  --xp-bar-border: rgba(255, 255, 255, 0.85);
+  --xp-bar-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(132, 92, 180, 0.16),
+    0 12px 28px -6px rgba(198, 73, 118, 0.2),
+    0 6px 16px -4px rgba(38, 127, 212, 0.18);
+  --xp-bar-blur: 16px;
+
+  /* Start Button: glossy XP Luna emerald tuned for >= 4.8:1 WCAG AA white ink contrast */
+  --xp-start-bg: linear-gradient(
+    180deg,
+    #66c95b 0%,
+    #35962e 16%,
+    #257a1f 54%,
+    #1d6718 92%,
+    #165412 100%
+  );
+  --xp-start-bg-hover: linear-gradient(
+    180deg,
+    #78d66d 0%,
+    #3da635 16%,
+    #2b8724 54%,
+    #21731b 92%,
+    #195e15 100%
+  );
+  --xp-start-bg-active: linear-gradient(
+    180deg,
+    #165212 0%,
+    #1e6b19 45%,
+    #298022 100%
+  );
+  --xp-start-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --xp-start-border: rgba(255, 255, 255, 0.72);
+  --xp-start-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 3px rgba(28, 84, 24, 0.25),
+    3px 0 10px -2px rgba(42, 110, 36, 0.26);
+  --xp-start-shadow-active:
+    inset 0 2px 5px rgba(20, 62, 18, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+  --xp-start-text-shadow: 0 1px 2px rgba(18, 64, 16, 0.45);
+  --xp-start-radius-docked: 0 9999px 9999px 0;
+
+  /* Quick Launch & Ridged Separator */
+  --xp-sep-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(198, 73, 118, 0.58) 28%,
+    rgba(122, 92, 186, 0.68) 50%,
+    rgba(59, 152, 224, 0.58) 72%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  --xp-sep-bg-horizontal: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(198, 73, 118, 0.58) 28%,
+    rgba(122, 92, 186, 0.68) 50%,
+    rgba(59, 152, 224, 0.58) 72%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  --xp-sep-shadow:
+    1px 0 0 rgba(255, 255, 255, 0.92),
+    -1px 0 4px rgba(198, 73, 118, 0.18);
+  --xp-sep-shadow-horizontal:
+    0 1px 0 rgba(255, 255, 255, 0.92),
+    0 -1px 4px rgba(198, 73, 118, 0.18);
+
+  /* Task / Window Tabs: inflated pastel jelly vs pressed-in strawberry pillow */
+  --xp-tab-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(240, 239, 252, 0.76) 48%,
+    rgba(224, 232, 255, 0.82) 100%
+  );
+  --xp-tab-bg-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(252, 236, 246, 0.9) 55%,
+    rgba(232, 244, 255, 0.92) 100%
+  );
+  --xp-tab-border: rgba(255, 255, 255, 0.85);
+  --xp-tab-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -2px 3px rgba(96, 86, 148, 0.14),
+    0 3px 8px -2px rgba(50, 38, 64, 0.12);
+
+  --xp-tab-active-bg: linear-gradient(
+    180deg,
+    rgba(244, 158, 195, 0.82) 0%,
+    rgba(250, 202, 224, 0.92) 52%,
+    rgba(255, 228, 240, 0.96) 100%
+  );
+  --xp-tab-active-border: rgba(198, 73, 118, 0.42);
+  --xp-tab-active-shadow:
+    inset 0 2px 5px rgba(168, 50, 93, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+
+  /* Recessed Notification / System Tray Pocket */
+  --xp-tray-bg: linear-gradient(
+    180deg,
+    rgba(218, 232, 255, 0.74) 0%,
+    rgba(236, 226, 252, 0.8) 55%,
+    rgba(252, 228, 244, 0.82) 100%
+  );
+  --xp-tray-border: rgba(116, 101, 136, 0.22);
+  --xp-tray-shadow:
+    inset 2px 2px 6px rgba(92, 77, 138, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+  --xp-tray-radius-docked: 9999px 0 0 9999px;
+
+  /* Geometry Tokens */
+  --xp-sep-width: 2.5px;
+  --xp-sep-height: 1.75rem;
+  --xp-tab-max-width: 12.5rem;
+  --xp-tab-min-width: 7.5rem;
+  --xp-press-shift: 1px;
+  --xp-lift-shift: -1px;
+}
+
+[data-theme="dark"],
+.dark {
+  --xp-bar-bg: linear-gradient(
+    180deg,
+    rgba(94, 76, 148, 0.92) 0%,
+    rgba(56, 46, 98, 0.92) 10%,
+    rgba(42, 35, 76, 0.94) 50%,
+    rgba(32, 26, 60, 0.96) 100%
+  );
+  --xp-bar-border: rgba(201, 190, 232, 0.26);
+  --xp-bar-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.45),
+    0 14px 32px -6px rgba(0, 0, 0, 0.65),
+    0 0 22px -6px rgba(168, 244, 255, 0.18);
+
+  --xp-start-bg: linear-gradient(
+    180deg,
+    #a5eb9a 0%,
+    #75c968 16%,
+    #52a848 56%,
+    #3d8835 100%
+  );
+  --xp-start-bg-hover: linear-gradient(
+    180deg,
+    #bdf4b4 0%,
+    #88d97b 16%,
+    #62ba57 56%,
+    #489a40 100%
+  );
+  --xp-start-bg-active: linear-gradient(
+    180deg,
+    #316e2b 0%,
+    #428c3a 50%,
+    #57ad4d 100%
+  );
+  --xp-start-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  --xp-start-border: rgba(194, 242, 184, 0.45);
+  --xp-start-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.42),
+    3px 0 14px -2px rgba(117, 201, 104, 0.28);
+  --xp-start-text-shadow: 0 1px 2px rgba(9, 38, 8, 0.6);
+
+  --xp-sep-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(244, 158, 195, 0.68) 30%,
+    rgba(168, 244, 255, 0.72) 50%,
+    rgba(244, 158, 195, 0.68) 70%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --xp-sep-bg-horizontal: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(244, 158, 195, 0.68) 30%,
+    rgba(168, 244, 255, 0.72) 50%,
+    rgba(244, 158, 195, 0.68) 70%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --xp-sep-shadow:
+    1px 0 0 rgba(255, 255, 255, 0.24),
+    0 0 6px rgba(168, 244, 255, 0.35);
+  --xp-sep-shadow-horizontal:
+    0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 6px rgba(168, 244, 255, 0.35);
+
+  --xp-tab-bg: linear-gradient(
+    180deg,
+    rgba(72, 61, 118, 0.85) 0%,
+    rgba(52, 44, 88, 0.88) 52%,
+    rgba(40, 33, 72, 0.92) 100%
+  );
+  --xp-tab-bg-hover: linear-gradient(
+    180deg,
+    rgba(88, 74, 142, 0.92) 0%,
+    rgba(64, 54, 108, 0.92) 55%,
+    rgba(48, 40, 86, 0.95) 100%
+  );
+  --xp-tab-border: rgba(201, 190, 232, 0.22);
+  --xp-tab-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    0 3px 10px -2px rgba(0, 0, 0, 0.4);
+
+  --xp-tab-active-bg: linear-gradient(
+    180deg,
+    rgba(125, 32, 69, 0.92) 0%,
+    rgba(168, 50, 93, 0.86) 55%,
+    rgba(198, 73, 118, 0.82) 100%
+  );
+  --xp-tab-active-border: rgba(244, 158, 195, 0.55);
+  --xp-tab-active-shadow:
+    inset 0 2px 6px rgba(24, 6, 16, 0.5),
+    inset 0 -1px 0 rgba(244, 158, 195, 0.38);
+
+  --xp-tray-bg: linear-gradient(
+    180deg,
+    rgba(24, 20, 42, 0.78) 0%,
+    rgba(32, 27, 56, 0.84) 100%
+  );
+  --xp-tray-border: rgba(168, 244, 255, 0.18);
+  --xp-tray-shadow:
+    inset 2px 2px 8px rgba(0, 0, 0, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}

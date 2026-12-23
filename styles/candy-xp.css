@@ -1,0 +1,236 @@
+/* Candy XP Expressive Atom Effects — Pure Semantic Token Consumption */
+
+.candy-shape-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Candy Windows XP Taskbar Button Variant */
+.candy-xp-button {
+  background: var(--xp-start-bg);
+  border-color: var(--xp-start-border);
+  box-shadow: var(--candy-btn-gloss);
+  --m3e-button-container-color: transparent;
+}
+
+/* Soft Frosted Glassmorphism Card Variant */
+.pig-card-glass {
+  background: var(--pig-glass-surface);
+  backdrop-filter: blur(var(--candy-glass-blur));
+  -webkit-backdrop-filter: blur(var(--candy-glass-blur));
+  box-shadow: var(--candy-card-shadow);
+  --m3e-card-container-color: transparent;
+}
+
+/* Shape Decorator Tones */
+.pig-shape-tone--primary { --m3e-shape-container-color: var(--md-sys-color-primary); }
+.pig-shape-tone--secondary { --m3e-shape-container-color: var(--md-sys-color-secondary); }
+.pig-shape-tone--tertiary { --m3e-shape-container-color: var(--md-sys-color-tertiary); }
+.pig-shape-tone--accent { --m3e-shape-container-color: var(--md-sys-color-accent); }
+.pig-shape-tone--surface { --m3e-shape-container-color: var(--md-sys-color-surface-container-high); }
+.pig-shape-tone--candy,
+.pig-shape-tone--mint,
+.pig-shape-tone--sunset,
+.pig-shape-tone--aurora {
+  --m3e-shape-container-color: transparent;
+  color: var(--candy-gradient-ink);
+}
+
+.candy-social-halo__icon {
+  color: var(--candy-gradient-ink);
+}
+
+.pig-shape-gradient {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.pig-shape-gradient--candy { background: var(--candy-halo-candy); }
+.pig-shape-gradient--mint { background: var(--candy-halo-mint); }
+.pig-shape-gradient--sunset { background: var(--candy-halo-sunset); }
+.pig-shape-gradient--aurora { background: var(--candy-halo-aurora); }
+
+/* Shape-Conforming FancyBorder & Outline for ShapeDecorator */
+.pig-shape-fancy-ring,
+.pig-shape-outline-ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  --m3e-shape-container-color: transparent;
+}
+
+.pig-shape-outline-ring {
+  --m3e-shape-container-color: var(--md-sys-color-outline);
+}
+
+.pig-shape-fancy-glow {
+  position: absolute;
+  inset: -100%;
+  background-image: var(--fancy-border-glow-bg);
+  animation: fancyBorderShine var(--fancy-border-duration) linear infinite;
+}
+
+.pig-shape-bordered-inner {
+  position: absolute;
+  inset: var(--fancy-border-width);
+  inline-size: calc(100% - var(--fancy-border-width) * 2);
+  block-size: calc(100% - var(--fancy-border-width) * 2);
+}
+
+/* Pink Candy Snout Button — Standalone Unnested Pill with Clean Hover */
+.pig-snout-button {
+  --m3e-button-container-color: transparent;
+  --m3e-text-button-label-text-color: currentColor;
+  --m3e-text-button-hover-container-color: transparent;
+  --m3e-text-button-focus-container-color: transparent;
+  --m3e-button-small-container-height: 3rem;
+  --m3e-button-small-leading-space: 1.5rem;
+  --m3e-button-small-trailing-space: 1.5rem;
+  --m3e-button-small-shape-round: var(--md-sys-shape-corner-full);
+  --m3e-button-small-shape-pressed-morph: var(--md-sys-shape-corner-full);
+  border: none;
+  background: var(--candy-snout-bg);
+  box-shadow: var(--candy-btn-gloss);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+}
+
+/* 3D Showcase Orbit Oval */
+.pig-orbit-oval__shape {
+  transform: scaleX(2.4) scaleY(0.55);
+  opacity: 0.72;
+}
+
+/* Unclipped Shape IconButton & SocialHaloButton Hosts */
+.pig-icon-button {
+  --m3e-button-container-color: transparent;
+  --m3e-text-button-label-text-color: currentColor;
+  --m3e-text-button-icon-color: currentColor;
+  --m3e-button-small-container-height: 3rem;
+  --m3e-button-small-label-text-line-height: 3rem;
+  --m3e-button-small-leading-space: 0;
+  --m3e-button-small-trailing-space: 0;
+  min-inline-size: 3rem;
+  overflow: visible;
+}
+
+.candy-social-halo__root {
+  --m3e-button-container-color: transparent;
+  --m3e-button-small-container-height: 4.5rem;
+  --m3e-button-small-label-text-line-height: 4.5rem;
+  --m3e-button-small-leading-space: 0;
+  --m3e-button-small-trailing-space: 0;
+  min-inline-size: 4.5rem;
+  overflow: visible;
+}
+
+/* Candy XP Window Card */
+.candy-window-card__root {
+  --m3e-card-padding: 0;
+  background: var(--candy-card-bg);
+  box-shadow: var(--candy-card-shadow);
+}
+
+.candy-window-card__titlebar {
+  box-shadow: var(--candy-titlebar-gloss);
+}
+
+.candy-window-card__body {
+  background: var(--candy-glass-body);
+  backdrop-filter: blur(var(--candy-glass-blur));
+  -webkit-backdrop-filter: blur(var(--candy-glass-blur));
+}
+
+.candy-color-stars__label,
+.candy-window-card__subtitle {
+  font-style: oblique 15deg;
+  font-variation-settings: var(--md-sys-font-spec-variation);
+}
+
+/* Social Halo CTA Custom Gradients */
+@keyframes candy-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1) translateY(0.1875rem);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0.3125rem);
+  }
+}
+
+.candy-social-halo__badge::before {
+  content: "";
+  position: absolute;
+  inset:
+    var(--candy-halo-inset-y-top)
+    var(--candy-halo-inset-x)
+    var(--candy-halo-inset-bottom)
+    var(--candy-halo-inset-x);
+  z-index: -1;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--candy-halo-candy);
+  filter: blur(var(--candy-halo-blur));
+  opacity: 0.85;
+  animation: candy-halo-pulse var(--candy-motion-halo) ease-in-out infinite;
+  transition: filter var(--anim-fast) ease, opacity var(--anim-fast) ease;
+}
+
+.candy-social-halo--mint .candy-social-halo__badge::before { background: var(--candy-halo-mint); }
+.candy-social-halo--sunset .candy-social-halo__badge::before { background: var(--candy-halo-sunset); }
+.candy-social-halo--aurora .candy-social-halo__badge::before { background: var(--candy-halo-aurora); }
+
+.candy-social-halo__root:hover .candy-social-halo__badge,
+.candy-social-halo__root:focus-visible .candy-social-halo__badge {
+  transform: translateY(-0.25rem) scale(1.05);
+}
+
+.candy-social-halo__root:hover .candy-social-halo__chipWrap,
+.candy-social-halo__root:focus-visible .candy-social-halo__chipWrap {
+  max-width: var(--candy-chip-reveal-max);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.candy-social-halo__chip {
+  box-shadow: var(--candy-chip-gloss);
+}
+
+/* Color Palette Stars — compact overlaps more, labeled never overlaps */
+.candy-star-drop {
+  filter: var(--candy-star-drop);
+}
+
+.candy-color-stars__list--variant_compact .candy-color-stars__item + .candy-color-stars__item {
+  margin-inline-start: var(--candy-star-overlap-compact);
+}
+
+.candy-color-stars__item:hover,
+.candy-color-stars__item:focus-within {
+  transform: translateY(var(--candy-star-lift)) scale(1.1);
+  z-index: var(--candy-z-hover);
+}
+
+@keyframes candy-live-badge-pulse {
+  0%,
+  100% {
+    box-shadow: var(--candy-live-pulse-start);
+  }
+
+  50% {
+    box-shadow: var(--candy-live-pulse-mid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy-social-halo__badge::before,
+  .pig-badge-pulsing {
+    animation: none;
+  }
+}

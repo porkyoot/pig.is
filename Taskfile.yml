@@ -1,0 +1,65 @@
+---
+version: "3"
+
+tasks:
+  codegen:
+    desc: Generate Panda CSS styled-system tokens and utilities
+    cmds:
+      - pnpm run prepare
+  dev:
+    desc: Start Astro local development server with Panda codegen
+    deps:
+      - codegen
+    cmds:
+      - pnpm run dev
+  dev:cf:
+    desc: Build site and run local Cloudflare Workers preview via Wrangler
+    cmds:
+      - pnpm run build
+      - pnpm run cf:dev
+  storybook:
+    desc: Start Storybook component workbench on port 6006
+    cmds:
+      - pnpm run storybook
+  storybook:build:
+    desc: Build static Storybook bundle into storybook-static/
+    cmds:
+      - pnpm run build-storybook
+  dev:all:
+    desc: Run Astro dev server and Storybook concurrently
+    deps:
+      - dev
+      - storybook
+  build:
+    desc: Generate Panda CSS tokens and build Astro static site
+    cmds:
+      - pnpm run build
+  test:
+    desc: Run unit test suite with Vitest
+    cmds:
+      - pnpm run test
+  typecheck:
+    desc: Run Astro and TypeScript type checking
+    cmds:
+      - pnpm run typecheck
+  check:
+    desc: Run full Garde-fou static analysis and security gates
+    cmds:
+      - garde check
+  check:staged:
+    desc: Run fast incremental check on staged Git changes
+    cmds:
+      - garde check --staged --format agent
+  verify:
+    desc: Run full verification pipeline (typecheck, test, build, storybook, garde)
+    cmds:
+      - task: typecheck
+      - task: test
+      - task: build
+      - task: storybook:build
+      - task: check
+  mutate:
+    desc: Run mutation testing and enforce GF052 score gate
+    cmds:
+      - pnpm exec stryker run
+      - garde check --mutants reports/mutation/mutation.json

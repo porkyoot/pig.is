@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { DEFAULT_LOCALE, SITE_NAME, getSiteCopy } from "../i18n/translator";
+
+const copy = getSiteCopy(DEFAULT_LOCALE);
+---
+
+<BaseLayout
+  locale={DEFAULT_LOCALE}
+  title={`${copy.notFoundTitle} — ${SITE_NAME}`}
+  description={copy.notFoundDescription}
+>
+  <h1>{copy.notFoundTitle}</h1>
+  <p>{copy.notFoundDescription}</p>
+  <p><a href={`/${DEFAULT_LOCALE}/`}>{copy.notFoundBackHome}</a></p>
+</BaseLayout>

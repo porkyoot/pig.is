@@ -1,0 +1,56 @@
+---
+import "../../styles/theme-entry";
+import { ColorPaletteStars } from "../components/atoms/ColorPaletteStars";
+import { Showcase3DStage } from "../components/molecules/Showcase3DStage";
+import { SplitChip } from "../components/molecules/SplitChip";
+import { CharacterRefPreviewCard } from "../components/organisms/CharacterRefPreviewCard";
+import { SITE_CONTENT } from "../data/siteContent";
+import { getFooterCopy } from "../i18n/footerCopy";
+import { getRefCopy } from "../i18n/refCopy";
+import { getSiteCopy } from "../i18n/translator";
+
+const copy = getRefCopy("fr");
+const siteCopy = getSiteCopy("fr");
+const footerCopy = getFooterCopy("fr");
+const canonicalUrl = new URL("/ref/", Astro.site ?? "https://pig.is").href;
+const description = `${SITE_CONTENT.characterRef.title.fr} — ${copy.pageSubtitle}`;
+
+const footerSegments = [
+  { id: "home", label: copy.backHub, iconName: "home", href: "/" },
+  { id: "credits", label: footerCopy.creditsLabel, iconName: "auto_awesome" },
+];
+---
+
+<!doctype html>
+<html lang="fr" data-theme="light" data-vibe="cozy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${copy.pageTitle} — ${SITE_CONTENT.identity.domain}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
+    <div class="pig-home-shell">
+      <main id="main-content" class="pig-ref-grid">
+        <div class="pig-ref-span-full">
+          <CharacterRefPreviewCard locale="fr" client:visible />
+        </div>
+        <div class="pig-ref-span-full">
+          <ColorPaletteStars ariaLabel={copy.paletteTitle} variant="labeled" />
+        </div>
+        <div class="pig-ref-span-full">
+          <Showcase3DStage
+            modelId="etoile-minecraft-lantern"
+            ariaLabel={copy.pageTitle}
+            client:visible
+          />
+        </div>
+      </main>
+      <footer aria-label={footerCopy.navAria}>
+        <SplitChip segments={footerSegments} tone="secondary" ariaLabel={footerCopy.navAria} showDividers />
+      </footer>
+    </div>
+  </body>
+</html>

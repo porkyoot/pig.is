@@ -1,0 +1,104 @@
+/* Starry Pastel Candy Glass — Surface Utilities & Cozy/Gremlin Vibe Rules */
+
+.pig-glass-card {
+  background: var(--pig-glass-surface);
+  color: var(--md-sys-color-on-surface);
+  backdrop-filter: blur(var(--pig-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pig-glass-blur));
+  border: var(--pig-glass-border-width) var(--pig-vibe-border-style) var(--pig-glass-border);
+  border-radius: var(--pig-radius-card);
+  box-shadow: var(--pig-glass-shadow);
+}
+
+.pig-glass-card--compact {
+  border-radius: var(--pig-radius-card-compact);
+}
+
+.pig-glass-subblock {
+  background: var(--pig-glass-surface);
+  color: var(--md-sys-color-on-surface);
+  backdrop-filter: blur(var(--pig-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pig-glass-blur));
+  border: var(--pig-glass-border-width) var(--pig-vibe-border-style) var(--pig-glass-border);
+  border-radius: var(--pig-radius-subblock);
+  box-shadow: var(--pig-glass-shadow-subblock);
+}
+
+.pig-glass-subblock--sm {
+  border-radius: var(--pig-radius-subblock-sm);
+}
+
+.pig-glass-pill {
+  background: var(--pig-glass-surface);
+  color: var(--md-sys-color-on-surface);
+  backdrop-filter: blur(var(--pig-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pig-glass-blur));
+  border: var(--pig-glass-border-width) solid var(--pig-glass-border);
+  border-radius: var(--pig-radius-pill);
+  box-shadow: var(--pig-glass-shadow-subblock);
+}
+
+.pig-glass-bar {
+  background: var(--pig-glass-surface);
+  color: var(--md-sys-color-on-surface);
+  backdrop-filter: blur(var(--pig-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pig-glass-blur));
+  border-block-end: var(--pig-glass-border-width) solid var(--pig-glass-border);
+  box-shadow: var(--pig-glass-shadow-subblock);
+}
+
+.pig-glass-interactive {
+  transition:
+    transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease),
+    box-shadow var(--pig-vibe-duration) var(--pig-vibe-effects-ease),
+    border-color var(--pig-vibe-duration) var(--pig-vibe-effects-ease);
+}
+
+.pig-glass-interactive:hover,
+.pig-glass-interactive:focus-within {
+  transform: var(--pig-vibe-hover-transform);
+  border-color: var(--pig-vibe-border-hover);
+  box-shadow: var(--pig-glass-shadow-hover);
+}
+
+.pig-glass-interactive:nth-child(even):hover,
+.pig-glass-interactive:nth-child(even):focus-within {
+  transform: var(--pig-vibe-hover-transform-alt);
+}
+
+/* Gremlin Vibe — Bandana Green (--md-sys-color-tertiary) & Star Lemon (--md-sys-color-accent) */
+[data-vibe="gremlin"] .pig-glass-card,
+[data-vibe="gremlin"] .pig-glass-subblock {
+  border-color: var(--pig-vibe-border-accent);
+}
+
+[data-vibe="gremlin"] .pig-glass-pill {
+  border-color: var(--md-sys-color-accent);
+}
+
+[data-vibe="gremlin"] .m3e-card--interactive_true {
+  transition:
+    transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease),
+    box-shadow var(--pig-vibe-duration) var(--pig-vibe-effects-ease),
+    border-color var(--pig-vibe-duration) var(--pig-vibe-effects-ease);
+}
+
+[data-vibe="gremlin"] .m3e-card--interactive_true:hover {
+  transform: var(--pig-vibe-hover-transform);
+  box-shadow: var(--pig-glass-shadow-hover);
+}
+
+[data-vibe="gremlin"] .m3e-card--interactive_true:nth-child(even):hover {
+  transform: var(--pig-vibe-hover-transform-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-glass-interactive:hover,
+  .pig-glass-interactive:focus-within,
+  .pig-glass-interactive:nth-child(even):hover,
+  .pig-glass-interactive:nth-child(even):focus-within,
+  [data-vibe="gremlin"] .m3e-card--interactive_true:hover,
+  [data-vibe="gremlin"] .m3e-card--interactive_true:nth-child(even):hover {
+    transform: none;
+  }
+}

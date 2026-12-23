@@ -1,0 +1,125 @@
+/* Bento Grid Home Shell & Indie Web 88x31 Button */
+
+.pig-home-shell {
+  width: 100%;
+  max-width: var(--pig-bento-max-width);
+  margin-inline: auto;
+  padding-inline: var(--pig-bento-pad-inline);
+  padding-block: var(--pig-bento-pad-block);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pig-bento-gap);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.pig-home-topbar {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--pig-radius-card);
+  overflow: hidden;
+}
+
+.pig-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "hero"
+    "streams"
+    "ref"
+    "showcase"
+    "lore"
+    "hardware";
+  gap: var(--pig-bento-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.pig-bento-area {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pig-bento-area > * {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pig-bento-area--hero {
+  grid-area: hero;
+}
+
+.pig-bento-area--streams {
+  grid-area: streams;
+}
+
+.pig-bento-area--lore {
+  grid-area: lore;
+}
+
+.pig-bento-area--showcase {
+  grid-area: showcase;
+}
+
+.pig-bento-area--ref {
+  grid-area: ref;
+}
+
+.pig-bento-area--hardware {
+  grid-area: hardware;
+}
+
+/* Tablet (768px - 1149px): Fluid 2-column Bento without text crushing */
+@media (min-width: 48rem) {
+  .pig-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "hero streams"
+      "showcase ref"
+      "lore hardware";
+  }
+}
+
+/* Desktop (>= 1150px / 71.875rem): 12-column Bento optimized for 16:9 viewport */
+@media (min-width: 71.875rem) {
+  .pig-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "hero hero hero hero streams streams streams streams showcase showcase showcase showcase"
+      "hero hero hero hero lore lore lore lore lore lore lore lore"
+      "hero hero hero hero ref ref ref ref hardware hardware hardware hardware";
+  }
+}
+
+.pig-badge-88x31 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pig-badge-88x31-w);
+  height: var(--pig-badge-88x31-h);
+  padding: 0;
+  background: var(--pig-badge-88x31-bg);
+  color: var(--md-sys-color-on-primary-container);
+  border: var(--md-sys-outline-width) solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-family: var(--pig-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease);
+}
+
+.pig-badge-88x31:hover {
+  transform: translateY(-0.125rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-badge-88x31:hover {
+    transform: none;
+  }
+}

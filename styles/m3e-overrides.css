@@ -1,0 +1,128 @@
+/* Standalone M3E Card Alignment with FancyBorder */
+.pig-card {
+  --m3e-card-shape: var(--radii-extraLarge);
+  inline-size: 100%;
+}
+
+/* Consistent Switch Sizing (Standard M3E Switch == Fancy Switch) */
+.pig-switch--medium {
+  --m3e-switch-track-width: 3.25rem;
+  --m3e-switch-track-height: 2rem;
+  --m3e-switch-unselected-handle-width: 1.5rem;
+  --m3e-switch-unselected-handle-height: 1.5rem;
+  --m3e-switch-selected-handle-width: 1.5rem;
+  --m3e-switch-selected-handle-height: 1.5rem;
+  --m3e-switch-pressed-handle-width: 1.5rem;
+  --m3e-switch-pressed-handle-height: 1.5rem;
+}
+
+.pig-switch--large {
+  --m3e-switch-track-width: 5.25rem;
+  --m3e-switch-track-height: 2.75rem;
+  --m3e-switch-unselected-handle-width: 2.25rem;
+  --m3e-switch-unselected-handle-height: 2.25rem;
+  --m3e-switch-selected-handle-width: 2.25rem;
+  --m3e-switch-selected-handle-height: 2.25rem;
+  --m3e-switch-pressed-handle-width: 2.25rem;
+  --m3e-switch-pressed-handle-height: 2.25rem;
+}
+
+/* Standalone M3E Chip, Badge, and SplitChip Token Overrides */
+
+.pig-chip-pill {
+  --m3e-chip-container-shape: var(--md-sys-shape-corner-full);
+}
+
+.pig-chip-tone--primary {
+  --m3e-elevated-chip-container-color: var(--md-sys-color-primary-container);
+  --m3e-chip-label-text-color: var(--md-sys-color-on-primary-container);
+  --m3e-chip-icon-color: var(--md-sys-color-on-primary-container);
+}
+
+.pig-chip-tone--secondary {
+  --m3e-elevated-chip-container-color: var(--md-sys-color-secondary-container);
+  --m3e-chip-label-text-color: var(--md-sys-color-on-secondary-container);
+  --m3e-chip-icon-color: var(--md-sys-color-on-secondary-container);
+}
+
+.pig-chip-tone--tertiary {
+  --m3e-elevated-chip-container-color: var(--md-sys-color-tertiary-container);
+  --m3e-chip-label-text-color: var(--md-sys-color-on-tertiary-container);
+  --m3e-chip-icon-color: var(--md-sys-color-on-tertiary-container);
+}
+
+.pig-chip-tone--accent {
+  --m3e-elevated-chip-container-color: var(--md-sys-color-accent-container);
+  --m3e-chip-label-text-color: var(--md-sys-color-on-accent-container);
+  --m3e-chip-icon-color: var(--md-sys-color-on-accent-container);
+}
+
+.pig-badge-tone--primary {
+  --m3e-badge-container-color: var(--md-sys-color-primary-container);
+  --m3e-badge-color: var(--md-sys-color-on-primary-container);
+}
+
+.pig-badge-tone--secondary {
+  --m3e-badge-container-color: var(--md-sys-color-secondary-container);
+  --m3e-badge-color: var(--md-sys-color-on-secondary-container);
+}
+
+.pig-badge-tone--tertiary {
+  --m3e-badge-container-color: var(--md-sys-color-tertiary-container);
+  --m3e-badge-color: var(--md-sys-color-on-tertiary-container);
+}
+
+.pig-badge-tone--accent {
+  --m3e-badge-container-color: var(--md-sys-color-accent-container);
+  --m3e-badge-color: var(--md-sys-color-on-accent-container);
+}
+
+.pig-badge-tone--error {
+  --m3e-badge-container-color: var(--md-sys-color-error-container);
+  --m3e-badge-color: var(--md-sys-color-on-error-container);
+}
+
+.pig-badge-tone--surface {
+  --m3e-badge-container-color: var(--md-sys-color-surface-container-high);
+  --m3e-badge-color: var(--md-sys-color-on-surface-variant);
+}
+
+.pig-badge-glass {
+  --m3e-badge-shape: var(--md-sys-shape-corner-full);
+  border-radius: var(--md-sys-shape-corner-full);
+  backdrop-filter: blur(var(--candy-glass-blur));
+  -webkit-backdrop-filter: blur(var(--candy-glass-blur));
+  box-shadow: var(--candy-badge-gloss);
+}
+
+.pig-badge-glass--primary { --m3e-badge-container-color: var(--candy-glass-badge-primary); }
+.pig-badge-glass--secondary { --m3e-badge-container-color: var(--candy-glass-badge-secondary); }
+.pig-badge-glass--tertiary { --m3e-badge-container-color: var(--candy-glass-badge-tertiary); }
+.pig-badge-glass--accent { --m3e-badge-container-color: var(--candy-glass-badge-accent); }
+.pig-badge-glass--error { --m3e-badge-container-color: var(--candy-glass-badge-error); }
+.pig-badge-glass--surface { --m3e-badge-container-color: var(--candy-glass-badge-surface); }
+
+.pig-badge-pulsing {
+  border-radius: var(--md-sys-shape-corner-full);
+  animation: candy-live-badge-pulse var(--candy-motion-pulse) ease-in-out infinite;
+}
+
+.reapti-split-chip__segment {
+  border-radius: var(--radii-extraSmall);
+}
+
+.reapti-split-chip__segment:first-of-type {
+  border-start-start-radius: var(--md-sys-shape-corner-full);
+  border-end-start-radius: var(--md-sys-shape-corner-full);
+}
+
+.reapti-split-chip__segment:last-of-type {
+  border-start-end-radius: var(--md-sys-shape-corner-full);
+  border-end-end-radius: var(--md-sys-shape-corner-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-badge-pulsing {
+    animation: none;
+  }
+}

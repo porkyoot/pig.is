@@ -1,0 +1,11 @@
+# Cloudflare Workers Static Assets short redirects — synced with src/data/siteIdentityContent.ts
+/twitch https://twitch.tv/porkyute 302
+/youtube https://youtube.com/@porkyute 302
+/tiktok https://tiktok.com/@porkyute 302
+/discord https://discord.gg/porkyute 302
+/telegram https://t.me/porkyute 302
+/stickers https://t.me/addstickers/porkyute 302
+/bsky https://bsky.app/profile/porkyute.bsky.social 302
+/twitter https://x.com/porkyute 302
+/fa https://furaffinity.net/user/porkyute 302
+/vrchat https://vrchat.com/home/user/porkyute 302

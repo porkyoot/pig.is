@@ -1,0 +1,20 @@
+---
+title: À propos de pig.is
+description: Aperçu technique de l'architecture pig.is avec Astro, React, MDX, Panda CSS et M3E.
+locale: fr
+pageKey: about
+---
+
+# À propos de pig.is
+
+Cette page est rédigée en **MDX** dans `content/fr/about.mdx` et rendue statiquement via les collections de contenu Astro.
+
+## Gouvernance et qualité
+
+Chaque commit est vérifié par **Garde-fou** sur six domaines séparés :
+
+- `Code` (`src/`) : Logique TypeScript pure, routes Astro et îlots React 19.
+- `Forme` (`styles/`, `panda.config.ts`) : Jetons Material Design 3 Expressive et configuration Panda CSS.
+- `Texte` (`locales/`) : Chaînes d'interface symétriques en anglais et en français.
+- `Contenus` (`content/`) : Documents éditoriaux Markdown et MDX propres.
+- `Asset` (`public/`) : Médias statiques vérifiés.

@@ -1,0 +1,36 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+  SETUP_CATALOG,
+  SETUP_MAP_DAY_SRC,
+  SETUP_MAP_NIGHT_SRC,
+} from "../../data/setupCatalog";
+import { getSetupCopy } from "../../i18n/translator";
+import { SetupPhotoMap } from "./SetupPhotoMap";
+
+const meta: Meta<typeof SetupPhotoMap> = {
+  title: "Organisms/SetupPhotoMap",
+  component: SetupPhotoMap,
+  tags: ["autodocs"],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof SetupPhotoMap>;
+
+export const InteractiveDeskMapDay: Story = {
+  args: {
+    mapSrc: SETUP_MAP_DAY_SRC,
+    items: SETUP_CATALOG,
+    copy: getSetupCopy("en"),
+    onInspect: () => undefined,
+  },
+};
+
+export const InteractiveDeskMapNight: Story = {
+  args: {
+    mapSrc: SETUP_MAP_NIGHT_SRC,
+    items: SETUP_CATALOG,
+    copy: getSetupCopy("en"),
+    onInspect: () => undefined,
+  },
+};

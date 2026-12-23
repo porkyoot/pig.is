@@ -1,0 +1,32 @@
+---
+import DocumentShell from "./DocumentShell.astro";
+import type { Locale } from "../i18n/translator";
+
+type Vibe = "cozy" | "gremlin";
+
+type Props = {
+  readonly locale: Locale;
+  readonly title: string;
+  readonly description: string;
+  readonly vibe?: Vibe;
+};
+
+const { locale, title, description, vibe = "cozy" } = Astro.props;
+---
+
+<!doctype html>
+{
+  locale === "fr" ? (
+    <html lang="fr" data-vibe={vibe}>
+      <DocumentShell locale={locale} title={title} description={description}>
+        <slot />
+      </DocumentShell>
+    </html>
+  ) : (
+    <html lang="en" data-vibe={vibe}>
+      <DocumentShell locale={locale} title={title} description={description}>
+        <slot />
+      </DocumentShell>
+    </html>
+  )
+}
