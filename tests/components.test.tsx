@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { AnimationDecorator } from "../src/components/atoms/AnimationDecorator";
 import { BentoDecorator } from "../src/components/atoms/BentoDecorator";
 import { BrandIcon } from "../src/components/atoms/BrandIcon";
 import { ColorPaletteStars } from "../src/components/atoms/ColorPaletteStars";
@@ -48,6 +49,7 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
         <FancyBorder colors={["tertiary", "primary", "secondary"]} thickness="thick" speed="fast">
           <span>Holo</span>
         </FancyBorder>
+        <AnimationDecorator preset="celestial-sky" active />
       </div>,
     );
 
@@ -57,6 +59,39 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
     expect(ssrHtml).toContain("#3BB5E8");
     expect(ssrHtml).toContain('data-brand="twitch"');
     expect(ssrHtml).toContain('data-fancy-palette="mint"');
+    expect(ssrHtml).toContain('data-preset="celestial-sky"');
+    expect(ssrHtml).toContain("anim_layer_d");
+  });
+
+  it("engages AnimationDecorator hover and press triggers and preserves FancyBorder child DOM identity", () => {
+    const { container, rerender } = render(
+      <div>
+        <AnimationDecorator preset="sparkle-burst" trigger="hover" />
+        <FancyBorder mode="inactive" display="block">
+          <button type="button">Inspect gear</button>
+        </FancyBorder>
+      </div>,
+    );
+    const host = container.querySelector(".anim_decorator");
+    const buttonBefore = container.querySelector("button");
+    expect(host?.getAttribute("data-active")).toBe("false");
+    expect(buttonBefore).not.toBeNull();
+    if (host !== null) {
+      fireEvent.pointerEnter(host);
+      expect(host.getAttribute("data-active")).toBe("true");
+      fireEvent.pointerLeave(host);
+      expect(host.getAttribute("data-active")).toBe("false");
+    }
+
+    rerender(
+      <div>
+        <AnimationDecorator preset="sparkle-burst" trigger="hover" />
+        <FancyBorder mode="active" display="block">
+          <button type="button">Inspect gear</button>
+        </FancyBorder>
+      </div>,
+    );
+    expect(container.querySelector("button")).toBe(buttonBefore);
   });
 
   it("invokes onSelectSwatch with the exact swatch when an interactive star button is clicked", () => {
@@ -125,8 +160,9 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
     const onClose = vi.fn();
     const copy = getSetupCopy("en");
 
-    render(<SetupDetailDialog item={item} copy={copy} onClose={onClose} />);
+    const { container } = render(<SetupDetailDialog item={item} copy={copy} onClose={onClose} />);
 
+    expect(container.querySelector("m3e-carousel")).not.toBeNull();
     expect(screen.getByText("1 / 3")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: copy.prevAngle }));
     expect(screen.getByText("3 / 3")).toBeTruthy();

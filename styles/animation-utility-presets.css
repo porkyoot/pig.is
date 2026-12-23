@@ -1,0 +1,174 @@
+/* Utility Animation Presets (Radar, Compass, Time, Commute, Security) & Hotspot Ripple */
+
+/* Resting Layer Rules (Specificity 0,3,0) */
+.anim_decorator[data-preset="radar-pulse"] .anim_layer_a {
+  background-image: var(--anim-art-radar-rings);
+}
+
+.anim_decorator[data-preset="radar-pulse"] .anim_layer_b {
+  background-image: var(--anim-art-radar-sweep);
+}
+
+.anim_decorator[data-preset="orbital-compass"] .anim_layer_a {
+  background-image: var(--anim-art-compass-ring);
+}
+
+.anim_decorator[data-preset="orbital-compass"] .anim_layer_b {
+  background-image: var(--anim-art-compass-needle);
+  transition: transform var(--anim-duration) var(--anim-spatial-ease);
+}
+
+.anim_decorator[data-preset="time-dial"] .anim_layer_a {
+  background-image: var(--anim-art-time-dial-12);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="time-dial"] .anim_layer_b {
+  background-image: var(--anim-art-time-dial-24);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="time-clock"] .anim_layer_a {
+  background-image: var(--anim-art-time-clock-12);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="time-clock"] .anim_layer_b {
+  background-image: var(--anim-art-time-clock-24);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="ampm-dial"] .anim_layer_a {
+  background-image: var(--anim-art-ampm-dial-am);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="ampm-dial"] .anim_layer_b {
+  background-image: var(--anim-art-ampm-dial-pm);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="ampm-orb"] .anim_layer_a {
+  background-image: var(--anim-art-ampm-orb-sun);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="ampm-orb"] .anim_layer_b {
+  background-image: var(--anim-art-ampm-orb-moon);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="security-vault"] .anim_layer_a {
+  background-image: var(--anim-art-vault-open);
+  background-size: cover;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="security-vault"] .anim_layer_b {
+  background-image: var(--anim-art-vault-locked);
+  background-size: cover;
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="security-padlock"] .anim_layer_a {
+  background-image: var(--anim-art-padlock-open);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="security-padlock"] .anim_layer_b {
+  background-image: var(--anim-art-padlock-locked);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="commute-path"] .anim_layer_a {
+  background-image: var(--anim-art-commute-path);
+  background-size: cover;
+}
+
+.anim_decorator[data-preset="commute-walker"] .anim_layer_a {
+  background-image: var(--anim-art-commute-walker);
+}
+
+/* Active Layer Transitions (Specificity 0,4,0) */
+.anim_decorator[data-preset="radar-pulse"][data-active="true"] .anim_layer_a {
+  animation: anim-radar-expand calc(var(--anim-duration) * 7) ease-out infinite;
+}
+
+.anim_decorator[data-preset="radar-pulse"][data-active="true"] .anim_layer_b {
+  animation: anim-spin-slow calc(var(--anim-duration) * 10) linear infinite;
+}
+
+.anim_decorator[data-preset="orbital-compass"][data-active="true"] .anim_layer_b {
+  transform: rotate(135deg);
+}
+
+.anim_decorator[data-preset="time-dial"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="time-clock"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="ampm-dial"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="ampm-orb"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="security-vault"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="security-padlock"][data-active="true"] .anim_layer_a {
+  opacity: 0;
+}
+
+.anim_decorator[data-preset="time-dial"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="time-clock"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="ampm-dial"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="ampm-orb"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="security-vault"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="security-padlock"][data-active="true"] .anim_layer_b {
+  opacity: 1;
+}
+
+@keyframes anim-radar-expand {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0.25;
+  }
+}
+
+.setup-hotspot-pin::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--md-sys-outline-offset));
+  border-radius: inherit;
+  border: var(--md-sys-outline-width) solid var(--md-sys-color-primary);
+  opacity: 0;
+  pointer-events: none;
+  animation: setup-hotspot-ripple 2.4s ease-out infinite;
+}
+
+.setup-hotspot-pin--active_true::after {
+  border-color: var(--fancy-border-color-1);
+  animation-duration: 1.2s;
+  opacity: 0.9;
+}
+
+@keyframes setup-hotspot-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim_layer,
+  .setup-hotspot-pin::after {
+    animation: none;
+    transition: none;
+  }
+}

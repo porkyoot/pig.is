@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
+  <title>Channel UK and France Flags</title>
+  <rect x="0" y="-16" width="60" height="88" fill="#2667c9" />
+  <path d="M0 0 L60 56 M60 0 L0 56" stroke="#fdf8ff" stroke-width="5" />
+  <path d="M0 0 L60 56 M60 0 L0 56" stroke="#e03e52" stroke-width="2.5" />
+  <path d="M30 -16 L30 72 M0 28 L60 28" stroke="#fdf8ff" stroke-width="7" />
+  <path d="M30 -16 L30 72 M0 28 L60 28" stroke="#e03e52" stroke-width="4" />
+  <rect x="60" y="-16" width="20" height="88" fill="#2667c9" />
+  <rect x="80" y="-16" width="20" height="88" fill="#fdf8ff" />
+  <rect x="100" y="-16" width="20" height="88" fill="#e03e52" />
+  <path d="M24 28 Q60 14 96 28" fill="none" stroke="#fdf8ff" stroke-width="1.6" stroke-dasharray="4 4" />
+</svg>

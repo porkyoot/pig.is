@@ -5,7 +5,11 @@ import { candyXpTaskbarRecipe } from "./styles/recipes/candyTaskbar";
 import { fancyBorderRecipe, splitChipRecipe, switchControlRecipe } from "./styles/recipes/decorators";
 import { bentoDecoratorRecipe, shapeDecoratorRecipe } from "./styles/recipes/layoutDecorators";
 import { badgeRecipe, cardRecipe, chipRecipe, iconRecipe } from "./styles/recipes/m3e";
-import { setupHotspotSlotRecipe, setupMapLayoutRecipe } from "./styles/recipes/setup";
+import {
+  setupDetailDialogRecipe,
+  setupHotspotSlotRecipe,
+  setupMapLayoutRecipe,
+} from "./styles/recipes/setup";
 import { semanticColors } from "./styles/tokens/colors";
 
 export default defineConfig({
@@ -50,6 +54,7 @@ export default defineConfig({
       colorStars: colorStarsRecipe,
       windowCard: windowCardRecipe,
       candyXpTaskbar: candyXpTaskbarRecipe,
+      setupDetailDialog: setupDetailDialogRecipe,
     },
     recipes: {
       icon: iconRecipe,

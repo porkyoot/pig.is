@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid meet">
+  <title>AM Dial</title>
+  <g fill="none" stroke="#ffca3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 35 L74 20 L80 35 M70.2 30.2 L77.8 30.2" />
+    <path d="M87 35 L87 20 L93 29 L99 20 L99 35" />
+  </g>
+</svg>

@@ -59,9 +59,8 @@ function renderCommunitySection(
           variant="candy"
           href={secondary.targetUrl}
           target="_blank"
-        >
-          <BrandIcon brandId={secondary.iconId} brand={secName} fallbackIcon="celebration" />
-        </Button>
+          leading={<BrandIcon brandId={secondary.iconId} brand={secName} fallbackIcon="celebration" />}
+        />
       </div>
     </div>
   );
@@ -82,9 +81,8 @@ function renderSocialsSection(title: string, links: readonly PlatformLink[], loc
               variant="tonal"
               href={link.targetUrl}
               target="_blank"
-            >
-              <BrandIcon brandId={link.iconId} brand={label} fallbackIcon="public" />
-            </Button>
+              leading={<BrandIcon brandId={link.iconId} brand={label} fallbackIcon="public" />}
+            />
           );
         })}
       </BentoDecorator>

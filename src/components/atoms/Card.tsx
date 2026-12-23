@@ -42,9 +42,9 @@ export function Card({
       className={composedClass}
       data-card-variant={variant}
     >
-      {header !== undefined && <div slot="header">{header}</div>}
-      <div slot="content">{children}</div>
-      {footer !== undefined && <div slot="footer">{footer}</div>}
+      {header}
+      {children}
+      {footer}
     </M3eCard>
   );
 }

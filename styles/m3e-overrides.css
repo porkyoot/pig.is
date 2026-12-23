@@ -1,7 +1,49 @@
-/* Standalone M3E Card Alignment with FancyBorder */
+/* Standalone M3E Card, Button Anchor, Chip, Badge, Carousel & SplitChip Alignment */
+
 .pig-card {
+  --m3e-card-padding: 0;
   --m3e-card-shape: var(--radii-extraLarge);
+  --m3e-outlined-card-outline-thickness: 0;
+  --m3e-outlined-card-container-color: transparent;
+  --m3e-elevated-card-container-color: var(--md-sys-color-surface-container-low);
   inline-size: 100%;
+  box-sizing: border-box;
+}
+
+a.pig-button {
+  box-sizing: border-box;
+  padding-inline: 1.125rem;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+
+a.pig-button.pig-button--variant_tonal {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: var(--border-widths-hairline) solid var(--md-sys-color-outline-variant);
+}
+
+a.pig-button.pig-button--variant_tonal:hover {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+a.pig-button.pig-button--variant_filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+a.pig-button.pig-button--variant_outlined {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border: var(--border-widths-hairline) solid var(--md-sys-color-outline);
+}
+
+a.pig-button.pig-button--variant_elevated {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-primary);
+  box-shadow: var(--shadows-elevation-level1);
 }
 
 /* Consistent Switch Sizing (Standard M3E Switch == Fancy Switch) */
@@ -27,7 +69,7 @@
   --m3e-switch-pressed-handle-height: 2.25rem;
 }
 
-/* Standalone M3E Chip, Badge, and SplitChip Token Overrides */
+/* Standalone M3E Chip, Badge, Carousel & SplitChip Token Overrides */
 
 .pig-chip-pill {
   --m3e-chip-container-shape: var(--md-sys-shape-corner-full);
@@ -57,39 +99,44 @@
   --m3e-chip-icon-color: var(--md-sys-color-on-accent-container);
 }
 
+.pig-badge {
+  --m3e-badge-shape: var(--md-sys-shape-corner-full);
+  --m3e-badge-large-size: 1.75rem;
+  box-sizing: border-box;
+}
+
+.pig-badge--pin {
+  --m3e-badge-large-size: 1.875rem;
+}
+
 .pig-badge-tone--primary {
   --m3e-badge-container-color: var(--md-sys-color-primary-container);
   --m3e-badge-color: var(--md-sys-color-on-primary-container);
 }
-
 .pig-badge-tone--secondary {
   --m3e-badge-container-color: var(--md-sys-color-secondary-container);
   --m3e-badge-color: var(--md-sys-color-on-secondary-container);
 }
-
 .pig-badge-tone--tertiary {
   --m3e-badge-container-color: var(--md-sys-color-tertiary-container);
   --m3e-badge-color: var(--md-sys-color-on-tertiary-container);
 }
-
 .pig-badge-tone--accent {
   --m3e-badge-container-color: var(--md-sys-color-accent-container);
   --m3e-badge-color: var(--md-sys-color-on-accent-container);
 }
-
 .pig-badge-tone--error {
   --m3e-badge-container-color: var(--md-sys-color-error-container);
   --m3e-badge-color: var(--md-sys-color-on-error-container);
 }
-
 .pig-badge-tone--surface {
   --m3e-badge-container-color: var(--md-sys-color-surface-container-high);
   --m3e-badge-color: var(--md-sys-color-on-surface-variant);
 }
 
 .pig-badge-glass {
-  --m3e-badge-shape: var(--md-sys-shape-corner-full);
   border-radius: var(--md-sys-shape-corner-full);
+  border: var(--border-widths-hairline) solid var(--pig-glass-border);
   backdrop-filter: blur(var(--candy-glass-blur));
   -webkit-backdrop-filter: blur(var(--candy-glass-blur));
   box-shadow: var(--candy-badge-gloss);
@@ -119,22 +166,33 @@
   animation: candy-live-badge-pulse var(--candy-motion-pulse) ease-in-out infinite;
 }
 
+.pig-detail-carousel {
+  --m3e-carousel-height: 19rem;
+  --m3e-carousel-item-shape: var(--radii-extraLarge);
+  --m3e-carousel-item-outline-color: var(--md-sys-color-outline-variant);
+  --m3e-carousel-item-hover-outline-color: var(--md-sys-color-primary);
+  inline-size: 100%;
+}
+
 .reapti-split-chip__segment {
-  border-radius: var(--radii-extraSmall);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    transform var(--anim-fast) var(--anim-spatial-ease),
+    background-color var(--anim-fast) var(--anim-effects-ease),
+    border-color var(--anim-fast) var(--anim-effects-ease);
 }
 
-.reapti-split-chip__segment:first-of-type {
-  border-start-start-radius: var(--md-sys-shape-corner-full);
-  border-end-start-radius: var(--md-sys-shape-corner-full);
-}
-
-.reapti-split-chip__segment:last-of-type {
-  border-start-end-radius: var(--md-sys-shape-corner-full);
-  border-end-end-radius: var(--md-sys-shape-corner-full);
+.reapti-split-chip__segment:has(a:hover, button:hover) {
+  transform: translateY(-0.125rem);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pig-badge-pulsing {
+  .pig-badge-pulsing,
+  .reapti-split-chip__segment {
     animation: none;
+    transition: none;
   }
 }

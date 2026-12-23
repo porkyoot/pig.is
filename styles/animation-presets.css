@@ -1,77 +1,239 @@
-/* Reapti Animation Presets & Setup Hotspot Ripple (M3E Spatial vs Effects Springs) */
-
-.anim_decorator[data-preset="aurora-waves"] {
-  background: var(--anim-aurora-idle);
-  transition: opacity var(--anim-duration) var(--anim-effects-ease);
-}
-
-.anim_decorator[data-preset="aurora-waves"][data-active="true"] {
-  background: var(--anim-aurora-active);
-  color: var(--anim-moon);
-}
+/* Reapti Animation Presets: Celestial Orb, Aurora Waves, Sparkle Burst, Channel & Keyframes */
 
 .anim_decorator[data-preset="celestial-orb"],
 .anim_decorator[data-preset="sparkle-burst"],
 .anim_decorator[data-preset="channel-plane"],
-.anim_decorator[data-preset="locale-flag-orb"] {
+.anim_decorator[data-preset="locale-flag-orb"],
+.anim_decorator[data-preset="security-padlock"],
+.anim_decorator[data-preset="time-clock"],
+.anim_decorator[data-preset="ampm-orb"] {
   overflow: visible;
 }
 
-.anim_decorator[data-preset="celestial-orb"] .anim_decorator_stage {
-  color: var(--anim-sun);
+.anim_decorator[data-preset="aurora-waves"],
+.anim_decorator[data-preset="security-vault"],
+.anim_decorator[data-preset="time-dial"],
+.anim_decorator[data-preset="ampm-dial"],
+.anim_decorator[data-preset="commute-path"] {
+  background: var(--anim-aurora-idle);
 }
 
-.anim_decorator[data-preset="sparkle-burst"] .anim_decorator_stage {
-  color: var(--md-sys-color-primary);
+.anim_decorator[data-preset="aurora-waves"][data-active="true"] {
+  background: var(--anim-aurora-active);
 }
 
-.anim_decorator[data-preset="channel-plane"] .anim_decorator_stage {
-  color: var(--md-sys-color-secondary);
+/* Resting Layer Rules (Specificity 0,3,0) */
+.anim_decorator[data-preset="aurora-waves"] .anim_layer,
+.anim_decorator[data-preset="channel-map"] .anim_layer {
+  background-size: cover;
 }
 
-.anim_decorator[data-preset="locale-flag-orb"] .anim_decorator_stage {
-  color: var(--md-sys-color-primary);
+.anim_decorator[data-preset="celestial-orb"] .anim_layer_a {
+  background-image: var(--anim-art-orb-sun-rays);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
+  animation: anim-spin-slow calc(var(--anim-duration) * 38) linear infinite;
 }
 
-.anim_decorator[data-preset="celestial-orb"][data-active="true"] .anim_decorator_stage {
-  color: var(--anim-moon);
+.anim_decorator[data-preset="celestial-orb"] .anim_layer_b {
+  background-image: var(--anim-art-orb-sun-disc);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
 }
 
-.anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_decorator_stage {
-  color: var(--anim-sun);
-  transform: rotate(20deg) scale(1.1);
-}
-
-.setup-hotspot-pin::after {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--md-sys-outline-offset));
-  border-radius: inherit;
-  border: var(--md-sys-outline-width) solid var(--md-sys-color-primary);
+.anim_decorator[data-preset="celestial-orb"] .anim_layer_c {
+  background-image: var(--anim-art-orb-moon);
   opacity: 0;
-  pointer-events: none;
-  animation: setup-hotspot-ripple 2.4s ease-out infinite;
+  transform: scale(0.45) rotate(-65deg);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
 }
 
-.setup-hotspot-pin--active_true::after {
-  border-color: var(--fancy-border-color-1);
-  animation-duration: 1.2s;
+.anim_decorator[data-preset="aurora-waves"] .anim_layer_a {
+  background-image: var(--anim-art-aurora-a);
+  animation: anim-wave-flow calc(var(--anim-duration) * 14) ease-in-out infinite alternate;
+}
+
+.anim_decorator[data-preset="aurora-waves"] .anim_layer_b {
+  background-image: var(--anim-art-aurora-b);
+  animation: anim-wave-flow calc(var(--anim-duration) * 18) ease-in-out infinite alternate-reverse;
+}
+
+.anim_decorator[data-preset="aurora-waves"] .anim_layer_c {
+  background-image: var(--anim-art-aurora-c);
+  animation: anim-wave-flow calc(var(--anim-duration) * 12) ease-in-out infinite alternate;
+}
+
+.anim_decorator[data-preset="aurora-waves"] .anim_layer_d {
+  background-image: var(--anim-art-sky-stars);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="sparkle-burst"] .anim_layer_a {
+  inset: 6%;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: var(--border-widths-hairline) solid var(--md-sys-color-outline-variant);
+  transition:
+    background-color var(--anim-duration) var(--anim-effects-ease),
+    border-color var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="sparkle-burst"] .anim_layer_b {
+  background-color: var(--md-sys-color-primary);
+  -webkit-mask: var(--anim-art-sparkle-main) center / 78% 78% no-repeat;
+  mask: var(--anim-art-sparkle-main) center / 78% 78% no-repeat;
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    background-color var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="sparkle-burst"] .anim_layer_c {
+  background-image: var(--anim-art-sparkle-orbs);
+  background-size: 84% 84%;
+  opacity: 0.45;
+  transform: scale(0.72);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="channel-map"] .anim_layer_a {
+  background-image: var(--anim-art-channel-map);
+}
+
+.anim_decorator[data-preset="channel-map"] .anim_layer_b {
+  background-image: var(--anim-art-channel-route);
+  animation: anim-cloud-drift calc(var(--anim-duration) * 16) ease-in-out infinite alternate;
+}
+
+.anim_decorator[data-preset="channel-flags"] .anim_layer_a {
+  background-image: var(--anim-art-channel-flags);
+  background-size: cover;
+}
+
+.anim_decorator[data-preset="channel-plane"] .anim_layer_a {
+  background-image: var(--anim-art-channel-plane);
+  transform: rotate(90deg);
+  transition: transform var(--anim-duration) var(--anim-spatial-ease);
+}
+
+.anim_decorator[data-preset="locale-flag-orb"] .anim_layer_a {
+  background-image: var(--anim-art-flag-uk);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="locale-flag-orb"] .anim_layer_b {
+  background-image: var(--anim-art-flag-fr);
+  opacity: 0;
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+/* Active Layer Transitions (Specificity 0,4,0) */
+.anim_decorator[data-preset="celestial-orb"][data-active="true"] .anim_layer_a,
+.anim_decorator[data-preset="celestial-orb"][data-active="true"] .anim_layer_b {
+  opacity: 0;
+  transform: scale(0.35) rotate(75deg);
+}
+
+.anim_decorator[data-preset="celestial-orb"][data-active="true"] .anim_layer_c {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.anim_decorator[data-preset="aurora-waves"][data-active="true"] .anim_layer_d {
   opacity: 0.9;
+  animation: anim-twinkle calc(var(--anim-duration) * 8) ease-in-out infinite;
 }
 
-@keyframes setup-hotspot-ripple {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.72;
+.anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_layer_a {
+  background-color: var(--anim-plane-puck);
+  border-color: var(--anim-flag-white);
+}
+
+.anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_layer_b {
+  background-color: var(--anim-sun);
+  transform: rotate(45deg) scale(1.06);
+  animation: anim-twinkle calc(var(--anim-duration) * 7) ease-in-out infinite;
+}
+
+.anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_layer_c {
+  opacity: 1;
+  transform: scale(1.08);
+  animation: anim-twinkle calc(var(--anim-duration) * 5) ease-in-out infinite;
+}
+
+.anim_decorator[data-preset="channel-plane"][data-active="true"] .anim_layer_a {
+  transform: rotate(-90deg);
+}
+
+.anim_decorator[data-preset="locale-flag-orb"][data-active="true"] .anim_layer_a {
+  opacity: 0;
+}
+
+.anim_decorator[data-preset="locale-flag-orb"][data-active="true"] .anim_layer_b {
+  opacity: 1;
+}
+
+@keyframes anim-cloud-drift {
+  from {
+    transform: translateX(calc(-1 * var(--anim-shift-xs)));
   }
+  to {
+    transform: translateX(var(--anim-shift-xs));
+  }
+}
+
+@keyframes anim-twinkle {
+  0%,
   100% {
-    transform: scale(1.75);
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes anim-shoot {
+  0%,
+  70% {
     opacity: 0;
+    transform: translate(12%, -10%);
+  }
+  78% {
+    opacity: 0.95;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(-18%, 14%);
+  }
+}
+
+@keyframes anim-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes anim-wave-flow {
+  from {
+    transform: translateX(calc(-1 * var(--anim-shift-sm)));
+  }
+  to {
+    transform: translateX(var(--anim-shift-sm));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .setup-hotspot-pin::after {
+  .anim_layer {
     animation: none;
     transition: none;
   }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+  <title>Channel Flight Craft</title>
+  <circle cx="16" cy="16" r="14" fill="#2a2140" stroke="#fdf8ff" stroke-width="1.6" />
+  <path fill="#fdf8ff" d="M16 5.5 L17.9 11.6 L26 15.5 L26 17.6 L17.9 15.9 L17.9 21.3 L20.8 23.4 L20.8 25 L16 23.7 L11.2 25 L11.2 23.4 L14.1 21.3 L14.1 15.9 L6 17.6 L6 15.5 L14.1 11.6 Z" />
+</svg>

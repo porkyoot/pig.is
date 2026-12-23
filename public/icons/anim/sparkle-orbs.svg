@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+  <title>Sparkle Orbiting Dots</title>
+  <g fill="#ff8ccf">
+    <circle cx="7" cy="8" r="2" />
+    <circle cx="25" cy="9" r="1.7" />
+    <circle cx="24" cy="24" r="2" />
+    <circle cx="8" cy="24" r="1.5" />
+  </g>
+</svg>

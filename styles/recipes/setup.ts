@@ -1,4 +1,4 @@
-import { defineRecipe } from "@pandacss/dev";
+import { defineRecipe, defineSlotRecipe } from "@pandacss/dev";
 
 export const setupHotspotSlotRecipe = defineRecipe({
   className: "setup-hotspot-slot",
@@ -48,6 +48,121 @@ export const setupMapLayoutRecipe = defineRecipe({
     alignItems: "start",
     "@media (min-width: 64rem)": {
       gridTemplateColumns: "1.8fr 1fr",
+    },
+  },
+});
+
+export const setupDetailDialogRecipe = defineSlotRecipe({
+  className: "setup-detail-dialog",
+  slots: [
+    "dialog",
+    "header",
+    "titleBlock",
+    "title",
+    "bodyGrid",
+    "galleryBox",
+    "slideFrame",
+    "image",
+    "navRow",
+    "specsStack",
+    "specList",
+    "specItem",
+  ],
+  base: {
+    dialog: {
+      width: "full",
+      maxWidth: "dialogMax",
+      margin: "auto",
+      padding: "4",
+      border: "none",
+      borderRadius: "extraExtraLarge",
+      backgroundColor: "transparent",
+      color: "onSurface",
+      overscrollBehavior: "contain",
+    },
+    header: {
+      display: "flex",
+      alignItems: "flex-start",
+      justifyContent: "space-between",
+      gap: "4",
+      padding: "6",
+    },
+    titleBlock: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-start",
+      gap: "2",
+    },
+    title: {
+      textStyle: "headlineEmphasized",
+      color: "onSurface",
+      margin: "0",
+    },
+    bodyGrid: {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(18rem, 1fr))",
+      gap: "6",
+      alignItems: "start",
+      paddingInline: "6",
+      paddingBlockEnd: "6",
+    },
+    galleryBox: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "3",
+      width: "full",
+      minWidth: "0",
+    },
+    slideFrame: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "full",
+      height: "full",
+      padding: "3",
+      boxSizing: "border-box",
+      backgroundColor: "surfaceContainerLowest",
+    },
+    image: {
+      width: "full",
+      height: "full",
+      maxHeight: "galleryStage",
+      objectFit: "contain",
+    },
+    navRow: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "3",
+    },
+    specsStack: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-start",
+      gap: "4",
+    },
+    specList: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2",
+      width: "full",
+      margin: "0",
+      padding: "0",
+      listStyle: "none",
+    },
+    specItem: {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "2",
+      paddingInline: "4",
+      paddingBlock: "2",
+      borderRadius: "large",
+      backgroundColor: "secondaryContainer",
+      color: "onSecondaryContainer",
+      borderWidth: "hairline",
+      borderStyle: "solid",
+      borderColor: "outlineVariant",
+      textStyle: "body",
     },
   },
 });

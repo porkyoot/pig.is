@@ -74,12 +74,10 @@ export const windowCardRecipe = defineSlotRecipe({
     root: {
       borderRadius: "extraLarge",
       overflow: "hidden",
-      borderWidth: "thick",
-      borderStyle: "solid",
-      borderColor: "outlineVariant",
     },
     titlebar: {
       width: "full",
+      boxSizing: "border-box",
       display: "flex",
       flexWrap: "wrap",
       alignItems: "center",

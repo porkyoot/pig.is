@@ -11,6 +11,7 @@ type BadgeClassOptions = {
   readonly variant: BadgeVariant;
   readonly pulsing: boolean;
   readonly interactive: boolean;
+  readonly isPin: boolean;
   readonly className: string | undefined;
 };
 
@@ -26,12 +27,28 @@ const triggerButtonStyle = css({
   cursor: "pointer",
 });
 
+const contentRowStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1",
+  paddingInline: "2",
+});
+
+const pinContentStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  paddingInline: "1",
+});
+
 function composeBadgeClass(opts: BadgeClassOptions): string {
   const toneClass = ` pig-badge-tone--${opts.tone}`;
   const glassClass = opts.variant === "glass" ? ` pig-badge-glass pig-badge-glass--${opts.tone}` : "";
   const pulseClass = opts.pulsing ? " pig-badge-pulsing" : "";
+  const pinClass = opts.isPin ? " pig-badge--pin" : "";
   const extra = opts.className ? ` ${opts.className}` : "";
-  return `${badge({ tone: opts.tone, variant: opts.variant, pulsing: opts.pulsing, interactive: opts.interactive })}${toneClass}${glassClass}${pulseClass}${extra}`;
+  return `${badge({ tone: opts.tone, variant: opts.variant, pulsing: opts.pulsing, interactive: opts.interactive })}${toneClass}${glassClass}${pulseClass}${pinClass}${extra}`;
 }
 
 function renderInteractiveBadge(args: {
@@ -83,18 +100,20 @@ export function Badge({
   readonly onHover?: (hovered: boolean) => void;
   readonly onClick?: () => void;
 }) {
+  const isPin = typeof label === "number" && leading === undefined;
   const badgeClass = composeBadgeClass({
     tone,
     variant,
     pulsing,
     interactive: onClick !== undefined,
+    isPin,
     className,
   });
   const content = (
-    <>
+    <span className={isPin ? pinContentStyle : contentRowStyle}>
       {leading}
-      {label}
-    </>
+      {label !== undefined ? <span>{label}</span> : null}
+    </span>
   );
 
   if (onClick !== undefined) {

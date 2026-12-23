@@ -26,8 +26,6 @@ export const buttonRecipe = defineRecipe({
       outlined: {},
       text: {},
       candy: {
-        paddingInline: "5",
-        paddingBlock: "2",
         borderWidth: "thick",
         borderStyle: "solid",
         color: "onTertiary",

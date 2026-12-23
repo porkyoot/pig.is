@@ -1,3 +1,4 @@
+import { type ReactNode, useState } from "react";
 import { css } from "../../../styled-system/css";
 import type { SetupItem } from "../../domain/setup";
 import type { SetupCopy } from "../../i18n/siteCopy";
@@ -10,13 +11,23 @@ import { IconButton } from "../atoms/IconButton";
 
 type SetupLegendMode = "legend" | "card" | "toast";
 
+const itemLiftStyle = css({
+  transitionProperty: "transform",
+  transitionDuration: "short",
+  transitionTimingFunction: "springSpatialFast",
+  _hover: {
+    transform: "translateY(-0.1875rem)",
+  },
+});
+
 const triggerButtonStyle = css({
   display: "flex",
   flexDirection: "column",
   gap: "3",
-  width: "full",
+  flex: "1",
+  minWidth: "0",
   minHeight: "targetMin",
-  padding: "3",
+  padding: "4",
   backgroundColor: "transparent",
   color: "onSurface",
   border: "none",
@@ -56,6 +67,9 @@ const thumbFrameStyle = css({
   padding: "1",
   borderRadius: "medium",
   backgroundColor: "surfaceContainerLowest",
+  borderWidth: "hairline",
+  borderStyle: "solid",
+  borderColor: "outlineVariant",
   overflow: "hidden",
 });
 
@@ -82,6 +96,12 @@ const toastBarStyle = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
+  width: "full",
+});
+
+const toastDismissWrapStyle = css({
+  paddingInlineEnd: "3",
+  flexShrink: "0",
 });
 
 function renderLeadingIndicator(index: number | undefined, active: boolean, iconName: string) {
@@ -119,7 +139,7 @@ function renderTriggerButton(args: {
   readonly mode: SetupLegendMode;
   readonly index: number | undefined;
   readonly active: boolean;
-  readonly onHover: ((hovered: boolean) => void) | undefined;
+  readonly onHoverState: (hovered: boolean) => void;
   readonly onSelect: (item: SetupItem) => void;
 }) {
   const showExpanded = args.mode !== "legend" || args.active;
@@ -129,10 +149,10 @@ function renderTriggerButton(args: {
       type="button"
       className={triggerButtonStyle}
       aria-expanded={args.mode === "legend" ? args.active : undefined}
-      onPointerEnter={() => args.onHover?.(true)}
-      onPointerLeave={() => args.onHover?.(false)}
-      onFocus={() => args.onHover?.(true)}
-      onBlur={() => args.onHover?.(false)}
+      onPointerEnter={() => args.onHoverState(true)}
+      onPointerLeave={() => args.onHoverState(false)}
+      onFocus={() => args.onHoverState(true)}
+      onBlur={() => args.onHoverState(false)}
       onClick={() => args.onSelect(args.item)}
     >
       <span className={headerRowStyle}>
@@ -142,6 +162,40 @@ function renderTriggerButton(args: {
       </span>
       {showExpanded ? renderPreviewBody(args.item, args.copy) : null}
     </button>
+  );
+}
+
+function renderToastDismiss(mode: SetupLegendMode, closeLabel: string, onDismiss: (() => void) | undefined) {
+  if (mode !== "toast" || onDismiss === undefined) {
+    return null;
+  }
+  return (
+    <span className={toastDismissWrapStyle}>
+      <IconButton iconName="close" ariaLabel={closeLabel} variant="text" onClick={onDismiss} />
+    </span>
+  );
+}
+
+function renderLegendSurface(
+  borderMode: "active" | "inactive",
+  mode: SetupLegendMode,
+  trigger: ReactNode,
+  dismiss: ReactNode,
+) {
+  return (
+    <FancyBorder
+      mode={borderMode}
+      display="block"
+      radius="extraLarge"
+      colors={["tertiary", "primary", "secondary"]}
+    >
+      <Card variant={mode === "toast" ? "glass" : "elevated"} interactive={false}>
+        <div className={toastBarStyle}>
+          {trigger}
+          {dismiss}
+        </div>
+      </Card>
+    </FancyBorder>
   );
 }
 
@@ -166,26 +220,29 @@ export function SetupLegendItem({
   readonly onSelect: (item: SetupItem) => void;
   readonly onDismiss?: () => void;
 }) {
-  const borderMode = active && fxEnabled ? "active" : "inactive";
-  const cardVariant = mode === "toast" ? "glass" : "elevated";
+  const [hovered, setHovered] = useState(false);
+  const highlighted = active || hovered;
+  const trigger = renderTriggerButton({
+    item,
+    copy,
+    mode,
+    index,
+    active: highlighted,
+    onHoverState: (next) => {
+      setHovered(next);
+      onHover?.(next);
+    },
+    onSelect,
+  });
 
   return (
-    <div>
-      <FancyBorder
-        mode={borderMode}
-        display="block"
-        radius="extraLarge"
-        colors={["tertiary", "primary", "secondary"]}
-      >
-        <Card variant={cardVariant} interactive={false}>
-          <div className={toastBarStyle}>
-            {renderTriggerButton({ item, copy, mode, index, active, onHover, onSelect })}
-            {mode === "toast" && onDismiss !== undefined ? (
-              <IconButton iconName="close" ariaLabel={copy.closeToast} variant="text" onClick={onDismiss} />
-            ) : null}
-          </div>
-        </Card>
-      </FancyBorder>
+    <div className={mode !== "toast" ? itemLiftStyle : undefined}>
+      {renderLegendSurface(
+        highlighted && fxEnabled ? "active" : "inactive",
+        mode,
+        trigger,
+        renderToastDismiss(mode, copy.closeToast, onDismiss),
+      )}
     </div>
   );
 }

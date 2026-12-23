@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { splitChip } from "../../../styled-system/recipes";
 import { Icon } from "../atoms/Icon";
 
@@ -68,12 +67,11 @@ export function SplitChip({
   const styles = splitChip({ tone });
 
   return (
-    <ul aria-label={ariaLabel} className={styles.root}>
-      {segments.map((segment, index) => (
-        <Fragment key={segment.id}>
-          {showDividers && index > 0 && <li className={styles.divider} aria-hidden="true" />}
-          <li className={styles.segment}>{renderSegmentContent(segment, styles.link)}</li>
-        </Fragment>
+    <ul aria-label={ariaLabel} className={styles.root} data-separated={String(showDividers)}>
+      {segments.map((segment) => (
+        <li key={segment.id} className={styles.segment}>
+          {renderSegmentContent(segment, styles.link)}
+        </li>
       ))}
     </ul>
   );

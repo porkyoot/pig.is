@@ -1,28 +1,31 @@
-export type AnimationPresetName =
-  | "celestial-sky"
-  | "celestial-orb"
-  | "aurora-waves"
-  | "sparkle-burst"
-  | "channel-map"
-  | "channel-plane"
-  | "locale-flag-orb";
+export const ANIMATION_PRESET_NAMES = [
+  "celestial-sky",
+  "celestial-orb",
+  "aurora-waves",
+  "sparkle-burst",
+  "radar-pulse",
+  "orbital-compass",
+  "channel-map",
+  "channel-flags",
+  "channel-plane",
+  "locale-flag-orb",
+  "time-dial",
+  "time-clock",
+  "ampm-dial",
+  "ampm-orb",
+  "commute-path",
+  "commute-walker",
+  "security-vault",
+  "security-padlock",
+] as const;
+
+export type AnimationPresetName = (typeof ANIMATION_PRESET_NAMES)[number];
 
 export type AnimationSpeed = "fast" | "normal" | "slow";
 export type AnimationTrigger = "state" | "hover" | "press" | "always";
 
-const ANIMATION_ICON_BY_PRESET: Readonly<
-  Record<AnimationPresetName, { readonly idle: string; readonly active: string }>
-> = {
-  "celestial-sky": { idle: "wb_sunny", active: "nights_stay" },
-  "celestial-orb": { idle: "light_mode", active: "dark_mode" },
-  "aurora-waves": { idle: "spa", active: "bolt" },
-  "sparkle-burst": { idle: "auto_awesome", active: "flare" },
-  "channel-map": { idle: "public", active: "translate" },
-  "channel-plane": { idle: "flight_takeoff", active: "flight_land" },
-  "locale-flag-orb": { idle: "language", active: "translate" },
-};
+const PRESET_SET: ReadonlySet<string> = new Set<string>(ANIMATION_PRESET_NAMES);
 
-export function resolveAnimationPresetGlyph(preset: AnimationPresetName, active: boolean): string {
-  const entry = ANIMATION_ICON_BY_PRESET[preset];
-  return active ? entry.active : entry.idle;
+export function isAnimationPresetName(value: string): value is AnimationPresetName {
+  return PRESET_SET.has(value);
 }

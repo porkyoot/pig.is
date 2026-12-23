@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+  <title>UK Flag Orb</title>
+  <circle cx="16" cy="16" r="13.2" fill="#2667c9" />
+  <path d="M6.7 6.7 L25.3 25.3 M25.3 6.7 L6.7 25.3" stroke="#fdf8ff" stroke-width="4.2" stroke-linecap="butt" />
+  <path d="M6.7 6.7 L25.3 25.3 M25.3 6.7 L6.7 25.3" stroke="#e03e52" stroke-width="2.1" stroke-linecap="butt" />
+  <path d="M16 2.8 L16 29.2 M2.8 16 L29.2 16" stroke="#fdf8ff" stroke-width="6.4" stroke-linecap="butt" />
+  <path d="M16 2.8 L16 29.2 M2.8 16 L29.2 16" stroke="#e03e52" stroke-width="3.6" stroke-linecap="butt" />
+  <circle cx="16" cy="16" r="13.6" fill="none" stroke="#fdf8ff" stroke-width="2.2" />
+</svg>

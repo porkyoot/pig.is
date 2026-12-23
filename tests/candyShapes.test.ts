@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { resolveAnimationPresetGlyph } from "../src/tokens/animationPresets";
+import { ANIMATION_PRESET_NAMES, isAnimationPresetName } from "../src/tokens/animationPresets";
 import { isBrandGlyphId, isLibraryBrandIcon, resolveBrandIconAsset } from "../src/tokens/brandIcons";
 import { CANDY_STAR_ORDER, CANDY_XP_STAR_SWATCHES, resolveCandyStarSwatch } from "../src/tokens/candyShapes";
 import { resolveFancyBorderPalette } from "../src/tokens/fancyBorderStyle";
@@ -58,10 +58,18 @@ describe("tokens: candyShapes, brandIcons, fancyBorder, and animationPresets", (
     expect(resolveFancyBorderPalette(["secondary", "primary", "tertiary"])).toBe("aurora");
   });
 
-  it("switches animation preset glyphs between idle and active states", () => {
-    expect(resolveAnimationPresetGlyph("celestial-sky", false)).toBe("wb_sunny");
-    expect(resolveAnimationPresetGlyph("celestial-sky", true)).toBe("nights_stay");
-    expect(resolveAnimationPresetGlyph("aurora-waves", false)).toBe("spa");
-    expect(resolveAnimationPresetGlyph("aurora-waves", true)).toBe("bolt");
+  it("validates all 18 animation presets and verifies sanitized SVG scene layers exist", () => {
+    expect(ANIMATION_PRESET_NAMES).toHaveLength(18);
+    for (const preset of ANIMATION_PRESET_NAMES) {
+      expect(isAnimationPresetName(preset)).toBe(true);
+    }
+    expect(isAnimationPresetName("unknown-preset")).toBe(false);
+    for (const sceneAsset of [
+      "/icons/anim/sky-clouds-front.svg",
+      "/icons/anim/flag-orb-fr.svg",
+      "/icons/anim/candy-star-fill.svg",
+    ]) {
+      expect(existsSync(path.join("public", sceneAsset))).toBe(true);
+    }
   });
 });

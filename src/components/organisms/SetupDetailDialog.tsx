@@ -1,109 +1,22 @@
+import { M3eCarousel, M3eCarouselItem } from "@m3e/react/carousel";
 import { useEffect, useRef, useState } from "react";
-import { css } from "../../../styled-system/css";
+import { setupDetailDialog } from "../../../styled-system/recipes";
 import { type SetupItem, wrapGalleryIndex } from "../../domain/setup";
 import type { SetupCopy } from "../../i18n/siteCopy";
+import { syncModalOpenState } from "../../runtime/dialogModal";
 import { Badge } from "../atoms/Badge";
-import { BentoDecorator } from "../atoms/BentoDecorator";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Button } from "../atoms/Button";
 import { Card } from "../atoms/Card";
-import { Chip } from "../atoms/Chip";
+import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 
-const dialogResetStyle = css({
-  width: "full",
-  maxWidth: "dialogMax",
-  margin: "auto",
-  padding: "4",
-  border: "none",
-  borderRadius: "extraExtraLarge",
-  backgroundColor: "transparent",
-  color: "onSurface",
-  overscrollBehavior: "contain",
-});
+type DialogStyles = ReturnType<typeof setupDetailDialog>;
 
-const headerStyle = css({
-  display: "flex",
-  alignItems: "flex-start",
-  justifyContent: "space-between",
-  gap: "4",
-  padding: "6",
-});
-
-const titleBlockStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "2",
-});
-
-const titleStyle = css({
-  textStyle: "headlineEmphasized",
-  color: "onSurface",
-  margin: "0",
-});
-
-const bodyGridStyle = css({
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(18rem, 1fr))",
-  gap: "6",
-  alignItems: "start",
-  paddingInline: "6",
-  paddingBlockEnd: "6",
-});
-
-const galleryBoxStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "3",
-});
-
-const imgStyle = css({
-  width: "full",
-  maxHeight: "galleryStage",
-  objectFit: "contain",
-  borderRadius: "large",
-});
-
-const navRowStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "3",
-});
-
-const specsStackStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "4",
-});
-
-function syncModalOpenState(dialog: HTMLDialogElement | null, isOpen: boolean): void {
-  if (dialog === null) {
-    return;
-  }
-  if (isOpen) {
-    if (typeof dialog.showModal === "function" && !dialog.open) {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-    return;
-  }
-  if (dialog.open) {
-    if (typeof dialog.close === "function") {
-      dialog.close();
-    } else {
-      dialog.removeAttribute("open");
-    }
-  }
-}
-
-function renderDialogHeader(item: SetupItem, closeLabel: string, onClose: () => void) {
+function renderDialogHeader(item: SetupItem, closeLabel: string, styles: DialogStyles, onClose: () => void) {
   return (
-    <header className={headerStyle}>
-      <div className={titleBlockStyle}>
+    <header className={styles.header}>
+      <div className={styles.titleBlock}>
         <Badge
           label={item.brand}
           tone="primary"
@@ -111,7 +24,7 @@ function renderDialogHeader(item: SetupItem, closeLabel: string, onClose: () => 
           size="medium"
           leading={<BrandIcon brandId={item.brandId} brand={item.brand} fallbackIcon={item.iconName} />}
         />
-        <h2 className={titleStyle}>{item.name}</h2>
+        <h2 className={styles.title}>{item.name}</h2>
       </div>
       <IconButton iconName="close" ariaLabel={closeLabel} filled onClick={onClose} />
     </header>
@@ -122,21 +35,33 @@ function renderGalleryStage(args: {
   readonly item: SetupItem;
   readonly angleIndex: number;
   readonly copy: SetupCopy;
+  readonly styles: DialogStyles;
+  readonly onSelectAngle: (next: number) => void;
   readonly onStep: (delta: number) => void;
 }) {
   const total = args.item.images.length;
-  const currentSrc = args.item.images[args.angleIndex] ?? args.item.images[0] ?? "";
   return (
-    <div className={galleryBoxStyle}>
-      <img
-        src={currentSrc}
-        alt={`${args.item.name} (${String(args.angleIndex + 1)}/${String(total)})`}
-        width={480}
-        height={352}
-        className={imgStyle}
-      />
+    <div className={args.styles.galleryBox}>
+      <M3eCarousel
+        variant="hero"
+        selectedIndex={args.angleIndex}
+        aria-label={args.item.name}
+        className="pig-detail-carousel"
+        onChange={(event) => args.onSelectAngle(event.detail.index)}
+      >
+        {args.item.images.map((src, idx) => {
+          const slideAlt = `${args.item.name} (${String(idx + 1)}/${String(total)})`;
+          return (
+            <M3eCarouselItem key={src} aria-label={slideAlt}>
+              <div className={args.styles.slideFrame}>
+                <img src={src} alt={slideAlt} width={480} height={352} className={args.styles.image} />
+              </div>
+            </M3eCarouselItem>
+          );
+        })}
+      </M3eCarousel>
       {total > 1 ? (
-        <div className={navRowStyle}>
+        <div className={args.styles.navRow}>
           <IconButton
             iconName="chevron_left"
             ariaLabel={args.copy.prevAngle}
@@ -156,14 +81,17 @@ function renderGalleryStage(args: {
   );
 }
 
-function renderSpecsColumn(item: SetupItem, copy: SetupCopy) {
+function renderSpecsColumn(item: SetupItem, copy: SetupCopy, styles: DialogStyles) {
   return (
-    <div className={specsStackStyle}>
-      <BentoDecorator flow="chips" gap="sm" ariaLabel={copy.specsHeading}>
+    <div className={styles.specsStack}>
+      <ul aria-label={copy.specsHeading} className={styles.specList}>
         {item.features.map((feature) => (
-          <Chip key={feature} label={feature} tone="secondary" iconName="check_circle" />
+          <li key={feature} className={styles.specItem}>
+            <Icon name="check_circle" size="sm" filled />
+            <span>{feature}</span>
+          </li>
         ))}
-      </BentoDecorator>
+      </ul>
       <Button
         label={copy.openProduct}
         ariaLabel={copy.openProduct}
@@ -187,6 +115,7 @@ export function SetupDetailDialog({
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [angleIndex, setAngleIndex] = useState(0);
+  const styles = setupDetailDialog();
 
   useEffect(() => {
     setAngleIndex(0);
@@ -201,7 +130,7 @@ export function SetupDetailDialog({
     <dialog
       ref={dialogRef}
       aria-label={item.name}
-      className={dialogResetStyle}
+      className={styles.dialog}
       onClose={onClose}
       onCancel={(event) => {
         event.preventDefault();
@@ -209,15 +138,17 @@ export function SetupDetailDialog({
       }}
     >
       <Card variant="glass">
-        {renderDialogHeader(item, copy.closeDialog, onClose)}
-        <div className={bodyGridStyle}>
+        {renderDialogHeader(item, copy.closeDialog, styles, onClose)}
+        <div className={styles.bodyGrid}>
           {renderGalleryStage({
             item,
             angleIndex,
             copy,
+            styles,
+            onSelectAngle: setAngleIndex,
             onStep: (delta) => setAngleIndex((prev) => wrapGalleryIndex(prev, delta, item.images.length)),
           })}
-          {renderSpecsColumn(item, copy)}
+          {renderSpecsColumn(item, copy, styles)}
         </div>
       </Card>
     </dialog>

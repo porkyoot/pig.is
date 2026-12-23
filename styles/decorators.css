@@ -1,4 +1,4 @@
-/* Reapti Ported Decorations: SSR-Safe FancyBorder & Core AnimationDecorator */
+/* Reapti Ported Decorations: SSR-Safe FancyBorder & Core AnimationDecorator Stage */
 
 .reapti-fancy-border__root[data-fancy-palette="candy"] {
   --fancy-border-color-1: var(--colors-primary);
@@ -63,7 +63,7 @@
   filter: blur(var(--fancy-border-blur));
 }
 
-/* AnimationDecorator Core Stage (100% SSR Declarative) */
+/* AnimationDecorator Core Multi-Layer Stage (100% SSR Declarative) */
 .anim_decorator {
   --anim-duration: var(--anim-normal);
   position: relative;
@@ -75,7 +75,6 @@
   overflow: hidden;
   border-radius: inherit;
   color: var(--md-sys-color-on-surface);
-  transition: opacity var(--anim-duration) var(--anim-effects-ease);
 }
 
 .anim_decorator[data-speed="fast"] {
@@ -87,18 +86,20 @@
 
 .anim_decorator_stage {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
-  transition: transform var(--anim-duration) var(--anim-spatial-ease);
 }
 
-.anim_decorator[data-active="true"] .anim_decorator_stage,
-.anim_decorator[data-engaged="true"] .anim_decorator_stage {
-  transform: scale(1.06);
+.anim_layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
 }
 
 .anim_decorator_content {
@@ -109,12 +110,16 @@
   justify-content: center;
 }
 
+/* Celestial Sky Track Scene (Day <-> Starry Night) */
 .anim_decorator[data-preset="celestial-sky"],
 .anim_decorator[data-preset="channel-map"] {
   background: var(--anim-sky-day);
 }
 
-.anim_decorator[data-preset="celestial-sky"]::before {
+.anim_decorator[data-preset="celestial-sky"]::before,
+.anim_decorator[data-preset="security-vault"]::before,
+.anim_decorator[data-preset="time-dial"]::before,
+.anim_decorator[data-preset="ampm-dial"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -124,16 +129,84 @@
   pointer-events: none;
 }
 
-.anim_decorator[data-preset="celestial-sky"][data-active="true"]::before {
+.anim_decorator[data-preset="celestial-sky"][data-active="true"]::before,
+.anim_decorator[data-preset="security-vault"][data-active="true"]::before,
+.anim_decorator[data-preset="time-dial"][data-active="true"]::before,
+.anim_decorator[data-preset="ampm-dial"][data-active="true"]::before {
   opacity: 1;
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer {
+  background-size: cover;
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer_a {
+  background-image: var(--anim-art-sky-halo);
+  transition: transform var(--anim-duration) var(--anim-spatial-ease);
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer_b {
+  background-image: var(--anim-art-sky-clouds-back);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
+  animation: anim-cloud-drift calc(var(--anim-duration) * 18) ease-in-out infinite alternate;
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer_c {
+  background-image: var(--anim-art-sky-clouds-front);
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
+  animation: anim-cloud-drift calc(var(--anim-duration) * 14) ease-in-out infinite alternate-reverse;
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer_d {
+  background-image: var(--anim-art-sky-stars);
+  opacity: 0;
+  transform: translateY(var(--anim-shift-stars));
+  transition:
+    transform var(--anim-duration) var(--anim-spatial-ease),
+    opacity var(--anim-duration) var(--anim-effects-ease);
+}
+
+.anim_decorator[data-preset="celestial-sky"] .anim_layer_d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--anim-art-sky-shoot);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+}
+
+.anim_decorator[data-preset="celestial-sky"][data-active="true"] .anim_layer_a {
+  transform: translateX(48%);
+}
+
+.anim_decorator[data-preset="celestial-sky"][data-active="true"] .anim_layer_b,
+.anim_decorator[data-preset="celestial-sky"][data-active="true"] .anim_layer_c {
+  transform: translateY(var(--anim-shift-cloud));
+  opacity: 0;
+}
+
+.anim_decorator[data-preset="celestial-sky"][data-active="true"] .anim_layer_d {
+  opacity: 1;
+  transform: translateY(0);
+  animation: anim-twinkle calc(var(--anim-duration) * 9) ease-in-out infinite;
+}
+
+.anim_decorator[data-preset="celestial-sky"][data-active="true"] .anim_layer_d::after {
+  animation: anim-shoot calc(var(--anim-duration) * 16) ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reapti-fancy-border__glow,
   .reapti-fancy-border__dropGlow,
-  .anim_decorator,
   .anim_decorator::before,
-  .anim_decorator_stage {
+  .anim_layer,
+  .anim_layer::after {
     animation: none;
     transition: none;
   }

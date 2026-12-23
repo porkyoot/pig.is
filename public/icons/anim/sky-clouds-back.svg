@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
+  <title>Back Cloud Bank</title>
+  <g fill="#fff7fc" fill-opacity="0.74">
+    <circle cx="48" cy="54" r="14" />
+    <circle cx="68" cy="50" r="16" />
+    <circle cx="90" cy="53" r="15" />
+    <circle cx="109" cy="48" r="16" />
+  </g>
+</svg>

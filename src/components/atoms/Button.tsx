@@ -6,21 +6,49 @@ import { Icon } from "./Icon";
 
 export type PigButtonVariant = ButtonVariant | "candy";
 
-const externalAnchorStyle = css({
-  textDecoration: "none",
+type ButtonProps = {
+  readonly label?: ReactNode;
+  readonly ariaLabel: string;
+  readonly variant?: PigButtonVariant;
+  readonly size?: ButtonSize;
+  readonly shape?: ButtonShape;
+  readonly iconName?: string | undefined;
+  readonly leading?: ReactNode;
+  readonly href?: string | undefined;
+  readonly target?: "_blank" | "_self" | undefined;
+  readonly disabled?: boolean;
+  readonly className?: string;
+  readonly onClick?: (() => void) | undefined;
+  readonly children?: ReactNode;
+};
+
+const contentRowStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "2",
 });
 
 function resolveNativeVariant(variant: PigButtonVariant): ButtonVariant {
   return variant === "candy" ? "filled" : variant;
 }
 
-function renderButtonInner(iconName: string | undefined, label: ReactNode, children: ReactNode) {
+function renderButtonInner(
+  leading: ReactNode,
+  iconName: string | undefined,
+  label: ReactNode,
+  children: ReactNode,
+) {
+  if (leading === undefined && iconName === undefined && label === undefined) {
+    return children;
+  }
   return (
-    <>
+    <span className={contentRowStyle}>
+      {leading}
       {iconName !== undefined ? <Icon name={iconName} size="sm" filled /> : null}
-      {label}
+      {label !== undefined ? <span>{label}</span> : null}
       {children}
-    </>
+    </span>
   );
 }
 
@@ -37,28 +65,13 @@ function renderExternalAnchor(args: {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={args.ariaLabel}
-      className={`${args.className} ${externalAnchorStyle}`}
+      className={args.className}
       onClick={args.onClick}
     >
       {args.content}
     </a>
   );
 }
-
-type ButtonProps = {
-  readonly label?: ReactNode;
-  readonly ariaLabel: string;
-  readonly variant?: PigButtonVariant;
-  readonly size?: ButtonSize;
-  readonly shape?: ButtonShape;
-  readonly iconName?: string | undefined;
-  readonly href?: string | undefined;
-  readonly target?: "_blank" | "_self" | undefined;
-  readonly disabled?: boolean;
-  readonly className?: string;
-  readonly onClick?: (() => void) | undefined;
-  readonly children?: ReactNode;
-};
 
 export function Button({
   label,
@@ -67,6 +80,7 @@ export function Button({
   size = "small",
   shape = "rounded",
   iconName,
+  leading,
   href,
   target,
   disabled = false,
@@ -76,7 +90,7 @@ export function Button({
 }: ButtonProps) {
   const candyClass = variant === "candy" ? " candy-xp-button" : "";
   const composedClass = `${button({ variant })}${candyClass}${className ? ` ${className}` : ""}`;
-  const content = renderButtonInner(iconName, label, children);
+  const content = renderButtonInner(leading, iconName, label, children);
 
   if (href !== undefined && target === "_blank") {
     return renderExternalAnchor({ href, ariaLabel, className: composedClass, onClick, content });

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
+  <title>Security Vault Unlocked</title>
+  <path d="M-8 56 L22 0 M14 56 L44 0 M36 56 L66 0 M58 56 L88 0 M80 56 L110 0 M102 56 L132 0" stroke="#fdf9fc" stroke-opacity="0.3" stroke-width="2.4" />
+  <circle cx="92" cy="28" r="10.5" fill="none" stroke="#c64976" stroke-width="2.2" />
+  <path d="M87.5 28.2 L90.8 31.4 L96.8 24.8" fill="none" stroke="#c64976" stroke-width="2.2" stroke-linecap="round" />
+</svg>

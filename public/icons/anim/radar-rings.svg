@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
+  <title>Radar Concentric Rings</title>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#c64976" stroke-width="2" stroke-opacity="0.55" />
+  <circle cx="32" cy="32" r="14" fill="none" stroke="#c64976" stroke-width="1.8" />
+  <circle cx="32" cy="32" r="4.5" fill="#c64976" />
+</svg>

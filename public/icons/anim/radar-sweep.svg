@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
+  <title>Radar Sweep Sector</title>
+  <path fill="#ff8ccf" fill-opacity="0.58" d="M32 32 L32 8 A24 24 0 0 1 54 24 Z" />
+</svg>

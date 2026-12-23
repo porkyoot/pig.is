@@ -1,0 +1,50 @@
+/* Sanitized Vector Scene & Chubby Candy Star Asset Tokens */
+:root {
+  --candy-star-fill-mask: url("/icons/anim/candy-star-fill.svg");
+  --candy-star-gloss-art: url("/icons/anim/candy-star-gloss.svg");
+
+  --anim-art-sky-halo: url("/icons/anim/sky-halo.svg");
+  --anim-art-sky-clouds-back: url("/icons/anim/sky-clouds-back.svg");
+  --anim-art-sky-clouds-front: url("/icons/anim/sky-clouds-front.svg");
+  --anim-art-sky-stars: url("/icons/anim/sky-stars.svg");
+  --anim-art-sky-shoot: url("/icons/anim/sky-shoot.svg");
+
+  --anim-art-orb-sun-rays: url("/icons/anim/orb-sun-rays.svg");
+  --anim-art-orb-sun-disc: url("/icons/anim/orb-sun-disc.svg");
+  --anim-art-orb-moon: url("/icons/anim/orb-moon.svg");
+
+  --anim-art-aurora-a: url("/icons/anim/aurora-wave-a.svg");
+  --anim-art-aurora-b: url("/icons/anim/aurora-wave-b.svg");
+  --anim-art-aurora-c: url("/icons/anim/aurora-wave-c.svg");
+
+  --anim-art-sparkle-main: url("/icons/anim/sparkle-main.svg");
+  --anim-art-sparkle-orbs: url("/icons/anim/sparkle-orbs.svg");
+
+  --anim-art-channel-map: url("/icons/anim/channel-map-base.svg");
+  --anim-art-channel-route: url("/icons/anim/channel-map-route.svg");
+  --anim-art-channel-flags: url("/icons/anim/channel-flags.svg");
+  --anim-art-channel-plane: url("/icons/anim/channel-plane.svg");
+  --anim-art-flag-uk: url("/icons/anim/flag-orb-uk.svg");
+  --anim-art-flag-fr: url("/icons/anim/flag-orb-fr.svg");
+
+  --anim-art-radar-rings: url("/icons/anim/radar-rings.svg");
+  --anim-art-radar-sweep: url("/icons/anim/radar-sweep.svg");
+  --anim-art-compass-ring: url("/icons/anim/compass-ring.svg");
+  --anim-art-compass-needle: url("/icons/anim/compass-needle.svg");
+
+  --anim-art-time-dial-12: url("/icons/anim/time-dial-12.svg");
+  --anim-art-time-dial-24: url("/icons/anim/time-dial-24.svg");
+  --anim-art-time-clock-12: url("/icons/anim/time-clock-12.svg");
+  --anim-art-time-clock-24: url("/icons/anim/time-clock-24.svg");
+  --anim-art-ampm-dial-am: url("/icons/anim/ampm-dial-am.svg");
+  --anim-art-ampm-dial-pm: url("/icons/anim/ampm-dial-pm.svg");
+  --anim-art-ampm-orb-sun: url("/icons/anim/ampm-orb-sun.svg");
+  --anim-art-ampm-orb-moon: url("/icons/anim/ampm-orb-moon.svg");
+
+  --anim-art-commute-path: url("/icons/anim/commute-path.svg");
+  --anim-art-commute-walker: url("/icons/anim/commute-walker.svg");
+  --anim-art-vault-open: url("/icons/anim/security-vault-open.svg");
+  --anim-art-vault-locked: url("/icons/anim/security-vault-locked.svg");
+  --anim-art-padlock-open: url("/icons/anim/security-padlock-open.svg");
+  --anim-art-padlock-locked: url("/icons/anim/security-padlock-locked.svg");
+}

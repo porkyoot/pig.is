@@ -1,11 +1,5 @@
 import { type ReactNode, useState } from "react";
-import {
-  type AnimationPresetName,
-  type AnimationSpeed,
-  type AnimationTrigger,
-  resolveAnimationPresetGlyph,
-} from "../../tokens/animationPresets";
-import { Icon } from "./Icon";
+import type { AnimationPresetName, AnimationSpeed, AnimationTrigger } from "../../tokens/animationPresets";
 
 function buildEngagementHandlers(trigger: AnimationTrigger, setEngaged: (value: boolean) => void) {
   return {
@@ -47,7 +41,6 @@ export function AnimationDecorator({
 }) {
   const [engaged, setEngaged] = useState(false);
   const visualActive = active || engaged || trigger === "always";
-  const glyph = resolveAnimationPresetGlyph(preset, visualActive);
   const handlers = buildEngagementHandlers(trigger, setEngaged);
 
   return (
@@ -55,14 +48,17 @@ export function AnimationDecorator({
       className="anim_decorator"
       aria-hidden="true"
       data-preset={preset}
-      data-active={String(active)}
+      data-active={String(visualActive)}
       data-engaged={engaged ? "true" : undefined}
       data-trigger={trigger}
       data-speed={speed}
       {...handlers}
     >
       <span className="anim_decorator_stage">
-        <Icon name={glyph} size="xs" filled={visualActive} />
+        <span className="anim_layer anim_layer_a" />
+        <span className="anim_layer anim_layer_b" />
+        <span className="anim_layer anim_layer_c" />
+        <span className="anim_layer anim_layer_d" />
       </span>
       {children !== undefined ? <span className="anim_decorator_content">{children}</span> : null}
     </span>

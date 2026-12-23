@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
+  <title>Front Cloud Bank</title>
+  <g fill="#fdf9fc">
+    <circle cx="54" cy="59" r="13" />
+    <circle cx="75" cy="56" r="15" />
+    <circle cx="96" cy="58" r="14" />
+    <circle cx="115" cy="53" r="15" />
+  </g>
+</svg>

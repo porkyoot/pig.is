@@ -114,12 +114,18 @@ export const cardRecipe = defineRecipe({
     variant: {
       elevated: {
         color: "onSurface",
+        borderWidth: "hairline",
+        borderStyle: "solid",
+        borderColor: "outlineVariant",
       },
       filled: {
         color: "onSurface",
       },
       outlined: {
         color: "onSurface",
+        borderWidth: "hairline",
+        borderStyle: "solid",
+        borderColor: "outline",
       },
       glass: {
         color: "onSurface",
@@ -132,7 +138,7 @@ export const cardRecipe = defineRecipe({
     interactive: {
       true: {
         cursor: "pointer",
-        _hover: { transform: "translateY(-0.25rem)" },
+        _hover: { transform: "translateY(-0.1875rem)", borderColor: "primary" },
       },
       false: {},
     },

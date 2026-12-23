@@ -1,4 +1,3 @@
-import { M3eButtonSegment, M3eSegmentedButton } from "@m3e/react/segmented-button";
 import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { SITE_CONTENT } from "../../config/siteCatalog";
@@ -8,6 +7,7 @@ import type { Locale } from "../../i18n/translator";
 import { usePreferences } from "../../runtime/browserShell";
 import { BentoDecorator } from "../atoms/BentoDecorator";
 import { Chip } from "../atoms/Chip";
+import { SegmentedChoice } from "../atoms/SegmentedChoice";
 import { WindowCard } from "./WindowCard";
 
 const stackStyle = css({
@@ -31,23 +31,20 @@ export function UniversePassionsCard({ locale = "en" }: { readonly locale?: Loca
   const tabs = SITE_CONTENT.universeTabs;
   const [activeTabId, setActiveTabId] = useState<UniverseTabId>(tabs[0]?.id ?? "whatIDo");
   const currentTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
+  const options = tabs.map((tab) => ({
+    value: tab.id,
+    label: pickLocalized(tab.title, activeLocale),
+  }));
 
   return (
     <WindowCard title={copy.loreTitle} subtitle={copy.loreSubtitle} iconName="auto_awesome" tone="secondary">
       <div className={stackStyle}>
-        <M3eSegmentedButton aria-label={copy.loreTabsAria}>
-          {tabs.map((tab) => (
-            <M3eButtonSegment
-              key={tab.id}
-              value={tab.id}
-              checked={tab.id === activeTabId}
-              onClick={() => setActiveTabId(tab.id)}
-            >
-              {pickLocalized(tab.title, activeLocale)}
-            </M3eButtonSegment>
-          ))}
-        </M3eSegmentedButton>
-
+        <SegmentedChoice
+          ariaLabel={copy.loreTabsAria}
+          value={activeTabId}
+          options={options}
+          onChange={setActiveTabId}
+        />
         {currentTab !== undefined ? (
           <BentoDecorator flow="chips" gap="sm" ariaLabel={pickLocalized(currentTab.title, activeLocale)}>
             {pickLocalizedList(currentTab.items, activeLocale).map((entry) => (

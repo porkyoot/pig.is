@@ -49,6 +49,11 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
     const shortLink = await request.get("/twitch", { maxRedirects: 0 });
     expect(shortLink.status()).toBe(302);
     expect(shortLink.headers().location).toBe("https://twitch.tv/porkyute");
+
+    const glbRes = await request.get("/models/Etoile5_Cutepose.glb");
+    expect(glbRes.status()).toBe(200);
+    const glbBytes = await glbRes.body();
+    expect(glbBytes.subarray(0, 4).toString("utf8")).toBe("glTF");
   });
 });
 
@@ -61,6 +66,15 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () =
     await page.goto("/");
 
     await expect(page.locator("h1")).toContainText("Étoile");
+    const barBox = await page.locator(".candy-xp-taskbar__root").boundingBox();
+    const trayBox = await page.locator(".candy-xp-taskbar__tray").boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(trayBox).not.toBeNull();
+    if (barBox !== null && trayBox !== null) {
+      expect(trayBox.y).toBeGreaterThanOrEqual(barBox.y);
+      expect(trayBox.y + trayBox.height).toBeLessThanOrEqual(barBox.y + barBox.height);
+    }
+
     for (const swatchId of ["pink", "rose", "sky", "blue", "green", "gold", "cyan"]) {
       await expect(page.locator(`[data-swatch="${swatchId}"]`).first()).toBeVisible();
     }
@@ -101,6 +115,7 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () =
 
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
+    await expect(dialog.locator("m3e-carousel")).toBeVisible();
     await expect(dialog).toContainText("1 / 3");
     await dialog.getByRole("button", { name: "Next angle" }).click();
     await expect(dialog).toContainText("2 / 3");
