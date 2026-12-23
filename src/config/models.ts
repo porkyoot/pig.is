@@ -17,6 +17,12 @@ export type PedestalSpec = {
   readonly ringOuter: number;
 };
 
+type LightingSpec = {
+  readonly ambient: number;
+  readonly key: number;
+  readonly rim: number;
+};
+
 export type ModelPreset = {
   readonly id: ModelId;
   readonly assetPath: string;
@@ -27,6 +33,7 @@ export type ModelPreset = {
   readonly maxDistance: number;
   readonly keyPos: Vec3Spec;
   readonly rimPos: Vec3Spec;
+  readonly lighting: LightingSpec;
   readonly pixelArt: boolean;
   readonly hasLanternLight: boolean;
   readonly pedestal: PedestalSpec;
@@ -43,6 +50,7 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     maxDistance: 3.0,
     keyPos: { x: 1.5, y: 2.5, z: 2.5 },
     rimPos: { x: -1.5, y: 1.2, z: -1.5 },
+    lighting: { ambient: 0.76, key: 1.48, rim: 0.45 },
     pixelArt: false,
     hasLanternLight: false,
     pedestal: {
@@ -64,6 +72,7 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     maxDistance: 3.0,
     keyPos: { x: 1.6, y: 2.6, z: 2.6 },
     rimPos: { x: -1.6, y: 1.3, z: -1.6 },
+    lighting: { ambient: 0.76, key: 1.48, rim: 0.45 },
     pixelArt: false,
     hasLanternLight: false,
     pedestal: {
@@ -83,8 +92,9 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     target: { x: 0, y: 0.5, z: 0 },
     minDistance: 1.05,
     maxDistance: 3.4,
-    keyPos: { x: 1.8, y: 2.8, z: 2.6 },
-    rimPos: { x: -1.8, y: 1.4, z: -1.6 },
+    keyPos: { x: 1.5, y: 2.5, z: 2.5 },
+    rimPos: { x: -1.5, y: 1.2, z: -1.5 },
+    lighting: { ambient: 0.76, key: 1.35, rim: 0.42 },
     pixelArt: true,
     hasLanternLight: true,
     pedestal: {

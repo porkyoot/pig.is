@@ -2,10 +2,11 @@ import { MToonMaterialLoaderPlugin } from "@pixiv/three-vrm-materials-mtoon";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { type ComponentRef, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import type * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ModelPreset, PedestalSpec } from "../config/models";
-import { buildNeonStarGeometries, disposeNeonStarGeometries } from "./neonStarPedestal";
+import { NEON_STAR_PEDESTAL_PALETTE } from "../tokens/neonPedestalPalette";
+import { NeonStarPedestal } from "./NeonStarPedestal";
 import { SiftGrassPedestal } from "./SiftGrassPedestal";
 import { computeFittedCamera, type ModelBoundsSummary, measureModelWithPedestal } from "./threeCameraFit";
 import { configureMeshMaterials, toVec3 } from "./threeMaterials";
@@ -19,45 +20,17 @@ function SoulLanternLight({ animated }: { readonly animated: boolean }) {
       return;
     }
     const t = state.clock.elapsedTime;
-    lightRef.current.intensity = 1.45 + Math.sin(t * 5.2) * 0.12 + Math.sin(t * 8.7) * 0.06;
+    lightRef.current.intensity = 0.14 + Math.sin(t * 5.2) * 0.015 + Math.sin(t * 8.7) * 0.008;
   });
   return (
-    <pointLight ref={lightRef} position={[0.25, 0.34, 0.28]} intensity={1.45} distance={2.2} decay={2} />
-  );
-}
-
-function NeonStarPedestal({ spec }: { readonly spec: PedestalSpec }) {
-  const geometries = useMemo(() => buildNeonStarGeometries(spec.ringOuter), [spec.ringOuter]);
-
-  useEffect(() => () => disposeNeonStarGeometries(geometries), [geometries]);
-
-  return (
-    <group>
-      <mesh geometry={geometries.outerGlow}>
-        <meshBasicMaterial
-          vertexColors
-          transparent
-          opacity={0.42}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-      <mesh geometry={geometries.outerCore}>
-        <meshBasicMaterial vertexColors toneMapped={false} />
-      </mesh>
-      <mesh geometry={geometries.innerGlow}>
-        <meshBasicMaterial
-          vertexColors
-          transparent
-          opacity={0.32}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-      <mesh geometry={geometries.innerCore}>
-        <meshBasicMaterial vertexColors toneMapped={false} />
-      </mesh>
-    </group>
+    <pointLight
+      ref={lightRef}
+      color={NEON_STAR_PEDESTAL_PALETTE.cyanHex}
+      position={[0.3, 0.34, 0.26]}
+      intensity={0.14}
+      distance={1.1}
+      decay={2}
+    />
   );
 }
 
@@ -219,9 +192,9 @@ export function Showcase3DScene({
 
   return (
     <>
-      <ambientLight intensity={0.76} />
-      <directionalLight position={keyPos} intensity={1.48} />
-      <directionalLight position={rimPos} intensity={0.45} />
+      <ambientLight intensity={preset.lighting.ambient} />
+      <directionalLight position={keyPos} intensity={preset.lighting.key} />
+      <directionalLight position={rimPos} intensity={preset.lighting.rim} />
       {preset.hasLanternLight ? <SoulLanternLight animated={animated} /> : null}
       {renderPedestal(preset.pedestal)}
       <Suspense fallback={null}>
