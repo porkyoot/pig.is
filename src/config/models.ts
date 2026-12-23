@@ -89,11 +89,11 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     hasLanternLight: true,
     pedestal: {
       style: "sift-grass",
-      topRadius: 0.44,
-      bottomRadius: 0.44,
-      height: 0.88,
-      ringInner: 0.39,
-      ringOuter: 0.44,
+      topRadius: 0.25,
+      bottomRadius: 0.25,
+      height: 0.5,
+      ringInner: 0.22,
+      ringOuter: 0.25,
     },
   },
 };
