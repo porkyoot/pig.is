@@ -42,11 +42,6 @@
   overflow: hidden;
 }
 
-.candy-xp-taskbar__root[data-orientation="vertical"] .candy-xp-taskbar__vistaOrb {
-  margin-block: -1rem 0.5rem;
-  margin-inline: -0.75rem;
-}
-
 .candy-xp-taskbar__vistaOrb::before {
   content: "";
   position: absolute;
@@ -65,6 +60,11 @@
   background: var(--xp-start-bg-active);
   box-shadow: var(--xp-start-shadow-active);
   transform: scale(0.96);
+}
+
+.candy-xp-taskbar__root[data-orientation="vertical"] .candy-xp-taskbar__vistaOrb {
+  margin-block: -1rem 0.5rem;
+  margin-inline: -0.75rem;
 }
 
 /* Native M3eNavBar / M3eNavRail reskin (zero nested shells) */

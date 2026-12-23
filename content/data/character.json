@@ -1,0 +1,149 @@
+{
+  "title": {
+    "fr": "Character Ref : Étoile ★",
+    "en": "Character Ref: Étoile ★"
+  },
+  "species": {
+    "fr": "Cochon-dragon stellaire rondouillet",
+    "en": "Chubby cosmic pig-dragon"
+  },
+  "swatchLabels": {
+    "bodyPink": { "fr": "Rose corps", "en": "Body pink" },
+    "snoutRaspberry": { "fr": "Framboise groin & coussinets", "en": "Raspberry snout & paw pads" },
+    "hairSky": { "fr": "Bleu ciel cheveux", "en": "Hair sky blue" },
+    "hairCobalt": { "fr": "Bleu cobalt pointes", "en": "Hair tips cobalt" },
+    "bandanaGreen": { "fr": "Vert bandana Smirk", "en": "Smirk bandana green" },
+    "starGold": { "fr": "Or étoile d'oreille & grelot", "en": "Ear star & tail bell gold" },
+    "bellyGlow": { "fr": "Lueur étoile ventrale & pattes", "en": "Belly star & paw glow" }
+  },
+  "poses": [
+    {
+      "id": "front",
+      "name": { "fr": "Face (A-Pose)", "en": "Front (A-Pose)" },
+      "iconName": "accessibility_new",
+      "description": {
+        "fr": "Vue de face en A-Pose montrant les proportions rondouillettes et l'étoile ventrale luminescente.",
+        "en": "Front A-Pose showing chubby proportions and the glowing belly star."
+      }
+    },
+    {
+      "id": "side",
+      "name": { "fr": "Profil (T-Pose)", "en": "Side (T-Pose)" },
+      "iconName": "swipe_right_alt",
+      "description": {
+        "fr": "Vue de profil en T-Pose pour la silhouette du groin, des ailes translucides et de la queue.",
+        "en": "Side T-Pose showing snout profile, translucent wings, and tail silhouette."
+      }
+    },
+    {
+      "id": "back",
+      "name": { "fr": "Dos (Coucou)", "en": "Back (Waving)" },
+      "iconName": "waving_hand",
+      "description": {
+        "fr": "Vue de dos en faisant coucou, avec le nœud vert et le grelot doré attachés sur la queue.",
+        "en": "Back view waving, featuring the green bow and golden bell on the tail."
+      }
+    },
+    {
+      "id": "gargoyle",
+      "name": { "fr": "Gargouille", "en": "Gargoyle" },
+      "iconName": "auto_awesome",
+      "description": {
+        "fr": "Posture gargouille perchée, prête à faire une bêtise.",
+        "en": "Perched gargoyle pose, ready for harmless mischief."
+      }
+    }
+  ],
+  "signatureExpression": {
+    "name": "Smirk",
+    "description": {
+      "fr": "Expression complice avec le bandana vert réactif qui affiche un petit sourire espiègle.",
+      "en": "Mischievous expression paired with the reactive green bandana smirk."
+    }
+  },
+  "constellations": [
+    {
+      "id": "rightArm",
+      "name": { "fr": "Bras droit", "en": "Right Arm" },
+      "detail": {
+        "fr": "Constellation stellaire sur le bras droit",
+        "en": "Constellation markings on the right arm"
+      }
+    },
+    {
+      "id": "leftArm",
+      "name": { "fr": "Bras gauche", "en": "Left Arm" },
+      "detail": {
+        "fr": "Constellation stellaire sur le bras gauche",
+        "en": "Constellation markings on the left arm"
+      }
+    },
+    {
+      "id": "leftHip",
+      "name": { "fr": "Hanche gauche", "en": "Left Hip" },
+      "detail": {
+        "fr": "Constellation stellaire sur la hanche gauche",
+        "en": "Constellation markings on the left hip"
+      }
+    },
+    {
+      "id": "rightHip",
+      "name": { "fr": "Hanche droite", "en": "Right Hip" },
+      "detail": {
+        "fr": "Constellation stellaire sur la hanche droite",
+        "en": "Constellation markings on the right hip"
+      }
+    },
+    {
+      "id": "backOfEars",
+      "name": { "fr": "Revers des oreilles (Miroir)", "en": "Back of Ears (Mirrored)" },
+      "detail": {
+        "fr": "Motifs étoilés symétriques à l'arrière des deux oreilles",
+        "en": "Mirrored starry patterns on the back of both ears"
+      }
+    },
+    {
+      "id": "wings",
+      "name": { "fr": "Ailes", "en": "Wings" },
+      "detail": { "fr": "Ailes translucides parsemées d'étoiles", "en": "Translucent starry wings" }
+    }
+  ],
+  "fanartTag": "#EtoileArt",
+  "fanartRules": {
+    "fr": [
+      "Fanarts SFW chaleureusement bienvenus avec le tag dédié (#EtoileArt).",
+      "Personnage non-binaire & ace : pas de NSFW ni de shipping romantique ou sexuel forcé.",
+      "Merci de respecter les proportions bien rondouillettes (chubby / fat fur).",
+      "Interdiction de réutiliser le design ou les fanarts pour l'entraînement d'IA tierces."
+    ],
+    "en": [
+      "SFW fanart is warmly welcomed using the dedicated tag (#EtoileArt).",
+      "Non-binary & ace character: no NSFW and no forced romantic or sexual shipping.",
+      "Please keep Étoile's chubby / fat fur proportions faithful.",
+      "Do not reuse the character design or fanart for third-party AI training."
+    ]
+  },
+  "artistCredits": [
+    {
+      "id": "art2d",
+      "role": { "fr": "Artistes 2D & Ref Sheet", "en": "2D Artists & Ref Sheet" },
+      "artistName": null,
+      "artistUrl": null,
+      "placeholder": { "fr": "Crédits artistes 2D à compléter", "en": "2D artist credits slot" }
+    },
+    {
+      "id": "model3d",
+      "role": { "fr": "Modélisation & Rig 3D", "en": "3D Modeling & Rigging" },
+      "artistName": null,
+      "artistUrl": null,
+      "placeholder": { "fr": "Crédits artistes 3D à compléter", "en": "3D artist credits slot" }
+    },
+    {
+      "id": "shaders",
+      "role": { "fr": "Shaders & Effets VRChat", "en": "Shaders & VRChat FX" },
+      "artistName": null,
+      "artistUrl": null,
+      "placeholder": { "fr": "Crédits shaders à compléter", "en": "Shader credits slot" }
+    }
+  ]
+}

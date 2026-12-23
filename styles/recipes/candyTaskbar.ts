@@ -2,18 +2,7 @@ import { defineSlotRecipe } from "@pandacss/dev";
 
 export const candyXpTaskbarRecipe = defineSlotRecipe({
   className: "candy-xp-taskbar",
-  slots: [
-    "root",
-    "vistaOrb",
-    "rail",
-    "entry",
-    "inlineLabel",
-    "pill",
-    "divider",
-    "spacer",
-    "tray",
-    "clock",
-  ],
+  slots: ["root", "vistaOrb", "rail", "entry", "inlineLabel", "pill", "divider", "spacer", "tray", "clock"],
   base: {
     root: {
       position: "relative",

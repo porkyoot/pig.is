@@ -1,85 +1,67 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { resolveBrandIconPath } from "../src/tokens/brandIcons";
-import {
-  buildCookieBadgeSvg,
-  buildStarSwatchSvg,
-  CANDY_XP_STAR_SWATCHES,
-  resolveCandyStarSwatch,
-  syncCandyShapeHost,
-  type CandyShapeHost,
-} from "../src/tokens/candyShapes";
+import { resolveAnimationPresetGlyph } from "../src/tokens/animationPresets";
+import { isBrandGlyphId, isLibraryBrandIcon, resolveBrandIconAsset } from "../src/tokens/brandIcons";
+import { CANDY_STAR_ORDER, CANDY_XP_STAR_SWATCHES, resolveCandyStarSwatch } from "../src/tokens/candyShapes";
+import { resolveFancyBorderPalette } from "../src/tokens/fancyBorderStyle";
 
-function createFakeHost() {
-  const attrs = new Map<string, string>();
-  const inserted: string[] = [];
-  let replaceCount = 0;
+describe("tokens: candyShapes, brandIcons, fancyBorder, and animationPresets", () => {
+  it("resolves all 7 official character palette star swatches exhaustively", () => {
+    expect(CANDY_XP_STAR_SWATCHES).toHaveLength(7);
+    expect(CANDY_STAR_ORDER).toEqual(["pink", "rose", "sky", "blue", "green", "gold", "cyan"]);
+    expect(resolveCandyStarSwatch("sky").hexLabel).toBe("#3BB5E8");
 
-  const host: CandyShapeHost = {
-    getAttribute: (name) => attrs.get(name) ?? null,
-    setAttribute: (name, value) => {
-      attrs.set(name, value);
-    },
-    replaceChildren: () => {
-      replaceCount += 1;
-      inserted.length = 0;
-    },
-    insertAdjacentHTML: (_pos, html) => {
-      inserted.push(html);
-    },
-  };
-
-  return { host, inserted, getReplaceCount: () => replaceCount };
-}
-
-describe("candyShapes", () => {
-  it("resolves all 6 Candy XP star swatches with semantic fill variables", () => {
-    expect(CANDY_XP_STAR_SWATCHES).toHaveLength(6);
     for (const swatch of CANDY_XP_STAR_SWATCHES) {
       expect(resolveCandyStarSwatch(swatch.id)).toEqual(swatch);
       expect(swatch.fillVar.startsWith("var(--candy-swatch-")).toBe(true);
     }
   });
 
-  it("builds unique gradient IDs for cookie badge SVGs", () => {
-    const candySvg = buildCookieBadgeSvg("candy", "grad-a");
-    const mintSvg = buildCookieBadgeSvg("mint", "grad-b");
+  it("maps every registered brand glyph to an existing sanitized SVG asset on disk", () => {
+    const sampleBrands = [
+      "twitch",
+      "discord",
+      "youtube",
+      "tiktok",
+      "telegram",
+      "bluesky",
+      "x",
+      "furaffinity",
+      "vrchat",
+      "hp",
+      "samsung",
+      "wobkey",
+      "fifine",
+      "divoom",
+    ];
+    for (const id of sampleBrands) {
+      expect(isBrandGlyphId(id)).toBe(true);
+      const asset = resolveBrandIconAsset(id);
+      expect(asset).toBeDefined();
+      expect(asset?.startsWith(`/icons/brands/${id}.`)).toBe(true);
+      expect(asset?.slice(-4)).toBe(".svg");
+      expect(existsSync(path.join("public", asset ?? ""))).toBe(true);
+    }
 
-    expect(candySvg).toContain('id="grad-a"');
-    expect(candySvg).toContain('fill="url(#grad-a)"');
-    expect(candySvg).toContain("var(--candy-swatch-rose)");
-
-    expect(mintSvg).toContain('id="grad-b"');
-    expect(mintSvg).toContain("var(--candy-swatch-green)");
+    expect(isLibraryBrandIcon("twitch")).toBe(true);
+    expect(isLibraryBrandIcon("wobkey")).toBe(false);
+    expect(isBrandGlyphId("custom")).toBe(false);
+    expect(resolveBrandIconAsset("generic")).toBeUndefined();
   });
 
-  it("switches star stroke width between compact and labeled variants", () => {
-    const pink = resolveCandyStarSwatch("pink");
-    const compactSvg = buildStarSwatchSvg(pink, true);
-    const labeledSvg = buildStarSwatchSvg(pink, false);
-
-    expect(compactSvg).toContain('stroke-width="8"');
-    expect(labeledSvg).toContain('stroke-width="7"');
-    expect(compactSvg).toContain('fill="var(--candy-swatch-pink)"');
+  it("maps semantic border color tuples to deterministic CSS palettes", () => {
+    expect(resolveFancyBorderPalette()).toBe("candy");
+    expect(resolveFancyBorderPalette(["primary", "secondary", "tertiary"])).toBe("candy");
+    expect(resolveFancyBorderPalette(["tertiary", "primary", "secondary"])).toBe("mint");
+    expect(resolveFancyBorderPalette(["primary", "tertiary", "secondary"])).toBe("sunset");
+    expect(resolveFancyBorderPalette(["secondary", "primary", "tertiary"])).toBe("aurora");
   });
 
-  it("syncs markup idempotently into a host element", () => {
-    const { host, inserted, getReplaceCount } = createFakeHost();
-    const svg = buildCookieBadgeSvg("candy", "grad-idempotent");
-
-    syncCandyShapeHost(null, svg);
-    syncCandyShapeHost(host, svg);
-    syncCandyShapeHost(host, svg);
-
-    expect(getReplaceCount()).toBe(1);
-    expect(inserted).toEqual([svg]);
-  });
-
-  it("exposes Discord alongside Twitch in brand icon paths", () => {
-    const twitchPath = resolveBrandIconPath("twitch");
-    const discordPath = resolveBrandIconPath("discord");
-
-    expect(twitchPath).toMatch(/^M/);
-    expect(discordPath).toMatch(/^M/);
-    expect(discordPath).not.toBe(twitchPath);
+  it("switches animation preset glyphs between idle and active states", () => {
+    expect(resolveAnimationPresetGlyph("celestial-sky", false)).toBe("wb_sunny");
+    expect(resolveAnimationPresetGlyph("celestial-sky", true)).toBe("nights_stay");
+    expect(resolveAnimationPresetGlyph("aurora-waves", false)).toBe("spa");
+    expect(resolveAnimationPresetGlyph("aurora-waves", true)).toBe("bolt");
   });
 });

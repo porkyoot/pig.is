@@ -19,6 +19,7 @@ const SAMPLE_ITEMS = [
 export const FloatingVistaOrb: Story = {
   args: {
     ariaLabel: "Primary taskbar",
+    startAriaLabel: "Jump to top",
     placement: "floating",
     orientation: "horizontal",
     mode: "compact",
@@ -32,6 +33,7 @@ export const FloatingVistaOrb: Story = {
 export const HorizontalExpanded: Story = {
   args: {
     ariaLabel: "Expanded horizontal taskbar",
+    startAriaLabel: "Jump to top",
     placement: "floating",
     orientation: "horizontal",
     mode: "expanded",
@@ -45,6 +47,7 @@ export const HorizontalExpanded: Story = {
 export const VerticalVistaOrb: Story = {
   args: {
     ariaLabel: "Vertical taskbar",
+    startAriaLabel: "Jump to top",
     placement: "floating",
     orientation: "vertical",
     mode: "compact",

@@ -1,9 +1,5 @@
 import { css } from "../../../styled-system/css";
-import {
-  resolveBrandIconPath,
-  syncBrandIconHost,
-  type BrandIconHost,
-} from "../../tokens/brandIcons";
+import { resolveBrandIconAsset } from "../../tokens/brandIcons";
 import { Icon } from "./Icon";
 
 const glyphHostStyle = css({
@@ -24,7 +20,7 @@ export function BrandIcon({
   readonly brand: string;
   readonly fallbackIcon: string;
 }) {
-  if (brandId === undefined || resolveBrandIconPath(brandId) === undefined) {
+  if (brandId === undefined || resolveBrandIconAsset(brandId) === undefined) {
     return <Icon name={fallbackIcon} size="sm" filled />;
   }
 
@@ -32,16 +28,8 @@ export function BrandIcon({
     <span
       role="img"
       aria-label={brand}
-      className={glyphHostStyle}
-      ref={(el: BrandIconHost | null) =>
-        syncBrandIconHost(el, {
-          name: brandId,
-          styleVariant: "rounded",
-          filled: true,
-          weight: 500,
-          grade: "normal",
-        })
-      }
+      data-brand={brandId}
+      className={`${glyphHostStyle} pig-brand-glyph`}
     />
   );
 }

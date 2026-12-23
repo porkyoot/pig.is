@@ -8,6 +8,7 @@ export function getFooterCopy(locale: Locale) {
     creditsLabel: t("footer.credits_label"),
     collabsStatus: t("footer.collabs_status"),
     refLink: t("footer.ref_link"),
+    badgeLabel: t("footer.badge_label"),
     badgeCopyAria: t("footer.badge_copy_aria"),
     badgeCopied: t("footer.badge_copied"),
   };

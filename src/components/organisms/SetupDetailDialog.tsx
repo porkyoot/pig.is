@@ -1,8 +1,7 @@
-import { M3eCarousel, M3eCarouselItem } from "@m3e/react/carousel";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { css } from "../../../styled-system/css";
-import type { SetupItem } from "../../domain/setup";
-import type { SetupCopy } from "../../i18n/translator";
+import { type SetupItem, wrapGalleryIndex } from "../../domain/setup";
+import type { SetupCopy } from "../../i18n/siteCopy";
 import { Badge } from "../atoms/Badge";
 import { BentoDecorator } from "../atoms/BentoDecorator";
 import { BrandIcon } from "../atoms/BrandIcon";
@@ -11,25 +10,16 @@ import { Card } from "../atoms/Card";
 import { Chip } from "../atoms/Chip";
 import { IconButton } from "../atoms/IconButton";
 
-const backdropStyle = css({
-  position: "fixed",
-  inset: "0",
-  zIndex: "modal",
-  display: "flex",
-  flexDirection: "column",
-  backgroundColor: "surface",
-  color: "onSurface",
-  overflowY: "auto",
-  padding: "6",
-});
-
-const surfaceStyle = css({
+const dialogResetStyle = css({
   width: "full",
-  maxWidth: "contentMax",
-  marginInline: "auto",
-  display: "flex",
-  flexDirection: "column",
-  gap: "6",
+  maxWidth: "dialogMax",
+  margin: "auto",
+  padding: "4",
+  border: "none",
+  borderRadius: "extraExtraLarge",
+  backgroundColor: "transparent",
+  color: "onSurface",
+  overscrollBehavior: "contain",
 });
 
 const headerStyle = css({
@@ -48,18 +38,25 @@ const titleBlockStyle = css({
 });
 
 const titleStyle = css({
-  textStyle: "displayEmphasized",
+  textStyle: "headlineEmphasized",
   color: "onSurface",
   margin: "0",
 });
 
 const bodyGridStyle = css({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(22rem, 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(18rem, 1fr))",
   gap: "6",
   alignItems: "start",
   paddingInline: "6",
   paddingBlockEnd: "6",
+});
+
+const galleryBoxStyle = css({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: "3",
 });
 
 const imgStyle = css({
@@ -69,12 +66,39 @@ const imgStyle = css({
   borderRadius: "large",
 });
 
+const navRowStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "3",
+});
+
 const specsStackStyle = css({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-start",
   gap: "4",
 });
+
+function syncModalOpenState(dialog: HTMLDialogElement | null, isOpen: boolean): void {
+  if (dialog === null) {
+    return;
+  }
+  if (isOpen) {
+    if (typeof dialog.showModal === "function" && !dialog.open) {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+    return;
+  }
+  if (dialog.open) {
+    if (typeof dialog.close === "function") {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  }
+}
 
 function renderDialogHeader(item: SetupItem, closeLabel: string, onClose: () => void) {
   return (
@@ -94,41 +118,60 @@ function renderDialogHeader(item: SetupItem, closeLabel: string, onClose: () => 
   );
 }
 
-function splitSpecTags(features: readonly string[]): readonly string[] {
-  return features
-    .flatMap((line) => line.split(","))
-    .map((part) => part.trim())
-    .filter((part) => part.length > 0);
+function renderGalleryStage(args: {
+  readonly item: SetupItem;
+  readonly angleIndex: number;
+  readonly copy: SetupCopy;
+  readonly onStep: (delta: number) => void;
+}) {
+  const total = args.item.images.length;
+  const currentSrc = args.item.images[args.angleIndex] ?? args.item.images[0] ?? "";
+  return (
+    <div className={galleryBoxStyle}>
+      <img
+        src={currentSrc}
+        alt={`${args.item.name} (${String(args.angleIndex + 1)}/${String(total)})`}
+        width={480}
+        height={352}
+        className={imgStyle}
+      />
+      {total > 1 ? (
+        <div className={navRowStyle}>
+          <IconButton
+            iconName="chevron_left"
+            ariaLabel={args.copy.prevAngle}
+            variant="tonal"
+            onClick={() => args.onStep(-1)}
+          />
+          <Badge label={`${String(args.angleIndex + 1)} / ${String(total)}`} tone="secondary" />
+          <IconButton
+            iconName="chevron_right"
+            ariaLabel={args.copy.nextAngle}
+            variant="tonal"
+            onClick={() => args.onStep(1)}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
-function renderDialogBody(item: SetupItem, copy: SetupCopy) {
-  const specTags = splitSpecTags(item.features);
+function renderSpecsColumn(item: SetupItem, copy: SetupCopy) {
   return (
-    <div className={bodyGridStyle}>
-      <M3eCarousel variant="hero" aria-label={item.name}>
-        {item.images.map((src, idx) => (
-          <M3eCarouselItem key={src} aria-label={`${item.name} ${idx + 1}`}>
-            <img src={src} alt={`${item.name} ${idx + 1}`} className={imgStyle} loading="lazy" />
-          </M3eCarouselItem>
+    <div className={specsStackStyle}>
+      <BentoDecorator flow="chips" gap="sm" ariaLabel={copy.specsHeading}>
+        {item.features.map((feature) => (
+          <Chip key={feature} label={feature} tone="secondary" iconName="check_circle" />
         ))}
-      </M3eCarousel>
-      <div className={specsStackStyle}>
-        <BentoDecorator flow="chips" gap="sm" ariaLabel={copy.specsHeading}>
-          {specTags.map((tag) => (
-            <Chip key={tag} label={tag} tone="secondary" iconName="check_circle" />
-          ))}
-        </BentoDecorator>
-        {item.productUrl !== undefined && (
-          <Button
-            label={copy.openProduct}
-            ariaLabel={copy.openProduct}
-            variant="candy"
-            iconName="open_in_new"
-            href={item.productUrl}
-            target="_blank"
-          />
-        )}
-      </div>
+      </BentoDecorator>
+      <Button
+        label={copy.openProduct}
+        ariaLabel={copy.openProduct}
+        variant="candy"
+        iconName="open_in_new"
+        href={item.productUrl}
+        target="_blank"
+      />
     </div>
   );
 }
@@ -142,31 +185,41 @@ export function SetupDetailDialog({
   readonly copy: SetupCopy;
   readonly onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const [angleIndex, setAngleIndex] = useState(0);
+
   useEffect(() => {
-    if (item === null) {
-      return undefined;
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [item, onClose]);
+    setAngleIndex(0);
+    syncModalOpenState(dialogRef.current, item !== null);
+  }, [item]);
 
   if (item === null) {
     return null;
   }
 
   return (
-    <div className={backdropStyle} role="dialog" aria-modal="true" aria-label={item.name}>
-      <div className={surfaceStyle}>
-        <Card variant="glass">
-          {renderDialogHeader(item, copy.closeDialog, onClose)}
-          {renderDialogBody(item, copy)}
-        </Card>
-      </div>
-    </div>
+    <dialog
+      ref={dialogRef}
+      aria-label={item.name}
+      className={dialogResetStyle}
+      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <Card variant="glass">
+        {renderDialogHeader(item, copy.closeDialog, onClose)}
+        <div className={bodyGridStyle}>
+          {renderGalleryStage({
+            item,
+            angleIndex,
+            copy,
+            onStep: (delta) => setAngleIndex((prev) => wrapGalleryIndex(prev, delta, item.images.length)),
+          })}
+          {renderSpecsColumn(item, copy)}
+        </div>
+      </Card>
+    </dialog>
   );
 }

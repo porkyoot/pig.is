@@ -1,209 +1,45 @@
-/* Reapti Ported Animation Presets: Aurora, Radar, Compass, Language, Time, Security & Keyframes */
+/* Reapti Animation Presets & Setup Hotspot Ripple (M3E Spatial vs Effects Springs) */
 
-.anim_decorator[data-preset="aurora-waves"],
-.anim_decorator[data-preset="security-vault"],
-.anim_decorator[data-preset="time-dial"],
-.anim_decorator[data-preset="commute-path"] {
+.anim_decorator[data-preset="aurora-waves"] {
   background: var(--anim-aurora-idle);
-  transition: background var(--anim-duration) var(--anim-ease);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
 }
+
 .anim_decorator[data-preset="aurora-waves"][data-active="true"] {
   background: var(--anim-aurora-active);
-}
-.anim_wave_a {
-  fill: var(--anim-wave-a);
-  animation: anim-wave-flow calc(var(--anim-duration) * 14) ease-in-out infinite alternate;
-}
-.anim_wave_b {
-  fill: var(--anim-wave-b);
-  animation: anim-wave-flow calc(var(--anim-duration) * 18) ease-in-out infinite alternate-reverse;
-}
-.anim_wave_c {
-  stroke: var(--anim-wave-c);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  animation: anim-wave-flow calc(var(--anim-duration) * 12) ease-in-out infinite alternate;
+  color: var(--anim-moon);
 }
 
-.anim_sparkle_main {
-  fill: var(--md-sys-color-primary);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform var(--anim-duration) var(--anim-ease), fill var(--anim-duration) var(--anim-ease);
-}
-.anim_sparkle_orb {
-  fill: var(--anim-wave-b);
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0.5;
-  transform: scale(0.65);
-  transition: transform var(--anim-duration) var(--anim-ease), opacity var(--anim-duration) var(--anim-ease);
-}
-.anim_decorator[data-active="true"] .anim_sparkle_main,
-.anim_decorator[data-trigger="always"] .anim_sparkle_main,
-.anim_decorator[data-engaged="true"] .anim_sparkle_main {
-  fill: var(--anim-sun);
-  transform: rotate(45deg) scale(1.08);
-  animation: anim-twinkle calc(var(--anim-duration) * 7) ease-in-out infinite;
-}
-.anim_decorator[data-active="true"] .anim_sparkle_orb,
-.anim_decorator[data-trigger="always"] .anim_sparkle_orb,
-.anim_decorator[data-engaged="true"] .anim_sparkle_orb {
-  opacity: 1;
-  transform: scale(1.15);
-  animation: anim-twinkle calc(var(--anim-duration) * 5) ease-in-out infinite;
+.anim_decorator[data-preset="celestial-orb"],
+.anim_decorator[data-preset="sparkle-burst"],
+.anim_decorator[data-preset="channel-plane"],
+.anim_decorator[data-preset="locale-flag-orb"] {
+  overflow: visible;
 }
 
-.anim_radar_ring {
-  stroke: var(--md-sys-color-primary);
-  stroke-width: 1.8;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.anim_radar_sweep {
-  fill: var(--anim-wave-b);
-  transform-box: fill-box;
-  transform-origin: bottom left;
-}
-.anim_radar_core { fill: var(--md-sys-color-primary); }
-.anim_decorator[data-active="true"] .anim_radar_ring_a,
-.anim_decorator[data-trigger="always"] .anim_radar_ring_a {
-  animation: anim-radar-expand calc(var(--anim-duration) * 7) var(--anim-ease) infinite;
-}
-.anim_decorator[data-active="true"] .anim_radar_sweep,
-.anim_decorator[data-trigger="always"] .anim_radar_sweep {
-  animation: anim-spin-slow calc(var(--anim-duration) * 10) linear infinite;
+.anim_decorator[data-preset="celestial-orb"] .anim_decorator_stage {
+  color: var(--anim-sun);
 }
 
-.anim_compass_ring {
-  fill: var(--md-sys-color-surface);
-  stroke: var(--md-sys-color-outline-variant);
-  stroke-width: 1.6;
+.anim_decorator[data-preset="sparkle-burst"] .anim_decorator_stage {
+  color: var(--md-sys-color-primary);
 }
-.anim_compass_needle {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform var(--anim-duration) var(--anim-ease);
-}
-.anim_compass_north { fill: var(--anim-flag-red); }
-.anim_compass_south { fill: var(--md-sys-color-primary); }
-.anim_compass_hub { fill: var(--md-sys-color-on-surface); }
-.anim_decorator[data-active="true"] .anim_compass_needle { transform: rotate(135deg); }
 
-.anim_sea_waves path { stroke: var(--anim-sea-stroke); stroke-width: 1.2; }
-.anim_land_uk, .anim_land_fr { fill: var(--anim-flag-white); }
-.anim_beacon { fill: var(--anim-flag-red); stroke: var(--anim-flag-white); stroke-width: 1; }
-.anim_flight_arc { stroke: var(--anim-sea-stroke); stroke-width: 2; }
-.anim_flight_dash { stroke: var(--anim-flag-white); stroke-width: 1.5; stroke-dasharray: 4 4; }
-.anim_channel_clouds { fill: var(--anim-cloud-back); }
-.anim_flag_blue { fill: var(--anim-flag-blue); }
-.anim_flag_white { fill: var(--anim-flag-white); }
-.anim_flag_red { fill: var(--anim-flag-red); }
-.anim_flag_white_stroke, .anim_orb_white_diag { stroke: var(--anim-flag-white); stroke-width: 5; }
-.anim_flag_red_diag, .anim_orb_red_diag { stroke: var(--anim-flag-red); stroke-width: 2.5; }
-.anim_flag_white_cross, .anim_orb_white_cross { stroke: var(--anim-flag-white); stroke-width: 7; }
-.anim_flag_red_cross, .anim_orb_red_cross { stroke: var(--anim-flag-red); stroke-width: 4; }
-.anim_plane_puck, .anim_ampm_puck, .anim_clock_puck, .anim_padlock_puck, .anim_walker_puck {
-  fill: var(--anim-plane-puck);
-  stroke: var(--anim-flag-white);
-  stroke-width: 1.5;
+.anim_decorator[data-preset="channel-plane"] .anim_decorator_stage {
+  color: var(--md-sys-color-secondary);
 }
-.anim_plane_craft {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(90deg);
-  transition: transform var(--anim-duration) var(--anim-ease);
-}
-.anim_decorator[data-active="true"] .anim_plane_craft { transform: rotate(-90deg); }
-.anim_plane_body, .anim_orb_plane_body { fill: var(--anim-flag-white); }
-.anim_orb_fr { opacity: 0; transition: opacity var(--anim-duration) var(--anim-ease); }
-.anim_decorator[data-active="true"] .anim_orb_fr { opacity: 1; }
-.anim_decorator[data-active="true"] .anim_orb_uk { opacity: 0; }
-.anim_orb_rim { stroke: var(--anim-flag-white); stroke-width: 1.6; }
 
-.anim_dial_ampm, .anim_clock_12, .anim_ampm_am, .anim_ampm_sun {
-  stroke: var(--anim-sun);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity var(--anim-duration) var(--anim-ease);
+.anim_decorator[data-preset="locale-flag-orb"] .anim_decorator_stage {
+  color: var(--md-sys-color-primary);
 }
-.anim_dial_24h, .anim_clock_24, .anim_ampm_pm {
-  stroke: var(--anim-wave-c);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  transition: opacity var(--anim-duration) var(--anim-ease);
-}
-.anim_ampm_sun_core { fill: var(--anim-sun); }
-.anim_ampm_moon { opacity: 0; transition: opacity var(--anim-duration) var(--anim-ease); }
-.anim_ampm_crescent, .anim_ampm_moon_star, .anim_ampm_star { fill: var(--anim-wave-c); }
-.anim_decorator[data-active="true"] .anim_dial_ampm,
-.anim_decorator[data-active="true"] .anim_clock_12,
-.anim_decorator[data-active="true"] .anim_ampm_am,
-.anim_decorator[data-active="true"] .anim_ampm_sun { opacity: 0; }
-.anim_decorator[data-active="true"] .anim_dial_24h,
-.anim_decorator[data-active="true"] .anim_clock_24,
-.anim_decorator[data-active="true"] .anim_ampm_pm,
-.anim_decorator[data-active="true"] .anim_ampm_moon { opacity: 1; }
 
-.anim_vault_grid path { stroke: var(--anim-sea-stroke); stroke-width: 2.5; }
-.anim_vault_ring, .anim_vault_check {
-  stroke: var(--md-sys-color-primary);
-  stroke-width: 2;
-  stroke-linecap: round;
+.anim_decorator[data-preset="celestial-orb"][data-active="true"] .anim_decorator_stage {
+  color: var(--anim-moon);
 }
-.anim_vault_locked_badge { opacity: 0; transition: opacity var(--anim-duration) var(--anim-ease); }
-.anim_vault_shield { stroke: var(--anim-flag-red); stroke-width: 1.8; }
-.anim_vault_bar { stroke: var(--anim-flag-red); stroke-width: 2; }
-.anim_decorator[data-active="true"] .anim_vault_open_badge { opacity: 0; }
-.anim_decorator[data-active="true"] .anim_vault_locked_badge { opacity: 1; }
-.anim_padlock_shackle {
-  stroke: var(--anim-wave-c);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  transform-box: fill-box;
-  transform-origin: bottom right;
-  transform: rotate(24deg);
-  transition: transform var(--anim-duration) var(--anim-ease), stroke var(--anim-duration) var(--anim-ease);
-}
-.anim_padlock_body { fill: var(--anim-wave-c); transition: fill var(--anim-duration) var(--anim-ease); }
-.anim_padlock_keyhole { fill: var(--anim-plane-puck); }
-.anim_decorator[data-active="true"] .anim_padlock_shackle {
-  transform: rotate(0deg);
-  stroke: var(--anim-flag-red);
-}
-.anim_decorator[data-active="true"] .anim_padlock_body { fill: var(--anim-flag-red); }
 
-.anim_commute_lawn { fill: var(--anim-wave-a); }
-.anim_commute_road { stroke: var(--md-sys-color-outline-variant); stroke-width: 2; stroke-dasharray: 5 4; }
-.anim_step { fill: var(--md-sys-color-on-surface-variant); }
-
-@keyframes anim-cloud-drift {
-  from { transform: translateX(calc(-1 * var(--anim-shift-xs))); }
-  to { transform: translateX(var(--anim-shift-xs)); }
-}
-@keyframes anim-twinkle {
-  0%, 100% { opacity: 0.45; transform: scale(0.84); }
-  50% { opacity: 1; transform: scale(1.12); }
-}
-@keyframes anim-shoot {
-  0%, 72% { stroke-dashoffset: 28; opacity: 0; }
-  78% { opacity: 0.95; }
-  92%, 100% { stroke-dashoffset: -28; opacity: 0; }
-}
-@keyframes anim-spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes anim-wave-flow {
-  from { transform: translateX(calc(-1 * var(--anim-shift-sm))); }
-  to { transform: translateX(var(--anim-shift-sm)); }
-}
-@keyframes anim-radar-expand {
-  0% { transform: scale(0.45); opacity: 0.95; }
-  100% { transform: scale(1.28); opacity: 0; }
+.anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_decorator_stage {
+  color: var(--anim-sun);
+  transform: rotate(20deg) scale(1.1);
 }
 
 .setup-hotspot-pin::after {
@@ -224,22 +60,18 @@
 }
 
 @keyframes setup-hotspot-ripple {
-  0% { transform: scale(0.9); opacity: 0.72; }
-  100% { transform: scale(1.75); opacity: 0; }
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .setup-hotspot-pin::after,
-  .anim_wave_a,
-  .anim_wave_b,
-  .anim_wave_c,
-  .anim_sparkle_main,
-  .anim_sparkle_orb,
-  .anim_radar_ring_a,
-  .anim_radar_sweep,
-  .anim_compass_needle,
-  .anim_plane_craft,
-  .anim_padlock_shackle {
+  .setup-hotspot-pin::after {
     animation: none;
     transition: none;
   }

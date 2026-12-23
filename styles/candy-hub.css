@@ -1,112 +1,14 @@
-/* Starry Pastel Candy Glass — Interactive Hub Molecules & Micro-animations */
-
-@keyframes pig-boop-pop {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 0) scale(0.6) rotate(0deg);
-  }
-
-  28% {
-    opacity: 1;
-    transform: translate(-50%, -0.75rem) scale(1.15) rotate(-10deg);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-50%, var(--pig-boop-rise)) scale(0.95) rotate(12deg);
-  }
-}
-
-.pig-boop-burst {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 35%;
-  pointer-events: none;
-  animation: pig-boop-pop var(--pig-boop-duration) var(--pig-vibe-spatial-ease) forwards;
-}
-
-.pig-portrait-stage {
-  position: relative;
-  width: var(--pig-portrait-size);
-  height: var(--pig-portrait-size);
-  border-radius: var(--pig-radius-card);
-  overflow: hidden;
-  border: var(--md-sys-outline-width) solid var(--pig-glass-border);
-  background: var(--pig-glass-surface);
-  box-shadow: var(--pig-glass-shadow);
-}
-
-.pig-portrait-snout {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 56%;
-  transform: translate(-50%, -50%);
-  width: var(--pig-snout-size);
-  height: var(--pig-snout-size);
-  border-radius: var(--pig-radius-pill);
-  border: var(--pig-glass-border-width) solid transparent;
-  background: transparent;
-  cursor: pointer;
-  transition:
-    background-color var(--pig-vibe-duration) var(--pig-vibe-effects-ease),
-    border-color var(--pig-vibe-duration) var(--pig-vibe-effects-ease);
-}
-
-.pig-portrait-snout:hover,
-.pig-portrait-snout:focus-visible {
-  background: var(--pig-snout-hover-bg);
-  border-color: var(--md-sys-color-primary);
-}
+/* Starry Pastel Candy Glass — Interactive 3D Stage Frame */
 
 .pig-stage-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: var(--pig-stage-aspect);
-  border-radius: var(--pig-radius-subblock);
+  border-radius: var(--pig-radius-card);
   overflow: hidden;
   background: var(--pig-bg-cosmic), var(--md-sys-color-surface-container-low);
-  border: var(--pig-glass-border-width) solid var(--pig-glass-border);
+  border: var(--pig-glass-border-width) var(--pig-vibe-border-style) var(--pig-glass-border);
+  box-shadow: var(--pig-glass-shadow);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.pig-stage-frame[data-active="true"] {
-  cursor: grab;
-  touch-action: none;
-}
-
-.pig-stage-frame[data-active="true"]:active {
-  cursor: grabbing;
-}
-
-.pig-stage-poster {
-  transition: transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease);
-}
-
-.pig-stage-poster[data-pose="gargoyle"] {
-  transform: translateY(-0.25rem) rotate(-3deg) scale(1.04);
-}
-
-.pig-stage-poster[data-orbit="left"] {
-  transform: rotateY(-18deg) scale(1.03);
-}
-
-.pig-stage-poster[data-orbit="right"] {
-  transform: rotateY(18deg) scale(1.03);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pig-boop-burst {
-    animation: none;
-    opacity: 1;
-    transform: translate(-50%, -0.5rem);
-  }
-
-  .pig-stage-poster[data-pose="gargoyle"],
-  .pig-stage-poster[data-orbit="left"],
-  .pig-stage-poster[data-orbit="right"] {
-    transform: none;
-  }
+  justify-content: space-between;
 }

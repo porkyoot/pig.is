@@ -1,5 +1,7 @@
 import { createTranslator, type Locale } from "./translator";
 
+export type RefCopy = ReturnType<typeof getRefCopy>;
+
 export function getRefCopy(locale: Locale) {
   const t = createTranslator(locale);
   return {
@@ -16,18 +18,14 @@ export function getRefCopy(locale: Locale) {
     focusBellyDesc: t("ref.focus_belly_desc"),
     focusTailDesc: t("ref.focus_tail_desc"),
     zoomAria: t("ref.zoom_aria"),
-    zoomIn: t("ref.zoom_in"),
-    zoomOut: t("ref.zoom_out"),
-    zoomReset: t("ref.zoom_reset"),
     paletteTitle: t("ref.palette_title"),
     paletteSubtitle: t("ref.palette_subtitle"),
-    downloadKit: t("ref.download_kit"),
-    downloadKitAria: t("ref.download_kit_aria"),
     constellationsTitle: t("ref.constellations_title"),
     constellationsSubtitle: t("ref.constellations_subtitle"),
     boundariesTitle: t("ref.boundaries_title"),
     rulesHeading: t("ref.rules_heading"),
     creditsHeading: t("ref.credits_heading"),
     creditOpen: t("ref.credit_open"),
+    copySwatchPrefix: t("hub.ref_copy_swatch_prefix"),
   };
 }

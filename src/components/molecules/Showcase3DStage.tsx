@@ -1,58 +1,42 @@
-import { MToonMaterialLoaderPlugin, type MToonMaterial } from "@pixiv/three-vrm-materials-mtoon";
+import { MToonMaterialLoaderPlugin } from "@pixiv/three-vrm-materials-mtoon";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { css } from "../../../styled-system/css";
-import { getModelPreset } from "../../config/models";
-import { ShapeDecorator } from "../atoms/ShapeDecorator";
+import { getModelPreset, type ModelId, type ModelPreset, type PedestalSpec } from "../../config/models";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { configureMeshMaterials, toVec3 } from "../../runtime/threeMaterials";
+import { SegmentedChoice } from "../atoms/SegmentedChoice";
 
-type ShowcaseModelId = "etoile5-cutepose" | "etoile-minecraft-lantern";
-
-type Vec3 = { readonly x: number; readonly y: number; readonly z: number };
-
-type ModelSceneConfig = {
-  readonly cameraPos: Vec3;
-  readonly target: Vec3;
-  readonly minDistance: number;
-  readonly maxDistance: number;
-  readonly keyPos: Vec3;
-  readonly rimPos: Vec3;
-  readonly hasLanternLight: boolean;
-};
-
-const MODEL_SCENE_CONFIG: Record<ShowcaseModelId, ModelSceneConfig> = {
-  "etoile5-cutepose": {
-    cameraPos: { x: -0.32, y: 0.65, z: 2.1 },
-    target: { x: 0, y: 0.36, z: 0 },
-    minDistance: 1.0,
-    maxDistance: 3.4,
-    keyPos: { x: 1.5, y: 2.5, z: 2.5 },
-    rimPos: { x: -1.5, y: 1.2, z: -1.5 },
-    hasLanternLight: false,
-  },
-  "etoile-minecraft-lantern": {
-    cameraPos: { x: 0.65, y: 0.85, z: 2.55 },
-    target: { x: 0, y: 0.48, z: 0 },
-    minDistance: 1.2,
-    maxDistance: 3.8,
-    keyPos: { x: 1.8, y: 2.8, z: 2.6 },
-    rimPos: { x: -1.8, y: 1.4, z: -1.6 },
-    hasLanternLight: true,
-  },
+type SwitcherCopy = {
+  readonly tabsAria: string;
+  readonly vrchatLabel: string;
+  readonly minecraftLabel: string;
 };
 
 const stageRootStyle = css({
   position: "relative",
   display: "flex",
   flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
+  justifyContent: "space-between",
+  gap: "2",
   width: "full",
   minHeight: "galleryStage",
+  padding: "3",
   borderRadius: "extraLarge",
   overflow: "hidden",
+});
+
+const toolbarStyle = css({
+  position: "relative",
+  zIndex: "hotspotActive",
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
 });
 
 const canvasBoxStyle = css({
@@ -62,119 +46,167 @@ const canvasBoxStyle = css({
   height: "galleryStage",
 });
 
-const orbitBaseStyle = css({
-  position: "relative",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  marginBlockStart: "-6",
-  zIndex: "base",
+const hintStyle = css({
+  margin: "0",
+  textAlign: "center",
+  textStyle: "label",
+  color: "onSurfaceVariant",
 });
 
-function toVector3(v: Vec3): THREE.Vector3 {
-  return new THREE.Vector3(v.x, v.y, v.z);
+function SoulLanternLight({ reducedMotion }: { readonly reducedMotion: boolean }) {
+  const lightRef = useRef<THREE.PointLight | null>(null);
+  useFrame((state) => {
+    if (lightRef.current === null || reducedMotion) {
+      return;
+    }
+    const t = state.clock.elapsedTime;
+    lightRef.current.intensity = 1.45 + Math.sin(t * 5.2) * 0.12 + Math.sin(t * 8.7) * 0.06;
+  });
+  return (
+    <pointLight ref={lightRef} position={[0.25, 0.34, 0.28]} intensity={1.45} distance={2.2} decay={2} />
+  );
 }
 
-function isMToonMaterial(material: THREE.Material): material is MToonMaterial {
-  return "isMToonMaterial" in material;
+function PedestalDisc({ spec }: { readonly spec: PedestalSpec }) {
+  return (
+    <group>
+      <mesh position={[0, -spec.height / 2, 0]}>
+        <cylinderGeometry args={[spec.topRadius, spec.bottomRadius, spec.height, 48]} />
+        <meshStandardMaterial roughness={0.6} metalness={0.08} />
+      </mesh>
+      <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[spec.ringInner, spec.ringOuter, 48]} />
+        <meshBasicMaterial side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  );
 }
 
-function RotatingModel({ modelUrl, reducedMotion }: { readonly modelUrl: string; readonly reducedMotion: boolean }) {
+function RotatingModel({
+  modelUrl,
+  pixelArt,
+  reducedMotion,
+}: {
+  readonly modelUrl: string;
+  readonly pixelArt: boolean;
+  readonly reducedMotion: boolean;
+}) {
   const groupRef = useRef<THREE.Group | null>(null);
   const gltf = useLoader(GLTFLoader, modelUrl, (loader) => {
     loader.register((parser) => new MToonMaterialLoaderPlugin(parser));
   });
 
-  const mtoonMaterials = useMemo(() => {
-    const mats: MToonMaterial[] = [];
-    gltf.scene.traverse((obj) => {
-      if (obj instanceof THREE.Mesh) {
-        obj.frustumCulled = false;
-        const list = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const mat of list) {
-          if (mat instanceof THREE.Material && isMToonMaterial(mat)) {
-            mats.push(mat);
-          }
-        }
-      }
-    });
-    return mats;
-  }, [gltf.scene]);
+  const prepared = useMemo(() => {
+    const clonedScene = gltf.scene.clone(true);
+    const mtoonMaterials = configureMeshMaterials(clonedScene, pixelArt);
+    return { clonedScene, mtoonMaterials };
+  }, [gltf.scene, pixelArt]);
 
   useFrame((state, delta) => {
-    for (const mat of mtoonMaterials) {
+    for (const mat of prepared.mtoonMaterials) {
       mat.update(delta);
     }
-    if (!reducedMotion && groupRef.current !== null) {
-      groupRef.current.rotation.y += delta * 0.45;
-      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.8) * 0.018 + 0.02;
+    if (groupRef.current === null) {
+      return;
     }
+    if (reducedMotion) {
+      groupRef.current.position.y = 0;
+      return;
+    }
+    groupRef.current.rotation.y += delta * 0.42;
+    groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.8) * 0.018 + 0.02;
   });
 
   return (
     <group ref={groupRef}>
-      <primitive object={gltf.scene} />
+      <primitive object={prepared.clonedScene} />
     </group>
   );
 }
 
-function useReducedMotion(): boolean {
-  const ref = useRef(false);
-  useEffect(() => {
-    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-      ref.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-  }, []);
-  return ref.current;
+function StageCanvas({
+  preset,
+  reducedMotion,
+}: {
+  readonly preset: ModelPreset;
+  readonly reducedMotion: boolean;
+}) {
+  const camPos = useMemo(() => toVec3(preset.cameraPos), [preset.cameraPos]);
+  const keyPos = useMemo(() => toVec3(preset.keyPos), [preset.keyPos]);
+  const rimPos = useMemo(() => toVec3(preset.rimPos), [preset.rimPos]);
+  const orbitTarget = useMemo(() => toVec3(preset.target), [preset.target]);
+
+  return (
+    <div className={canvasBoxStyle}>
+      <Canvas
+        dpr={[1, 2]}
+        camera={{ position: camPos, fov: preset.fov, near: 0.05, far: 25 }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          toneMapping: THREE.NoToneMapping,
+          outputColorSpace: THREE.SRGBColorSpace,
+        }}
+      >
+        <ambientLight intensity={0.76} />
+        <directionalLight position={keyPos} intensity={1.48} />
+        <directionalLight position={rimPos} intensity={0.45} />
+        {preset.hasLanternLight ? <SoulLanternLight reducedMotion={reducedMotion} /> : null}
+        <PedestalDisc spec={preset.pedestal} />
+        <Suspense fallback={null}>
+          <RotatingModel
+            modelUrl={preset.assetPath}
+            pixelArt={preset.pixelArt}
+            reducedMotion={reducedMotion}
+          />
+        </Suspense>
+        <ContactShadows opacity={0.35} scale={1.6} blur={2.1} far={1.4} />
+        <OrbitControls
+          target={orbitTarget}
+          enablePan={false}
+          minDistance={preset.minDistance}
+          maxDistance={preset.maxDistance}
+          minPolarAngle={Math.PI * 0.15}
+          maxPolarAngle={Math.PI * 0.62}
+        />
+      </Canvas>
+    </div>
+  );
 }
 
 export function Showcase3DStage({
   modelId = "etoile5-cutepose",
   ariaLabel,
   orbitHintLabel,
+  switcherCopy,
 }: {
-  readonly modelId?: ShowcaseModelId;
+  readonly modelId?: ModelId;
   readonly ariaLabel: string;
   readonly orbitHintLabel?: string;
+  readonly switcherCopy?: SwitcherCopy;
 }) {
-  const preset = getModelPreset(modelId);
-  const cfg = MODEL_SCENE_CONFIG[modelId];
+  const [activeModel, setActiveModel] = useState<ModelId>(modelId);
+  const resolvedId = switcherCopy !== undefined ? activeModel : modelId;
+  const preset = getModelPreset(resolvedId);
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className={`pig-stage-frame ${stageRootStyle}`} role="region" aria-label={ariaLabel}>
-      <div className={canvasBoxStyle}>
-        <Canvas
-          dpr={[1, 2]}
-          camera={{ position: toVector3(cfg.cameraPos), fov: preset.fov, near: 0.05, far: 25 }}
-          gl={{
-            antialias: true,
-            alpha: true,
-            toneMapping: THREE.NoToneMapping,
-            outputColorSpace: THREE.SRGBColorSpace,
-          }}
-        >
-          <ambientLight intensity={0.76} />
-          <directionalLight position={toVector3(cfg.keyPos)} intensity={1.48} />
-          <directionalLight position={toVector3(cfg.rimPos)} intensity={0.45} />
-          {cfg.hasLanternLight && <pointLight position={new THREE.Vector3(0.25, 0.34, 0.28)} intensity={1.45} distance={2.2} decay={2} />}
-          <Suspense fallback={null}>
-            <RotatingModel modelUrl={preset.assetPath} reducedMotion={reducedMotion} />
-          </Suspense>
-          <ContactShadows opacity={0.34} scale={1.8} blur={2.2} far={1.5} />
-          <OrbitControls
-            target={toVector3(cfg.target)}
-            enablePan={false}
-            minDistance={cfg.minDistance}
-            maxDistance={cfg.maxDistance}
-            minPolarAngle={Math.PI * 0.15}
-            maxPolarAngle={Math.PI * 0.62}
+    <section className={`pig-stage-frame ${stageRootStyle}`} aria-label={ariaLabel}>
+      {switcherCopy !== undefined ? (
+        <div className={toolbarStyle}>
+          <SegmentedChoice<ModelId>
+            ariaLabel={switcherCopy.tabsAria}
+            value={resolvedId}
+            options={[
+              { value: "etoile5-cutepose", label: switcherCopy.vrchatLabel },
+              { value: "etoile-minecraft-lantern", label: switcherCopy.minecraftLabel },
+            ]}
+            onChange={setActiveModel}
           />
-        </Canvas>
-      </div>
-      <div className={`pig-orbit-oval ${orbitBaseStyle}`} aria-label={orbitHintLabel}>
-        <ShapeDecorator name="oval" size="md" tone="surface" className="pig-orbit-oval__shape" />
-      </div>
-    </div>
+        </div>
+      ) : null}
+      <StageCanvas preset={preset} reducedMotion={reducedMotion} />
+      {orbitHintLabel !== undefined ? <p className={hintStyle}>{orbitHintLabel}</p> : null}
+    </section>
   );
 }

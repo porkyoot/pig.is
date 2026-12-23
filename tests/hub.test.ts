@@ -1,36 +1,39 @@
-import { describe, expect, test } from "vitest";
-import { copyTextToClipboard, formatParisTime, pickRandomIndex } from "../src/domain/hub";
+import { describe, expect, test, vi } from "vitest";
+import { formatParisTime, pickRandomIndex } from "../src/domain/hub";
 import { getHubCopy } from "../src/i18n/hubCopy";
-import { isLibraryBrandIcon, resolveBrandIconPath } from "../src/tokens/brandIcons";
+import { copyTextToClipboard } from "../src/runtime/browserShell";
 
-describe("hub helpers and icons", () => {
-  test("formats local Paris time as 24-hour HH:MM:SS", () => {
+describe("hub pure domain and clipboard shell", () => {
+  test("formats local Paris time as 24-hour HH:MM:SS across locales", () => {
     const sample = new Date("2026-12-22T18:15:30Z");
     expect(formatParisTime(sample, "Europe/Paris", "fr")).toBe("19:15:30");
     expect(formatParisTime(sample, "Europe/Paris", "en")).toBe("19:15:30");
   });
 
-  test("picks a different random index when multiple topics exist", () => {
+  test("picks a distinct uniform index and handles degenerate or non-finite inputs", () => {
+    expect(pickRandomIndex(0, 0, 0.5)).toBe(0);
     expect(pickRandomIndex(1, 0, 0.5)).toBe(0);
     expect(pickRandomIndex(7, 0, 0)).toBe(1);
     expect(pickRandomIndex(7, 2, 0.99)).toBe(6);
+    expect(pickRandomIndex(5, 1, Number.NaN)).toBe(0);
+    expect(pickRandomIndex(5, -1, 0.5)).toBe(2);
   });
 
-  test("returns false gracefully when clipboard API is unavailable", async () => {
-    const result = await copyTextToClipboard("https://pig.is");
-    expect(result).toBe(false);
+  test("copies text via navigator.clipboard and returns false on rejection", async () => {
+    const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("denied"));
+    Object.defineProperty(globalThis.navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    expect(await copyTextToClipboard("https://pig.is")).toBe(true);
+    expect(writeText).toHaveBeenCalledWith("https://pig.is");
+    expect(await copyTextToClipboard("https://pig.is")).toBe(false);
   });
 
-  test("exposes all social brand icons from simple-icons", () => {
-    for (const id of ["twitch", "youtube", "tiktok", "discord", "telegram", "bluesky", "x", "furaffinity", "vrchat"]) {
-      expect(isLibraryBrandIcon(id)).toBe(true);
-      expect(resolveBrandIconPath(id)?.length).toBeGreaterThan(10);
-    }
-  });
-
-  test("resolves bilingual hub copy consistently", () => {
-    expect(getHubCopy("fr").statusOffline).toBe("Repos");
-    expect(getHubCopy("en").statusOffline).toBe("Resting");
+  test("resolves bilingual hub copy without hardcoded English leaks", () => {
+    expect(getHubCopy("fr").vibeCozy).toBe("Cosy");
+    expect(getHubCopy("en").vibeCozy).toBe("Cozy");
     expect(getHubCopy("fr").copiedSuffix).toBe("copié !");
     expect(getHubCopy("en").copiedSuffix).toBe("copied!");
   });

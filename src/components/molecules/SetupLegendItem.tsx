@@ -1,6 +1,6 @@
 import { css } from "../../../styled-system/css";
 import type { SetupItem } from "../../domain/setup";
-import type { SetupCopy } from "../../i18n/translator";
+import type { SetupCopy } from "../../i18n/siteCopy";
 import { Badge } from "../atoms/Badge";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Card } from "../atoms/Card";
@@ -15,6 +15,7 @@ const triggerButtonStyle = css({
   flexDirection: "column",
   gap: "3",
   width: "full",
+  minHeight: "targetMin",
   padding: "3",
   backgroundColor: "transparent",
   color: "onSurface",
@@ -95,7 +96,7 @@ function renderPreviewBody(item: SetupItem, copy: SetupCopy) {
   return (
     <span className={previewRowStyle}>
       <span className={thumbFrameStyle}>
-        <img src={cover} alt={item.name} className={thumbImgStyle} loading="lazy" />
+        <img src={cover} alt={item.name} width={64} height={64} className={thumbImgStyle} loading="lazy" />
       </span>
       <span className={metaStackStyle}>
         <span>
@@ -128,6 +129,8 @@ function renderTriggerButton(args: {
       type="button"
       className={triggerButtonStyle}
       aria-expanded={args.mode === "legend" ? args.active : undefined}
+      onPointerEnter={() => args.onHover?.(true)}
+      onPointerLeave={() => args.onHover?.(false)}
       onFocus={() => args.onHover?.(true)}
       onBlur={() => args.onHover?.(false)}
       onClick={() => args.onSelect(args.item)}
@@ -137,7 +140,7 @@ function renderTriggerButton(args: {
         <span className={nameStyle}>{args.item.name}</span>
         <Icon name={trailingIcon} filled={args.active} size="sm" />
       </span>
-      {showExpanded && renderPreviewBody(args.item, args.copy)}
+      {showExpanded ? renderPreviewBody(args.item, args.copy) : null}
     </button>
   );
 }
@@ -167,14 +170,19 @@ export function SetupLegendItem({
   const cardVariant = mode === "toast" ? "glass" : "elevated";
 
   return (
-    <div onMouseEnter={() => onHover?.(true)} onMouseLeave={() => onHover?.(false)}>
-      <FancyBorder mode={borderMode} display="block" radius="extraLarge" colors={["tertiary", "primary", "secondary"]}>
-        <Card variant={cardVariant} interactive={mode === "card"}>
+    <div>
+      <FancyBorder
+        mode={borderMode}
+        display="block"
+        radius="extraLarge"
+        colors={["tertiary", "primary", "secondary"]}
+      >
+        <Card variant={cardVariant} interactive={false}>
           <div className={toastBarStyle}>
             {renderTriggerButton({ item, copy, mode, index, active, onHover, onSelect })}
-            {mode === "toast" && onDismiss !== undefined && (
-              <IconButton iconName="close" ariaLabel={copy.closeDialog} variant="text" onClick={onDismiss} />
-            )}
+            {mode === "toast" && onDismiss !== undefined ? (
+              <IconButton iconName="close" ariaLabel={copy.closeToast} variant="text" onClick={onDismiss} />
+            ) : null}
           </div>
         </Card>
       </FancyBorder>

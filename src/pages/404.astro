@@ -1,6 +1,7 @@
 ---
+import { getSiteCopy } from "../i18n/siteCopy";
+import { DEFAULT_LOCALE, SITE_NAME } from "../i18n/translator";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { DEFAULT_LOCALE, SITE_NAME, getSiteCopy } from "../i18n/translator";
 
 const copy = getSiteCopy(DEFAULT_LOCALE);
 ---
@@ -9,8 +10,10 @@ const copy = getSiteCopy(DEFAULT_LOCALE);
   locale={DEFAULT_LOCALE}
   title={`${copy.notFoundTitle} — ${SITE_NAME}`}
   description={copy.notFoundDescription}
+  canonicalPath="/404"
+  activeRoute="home"
 >
   <h1>{copy.notFoundTitle}</h1>
   <p>{copy.notFoundDescription}</p>
-  <p><a href={`/${DEFAULT_LOCALE}/`}>{copy.notFoundBackHome}</a></p>
+  <p><a href="/">{copy.notFoundBackHome}</a></p>
 </BaseLayout>

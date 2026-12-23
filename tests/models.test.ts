@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { MODEL_CATALOG, getModelPreset } from "../src/config/models";
+import { getModelPreset, MODEL_CATALOG } from "../src/config/models";
 
 describe("3D model catalog", () => {
   test("resolves registered GLB presets", () => {

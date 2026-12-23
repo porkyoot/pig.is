@@ -1,9 +1,32 @@
-type ModelId = "etoile5-cutepose" | "etoile-minecraft-lantern";
+export type ModelId = "etoile5-cutepose" | "etoile-minecraft-lantern";
 
-type ModelPreset = {
+export type Vec3Spec = {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+};
+
+export type PedestalSpec = {
+  readonly topRadius: number;
+  readonly bottomRadius: number;
+  readonly height: number;
+  readonly ringInner: number;
+  readonly ringOuter: number;
+};
+
+export type ModelPreset = {
   readonly id: ModelId;
   readonly assetPath: string;
   readonly fov: number;
+  readonly cameraPos: Vec3Spec;
+  readonly target: Vec3Spec;
+  readonly minDistance: number;
+  readonly maxDistance: number;
+  readonly keyPos: Vec3Spec;
+  readonly rimPos: Vec3Spec;
+  readonly pixelArt: boolean;
+  readonly hasLanternLight: boolean;
+  readonly pedestal: PedestalSpec;
 };
 
 export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
@@ -11,11 +34,41 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     id: "etoile5-cutepose",
     assetPath: "/models/Etoile5_Cutepose.glb",
     fov: 34,
+    cameraPos: { x: -0.28, y: 0.56, z: 1.85 },
+    target: { x: 0, y: 0.35, z: 0 },
+    minDistance: 0.85,
+    maxDistance: 3.0,
+    keyPos: { x: 1.5, y: 2.5, z: 2.5 },
+    rimPos: { x: -1.5, y: 1.2, z: -1.5 },
+    pixelArt: false,
+    hasLanternLight: false,
+    pedestal: {
+      topRadius: 0.38,
+      bottomRadius: 0.42,
+      height: 0.05,
+      ringInner: 0.34,
+      ringOuter: 0.365,
+    },
   },
   "etoile-minecraft-lantern": {
     id: "etoile-minecraft-lantern",
     assetPath: "/models/Etoile_Minecraft_Lantern.glb",
     fov: 34,
+    cameraPos: { x: 0.58, y: 0.76, z: 2.25 },
+    target: { x: 0, y: 0.5, z: 0 },
+    minDistance: 1.05,
+    maxDistance: 3.4,
+    keyPos: { x: 1.8, y: 2.8, z: 2.6 },
+    rimPos: { x: -1.8, y: 1.4, z: -1.6 },
+    pixelArt: true,
+    hasLanternLight: true,
+    pedestal: {
+      topRadius: 0.44,
+      bottomRadius: 0.48,
+      height: 0.06,
+      ringInner: 0.39,
+      ringOuter: 0.42,
+    },
   },
 };
 

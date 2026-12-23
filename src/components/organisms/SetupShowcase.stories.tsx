@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SETUP_CATALOG } from "../../data/setupCatalog";
+import { BILINGUAL_SETUP_CATALOG } from "../../config/siteCatalog";
 import { SetupShowcase } from "./SetupShowcase";
 
 const meta: Meta<typeof SetupShowcase> = {
@@ -10,6 +10,10 @@ const meta: Meta<typeof SetupShowcase> = {
 export default meta;
 type Story = StoryObj<typeof SetupShowcase>;
 
-export const GridOnly: Story = {
-  args: { items: SETUP_CATALOG, locale: "en" },
+export const GridView: Story = {
+  args: { catalog: BILINGUAL_SETUP_CATALOG, locale: "en", defaultViewMode: "grid" },
+};
+
+export const InteractiveMapView: Story = {
+  args: { catalog: BILINGUAL_SETUP_CATALOG, locale: "fr", defaultViewMode: "map" },
 };

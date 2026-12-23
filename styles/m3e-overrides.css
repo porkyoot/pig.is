@@ -95,12 +95,24 @@
   box-shadow: var(--candy-badge-gloss);
 }
 
-.pig-badge-glass--primary { --m3e-badge-container-color: var(--candy-glass-badge-primary); }
-.pig-badge-glass--secondary { --m3e-badge-container-color: var(--candy-glass-badge-secondary); }
-.pig-badge-glass--tertiary { --m3e-badge-container-color: var(--candy-glass-badge-tertiary); }
-.pig-badge-glass--accent { --m3e-badge-container-color: var(--candy-glass-badge-accent); }
-.pig-badge-glass--error { --m3e-badge-container-color: var(--candy-glass-badge-error); }
-.pig-badge-glass--surface { --m3e-badge-container-color: var(--candy-glass-badge-surface); }
+.pig-badge-glass--primary {
+  --m3e-badge-container-color: var(--candy-glass-badge-primary);
+}
+.pig-badge-glass--secondary {
+  --m3e-badge-container-color: var(--candy-glass-badge-secondary);
+}
+.pig-badge-glass--tertiary {
+  --m3e-badge-container-color: var(--candy-glass-badge-tertiary);
+}
+.pig-badge-glass--accent {
+  --m3e-badge-container-color: var(--candy-glass-badge-accent);
+}
+.pig-badge-glass--error {
+  --m3e-badge-container-color: var(--candy-glass-badge-error);
+}
+.pig-badge-glass--surface {
+  --m3e-badge-container-color: var(--candy-glass-badge-surface);
+}
 
 .pig-badge-pulsing {
   border-radius: var(--md-sys-shape-corner-full);

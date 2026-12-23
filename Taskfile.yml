@@ -35,17 +35,21 @@ tasks:
     cmds:
       - pnpm run build
   test:
-    desc: Run unit test suite with Vitest
+    desc: Run unit, component, and property-based test suite with Vitest and LCOV
     cmds:
       - pnpm run test
+  e2e:
+    desc: Run Playwright end-to-end browser tests against Cloudflare Workers runtime
+    cmds:
+      - pnpm run test:e2e
   typecheck:
-    desc: Run Astro and TypeScript type checking
+    desc: Run Astro and TypeScript strict type checking across all workspaces
     cmds:
       - pnpm run typecheck
   check:
-    desc: Run full Garde-fou static analysis and security gates
+    desc: Run full uncached Garde-fou static analysis, external linters, and security gates
     cmds:
-      - garde check
+      - garde check --no-cache --lcov coverage/lcov.info
   check:staged:
     desc: Run fast incremental check on staged Git changes
     cmds:
@@ -59,7 +63,7 @@ tasks:
       - task: storybook:build
       - task: check
   mutate:
-    desc: Run mutation testing and enforce GF052 score gate
+    desc: Run Stryker mutation testing and enforce GF052 score gate
     cmds:
       - pnpm exec stryker run
-      - garde check --mutants reports/mutation/mutation.json
+      - garde check --no-cache --mutants reports/mutation/mutation.json

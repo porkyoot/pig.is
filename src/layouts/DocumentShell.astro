@@ -1,101 +1,30 @@
 ---
 import "../../styles/theme-entry";
 import { css } from "../../styled-system/css";
-import { SplitChip } from "../components/molecules/SplitChip";
-import {
-  SITE_NAME,
-  getAlternateLocale,
-  getSiteCopy,
-  switchLocalePath,
-  type Locale,
-} from "../i18n/translator";
+import { SiteFooter } from "../components/organisms/SiteFooter";
+import { SiteTaskbar, type ActiveRouteId } from "../components/organisms/SiteTaskbar";
+import { getSiteCopy } from "../i18n/siteCopy";
+import type { Locale } from "../i18n/translator";
 
 type Props = {
   readonly locale: Locale;
   readonly title: string;
   readonly description: string;
+  readonly canonicalPath: string;
+  readonly activeRoute: ActiveRouteId;
 };
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, canonicalPath, activeRoute } = Astro.props;
 const copy = getSiteCopy(locale);
-const alternateLocale = getAlternateLocale(locale);
-const pathname = Astro.url.pathname;
-const alternatePath = switchLocalePath(pathname, alternateLocale);
-const canonicalUrl = new URL(pathname, Astro.site ?? "https://pig.is").href;
-const enAlternateUrl = new URL(switchLocalePath(pathname, "en"), Astro.site ?? "https://pig.is").href;
-const frAlternateUrl = new URL(switchLocalePath(pathname, "fr"), Astro.site ?? "https://pig.is").href;
-
-const headerStyle = css({
-  paddingInline: "6",
-  paddingBlock: "3",
-});
-
-const headerInnerStyle = css({
-  maxWidth: "contentMax",
-  marginInline: "auto",
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "4",
-});
-
-const brandLinkStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "3",
-  minHeight: "targetMin",
-  color: "onSurface",
-  textDecoration: "none",
-  textStyle: "titleEmphasized",
-});
-
-const navListStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "3",
-  listStyle: "none",
-  margin: "0",
-  padding: "0",
-});
-
-const navLinkStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  minHeight: "targetMin",
-  paddingInline: "3",
-  borderRadius: "full",
-  color: "onSurface",
-  textStyle: "labelEmphasized",
-  textDecoration: "none",
-});
-
-const mainStyle = css({
-  flex: "1",
-  width: "full",
-  maxWidth: "contentMax",
-  marginInline: "auto",
-  paddingInline: "6",
-  paddingBlock: "8",
-});
+const siteBase = Astro.site ?? "https://pig.is";
+const canonicalUrl = new URL(canonicalPath, siteBase).href;
 
 const cardStyle = css({
-  padding: "8",
+  width: "full",
   maxWidth: "proseMax",
+  marginInline: "auto",
+  padding: "8",
 });
-
-const footerStyle = css({
-  paddingInline: "6",
-  paddingBlock: "4",
-  display: "flex",
-  justifyContent: "center",
-});
-
-const footerSegments = [
-  { id: "notice", label: copy.footerNotice, iconName: "auto_awesome" },
-  { id: "locale", label: copy.switchLocale, iconName: "translate", href: alternatePath },
-];
 ---
 
 <head>
@@ -104,41 +33,19 @@ const footerSegments = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
-  <link rel="alternate" hreflang="en" href={enAlternateUrl} />
-  <link rel="alternate" hreflang="fr" href={frAlternateUrl} />
-  <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
+  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 </head>
 <body>
   <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
-  <header class={`${headerStyle} pig-glass-bar`}>
-    <div class={headerInnerStyle}>
-      <a href={`/${locale}/`} class={brandLinkStyle}>
-        <img src="/brand/logo.svg" alt={copy.logoAlt} width="32" height="32" />
-        <span>{SITE_NAME}</span>
-      </a>
-      <nav aria-label={copy.navLabel}>
-        <ul class={navListStyle}>
-          <li>
-            <a href={`/${locale}/`} class={navLinkStyle}>{copy.home}</a>
-          </li>
-          <li>
-            <a href={`/${locale}/about/`} class={navLinkStyle}>{copy.about}</a>
-          </li>
-          <li>
-            <a href={alternatePath} hreflang={alternateLocale} aria-label={copy.switchLocaleAria} class={navLinkStyle}>
-              {copy.switchLocale}
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class={mainStyle}>
-    <article class={`${cardStyle} pig-glass-card editorial-prose`}>
-      <slot />
-    </article>
-  </main>
-  <footer class={footerStyle}>
-    <SplitChip segments={footerSegments} tone="surface" ariaLabel={copy.navLabel} showDividers />
-  </footer>
+  <div class="pig-home-shell">
+    <header class="pig-home-topbar">
+      <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:idle />
+    </header>
+    <main id="main-content">
+      <article class={`${cardStyle} pig-glass-card editorial-prose`}>
+        <slot />
+      </article>
+    </main>
+    <SiteFooter initialLocale={locale} client:visible />
+  </div>
 </body>

@@ -1,0 +1,53 @@
+---
+import "../../styles/theme-entry";
+import { CharacterRefSheet } from "../components/organisms/CharacterRefSheet";
+import { Hub3DShowcase } from "../components/organisms/Hub3DShowcase";
+import { SiteFooter } from "../components/organisms/SiteFooter";
+import { SiteTaskbar } from "../components/organisms/SiteTaskbar";
+import { SITE_CONTENT } from "../config/siteCatalog";
+import { pickLocalized } from "../domain/siteContent";
+import { getRefCopy } from "../i18n/refCopy";
+import { getSiteCopy } from "../i18n/siteCopy";
+import type { Locale } from "../i18n/translator";
+
+type Props = {
+  readonly locale: Locale;
+  readonly canonicalPath: string;
+};
+
+const { locale, canonicalPath } = Astro.props;
+const copy = getRefCopy(locale);
+const siteCopy = getSiteCopy(locale);
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? "https://pig.is").href;
+const description = `${pickLocalized(SITE_CONTENT.characterRef.title, locale)} — ${copy.pageSubtitle}`;
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{`${copy.pageTitle} — ${SITE_CONTENT.identity.domain}`}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
+  <div class="pig-home-shell">
+    <header class="pig-home-topbar">
+      <SiteTaskbar activeRoute="ref" initialLocale={locale} client:idle />
+    </header>
+    <main id="main-content" class="pig-ref-grid">
+      <div class="pig-ref-span-full">
+        <CharacterRefSheet initialLocale={locale} client:visible />
+      </div>
+      <div class="pig-ref-span-full">
+        <Hub3DShowcase
+          initialLocale={locale}
+          defaultModelId="etoile-minecraft-lantern"
+          client:visible
+        />
+      </div>
+    </main>
+    <SiteFooter initialLocale={locale} client:visible />
+  </div>
+</body>

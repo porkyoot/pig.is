@@ -1,0 +1,104 @@
+/* Brand SVG Mask Tokens — SSR-safe currentColor tinting for all 23 registered brands */
+
+.pig-brand-glyph {
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.pig-brand-glyph[data-brand="hp"] {
+  -webkit-mask-image: url("/icons/brands/hp.svg");
+  mask-image: url("/icons/brands/hp.svg");
+}
+.pig-brand-glyph[data-brand="samsung"] {
+  -webkit-mask-image: url("/icons/brands/samsung.svg");
+  mask-image: url("/icons/brands/samsung.svg");
+}
+.pig-brand-glyph[data-brand="twitch"] {
+  -webkit-mask-image: url("/icons/brands/twitch.svg");
+  mask-image: url("/icons/brands/twitch.svg");
+}
+.pig-brand-glyph[data-brand="youtube"] {
+  -webkit-mask-image: url("/icons/brands/youtube.svg");
+  mask-image: url("/icons/brands/youtube.svg");
+}
+.pig-brand-glyph[data-brand="tiktok"] {
+  -webkit-mask-image: url("/icons/brands/tiktok.svg");
+  mask-image: url("/icons/brands/tiktok.svg");
+}
+.pig-brand-glyph[data-brand="discord"] {
+  -webkit-mask-image: url("/icons/brands/discord.svg");
+  mask-image: url("/icons/brands/discord.svg");
+}
+.pig-brand-glyph[data-brand="telegram"] {
+  -webkit-mask-image: url("/icons/brands/telegram.svg");
+  mask-image: url("/icons/brands/telegram.svg");
+}
+.pig-brand-glyph[data-brand="bluesky"] {
+  -webkit-mask-image: url("/icons/brands/bluesky.svg");
+  mask-image: url("/icons/brands/bluesky.svg");
+}
+.pig-brand-glyph[data-brand="x"] {
+  -webkit-mask-image: url("/icons/brands/x.svg");
+  mask-image: url("/icons/brands/x.svg");
+}
+.pig-brand-glyph[data-brand="furaffinity"] {
+  -webkit-mask-image: url("/icons/brands/furaffinity.svg");
+  mask-image: url("/icons/brands/furaffinity.svg");
+}
+.pig-brand-glyph[data-brand="vrchat"] {
+  -webkit-mask-image: url("/icons/brands/vrchat.svg");
+  mask-image: url("/icons/brands/vrchat.svg");
+}
+.pig-brand-glyph[data-brand="fifine"] {
+  -webkit-mask-image: url("/icons/brands/fifine.svg");
+  mask-image: url("/icons/brands/fifine.svg");
+}
+.pig-brand-glyph[data-brand="logitech"] {
+  -webkit-mask-image: url("/icons/brands/logitech.svg");
+  mask-image: url("/icons/brands/logitech.svg");
+}
+.pig-brand-glyph[data-brand="joyreken"] {
+  -webkit-mask-image: url("/icons/brands/joyreken.svg");
+  mask-image: url("/icons/brands/joyreken.svg");
+}
+.pig-brand-glyph[data-brand="edifier"] {
+  -webkit-mask-image: url("/icons/brands/edifier.svg");
+  mask-image: url("/icons/brands/edifier.svg");
+}
+.pig-brand-glyph[data-brand="nothing"] {
+  -webkit-mask-image: url("/icons/brands/nothing.svg");
+  mask-image: url("/icons/brands/nothing.svg");
+}
+.pig-brand-glyph[data-brand="suptek"] {
+  -webkit-mask-image: url("/icons/brands/suptek.svg");
+  mask-image: url("/icons/brands/suptek.svg");
+}
+.pig-brand-glyph[data-brand="worldlift"] {
+  -webkit-mask-image: url("/icons/brands/worldlift.svg");
+  mask-image: url("/icons/brands/worldlift.svg");
+}
+.pig-brand-glyph[data-brand="ixtech"] {
+  -webkit-mask-image: url("/icons/brands/ixtech.svg");
+  mask-image: url("/icons/brands/ixtech.svg");
+}
+.pig-brand-glyph[data-brand="exco"] {
+  -webkit-mask-image: url("/icons/brands/exco.svg");
+  mask-image: url("/icons/brands/exco.svg");
+}
+.pig-brand-glyph[data-brand="divoom"] {
+  -webkit-mask-image: url("/icons/brands/divoom.svg");
+  mask-image: url("/icons/brands/divoom.svg");
+}
+.pig-brand-glyph[data-brand="wobkey"] {
+  -webkit-mask-image: url("/icons/brands/wobkey.svg");
+  mask-image: url("/icons/brands/wobkey.svg");
+}
+.pig-brand-glyph[data-brand="parisot"] {
+  -webkit-mask-image: url("/icons/brands/parisot.svg");
+  mask-image: url("/icons/brands/parisot.svg");
+}

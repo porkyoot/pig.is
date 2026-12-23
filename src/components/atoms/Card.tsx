@@ -1,4 +1,4 @@
-import { M3eCard, type CardOrientation, type CardVariant } from "@m3e/react/card";
+import { type CardOrientation, type CardVariant, M3eCard } from "@m3e/react/card";
 import type { ReactNode } from "react";
 import { card } from "../../../styled-system/recipes";
 

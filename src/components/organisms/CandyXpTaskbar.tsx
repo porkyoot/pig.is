@@ -7,7 +7,7 @@ import { Badge } from "../atoms/Badge";
 import { Button } from "../atoms/Button";
 import { Icon } from "../atoms/Icon";
 
-type TaskbarNavItem = {
+export type TaskbarNavItem = {
   readonly id: string;
   readonly label: string;
   readonly iconName: string;
@@ -42,6 +42,15 @@ function renderItemLabel(item: TaskbarNavItem, state: RailDisplayState) {
   return state.isCompact ? null : item.label;
 }
 
+function renderVerticalPill(item: TaskbarNavItem, pillClass: string) {
+  return (
+    <span className={pillClass} role="tooltip" aria-hidden="true" data-pill="true">
+      <span>{item.label}</span>
+      {item.badge !== undefined ? <Badge label={item.badge} tone="primary" size="medium" /> : null}
+    </span>
+  );
+}
+
 function renderRailEntry(
   item: TaskbarNavItem,
   state: RailDisplayState,
@@ -54,7 +63,7 @@ function renderRailEntry(
 
   return (
     <Fragment key={item.id}>
-      {item.separator === true && <span className={state.styles.divider} aria-hidden="true" />}
+      {item.separator === true ? <span className={state.styles.divider} aria-hidden="true" /> : null}
       <span className={state.styles.entry} data-selected={String(isSelected)}>
         <M3eNavItem
           selected={isSelected}
@@ -71,12 +80,7 @@ function renderRailEntry(
           <M3eIcon slot="icon" name={iconName} filled={isSelected} />
           {renderItemLabel(item, state)}
         </M3eNavItem>
-        {showVerticalPill && (
-          <span className={state.styles.pill} role="tooltip" aria-hidden="true" data-pill="true">
-            <span>{item.label}</span>
-            {item.badge !== undefined && <Badge label={item.badge} tone="primary" size="medium" />}
-          </span>
-        )}
+        {showVerticalPill ? renderVerticalPill(item, state.styles.pill) : null}
       </span>
     </Fragment>
   );
@@ -92,36 +96,52 @@ function renderNavRail(
   const entries = (
     <>
       {topItems.map((item) => renderRailEntry(item, state, onSelect))}
-      {bottomItems.length > 0 && <span className={state.styles.spacer} aria-hidden="true" />}
+      {bottomItems.length > 0 ? <span className={state.styles.spacer} aria-hidden="true" /> : null}
       {bottomItems.map((item) => renderRailEntry(item, state, onSelect))}
     </>
   );
   if (state.orientation === "vertical") {
-    return <M3eNavRail mode={state.mode} className={state.styles.rail}>{entries}</M3eNavRail>;
+    return (
+      <M3eNavRail mode={state.mode} className={state.styles.rail}>
+        {entries}
+      </M3eNavRail>
+    );
   }
-  return <M3eNavBar mode="expanded" className={state.styles.rail}>{entries}</M3eNavBar>;
+  return (
+    <M3eNavBar mode="expanded" className={state.styles.rail}>
+      {entries}
+    </M3eNavBar>
+  );
 }
 
-export function CandyXpTaskbar({
-  ariaLabel,
-  placement = "floating",
-  orientation = "horizontal",
-  mode = "compact",
-  startAriaLabel = "Start",
-  startIconName = "widgets",
-  startOpen = false,
-  onStartClick,
-  items,
-  activeId,
-  onSelect,
-  traySlot,
-  clockLabel,
-}: {
+function renderTaskbarTray(args: {
+  readonly traySlot: ReactNode;
+  readonly clockLabel: string | undefined;
+  readonly clockAriaLabel: string | undefined;
+  readonly styles: TaskbarStyles;
+}) {
+  if (args.traySlot === undefined && args.clockLabel === undefined) {
+    return null;
+  }
+  return (
+    <div className={args.styles.tray}>
+      {args.traySlot}
+      {args.clockLabel !== undefined ? (
+        <time dateTime={args.clockLabel} title={args.clockAriaLabel} className={args.styles.clock}>
+          {args.clockLabel}
+        </time>
+      ) : null}
+    </div>
+  );
+}
+
+type CandyXpTaskbarProps = {
   readonly ariaLabel: string;
   readonly placement?: "floating" | "docked";
   readonly orientation?: TaskbarOrientation;
   readonly mode?: TaskbarMode;
-  readonly startAriaLabel?: string;
+  readonly startAriaLabel: string;
+  readonly startHref?: string;
   readonly startIconName?: string;
   readonly startOpen?: boolean;
   readonly onStartClick?: () => void;
@@ -130,23 +150,43 @@ export function CandyXpTaskbar({
   readonly onSelect?: (item: TaskbarNavItem) => void;
   readonly traySlot?: ReactNode;
   readonly clockLabel?: string;
-}) {
+  readonly clockAriaLabel?: string;
+};
+
+export function CandyXpTaskbar(props: CandyXpTaskbarProps) {
+  const placement = props.placement ?? "floating";
+  const orientation = props.orientation ?? "horizontal";
+  const mode = props.mode ?? "compact";
   const styles = candyXpTaskbar({ placement, orientation });
-  const optionalStartClick = onStartClick !== undefined ? { onClick: onStartClick } : {};
-  const state: RailDisplayState = { orientation, mode, styles, activeId, isCompact: mode === "compact" };
+  const optionalStartProps = {
+    ...(props.startHref !== undefined ? { href: props.startHref } : {}),
+    ...(props.onStartClick !== undefined ? { onClick: props.onStartClick } : {}),
+  };
+  const state: RailDisplayState = {
+    orientation,
+    mode,
+    styles,
+    activeId: props.activeId,
+    isCompact: mode === "compact",
+  };
 
   return (
-    <nav aria-label={ariaLabel} className={styles.root} data-orientation={orientation} data-mode={mode}>
-      <Button ariaLabel={startAriaLabel} variant="text" className={styles.vistaOrb} {...optionalStartClick}>
-        <Icon name={startIconName} size="lg" filled={startOpen} />
+    <nav aria-label={props.ariaLabel} className={styles.root} data-orientation={orientation} data-mode={mode}>
+      <Button
+        ariaLabel={props.startAriaLabel}
+        variant="text"
+        className={styles.vistaOrb}
+        {...optionalStartProps}
+      >
+        <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
       </Button>
-      {renderNavRail(items, state, onSelect)}
-      {(traySlot !== undefined || clockLabel !== undefined) && (
-        <div className={styles.tray}>
-          {traySlot}
-          {clockLabel !== undefined && <time className={styles.clock}>{clockLabel}</time>}
-        </div>
-      )}
+      {renderNavRail(props.items, state, props.onSelect)}
+      {renderTaskbarTray({
+        traySlot: props.traySlot,
+        clockLabel: props.clockLabel,
+        clockAriaLabel: props.clockAriaLabel,
+        styles,
+      })}
     </nav>
   );
 }

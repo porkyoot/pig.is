@@ -1,0 +1,262 @@
+[
+  {
+    "id": "etoile-neon-sign",
+    "name": {
+      "fr": "Enseigne Néon LED Sur Mesure « Étoile ☆ » (Ambre Chaud)",
+      "en": "Étoile ☆ Custom LED Neon Wall Sign (Warm Amber)"
+    },
+    "brand": "Custom",
+    "brandId": "custom",
+    "category": "decor",
+    "color": "pink",
+    "iconName": "auto_awesome",
+    "hotspotSlot": "etoileSign",
+    "features": {
+      "fr": [
+        "Enseigne murale LED cursive « Étoile ☆ » sur support acrylique sur mesure",
+        "Lueur dorée ambrée chaude installée au-dessus des écrans",
+        "Éclairage d'ambiance studio modulable USB/DC"
+      ],
+      "en": [
+        "Bespoke acrylic-backed cursive Étoile ☆ LED neon wall sign",
+        "Warm golden-amber glow mounted on the wall above the monitors",
+        "USB/DC dimmable ambient studio accent light"
+      ]
+    },
+    "productUrl": "https://pig.is",
+    "images": [
+      "/images/setup/items/etoile-neon-sign-01.png",
+      "/images/setup/items/etoile-neon-sign-02.png",
+      "/images/setup/items/etoile-neon-sign-03.png"
+    ]
+  },
+  {
+    "id": "samsung-4k-flat-monitor",
+    "name": {
+      "fr": "Écran Plat 4K UHD QLED 27,9\" U28H750UQU (Noir)",
+      "en": "U28H750UQU 27.9-Inch 4K UHD QLED Flat Monitor (Black)"
+    },
+    "brand": "Samsung",
+    "brandId": "samsung",
+    "category": "compute",
+    "color": "black",
+    "iconName": "desktop_windows",
+    "hotspotSlot": "flatMonitor",
+    "features": {
+      "fr": [
+        "Dalle plate TN LED Quantum Dot (QLED) de 27,9 pouces (70,9 cm)",
+        "4K Ultra HD (3840 x 2160) en position paysage à gauche",
+        "Temps de réponse 1 ms, luminosité 300 cd/m², AMD FreeSync",
+        "Double entrée HDMI et DisplayPort, monté sur bras VESA"
+      ],
+      "en": [
+        "27.9-inch (70.9 cm) flat TN LED Quantum Dot (QLED) panel",
+        "4K Ultra HD (3840 x 2160) in left landscape position",
+        "1 ms response time, 300 cd/m² brightness, AMD FreeSync",
+        "Dual HDMI and DisplayPort inputs, VESA arm mounted"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0711S2JHQ",
+    "images": [
+      "/images/setup/items/samsung-4k-flat-monitor-01.png",
+      "/images/setup/items/samsung-4k-flat-monitor-02.png",
+      "/images/setup/items/samsung-4k-flat-monitor-03.png"
+    ]
+  },
+  {
+    "id": "samsung-odyssey-g55t-34",
+    "name": {
+      "fr": "Écran Incurvé WQHD 165 Hz 34\" Odyssey G55T",
+      "en": "Odyssey G55T 34-Inch WQHD 165Hz Curved Monitor"
+    },
+    "brand": "Samsung",
+    "brandId": "samsung",
+    "category": "compute",
+    "color": "black",
+    "iconName": "panorama_horizontal",
+    "hotspotSlot": "curvedMonitor",
+    "features": {
+      "fr": [
+        "Dalle VA ultra-large 21:9 UWQHD (3440 x 1440) de 34 pouces",
+        "Courbure immersive 1000R en position centrale paysage",
+        "Rafraîchissement 165 Hz, 1 ms MPRT, HDR10, AMD FreeSync Premium"
+      ],
+      "en": [
+        "34-inch UWQHD (3440 x 1440) 21:9 ultrawide VA panel",
+        "Immersive 1000R curvature in center landscape position",
+        "165Hz refresh rate, 1ms MPRT, HDR10, AMD FreeSync Premium"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0BRL8B5L5",
+    "images": [
+      "/images/setup/items/samsung-odyssey-g55t-34-01.png",
+      "/images/setup/items/samsung-odyssey-g55t-34-02.png",
+      "/images/setup/items/samsung-odyssey-g55t-34-03.png"
+    ]
+  },
+  {
+    "id": "fifine-sc3-audio-mixer",
+    "name": {
+      "fr": "Table de Mixage Audio Gaming AmpliGame SC3 (Blanc)",
+      "en": "AmpliGame SC3 Gaming Audio Mixer (White)"
+    },
+    "brand": "FIFINE",
+    "brandId": "fifine",
+    "category": "audio",
+    "color": "white",
+    "iconName": "tune",
+    "hotspotSlot": "mixer",
+    "features": {
+      "fr": [
+        "Interface micro XLR avec alimentation fantôme 48 V",
+        "4 faders de canaux indépendants",
+        "Éclairage RVB personnalisable",
+        "Modulateur de voix et 4 pads sonores programmables"
+      ],
+      "en": [
+        "XLR microphone interface with 48V phantom power",
+        "4 independent channel faders",
+        "Customizable RGB lighting",
+        "Voice changer and 4 custom sound pads"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0D1TQ998P",
+    "images": [
+      "/images/setup/items/fifine-sc3-audio-mixer-01.png",
+      "/images/setup/items/fifine-sc3-audio-mixer-02.png",
+      "/images/setup/items/fifine-sc3-audio-mixer-03.png"
+    ]
+  },
+  {
+    "id": "fifine-am8-microphone",
+    "name": {
+      "fr": "Microphone Dynamique AmpliGame AM8 (Blanc)",
+      "en": "AmpliGame AM8 Dynamic Microphone (White)"
+    },
+    "brand": "FIFINE",
+    "brandId": "fifine",
+    "category": "audio",
+    "color": "white",
+    "iconName": "mic",
+    "hotspotSlot": "mic",
+    "features": {
+      "fr": [
+        "Double connectivité USB-C et XLR",
+        "Capsule dynamique cardioïde",
+        "Bouton tactile muet avec molette de gain",
+        "Prise casque de monitoring et anneau RVB contrôlable"
+      ],
+      "en": [
+        "Dual USB-C and XLR connectivity",
+        "Cardioid dynamic capsule",
+        "Tap-to-mute button with gain knob",
+        "Headphone monitoring jack and controllable RGB ring"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0CTQCP2MT",
+    "images": [
+      "/images/setup/items/fifine-am8-microphone-01.png",
+      "/images/setup/items/fifine-am8-microphone-02.png",
+      "/images/setup/items/fifine-am8-microphone-03.png"
+    ]
+  },
+  {
+    "id": "logitech-mx-master-4",
+    "name": {
+      "fr": "Souris Sans Fil MX Master 4 (Gris Clair)",
+      "en": "MX Master 4 Wireless Mouse (Pale Grey)"
+    },
+    "brand": "Logitech",
+    "brandId": "logitech",
+    "category": "peripherals",
+    "color": "white",
+    "iconName": "mouse",
+    "hotspotSlot": "mouse",
+    "features": {
+      "fr": [
+        "Souris sans fil ergonomique sculptée",
+        "Repose-pouce à retour haptique",
+        "Molette électromagnétique MagSpeed",
+        "Molette latérale au pouce et charge rapide USB-C"
+      ],
+      "en": [
+        "Ergonomic sculpted wireless mouse",
+        "Haptic feedback thumb pad",
+        "MagSpeed electromagnetic scroll wheel",
+        "Side thumb wheel and USB-C fast charging"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0FHHV6CQK",
+    "images": [
+      "/images/setup/items/logitech-mx-master-4-01.png",
+      "/images/setup/items/logitech-mx-master-4-02.png",
+      "/images/setup/items/logitech-mx-master-4-03.png"
+    ]
+  },
+  {
+    "id": "joyreken-usb-hub-7port",
+    "name": {
+      "fr": "Hub USB 3.0 RVB 7 Ports HowlingHUB (Rose)",
+      "en": "HowlingHUB 7-Port USB 3.0 RGB Hub (Pink)"
+    },
+    "brand": "JoyReken",
+    "brandId": "joyreken",
+    "category": "decor",
+    "color": "pink",
+    "iconName": "usb",
+    "hotspotSlot": "hub",
+    "features": {
+      "fr": [
+        "7 ports USB 3.0 haut débit jusqu'à 5 Gbit/s",
+        "Éclairage d'ambiance RVB motif Arbre de Vie",
+        "Format triangulaire de bureau avec câble de 0,6 m",
+        "Plug-and-play sous Linux, Windows et macOS"
+      ],
+      "en": [
+        "7 high-speed USB 3.0 ports up to 5 Gbps",
+        "Tree-of-life RGB ambient light",
+        "Triangular desktop design with 0.6 m cable",
+        "Plug-and-play across Linux, Windows, and macOS"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0F8ZR9MQM",
+    "images": [
+      "/images/setup/items/joyreken-usb-hub-7port-01.png",
+      "/images/setup/items/joyreken-usb-hub-7port-02.png",
+      "/images/setup/items/joyreken-usb-hub-7port-03.png"
+    ]
+  },
+  {
+    "id": "edifier-g2000-pro",
+    "name": {
+      "fr": "Enceintes Gaming 2.0 HECATE G2000 Pro (Blanc)",
+      "en": "HECATE G2000 Pro 2.0 Gaming Speakers (White)"
+    },
+    "brand": "Edifier",
+    "brandId": "edifier",
+    "category": "audio",
+    "color": "white",
+    "iconName": "speaker",
+    "hotspotSlot": "speakers",
+    "features": {
+      "fr": [
+        "Haut-parleurs 3 pouces de 32 W RMS (64 W crête)",
+        "Éclairage RVB transparent TempoFlow à 270 degrés",
+        "Son surround virtuel 7.1 via USB-C",
+        "Entrées Bluetooth 5.4 et auxiliaire jack 3,5 mm"
+      ],
+      "en": [
+        "32W RMS (64W peak) 3-inch drivers",
+        "270-degree transparent TempoFlow RGB lighting",
+        "Virtual 7.1 surround sound via USB-C",
+        "Bluetooth 5.4 and 3.5mm AUX inputs"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0F8HP8PH9",
+    "images": [
+      "/images/setup/items/edifier-g2000-pro-01.png",
+      "/images/setup/items/edifier-g2000-pro-02.png",
+      "/images/setup/items/edifier-g2000-pro-03.png"
+    ]
+  }
+]

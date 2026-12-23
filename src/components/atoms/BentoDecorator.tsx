@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { bentoDecorator } from "../../../styled-system/recipes";
 
 type BentoFlow = "auto" | "dense" | "chips" | "horizontal";
@@ -21,12 +21,31 @@ export function BentoDecorator({
 }) {
   const styles = bentoDecorator({ flow, gap });
   const rootClass = className ? `${styles.root} ${className}` : styles.root;
+  const items = Children.toArray(children);
+
+  if (role === "region") {
+    return (
+      <div className={rootClass} data-bento-flow={flow}>
+        <section aria-label={ariaLabel} className={styles.tracks}>
+          {children}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className={rootClass} data-bento-flow={flow}>
-      <div role={role} aria-label={ariaLabel} className={styles.tracks}>
-        {children}
-      </div>
+      <ul aria-label={ariaLabel} className={styles.tracks}>
+        {items.map((child, idx) => {
+          const itemKey =
+            isValidElement(child) && child.key !== null ? String(child.key) : `cell-${String(idx)}`;
+          return (
+            <li key={itemKey} className={styles.cell}>
+              {child}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

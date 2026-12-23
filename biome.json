@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!AGENTS.md",
+      "!**/*.astro",
+      "!**/.agents/skills",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/styled-system",
+      "!**/.astro",
+      "!**/storybook-static",
+      "!**/coverage",
+      "!**/reports",
+      "!**/playwright-report",
+      "!**/test-results",
+      "!**/.garde-fou-cache",
+      "!**/.stryker-tmp",
+      "!**/.wrangler"
+    ]
+  },
+  "linter": {
+    "enabled": true
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  }
+}

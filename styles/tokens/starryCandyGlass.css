@@ -20,9 +20,7 @@
     0 6px 18px -6px color-mix(in srgb, var(--md-sys-color-shadow) 8%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--md-sys-color-surface-bright) 68%, transparent);
   --pig-glass-shadow: var(--pig-glass-shadow-base);
-  --pig-glass-shadow-hover:
-    var(--pig-glass-shadow-base),
-    var(--pig-vibe-glow);
+  --pig-glass-shadow-hover: var(--pig-glass-shadow-base), var(--pig-vibe-glow);
 
   /* Atmospheric Page Background — Nuage Lait-Fraise (#FAF4F9) */
   --pig-bg-cosmic:
@@ -155,11 +153,7 @@
   --pig-vibe-hover-transform: translateY(-0.25rem);
   --pig-vibe-hover-transform-alt: translateY(-0.25rem);
   --pig-vibe-border-style: solid;
-  --pig-vibe-border-hover: color-mix(
-    in srgb,
-    var(--md-sys-color-primary) 42%,
-    var(--pig-glass-border)
-  );
+  --pig-vibe-border-hover: color-mix(in srgb, var(--md-sys-color-primary) 42%, var(--pig-glass-border));
   --pig-vibe-glow:
     0 12px 28px -8px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent),
     0 6px 18px -6px color-mix(in srgb, var(--md-sys-color-secondary-container) 36%, transparent);
@@ -178,9 +172,5 @@
   --pig-vibe-glow:
     0 10px 26px -6px color-mix(in srgb, var(--md-sys-color-tertiary) 32%, transparent),
     0 4px 16px -4px color-mix(in srgb, var(--md-sys-color-accent) 32%, transparent);
-  --pig-vibe-border-accent: color-mix(
-    in srgb,
-    var(--md-sys-color-accent) 46%,
-    var(--md-sys-color-tertiary)
-  );
+  --pig-vibe-border-accent: color-mix(in srgb, var(--md-sys-color-accent) 46%, var(--md-sys-color-tertiary));
 }

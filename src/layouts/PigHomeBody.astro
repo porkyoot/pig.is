@@ -1,15 +1,16 @@
 ---
 import "../../styles/theme-entry";
 import { CharacterRefPreviewCard } from "../components/organisms/CharacterRefPreviewCard";
+import { Hub3DShowcase } from "../components/organisms/Hub3DShowcase";
 import { ProfileHeroCard } from "../components/organisms/ProfileHeroCard";
 import { SetupShowcase } from "../components/organisms/SetupShowcase";
-import { Showcase3DStage } from "../components/molecules/Showcase3DStage";
-import { SplitChip } from "../components/molecules/SplitChip";
-import { SETUP_CATALOG } from "../data/setupCatalog";
-import { getLocalizedSiteMeta } from "../data/siteContent";
-import { getFooterCopy } from "../i18n/footerCopy";
-import { getHubCopy } from "../i18n/hubCopy";
-import { getSiteCopy, type Locale } from "../i18n/translator";
+import { SiteFooter } from "../components/organisms/SiteFooter";
+import { SiteTaskbar } from "../components/organisms/SiteTaskbar";
+import { StreamsCommunityCard } from "../components/organisms/StreamsCommunityCard";
+import { UniversePassionsCard } from "../components/organisms/UniversePassionsCard";
+import { BILINGUAL_SETUP_CATALOG, getLocalizedSiteMeta } from "../config/siteCatalog";
+import { getSiteCopy } from "../i18n/siteCopy";
+import type { Locale } from "../i18n/translator";
 
 type Props = {
   readonly locale: Locale;
@@ -19,26 +20,9 @@ type Props = {
 const { locale, canonicalPath } = Astro.props;
 const meta = getLocalizedSiteMeta(locale);
 const siteCopy = getSiteCopy(locale);
-const hubCopy = getHubCopy(locale);
-const footerCopy = getFooterCopy(locale);
 const siteBase = Astro.site ?? "https://pig.is";
 const canonicalUrl = new URL(canonicalPath, siteBase).href;
-const frAlternateUrl = new URL("/fr/", siteBase).href;
-const enAlternateUrl = new URL("/en/", siteBase).href;
-const defaultUrl = new URL("/", siteBase).href;
 const pageTitle = `${meta.name} (${meta.handle}) — ${meta.domain}`;
-
-const footerSegments = [
-  { id: "credits", label: footerCopy.creditsLabel, iconName: "auto_awesome" },
-  { id: "collabs", label: footerCopy.collabsStatus, iconName: "handshake" },
-  { id: "ref", label: footerCopy.refLink, iconName: "palette", href: "/ref/" },
-  {
-    id: "locale",
-    label: siteCopy.switchLocale,
-    iconName: "translate",
-    href: locale === "fr" ? "/en/" : "/fr/",
-  },
-];
 ---
 
 <head>
@@ -47,34 +31,34 @@ const footerSegments = [
   <title>{pageTitle}</title>
   <meta name="description" content={meta.shortBio} />
   <link rel="canonical" href={canonicalUrl} />
-  <link rel="alternate" hreflang="fr" href={frAlternateUrl} />
-  <link rel="alternate" hreflang="en" href={enAlternateUrl} />
-  <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 </head>
 <body>
   <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
   <div class="pig-home-shell">
+    <header class="pig-home-topbar">
+      <SiteTaskbar activeRoute="home" initialLocale={locale} client:idle />
+    </header>
     <main id="main-content" class="pig-bento-grid">
       <div class="pig-bento-area pig-bento-area--hero">
         <ProfileHeroCard locale={locale} client:visible />
       </div>
+      <div class="pig-bento-area pig-bento-area--streams">
+        <StreamsCommunityCard locale={locale} client:visible />
+      </div>
       <div class="pig-bento-area pig-bento-area--showcase">
-        <Showcase3DStage
-          modelId="etoile5-cutepose"
-          ariaLabel={hubCopy.showcaseTitle}
-          orbitHintLabel={hubCopy.showcaseOrbitHint}
-          client:visible
-        />
+        <Hub3DShowcase initialLocale={locale} defaultModelId="etoile5-cutepose" client:visible />
+      </div>
+      <div class="pig-bento-area pig-bento-area--lore">
+        <UniversePassionsCard locale={locale} client:visible />
       </div>
       <div class="pig-bento-area pig-bento-area--ref">
         <CharacterRefPreviewCard locale={locale} client:visible />
       </div>
       <div class="pig-bento-area pig-bento-area--hardware">
-        <SetupShowcase items={SETUP_CATALOG} locale={locale} client:visible />
+        <SetupShowcase catalog={BILINGUAL_SETUP_CATALOG} locale={locale} client:visible />
       </div>
     </main>
-    <footer aria-label={footerCopy.navAria}>
-      <SplitChip segments={footerSegments} tone="secondary" ariaLabel={footerCopy.navAria} showDividers />
-    </footer>
+    <SiteFooter initialLocale={locale} client:visible />
   </div>
 </body>

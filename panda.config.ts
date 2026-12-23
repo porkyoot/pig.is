@@ -1,20 +1,11 @@
 import { defineConfig } from "@pandacss/dev";
-import {
-  badgeRecipe,
-  cardRecipe,
-  chipRecipe,
-  iconRecipe,
-} from "./styles/recipes/m3e";
-import { bentoDecoratorRecipe, shapeDecoratorRecipe } from "./styles/recipes/layoutDecorators";
-import { setupHotspotSlotRecipe, setupMapLayoutRecipe } from "./styles/recipes/setup";
-import {
-  fancyBorderRecipe,
-  splitChipRecipe,
-  switchControlRecipe,
-} from "./styles/recipes/decorators";
 import { buttonRecipe, socialHaloRecipe } from "./styles/recipes/candyControls";
 import { colorStarsRecipe, windowCardRecipe } from "./styles/recipes/candyDisplay";
 import { candyXpTaskbarRecipe } from "./styles/recipes/candyTaskbar";
+import { fancyBorderRecipe, splitChipRecipe, switchControlRecipe } from "./styles/recipes/decorators";
+import { bentoDecoratorRecipe, shapeDecoratorRecipe } from "./styles/recipes/layoutDecorators";
+import { badgeRecipe, cardRecipe, chipRecipe, iconRecipe } from "./styles/recipes/m3e";
+import { setupHotspotSlotRecipe, setupMapLayoutRecipe } from "./styles/recipes/setup";
 import { semanticColors } from "./styles/tokens/colors";
 
 export default defineConfig({
@@ -25,7 +16,7 @@ export default defineConfig({
   staticCss: {
     recipes: "*",
   },
-  include: ["./src/**/*.{ts,tsx,astro}"],
+  include: ["./src/**/*.{ts,tsx,astro}", "./.storybook/**/*.{ts,tsx}"],
   exclude: [],
   outdir: "styled-system",
   conditions: {
@@ -203,15 +194,27 @@ export default defineConfig({
       colors: semanticColors,
     },
     textStyles: {
-      display: { value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "600" } },
-      displayEmphasized: { value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "700" } },
-      headline: { value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "600" } },
-      headlineEmphasized: { value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "700" } },
+      display: {
+        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "600" },
+      },
+      displayEmphasized: {
+        value: { fontFamily: "display", fontSize: "2.75rem", lineHeight: "1.15", fontWeight: "700" },
+      },
+      headline: {
+        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "600" },
+      },
+      headlineEmphasized: {
+        value: { fontFamily: "heading", fontSize: "1.75rem", lineHeight: "1.25", fontWeight: "700" },
+      },
       title: { value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.35", fontWeight: "600" } },
-      titleEmphasized: { value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.35", fontWeight: "700" } },
+      titleEmphasized: {
+        value: { fontFamily: "heading", fontSize: "1.25rem", lineHeight: "1.35", fontWeight: "700" },
+      },
       body: { value: { fontFamily: "body", fontSize: "1rem", lineHeight: "1.6", fontWeight: "400" } },
       label: { value: { fontFamily: "body", fontSize: "0.875rem", lineHeight: "1.4", fontWeight: "500" } },
-      labelEmphasized: { value: { fontFamily: "body", fontSize: "0.875rem", lineHeight: "1.4", fontWeight: "600" } },
+      labelEmphasized: {
+        value: { fontFamily: "body", fontSize: "0.875rem", lineHeight: "1.4", fontWeight: "600" },
+      },
     },
   },
 });

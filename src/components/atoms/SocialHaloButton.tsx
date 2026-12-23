@@ -1,10 +1,11 @@
 import { socialHalo } from "../../../styled-system/recipes";
 import type { FancyBorderSemanticColor } from "../../tokens/fancyBorderStyle";
+import { BrandIcon } from "./BrandIcon";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { ShapeDecorator, type ShapeName } from "./ShapeDecorator";
 
-type SocialHaloGradient = "candy" | "mint" | "sunset" | "aurora";
+export type SocialHaloGradient = "candy" | "mint" | "sunset" | "aurora";
 
 const GRADIENT_BORDER_COLORS: Record<SocialHaloGradient, readonly FancyBorderSemanticColor[]> = {
   candy: ["primary", "secondary", "tertiary"],
@@ -16,6 +17,7 @@ const GRADIENT_BORDER_COLORS: Record<SocialHaloGradient, readonly FancyBorderSem
 export function SocialHaloButton({
   label,
   iconName,
+  brandId,
   gradient = "candy",
   shape = "12-sided-cookie",
   href,
@@ -23,6 +25,7 @@ export function SocialHaloButton({
 }: {
   readonly label: string;
   readonly iconName: string;
+  readonly brandId?: string;
   readonly gradient?: SocialHaloGradient;
   readonly shape?: ShapeName;
   readonly href?: string;
@@ -30,7 +33,7 @@ export function SocialHaloButton({
 }) {
   const styles = socialHalo({ gradient });
   const optionalProps = {
-    ...(href !== undefined ? { href, target: "_blank" } : {}),
+    ...(href !== undefined ? { href, target: "_blank" as const } : {}),
     ...(onClick !== undefined ? { onClick } : {}),
   };
 
@@ -44,14 +47,13 @@ export function SocialHaloButton({
           border="fancy"
           borderColors={GRADIENT_BORDER_COLORS[gradient]}
         >
-          <Button
-            ariaLabel={label}
-            variant="text"
-            className="pig-icon-button"
-            {...optionalProps}
-          >
+          <Button ariaLabel={label} variant="text" className="pig-icon-button" {...optionalProps}>
             <span className={styles.icon} aria-hidden="true">
-              <Icon name={iconName} size="lg" filled />
+              {brandId !== undefined ? (
+                <BrandIcon brandId={brandId} brand={label} fallbackIcon={iconName} />
+              ) : (
+                <Icon name={iconName} size="lg" filled />
+              )}
             </span>
           </Button>
         </ShapeDecorator>

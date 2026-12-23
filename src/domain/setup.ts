@@ -1,9 +1,9 @@
-type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor";
+import type { Locale } from "../i18n/translator";
+import type { LocalizedList, LocalizedText } from "./siteContent";
 
+export type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor";
 export type SetupCategoryFilter = "all" | SetupCategory;
-
-type SetupColor = "white" | "pink" | "black";
-
+export type SetupColor = "white" | "pink" | "black";
 export type SetupColorFilter = "all" | SetupColor;
 
 type SetupHotspotSlot =
@@ -45,6 +45,20 @@ type SetupBrandId =
   | "samsung"
   | "custom";
 
+export type BilingualSetupItem = {
+  readonly id: string;
+  readonly name: LocalizedText;
+  readonly brand: string;
+  readonly brandId: SetupBrandId;
+  readonly category: SetupCategory;
+  readonly color: SetupColor;
+  readonly iconName: string;
+  readonly hotspotSlot: SetupHotspotSlot;
+  readonly features: LocalizedList;
+  readonly productUrl: string;
+  readonly images: readonly string[];
+};
+
 export type SetupItem = {
   readonly id: string;
   readonly name: string;
@@ -82,10 +96,18 @@ export const DEFAULT_SETUP_FILTER: SetupFilterState = {
   query: "",
 };
 
+export function localizeSetupItems(
+  items: readonly BilingualSetupItem[],
+  locale: Locale,
+): readonly SetupItem[] {
+  return items.map((item) => ({
+    ...item,
+    name: item.name[locale],
+    features: item.features[locale],
+  }));
+}
+
 function matchesQuery(item: SetupItem, normalizedQuery: string): boolean {
-  if (normalizedQuery.length === 0) {
-    return true;
-  }
   const haystack = `${item.name} ${item.brand} ${item.features.join(" ")}`.toLowerCase();
   return haystack.includes(normalizedQuery);
 }
@@ -106,9 +128,7 @@ export function filterSetupItems(
   });
 }
 
-export function countItemsByCategory(
-  items: readonly SetupItem[],
-): Record<SetupCategoryFilter, number> {
+export function countItemsByCategory(items: readonly SetupItem[]): Record<SetupCategoryFilter, number> {
   const counts: Record<SetupCategoryFilter, number> = {
     all: items.length,
     audio: 0,
@@ -124,16 +144,17 @@ export function countItemsByCategory(
 }
 
 export function wrapGalleryIndex(current: number, delta: number, total: number): number {
-  if (total <= 0) {
+  const count = Math.trunc(total);
+  if (!Number.isFinite(count) || count <= 0) {
     return 0;
   }
-  return ((current + delta) % total + total) % total;
+  const base = Number.isFinite(current) ? Math.trunc(current) : 0;
+  const step = Number.isFinite(delta) ? Math.trunc(delta) : 0;
+  const remainder = (((base + step) % count) + count) % count;
+  return remainder === 0 ? 0 : remainder;
 }
 
-export function findSetupItemById(
-  items: readonly SetupItem[],
-  id: string | null,
-): SetupItem | undefined {
+export function findSetupItemById(items: readonly SetupItem[], id: string | null): SetupItem | undefined {
   if (id === null) {
     return undefined;
   }

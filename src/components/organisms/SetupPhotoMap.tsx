@@ -2,7 +2,7 @@ import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { setupHotspotSlot, setupMapLayout } from "../../../styled-system/recipes";
 import { findSetupItemById, type SetupItem } from "../../domain/setup";
-import type { SetupCopy } from "../../i18n/translator";
+import type { SetupCopy } from "../../i18n/siteCopy";
 import { Badge } from "../atoms/Badge";
 import { Card } from "../atoms/Card";
 import { SetupLegendItem } from "../molecules/SetupLegendItem";
@@ -53,21 +53,15 @@ const legendListStyle = css({
   gap: "2",
 });
 
-function renderMapHotspots({
-  items,
-  activeId,
-  copy,
-  onHoverId,
-  onSelect,
-}: {
+function renderMapHotspots(args: {
   readonly items: readonly SetupItem[];
   readonly activeId: string | null;
   readonly copy: SetupCopy;
   readonly onHoverId: (id: string | null) => void;
   readonly onSelect: (item: SetupItem) => void;
 }) {
-  return items.map((item, idx) => {
-    const isActive = activeId === item.id;
+  return args.items.map((item, idx) => {
+    const isActive = args.activeId === item.id;
     return (
       <span key={item.id} className={setupHotspotSlot({ slot: item.hotspotSlot, active: isActive })}>
         <Badge
@@ -75,23 +69,16 @@ function renderMapHotspots({
           tone={isActive ? "primary" : "accent"}
           variant="glass"
           pulsing={isActive}
-          ariaLabel={`${idx + 1}. ${copy.hotspotPrefix}: ${item.name}`}
-          onHover={(hovered) => onHoverId(hovered ? item.id : null)}
-          onClick={() => onSelect(item)}
+          ariaLabel={`${String(idx + 1)}. ${args.copy.hotspotPrefix}: ${item.name}`}
+          onHover={(hovered) => args.onHoverId(hovered ? item.id : null)}
+          onClick={() => args.onSelect(item)}
         />
       </span>
     );
   });
 }
 
-function renderLegendPanel({
-  items,
-  activeId,
-  fxEnabled,
-  copy,
-  onHoverId,
-  onInspect,
-}: {
+function renderLegendPanel(args: {
   readonly items: readonly SetupItem[];
   readonly activeId: string | null;
   readonly fxEnabled: boolean;
@@ -100,26 +87,72 @@ function renderLegendPanel({
   readonly onInspect: (item: SetupItem) => void;
 }) {
   return (
-    <Card variant="glass" ariaLabel={copy.legendHeading}>
+    <Card variant="glass" ariaLabel={args.copy.legendHeading}>
       <div className={legendBodyStyle}>
-        <h3 className={legendTitleStyle}>{copy.legendHeading}</h3>
-        <p className={legendHintStyle}>{copy.legendHint}</p>
+        <h3 className={legendTitleStyle}>{args.copy.legendHeading}</h3>
+        <p className={legendHintStyle}>{args.copy.legendHint}</p>
         <div className={legendListStyle}>
-          {items.map((item, idx) => (
+          {args.items.map((item, idx) => (
             <SetupLegendItem
               key={item.id}
               index={idx + 1}
               item={item}
-              active={activeId === item.id}
-              fxEnabled={fxEnabled}
-              copy={copy}
-              onHover={(hovered) => onHoverId(hovered ? item.id : null)}
-              onSelect={onInspect}
+              active={args.activeId === item.id}
+              fxEnabled={args.fxEnabled}
+              copy={args.copy}
+              onHover={(hovered) => args.onHoverId(hovered ? item.id : null)}
+              onSelect={args.onInspect}
             />
           ))}
         </div>
       </div>
     </Card>
+  );
+}
+
+function renderMapColumn(args: {
+  readonly mapSrc: string;
+  readonly items: readonly SetupItem[];
+  readonly activeId: string | null;
+  readonly activeItem: SetupItem | undefined;
+  readonly fxEnabled: boolean;
+  readonly copy: SetupCopy;
+  readonly onHoverId: (id: string | null) => void;
+  readonly onSelectHotspot: (item: SetupItem) => void;
+  readonly onInspect: (item: SetupItem) => void;
+  readonly onDismissToast: () => void;
+}) {
+  return (
+    <div className={mapColStyle}>
+      <div className={canvasStyle}>
+        <img
+          src={args.mapSrc}
+          alt={args.copy.mapAlt}
+          width={1280}
+          height={720}
+          className={mapImgStyle}
+          loading="lazy"
+        />
+        {renderMapHotspots({
+          items: args.items,
+          activeId: args.activeId,
+          copy: args.copy,
+          onHoverId: args.onHoverId,
+          onSelect: args.onSelectHotspot,
+        })}
+      </div>
+      {args.activeItem !== undefined ? (
+        <SetupLegendItem
+          item={args.activeItem}
+          copy={args.copy}
+          mode="toast"
+          active
+          fxEnabled={args.fxEnabled}
+          onSelect={args.onInspect}
+          onDismiss={args.onDismissToast}
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -141,30 +174,23 @@ export function SetupPhotoMap({
   const activeId = hoveredId ?? selectedId;
   const activeItem = findSetupItemById(items, activeId);
 
-  const handleSelect = (item: SetupItem) => {
-    setSelectedId(item.id);
-    onInspect(item);
-  };
-
   return (
     <div className={setupMapLayout()}>
-      <div className={mapColStyle}>
-        <div className={canvasStyle}>
-          <img src={mapSrc} alt={copy.mapAlt} className={mapImgStyle} />
-          {renderMapHotspots({ items, activeId, copy, onHoverId: setHoveredId, onSelect: handleSelect })}
-        </div>
-        {activeItem !== undefined && (
-          <SetupLegendItem
-            item={activeItem}
-            copy={copy}
-            mode="toast"
-            active
-            fxEnabled={fxEnabled}
-            onSelect={onInspect}
-            onDismiss={() => setSelectedId(null)}
-          />
-        )}
-      </div>
+      {renderMapColumn({
+        mapSrc,
+        items,
+        activeId,
+        activeItem,
+        fxEnabled,
+        copy,
+        onHoverId: setHoveredId,
+        onSelectHotspot: (item) => {
+          setSelectedId(item.id);
+          onInspect(item);
+        },
+        onInspect,
+        onDismissToast: () => setSelectedId(null),
+      })}
       {renderLegendPanel({ items, activeId, fxEnabled, copy, onHoverId: setHoveredId, onInspect })}
     </div>
   );

@@ -68,13 +68,13 @@ export function SplitChip({
   const styles = splitChip({ tone });
 
   return (
-    <div role="group" aria-label={ariaLabel} className={styles.root}>
+    <ul aria-label={ariaLabel} className={styles.root}>
       {segments.map((segment, index) => (
         <Fragment key={segment.id}>
-          {showDividers && index > 0 && <span className={styles.divider} aria-hidden="true" />}
-          <span className={styles.segment}>{renderSegmentContent(segment, styles.link)}</span>
+          {showDividers && index > 0 && <li className={styles.divider} aria-hidden="true" />}
+          <li className={styles.segment}>{renderSegmentContent(segment, styles.link)}</li>
         </Fragment>
       ))}
-    </div>
+    </ul>
   );
 }

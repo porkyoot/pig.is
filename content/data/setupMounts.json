@@ -1,0 +1,163 @@
+[
+  {
+    "id": "nothing-headphone-1",
+    "name": {
+      "fr": "Casque Sans Fil ANC Headphone (1) (Blanc)",
+      "en": "Headphone (1) Wireless ANC Headphones (White)"
+    },
+    "brand": "Nothing",
+    "brandId": "nothing",
+    "category": "audio",
+    "color": "white",
+    "iconName": "headphones",
+    "hotspotSlot": "headphones",
+    "features": {
+      "fr": [
+        "Casque circum-auriculaire Bluetooth avec acoustique KEF",
+        "Réduction de bruit active adaptative jusqu'à 42 dB",
+        "Certification Hi-Res Audio",
+        "Design industriel transparent"
+      ],
+      "en": [
+        "Over-ear Bluetooth headphones with Sound by KEF",
+        "Adaptive ANC up to 42 dB",
+        "Hi-Res Audio support",
+        "Transparent industrial design"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0F66XD5LF",
+    "images": [
+      "/images/setup/items/nothing-headphone-1-01.png",
+      "/images/setup/items/nothing-headphone-1-02.png",
+      "/images/setup/items/nothing-headphone-1-03.png"
+    ]
+  },
+  {
+    "id": "suptek-monitor-arm",
+    "name": {
+      "fr": "Bras d'Écran Simple à Ressort à Gaz (Blanc)",
+      "en": "Single Monitor Gas Spring Arm (White)"
+    },
+    "brand": "Suptek",
+    "brandId": "suptek",
+    "category": "mounts_desk",
+    "color": "white",
+    "iconName": "desktop_windows",
+    "hotspotSlot": "monitorArm",
+    "features": {
+      "fr": [
+        "Supporte les écrans de 17 à 35 pouces jusqu'à 11 kg",
+        "Compatible VESA 75x75 et 100x100 mm",
+        "Réglage complet à vérin gaz : hauteur, inclinaison et rotation",
+        "Pince de bureau robuste en C"
+      ],
+      "en": [
+        "Supports 17 to 35 inch monitors up to 11 kg",
+        "VESA 75x75 and 100x100 mm compatible",
+        "Full-motion gas spring height, tilt, swivel, and rotation",
+        "Heavy-duty C-clamp mount"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0C12ZB92W",
+    "images": [
+      "/images/setup/items/suptek-monitor-arm-01.png",
+      "/images/setup/items/suptek-monitor-arm-02.png",
+      "/images/setup/items/suptek-monitor-arm-03.png"
+    ]
+  },
+  {
+    "id": "worldlift-laptop-vesa-tray",
+    "name": {
+      "fr": "Plateau Support VESA pour PC Portable (Noir)",
+      "en": "VESA Laptop Mount Tray (Black)"
+    },
+    "brand": "WORLDLIFT",
+    "brandId": "worldlift",
+    "category": "mounts_desk",
+    "color": "black",
+    "iconName": "laptop_chromebook",
+    "hotspotSlot": "laptopTray",
+    "features": {
+      "fr": [
+        "Plateau universel en acier ventilé pour portables de 12 à 17 pouces",
+        "Adaptateur de bras d'écran VESA 75x75 et 100x100 mm",
+        "Pinces latérales réglables et rebord de sécurité avant"
+      ],
+      "en": [
+        "Universal ventilated steel tray for 12 to 17 inch laptops",
+        "VESA 75x75 and 100x100 mm monitor arm adapter",
+        "Adjustable side clamps and front safety lip"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0CJR5K866",
+    "images": [
+      "/images/setup/items/worldlift-laptop-vesa-tray-01.png",
+      "/images/setup/items/worldlift-laptop-vesa-tray-02.png",
+      "/images/setup/items/worldlift-laptop-vesa-tray-03.png"
+    ]
+  },
+  {
+    "id": "ixtech-mic-arm-white",
+    "name": {
+      "fr": "Bras Micro Profil Bas Lizard (Blanc)",
+      "en": "Lizard Low-Profile Microphone Boom Arm (White)"
+    },
+    "brand": "IXTECH",
+    "brandId": "ixtech",
+    "category": "mounts_desk",
+    "color": "white",
+    "iconName": "settings_input_component",
+    "hotspotSlot": "micArm",
+    "features": {
+      "fr": [
+        "Bras articulé profil bas en acier inoxydable",
+        "Rotation pivotante sur 360 degrés",
+        "Goulottes passe-câbles intégrées",
+        "Pince d'étau robuste pour bureau"
+      ],
+      "en": [
+        "Low-profile stainless steel boom arm",
+        "360-degree swivel rotation",
+        "Integrated cable management channels",
+        "Heavy-duty desk clamp"
+      ]
+    },
+    "productUrl": "https://www.amazon.fr/dp/B0CW3MF8PX",
+    "images": [
+      "/images/setup/items/ixtech-mic-arm-white-01.png",
+      "/images/setup/items/ixtech-mic-arm-white-02.png",
+      "/images/setup/items/ixtech-mic-arm-white-03.png"
+    ]
+  },
+  {
+    "id": "cassandra-gamer-desk",
+    "name": {
+      "fr": "Bureau Gamer Cassandra / Silver (Blanc & Chêne)",
+      "en": "Cassandra / Silver Gaming Desk (White & Oak)"
+    },
+    "brand": "Parisot",
+    "brandId": "parisot",
+    "category": "mounts_desk",
+    "color": "white",
+    "iconName": "desk",
+    "hotspotSlot": "desk",
+    "features": {
+      "fr": [
+        "Bureau gamer 178 x 88 x 68 cm blanc brillant et décor chêne",
+        "Rehausse triple écran et compartiment dédié tour PC",
+        "1 tiroir, 1 placard et bandeau LED RVB télécommandé"
+      ],
+      "en": [
+        "178 x 88 x 68 cm white gloss and oak-decor gaming desk",
+        "Raised 3-monitor shelf and dedicated PC tower bay",
+        "1 drawer, 1 cupboard, and remote-controlled RGB LED strip"
+      ]
+    },
+    "productUrl": "https://www.meubles.fr/p/b1f7da213e4f21bf186081d68738019e",
+    "images": [
+      "/images/setup/items/cassandra-gamer-desk-01.png",
+      "/images/setup/items/cassandra-gamer-desk-02.png",
+      "/images/setup/items/cassandra-gamer-desk-03.png"
+    ]
+  }
+]

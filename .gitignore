@@ -51,3 +51,7 @@ worker-configuration.d.ts
 
 # Storybook
 storybook-static/
+
+# Playwright E2E
+playwright-report/
+test-results/

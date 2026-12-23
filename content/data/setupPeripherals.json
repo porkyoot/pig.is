@@ -1,0 +1,190 @@
+[
+  {
+    "id": "pbt-keycaps-129",
+    "name": {
+      "fr": "Set de 129 Touches PBT Pudding (Blanc)",
+      "en": "129-Key PBT Pudding Keycap Set (White)"
+    },
+    "brand": "Generic",
+    "brandId": "generic",
+    "category": "peripherals",
+    "color": "white",
+    "iconName": "keyboard_alt",
+    "hotspotSlot": "keycaps",
+    "features": {
+      "fr": [
+        "129 touches pudding translucides en PBT",
+        "Profil OEM compatible tiges Cherry MX",
+        "Légendes traversantes RVB pour formats 65 % à plein format"
+      ],
+      "en": [
+        "129 translucent pudding PBT keycaps",
+        "OEM profile with Cherry MX stem compatibility",
+        "RGB shine-through legends for 65% to full-size layouts"
+      ]
+    },
+    "productUrl": "https://fr.aliexpress.com/item/1005005511564922.html",
+    "images": [
+      "/images/setup/items/pbt-keycaps-129-01.png",
+      "/images/setup/items/pbt-keycaps-129-02.png",
+      "/images/setup/items/pbt-keycaps-129-03.png"
+    ]
+  },
+  {
+    "id": "exco-mouse-wrist-rest",
+    "name": {
+      "fr": "Repose-Poignet Souris Ergonomique Patte de Chat (Rose)",
+      "en": "Ergonomic Silicone Cat Paw Mouse Wrist Rest (Pink)"
+    },
+    "brand": "EXCO",
+    "brandId": "exco",
+    "category": "peripherals",
+    "color": "pink",
+    "iconName": "pets",
+    "hotspotSlot": "wristRest",
+    "features": {
+      "fr": [
+        "Coussin souple en gel de silicone transparent",
+        "Contour ergonomique en forme de coussinet de chat",
+        "Base antidérapante et surface lavable"
+      ],
+      "en": [
+        "Soft transparent silicone gel cushion",
+        "Cat paw ergonomic contour",
+        "Non-slip base and washable surface"
+      ]
+    },
+    "productUrl": "https://fr.aliexpress.com/item/1005006728518340.html",
+    "images": [
+      "/images/setup/items/exco-mouse-wrist-rest-01.png",
+      "/images/setup/items/exco-mouse-wrist-rest-02.png",
+      "/images/setup/items/exco-mouse-wrist-rest-03.png"
+    ]
+  },
+  {
+    "id": "divoom-timegate",
+    "name": {
+      "fr": "Afficheur Pixel Art Connecté Times Gate (Rose)",
+      "en": "Times Gate Smart Pixel Art Display (Pink)"
+    },
+    "brand": "Divoom",
+    "brandId": "divoom",
+    "category": "decor",
+    "color": "pink",
+    "iconName": "schedule",
+    "hotspotSlot": "timegate",
+    "features": {
+      "fr": [
+        "5 écrans LCD IPS indépendants de 1,44 pouce",
+        "Pixel art personnalisable, horloge, météo et widgets en direct",
+        "Éclairage d'ambiance RVB double bordure piloté en Wi-Fi"
+      ],
+      "en": [
+        "5 independent 1.44-inch IPS LCD screens",
+        "Customizable pixel art, clock, weather, and live widgets",
+        "Dual-edge RGB ambient lighting via Wi-Fi app"
+      ]
+    },
+    "productUrl": "https://www.aliexpress.com/item/1005007628292475.html",
+    "images": [
+      "/images/setup/items/divoom-timegate-01.png",
+      "/images/setup/items/divoom-timegate-02.png",
+      "/images/setup/items/divoom-timegate-03.png"
+    ]
+  },
+  {
+    "id": "fifine-d6-stream-controller",
+    "name": {
+      "fr": "Contrôleur de Stream Macro AmpliGame D6 (Blanc)",
+      "en": "AmpliGame D6 Macro Stream Controller (White)"
+    },
+    "brand": "FIFINE",
+    "brandId": "fifine",
+    "category": "peripherals",
+    "color": "white",
+    "iconName": "grid_view",
+    "hotspotSlot": "streamDeck",
+    "features": {
+      "fr": [
+        "15 touches macro LCD programmables",
+        "Actions dédiées pour OBS, Twitch et YouTube",
+        "Socle lumineux RVB intégré et connexion USB plug-and-play"
+      ],
+      "en": [
+        "15 programmable LCD macro keys",
+        "App-triggered actions for OBS, Twitch, and YouTube",
+        "Integrated RGB base lighting and plug-and-play USB"
+      ]
+    },
+    "productUrl": "https://fr.aliexpress.com/item/1005008740686425.html",
+    "images": [
+      "/images/setup/items/fifine-d6-stream-controller-01.png",
+      "/images/setup/items/fifine-d6-stream-controller-02.png",
+      "/images/setup/items/fifine-d6-stream-controller-03.png"
+    ]
+  },
+  {
+    "id": "wobkey-zen-65",
+    "name": {
+      "fr": "Clavier Mécanique Démontage Rapide Zen 65 (Rose Or Ultra)",
+      "en": "Zen 65 Quick-Release Mechanical Keyboard (Ultra Pink Gold)"
+    },
+    "brand": "WOBKEY",
+    "brandId": "wobkey",
+    "category": "peripherals",
+    "color": "pink",
+    "iconName": "keyboard",
+    "hotspotSlot": "keyboard",
+    "features": {
+      "fr": [
+        "Boîtier aluminium CNC 65 % à démontage rapide par billes",
+        "Triple connectivité 2,4 GHz, Bluetooth et USB-C",
+        "Plaque FR4, batterie 6000 mAh, switchs Kailh Luna et support VIA"
+      ],
+      "en": [
+        "65% CNC aluminum case with ball-catch quick-release",
+        "Tri-mode 2.4GHz, Bluetooth, and USB-C connectivity",
+        "FR4 plate, 6000mAh battery, Kailh Luna switches, VIA support"
+      ]
+    },
+    "productUrl": "https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard",
+    "images": [
+      "/images/setup/items/wobkey-zen-65-01.png",
+      "/images/setup/items/wobkey-zen-65-02.png",
+      "/images/setup/items/wobkey-zen-65-03.png"
+    ]
+  },
+  {
+    "id": "hp-omen-17-ck2000nf",
+    "name": {
+      "fr": "PC Portable Gaming OMEN 17-ck2000nf (Noir, Mis à Niveau 2 To)",
+      "en": "OMEN 17-ck2000nf Gaming Laptop (Black, Upgraded 2TB)"
+    },
+    "brand": "HP",
+    "brandId": "hp",
+    "category": "compute",
+    "color": "black",
+    "iconName": "laptop_windows",
+    "hotspotSlot": "laptop",
+    "features": {
+      "fr": [
+        "Écran IPS antireflet 17,3 pouces QHD 240 Hz",
+        "Intel Core i9-13900HX (24 cœurs) et RTX 4090 Laptop GPU 16 Go",
+        "32 Go de RAM DDR5 et SSD NVMe PCIe 4.0 Samsung 990 PRO 2 To",
+        "Thunderbolt 4, HDMI 2.1, Mini-DP, RJ-45, Wi-Fi 6E, bloc 330 W"
+      ],
+      "en": [
+        "17.3-inch QHD 240Hz IPS anti-glare display",
+        "Intel Core i9-13900HX (24-core) and RTX 4090 Laptop GPU 16GB",
+        "32GB DDR5 RAM and Samsung 990 PRO 2TB NVMe PCIe 4.0 SSD",
+        "Thunderbolt 4, HDMI 2.1, Mini-DP, RJ-45, Wi-Fi 6E, 330W adapter"
+      ]
+    },
+    "productUrl": "https://www.comparez-malin.fr/informatique/pc-portable/hp-omen-17-ck2000nf.html",
+    "images": [
+      "/images/setup/items/hp-omen-17-ck2000nf-01.png",
+      "/images/setup/items/hp-omen-17-ck2000nf-02.png",
+      "/images/setup/items/hp-omen-17-ck2000nf-03.png"
+    ]
+  }
+]

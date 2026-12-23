@@ -1,20 +1,20 @@
 ---
 title: À propos de pig.is
-description: Aperçu technique de l'architecture pig.is avec Astro, React, MDX, Panda CSS et M3E.
+description: Aperçu technique de l'architecture pig.is avec Astro, React 19, MDX, Panda CSS et M3E sur Cloudflare Workers.
 locale: fr
 pageKey: about
 ---
 
 # À propos de pig.is
 
-Cette page est rédigée en **MDX** dans `content/fr/about.mdx` et rendue statiquement via les collections de contenu Astro.
+Cette page éditoriale est rédigée en **MDX** dans `content/fr/about.mdx` et servie directement dans votre langue préférée à la périphérie Cloudflare (`Accept-Language` et sélecteur de la barre des tâches), sans préfixes d'URL `/fr/` ou `/en/`.
 
-## Gouvernance et qualité
+## Architecture et gouvernance en six domaines
 
-Chaque commit est vérifié par **Garde-fou** sur six domaines séparés :
+Chaque commit de `pig.is` est vérifié par **Garde-fou** selon six domaines strictement cloisonnés :
 
-- `Code` (`src/`) : Logique TypeScript pure, routes Astro et îlots React 19.
-- `Forme` (`styles/`, `panda.config.ts`) : Jetons Material Design 3 Expressive et configuration Panda CSS.
-- `Texte` (`locales/`) : Chaînes d'interface symétriques en anglais et en français.
-- `Contenus` (`content/`) : Documents éditoriaux Markdown et MDX propres.
-- `Asset` (`public/`) : Médias statiques vérifiés.
+- `Code` (`src/`) : Noyau fonctionnel TypeScript pur, négociation linguistique Cloudflare Workers, routes Astro et îlots React 19.
+- `Forme` (`styles/`, `src/tokens/`, `panda.config.ts`) : Jetons sémantiques Material Design 3 Expressive, physique de ressorts et recettes Panda CSS compilées.
+- `Texte` (`locales/`) : Dictionnaires d'interface 100 % symétriques en français et en anglais.
+- `Contenus` (`content/`) : Pages MDX bilingues et collections structurées du personnage, de l'univers et du setup matériel.
+- `Asset` (`public/`) : Vecteurs SVG assainis, visuels du bureau et modèles 3D MToon `.glb` suivis sous Git LFS.

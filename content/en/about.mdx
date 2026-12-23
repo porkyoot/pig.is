@@ -1,20 +1,20 @@
 ---
 title: About pig.is
-description: Technical overview of the pig.is Astro, React, MDX, Panda CSS, and M3E architecture.
+description: Technical overview of the pig.is Astro, React 19, MDX, Panda CSS, and M3E architecture on Cloudflare Workers.
 locale: en
 pageKey: about
 ---
 
 # About pig.is
 
-This page is authored in **MDX** inside `content/en/about.mdx` and rendered statically by Astro Content Collections.
+This editorial page is authored in **MDX** inside `content/en/about.mdx` and negotiated at the Cloudflare Edge from your preferred language (`Accept-Language` and explicit taskbar preference) without `/en/` or `/fr/` URL prefixes.
 
-## Governance & Quality
+## Architecture & Six-Domain Governance
 
-Every commit is verified by **Garde-fou** across six segregated domains:
+Every commit on `pig.is` is verified by **Garde-fou** across six strictly segregated domains:
 
-- `Code` (`src/`): Pure TypeScript logic, Astro routes, and React 19 islands.
-- `Forme` (`styles/`, `panda.config.ts`): Material Design 3 Expressive tokens and Panda CSS recipes.
-- `Texte` (`locales/`): Symmetric English and French UI strings.
-- `Contenus` (`content/`): Clean Markdown and MDX editorial documents.
-- `Asset` (`public/`): Sanitized static media.
+- `Code` (`src/`): Pure functional TypeScript domain logic, Cloudflare Worker edge locale negotiation, Astro routes, and React 19 islands.
+- `Forme` (`styles/`, `src/tokens/`, `panda.config.ts`): Material Design 3 Expressive semantic tokens, spring physics, and build-time Panda CSS recipes.
+- `Texte` (`locales/`): 100% key-symmetric English and French UI microcopy dictionaries.
+- `Contenus` (`content/`): Bilingual editorial MDX and structured character, universe, and workstation catalog collections.
+- `Asset` (`public/`): Sanitized static vectors, WebP/PNG workstation imagery, and Git LFS MToon 3D `.glb` models.

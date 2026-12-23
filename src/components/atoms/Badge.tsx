@@ -1,4 +1,4 @@
-import { M3eBadge, type BadgeSize } from "@m3e/react/badge";
+import { type BadgeSize, M3eBadge } from "@m3e/react/badge";
 import type { ReactNode } from "react";
 import { css } from "../../../styled-system/css";
 import { badge } from "../../../styled-system/recipes";
@@ -83,7 +83,13 @@ export function Badge({
   readonly onHover?: (hovered: boolean) => void;
   readonly onClick?: () => void;
 }) {
-  const badgeClass = composeBadgeClass({ tone, variant, pulsing, interactive: onClick !== undefined, className });
+  const badgeClass = composeBadgeClass({
+    tone,
+    variant,
+    pulsing,
+    interactive: onClick !== undefined,
+    className,
+  });
   const content = (
     <>
       {leading}

@@ -1,30 +1,48 @@
 ---
-import DocumentShell from "./DocumentShell.astro";
+import type { ActiveRouteId } from "../components/organisms/SiteTaskbar";
 import type { Locale } from "../i18n/translator";
-
-type Vibe = "cozy" | "gremlin";
+import DocumentShell from "./DocumentShell.astro";
 
 type Props = {
   readonly locale: Locale;
   readonly title: string;
   readonly description: string;
-  readonly vibe?: Vibe;
+  readonly canonicalPath?: string;
+  readonly activeRoute?: ActiveRouteId;
 };
 
-const { locale, title, description, vibe = "cozy" } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  canonicalPath = "/",
+  activeRoute = "about",
+} = Astro.props;
 ---
 
 <!doctype html>
 {
   locale === "fr" ? (
-    <html lang="fr" data-vibe={vibe}>
-      <DocumentShell locale={locale} title={title} description={description}>
+    <html lang="fr" data-locale="fr" data-theme="light" data-vibe="cozy">
+      <DocumentShell
+        locale="fr"
+        title={title}
+        description={description}
+        canonicalPath={canonicalPath}
+        activeRoute={activeRoute}
+      >
         <slot />
       </DocumentShell>
     </html>
   ) : (
-    <html lang="en" data-vibe={vibe}>
-      <DocumentShell locale={locale} title={title} description={description}>
+    <html lang="en" data-locale="en" data-theme="light" data-vibe="cozy">
+      <DocumentShell
+        locale="en"
+        title={title}
+        description={description}
+        canonicalPath={canonicalPath}
+        activeRoute={activeRoute}
+      >
         <slot />
       </DocumentShell>
     </html>

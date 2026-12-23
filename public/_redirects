@@ -1,4 +1,4 @@
-# Cloudflare Workers Static Assets short redirects — synced with src/data/siteIdentityContent.ts
+# Cloudflare Workers Static Assets short redirects — synced with content/data/identity.json
 /twitch https://twitch.tv/porkyute 302
 /youtube https://youtube.com/@porkyute 302
 /tiktok https://tiktok.com/@porkyute 302

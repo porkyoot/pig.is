@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SETUP_CATALOG } from "../../data/setupCatalog";
-import { getSetupCopy } from "../../i18n/translator";
+import { getLocalizedSetupCatalog } from "../../config/siteCatalog";
+import { getSetupCopy } from "../../i18n/siteCopy";
 import { SetupLegendItem } from "./SetupLegendItem";
+
+const catalog = getLocalizedSetupCatalog("en");
+const firstItem = catalog[0];
+if (firstItem === undefined) {
+  throw new Error("Expected non-empty setup catalog");
+}
+const copy = getSetupCopy("en");
 
 const meta: Meta<typeof SetupLegendItem> = {
   title: "Molecules/SetupLegendItem",
@@ -11,17 +18,21 @@ const meta: Meta<typeof SetupLegendItem> = {
 export default meta;
 type Story = StoryObj<typeof SetupLegendItem>;
 
-const firstItem = SETUP_CATALOG[0]!;
-const copy = getSetupCopy("en");
-
 export const LegendRow: Story = {
-  args: { item: firstItem, copy, index: 1, active: true, mode: "legend", onSelect: () => {} },
+  args: { item: firstItem, copy, index: 1, active: true, mode: "legend", onSelect: () => undefined },
 };
 
 export const GridCard: Story = {
-  args: { item: firstItem, copy, mode: "card", onSelect: () => {} },
+  args: { item: firstItem, copy, mode: "card", onSelect: () => undefined },
 };
 
 export const ZoomToast: Story = {
-  args: { item: firstItem, copy, mode: "toast", active: true, onSelect: () => {}, onDismiss: () => {} },
+  args: {
+    item: firstItem,
+    copy,
+    mode: "toast",
+    active: true,
+    onSelect: () => undefined,
+    onDismiss: () => undefined,
+  },
 };

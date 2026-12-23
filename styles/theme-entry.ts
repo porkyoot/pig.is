@@ -1,7 +1,5 @@
 import "./fonts-entry";
-import "./tokens.css";
-import "./tokens/starryCandyGlass.css";
-import "./tokens/candyTaskbar.css";
+import "./tokens-entry";
 import "./app.css";
 import "./decorators.css";
 import "./animation-presets.css";
@@ -10,5 +8,6 @@ import "./candy-hub.css";
 import "./bento-home.css";
 import "./ref-page.css";
 import "./candy-xp.css";
+import "./candy-stars.css";
 import "./m3e-overrides.css";
 import "./candy-taskbar.css";

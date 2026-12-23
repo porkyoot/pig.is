@@ -1,5 +1,5 @@
 import { M3eSwitch } from "@m3e/react/switch";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { switchControl } from "../../../styled-system/recipes";
 import { Icon } from "./Icon";
 
@@ -77,7 +77,9 @@ function renderFancySwitch(spec: FancySwitchSpec, onToggle: () => void) {
     >
       <span className={styles.track}>
         {spec.background !== undefined && (
-          <span className={styles.background} aria-hidden="true">{spec.background}</span>
+          <span className={styles.background} aria-hidden="true">
+            {spec.background}
+          </span>
         )}
         <span className={styles.handle} aria-hidden="true">
           <span className={styles.iconWrap}>{renderHandleInner(spec)}</span>
@@ -119,7 +121,8 @@ export function Switch({
     onChange(!checked);
   };
 
-  const activeHandle = inTransition && transitionHandleContent !== undefined ? transitionHandleContent : handleContent;
+  const activeHandle =
+    inTransition && transitionHandleContent !== undefined ? transitionHandleContent : handleContent;
 
   if (background !== undefined || handleContent !== undefined) {
     return renderFancySwitch(

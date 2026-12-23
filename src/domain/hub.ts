@@ -1,16 +1,6 @@
-export async function copyTextToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator === "undefined" || navigator.clipboard === undefined) {
-    return false;
-  }
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
+import type { Locale } from "../i18n/translator";
 
-export function formatParisTime(date: Date, timeZone: string, locale: "fr" | "en"): string {
+export function formatParisTime(date: Date, timeZone: string, locale: Locale): string {
   const formatter = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     timeZone,
     hour: "2-digit",
@@ -22,13 +12,17 @@ export function formatParisTime(date: Date, timeZone: string, locale: "fr" | "en
 }
 
 export function pickRandomIndex(length: number, currentIndex: number, randomValue: number): number {
-  if (length <= 1) {
+  const count = Math.trunc(length);
+  if (!Number.isFinite(count) || count <= 1) {
     return 0;
   }
-  const safe = Math.min(Math.max(randomValue, 0), 0.999999);
-  const candidate = Math.floor(safe * length);
-  if (candidate === currentIndex) {
-    return (candidate + 1) % length;
+  const clampedUnit = Number.isFinite(randomValue)
+    ? Math.min(Math.max(randomValue, 0), 1 - Number.EPSILON)
+    : 0;
+  const hasValidCurrent = Number.isInteger(currentIndex) && currentIndex >= 0 && currentIndex < count;
+  if (!hasValidCurrent) {
+    return Math.floor(clampedUnit * count);
   }
-  return candidate;
+  const offset = Math.floor(clampedUnit * (count - 1));
+  return offset >= currentIndex ? offset + 1 : offset;
 }

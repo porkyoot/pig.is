@@ -1,0 +1,24 @@
+---
+import type { Locale } from "../i18n/translator";
+import PigRefBody from "./PigRefBody.astro";
+
+type Props = {
+  readonly locale: Locale;
+  readonly canonicalPath: string;
+};
+
+const { locale, canonicalPath } = Astro.props;
+---
+
+<!doctype html>
+{
+  locale === "fr" ? (
+    <html lang="fr" data-locale="fr" data-theme="light" data-vibe="cozy">
+      <PigRefBody locale="fr" canonicalPath={canonicalPath} />
+    </html>
+  ) : (
+    <html lang="en" data-locale="en" data-theme="light" data-vibe="cozy">
+      <PigRefBody locale="en" canonicalPath={canonicalPath} />
+    </html>
+  )
+}

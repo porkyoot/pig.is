@@ -11,9 +11,15 @@
 }
 
 @layer base {
-  html {
+  html,
+  [data-theme="light"] {
+    color-scheme: light;
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-background);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {

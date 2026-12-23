@@ -2,23 +2,11 @@ import { M3eShape, type ShapeName } from "@m3e/react/shape";
 import type { ReactNode } from "react";
 import { css } from "../../../styled-system/css";
 import { shapeDecorator } from "../../../styled-system/recipes";
-import {
-  syncFancyBorderHost,
-  type FancyBorderHost,
-  type FancyBorderSemanticColor,
-} from "../../tokens/fancyBorderStyle";
+import { type FancyBorderSemanticColor, resolveFancyBorderPalette } from "../../tokens/fancyBorderStyle";
 
 export type { ShapeName };
 export type ShapeTone =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "accent"
-  | "surface"
-  | "candy"
-  | "mint"
-  | "sunset"
-  | "aurora";
+  "primary" | "secondary" | "tertiary" | "accent" | "surface" | "candy" | "mint" | "sunset" | "aurora";
 type ShapeSize = "sm" | "md" | "lg" | "xl";
 type ShapeBorderMode = "none" | "outline" | "fancy";
 
@@ -61,33 +49,34 @@ export function ShapeDecorator({
   const borderClass = border === "none" ? "" : ` pig-shape-border--${border}`;
   const extraClass = className ? ` ${className}` : "";
   const rootClass = `${shapeDecorator({ size, tone })} pig-shape-tone--${tone}${borderClass}${extraClass}`;
+  const palette = border === "fancy" ? resolveFancyBorderPalette(borderColors) : undefined;
 
   return (
     <span
-      ref={(el: FancyBorderHost | null) =>
-        syncFancyBorderHost(el, border === "fancy" ? { colors: borderColors } : {})
-      }
       className={rootClass}
       data-shape={name}
       data-tone={tone}
       data-border={border}
+      data-fancy-palette={palette}
     >
-      {border === "fancy" && (
+      {border === "fancy" ? (
         <M3eShape name={name} className="pig-shape-fancy-ring" aria-hidden="true">
           <span className="pig-shape-fancy-glow" />
         </M3eShape>
-      )}
-      {border === "outline" && (
+      ) : null}
+      {border === "outline" ? (
         <M3eShape name={name} className="pig-shape-outline-ring" aria-hidden="true" />
-      )}
+      ) : null}
       <M3eShape
         name={name}
         className={border === "none" ? shapeStyle : "pig-shape-bordered-inner"}
         aria-hidden="true"
       >
-        {GRADIENT_TONES.has(tone) && <span className={`pig-shape-gradient pig-shape-gradient--${tone}`} />}
+        {GRADIENT_TONES.has(tone) ? (
+          <span className={`pig-shape-gradient pig-shape-gradient--${tone}`} />
+        ) : null}
       </M3eShape>
-      {children !== undefined && <span className={contentStyle}>{children}</span>}
+      {children !== undefined ? <span className={contentStyle}>{children}</span> : null}
     </span>
   );
 }

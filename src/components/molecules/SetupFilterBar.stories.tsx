@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SETUP_CATALOG } from "../../data/setupCatalog";
-import { DEFAULT_SETUP_FILTER, countItemsByCategory } from "../../domain/setup";
-import { getSetupCopy } from "../../i18n/translator";
+import { getLocalizedSetupCatalog } from "../../config/siteCatalog";
+import { countItemsByCategory, DEFAULT_SETUP_FILTER } from "../../domain/setup";
+import { getSetupCopy } from "../../i18n/siteCopy";
 import { SetupFilterBar } from "./SetupFilterBar";
 
-const counts = countItemsByCategory(SETUP_CATALOG);
+const counts = countItemsByCategory(getLocalizedSetupCatalog("en"));
 
 const meta: Meta<typeof SetupFilterBar> = {
   title: "Molecules/SetupFilterBar",

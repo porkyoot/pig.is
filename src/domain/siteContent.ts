@@ -9,7 +9,7 @@ type IdentityBadge = {
   readonly label: LocalizedText;
 };
 
-export type SiteIdentity = {
+type SiteIdentity = {
   readonly name: string;
   readonly handle: string;
   readonly domain: string;
@@ -18,22 +18,24 @@ export type SiteIdentity = {
   readonly badges: readonly IdentityBadge[];
 };
 
-export type SiteBios = {
+type SiteBios = {
   readonly short: LocalizedText;
   readonly medium: LocalizedText;
 };
 
-export type PlatformLink = {
+export type PlatformLinkSeed = {
   readonly id: string;
   readonly name: LocalizedText;
   readonly slug: `/${string}`;
-  readonly shortUrl: string;
   readonly targetUrl: string;
   readonly iconId: string;
-  readonly description?: LocalizedText;
 };
 
-export type SiteLinkGroups = {
+export type PlatformLink = PlatformLinkSeed & {
+  readonly shortUrl: string;
+};
+
+type SiteLinkGroups = {
   readonly onAir: {
     readonly title: LocalizedText;
     readonly formatTags: readonly string[];
@@ -50,12 +52,7 @@ export type SiteLinkGroups = {
   };
 };
 
-type UniverseTabId =
-  | "whatIDo"
-  | "scienceOmnivore"
-  | "playlist"
-  | "likes"
-  | "dislikes";
+export type UniverseTabId = "whatIDo" | "scienceOmnivore" | "playlist" | "likes" | "dislikes";
 
 export type UniverseTab = {
   readonly id: UniverseTabId;
@@ -64,13 +61,7 @@ export type UniverseTab = {
 };
 
 export type CharacterSwatchId =
-  | "bodyPink"
-  | "snoutRaspberry"
-  | "hairSky"
-  | "hairCobalt"
-  | "bandanaGreen"
-  | "starGold"
-  | "bellyGlow";
+  "bodyPink" | "snoutRaspberry" | "hairSky" | "hairCobalt" | "bandanaGreen" | "starGold" | "bellyGlow";
 
 export type CharacterPaletteSwatch = {
   readonly id: CharacterSwatchId;
@@ -81,17 +72,18 @@ export type CharacterPaletteSwatch = {
 
 type CharacterPose = {
   readonly id: string;
-  readonly name: string;
+  readonly name: LocalizedText;
+  readonly iconName: string;
   readonly description: LocalizedText;
 };
 
 type CharacterConstellationZone = {
   readonly id: string;
-  readonly name: string;
+  readonly name: LocalizedText;
   readonly detail: LocalizedText;
 };
 
-type ArtistCreditSlot = {
+export type ArtistCreditSlot = {
   readonly id: "art2d" | "model3d" | "shaders";
   readonly role: LocalizedText;
   readonly artistName: string | null;
@@ -121,7 +113,7 @@ type SetupSpecField = {
   readonly editable?: boolean;
 };
 
-type SetupSubTabId = "pcAndDisplays" | "vrAudioWorkflow";
+export type SetupSubTabId = "pcAndDisplays" | "vrAudioWorkflow";
 
 export type SetupSubTab = {
   readonly id: SetupSubTabId;
@@ -155,4 +147,8 @@ export function pickLocalizedList(list: LocalizedList, locale: Locale): readonly
 
 export function formatShortUrl(domain: string, slug: `/${string}`): string {
   return `${domain}${slug}`;
+}
+
+export function buildIndieBadgeSnippet(domain: string, name: string): string {
+  return `<a href="https://${domain}" rel="noopener noreferrer">${name} (${domain})</a>`;
 }

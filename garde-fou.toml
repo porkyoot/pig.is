@@ -4,7 +4,7 @@ schema_version = 1
 [project]
 name = "pig-is"
 archetype = "software"
-languages = ["typescript", "yaml", "css", "xml", "toml", "markdown"]
+languages = ["typescript", "yaml", "css", "xml", "toml", "markdown", "astro"]
 features = ["git-hooks", "task-runner", "i18n", "content", "panda-css", "m3e", "w3c", "storybook"]
 frameworks = ["react", "astro", "cloudflare-workers"]
 
@@ -20,6 +20,10 @@ max_methods_per_type = 10
 min_clone_lines = 15
 min_clone_nodes = 40
 
+[coverage]
+min_line_coverage = 85
+lcov_path = "coverage/lcov.info"
+
 [integrity]
 require_lock = true
 
@@ -27,13 +31,13 @@ require_lock = true
 sync_policy = "auto"
 remote_skills = true
 
-# [mutation] — enforced via `task mutate` / `garde check --mutants reports/mutation/mutation.json`
-# min_mutation_score = 100
-# report_path = "reports/mutation/mutation.json"
+[mutation]
+min_mutation_score = 85
+report_path = "reports/mutation/mutation.json"
 
 [tools.typescript]
 oxlint = "auto"
-biome = "off"
+biome = "auto"
 tsc = "auto"
 
 [scanners]
@@ -42,7 +46,13 @@ vulns = "auto"
 
 [paths]
 ignore_paths = []
-entrypoints = []
+entrypoints = [
+  "src/worker.ts",
+  "vitest.config.ts",
+  "stryker.config.mjs",
+  "postcss.config.mjs",
+  "playwright.config.ts",
+]
 
 [cache]
 enabled = true

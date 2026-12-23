@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { getAllShortLinks } from "../src/data/siteContent";
+import { getAllShortLinks } from "../src/config/siteCatalog";
 import { getRefCopy } from "../src/i18n/refCopy";
 
-describe("short redirects and /ref page copy", () => {
+describe("short redirects and /ref copy", () => {
   test("exposes all 10 short slugs with https destination URLs", () => {
     const links = getAllShortLinks();
     expect(links.map((link) => link.slug)).toEqual([
@@ -24,7 +24,7 @@ describe("short redirects and /ref page copy", () => {
     }
   });
 
-  test("keeps public/_redirects strictly synchronized with siteContent links", () => {
+  test("keeps public/_redirects strictly synchronized with content/data/identity.json", () => {
     const raw = readFileSync(path.resolve("public/_redirects"), "utf8");
     const entries = raw
       .split("\n")

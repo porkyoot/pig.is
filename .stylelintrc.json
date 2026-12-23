@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "block-no-empty": true,
+    "no-duplicate-selectors": true,
+    "keyframe-declaration-no-important": true
+  },
+  "ignoreFiles": ["node_modules/**", "dist/**", "styled-system/**", "storybook-static/**", "coverage/**"]
+}

@@ -36,7 +36,13 @@ export default meta;
 type Story = StoryObj<typeof AnimationDecorator>;
 
 export const CelestialSkyNight: Story = {
-  decorators: [(Story) => <div className={widePillStyle}>{Story()}</div>],
+  decorators: [
+    (Story) => (
+      <div className={widePillStyle}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     preset: "celestial-sky",
     active: true,
@@ -44,7 +50,13 @@ export const CelestialSkyNight: Story = {
 };
 
 export const AuroraWaves: Story = {
-  decorators: [(Story) => <div className={widePillStyle}>{Story()}</div>],
+  decorators: [
+    (Story) => (
+      <div className={widePillStyle}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     preset: "aurora-waves",
     active: true,
@@ -53,7 +65,13 @@ export const AuroraWaves: Story = {
 };
 
 export const SparkleBurstOrb: Story = {
-  decorators: [(Story) => <div className={orbFrameStyle}>{Story()}</div>],
+  decorators: [
+    (Story) => (
+      <div className={orbFrameStyle}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     preset: "sparkle-burst",
     active: true,
@@ -75,9 +93,6 @@ export const AllPresetsGallery: Story = {
       <div className={widePillStyle}>
         <AnimationDecorator preset="channel-map" active />
       </div>
-      <div className={widePillStyle}>
-        <AnimationDecorator preset="channel-flags" active />
-      </div>
       <div className={orbFrameStyle}>
         <AnimationDecorator preset="celestial-orb" active={false} />
       </div>
@@ -88,10 +103,7 @@ export const AllPresetsGallery: Story = {
         <AnimationDecorator preset="sparkle-burst" active />
       </div>
       <div className={orbFrameStyle}>
-        <AnimationDecorator preset="radar-pulse" trigger="always" />
-      </div>
-      <div className={orbFrameStyle}>
-        <AnimationDecorator preset="orbital-compass" active />
+        <AnimationDecorator preset="locale-flag-orb" active />
       </div>
     </div>
   ),

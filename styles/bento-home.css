@@ -16,8 +16,7 @@
 .pig-home-topbar {
   width: 100%;
   min-width: 0;
-  border-radius: var(--pig-radius-card);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pig-bento-grid {
@@ -26,9 +25,9 @@
   grid-template-areas:
     "hero"
     "streams"
-    "ref"
     "showcase"
     "lore"
+    "ref"
     "hardware";
   gap: var(--pig-bento-gap);
   width: 100%;
@@ -51,46 +50,43 @@
 .pig-bento-area--hero {
   grid-area: hero;
 }
-
 .pig-bento-area--streams {
   grid-area: streams;
 }
-
-.pig-bento-area--lore {
-  grid-area: lore;
-}
-
 .pig-bento-area--showcase {
   grid-area: showcase;
 }
-
+.pig-bento-area--lore {
+  grid-area: lore;
+}
 .pig-bento-area--ref {
   grid-area: ref;
 }
-
 .pig-bento-area--hardware {
   grid-area: hardware;
+  scroll-margin-block-start: var(--md-sys-space-6);
 }
 
-/* Tablet (768px - 1149px): Fluid 2-column Bento without text crushing */
+/* Tablet (768px - 1149px): Balanced 2-column Bento with full-width Setup */
 @media (min-width: 48rem) {
   .pig-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "hero streams"
       "showcase ref"
-      "lore hardware";
+      "lore lore"
+      "hardware hardware";
   }
 }
 
-/* Desktop (>= 1150px / 71.875rem): 12-column Bento optimized for 16:9 viewport */
+/* Desktop (>= 1150px / 71.875rem): 12-column Bento with full-span Setup Showcase */
 @media (min-width: 71.875rem) {
   .pig-bento-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
       "hero hero hero hero streams streams streams streams showcase showcase showcase showcase"
-      "hero hero hero hero lore lore lore lore lore lore lore lore"
-      "hero hero hero hero ref ref ref ref hardware hardware hardware hardware";
+      "hero hero hero hero lore lore lore lore ref ref ref ref"
+      "hardware hardware hardware hardware hardware hardware hardware hardware hardware hardware hardware hardware";
   }
 }
 
@@ -98,17 +94,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--pig-badge-88x31-w);
-  height: var(--pig-badge-88x31-h);
-  padding: 0;
+  min-width: var(--pig-badge-88x31-w);
+  min-height: var(--md-sys-target-min);
+  padding-inline: var(--md-sys-space-4);
   background: var(--pig-badge-88x31-bg);
   color: var(--md-sys-color-on-primary-container);
   border: var(--md-sys-outline-width) solid var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-medium);
   font-family: var(--pig-font-mono);
-  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform var(--pig-vibe-duration) var(--pig-vibe-spatial-ease);

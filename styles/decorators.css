@@ -1,4 +1,44 @@
-/* Reapti Ported Decorations: FancyBorder & Core AnimationDecorator */
+/* Reapti Ported Decorations: SSR-Safe FancyBorder & Core AnimationDecorator */
+
+.reapti-fancy-border__root[data-fancy-palette="candy"] {
+  --fancy-border-color-1: var(--colors-primary);
+  --fancy-border-color-2: var(--colors-secondary);
+  --fancy-border-color-3: var(--colors-tertiary);
+}
+
+.reapti-fancy-border__root[data-fancy-palette="mint"] {
+  --fancy-border-color-1: var(--colors-tertiary);
+  --fancy-border-color-2: var(--colors-primary);
+  --fancy-border-color-3: var(--colors-secondary);
+}
+
+.reapti-fancy-border__root[data-fancy-palette="sunset"] {
+  --fancy-border-color-1: var(--colors-primary);
+  --fancy-border-color-2: var(--colors-tertiary);
+  --fancy-border-color-3: var(--colors-secondary);
+}
+
+.reapti-fancy-border__root[data-fancy-palette="aurora"] {
+  --fancy-border-color-1: var(--colors-secondary);
+  --fancy-border-color-2: var(--colors-primary);
+  --fancy-border-color-3: var(--colors-tertiary);
+}
+
+.reapti-fancy-border__root[data-fancy-width="hairline"] {
+  --fancy-border-width: var(--fancy-border-width-thin);
+}
+
+.reapti-fancy-border__root[data-fancy-width="thick"] {
+  --fancy-border-width: var(--fancy-border-width-thick);
+}
+
+.reapti-fancy-border__root[data-fancy-speed="fast"] {
+  --fancy-border-duration: var(--fancy-border-duration-fast);
+}
+
+.reapti-fancy-border__root[data-fancy-speed="slow"] {
+  --fancy-border-duration: var(--fancy-border-duration-slow);
+}
 
 .reapti-fancy-border__ring {
   padding: var(--fancy-border-width);
@@ -23,7 +63,7 @@
   filter: blur(var(--fancy-border-blur));
 }
 
-/* AnimationDecorator Core Stage */
+/* AnimationDecorator Core Stage (100% SSR Declarative) */
 .anim_decorator {
   --anim-duration: var(--anim-normal);
   position: relative;
@@ -34,19 +74,31 @@
   block-size: 100%;
   overflow: hidden;
   border-radius: inherit;
+  color: var(--md-sys-color-on-surface);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
 }
 
-.anim_decorator[data-speed="fast"] { --anim-duration: var(--anim-fast); }
-.anim_decorator[data-speed="slow"] { --anim-duration: var(--anim-slow); }
+.anim_decorator[data-speed="fast"] {
+  --anim-duration: var(--anim-fast);
+}
+.anim_decorator[data-speed="slow"] {
+  --anim-duration: var(--anim-slow);
+}
 
 .anim_decorator_stage {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
+  transition: transform var(--anim-duration) var(--anim-spatial-ease);
+}
+
+.anim_decorator[data-active="true"] .anim_decorator_stage,
+.anim_decorator[data-engaged="true"] .anim_decorator_stage {
+  transform: scale(1.06);
 }
 
 .anim_decorator_content {
@@ -57,127 +109,23 @@
   justify-content: center;
 }
 
-.anim_svg {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-  fill: none;
-}
-
-/* Preset: Celestial Sky & Orb */
 .anim_decorator[data-preset="celestial-sky"],
 .anim_decorator[data-preset="channel-map"] {
   background: var(--anim-sky-day);
 }
 
-.anim_decorator[data-preset="celestial-sky"]::before,
-.anim_decorator[data-preset="security-vault"]::before,
-.anim_decorator[data-preset="time-dial"]::before {
+.anim_decorator[data-preset="celestial-sky"]::before {
   content: "";
   position: absolute;
   inset: 0;
   opacity: 0;
   background: var(--anim-sky-night);
-  transition: opacity var(--anim-duration) var(--anim-ease);
+  transition: opacity var(--anim-duration) var(--anim-effects-ease);
   pointer-events: none;
 }
 
-.anim_decorator[data-preset="celestial-sky"][data-active="true"]::before,
-.anim_decorator[data-preset="security-vault"][data-active="true"]::before,
-.anim_decorator[data-preset="time-dial"][data-active="true"]::before {
+.anim_decorator[data-preset="celestial-sky"][data-active="true"]::before {
   opacity: 1;
-}
-
-.anim_halo { transition: transform var(--anim-duration) var(--anim-ease); }
-.anim_halo_outer { fill: var(--anim-halo-outer); }
-.anim_halo_mid { fill: var(--anim-halo-mid); }
-.anim_halo_inner { fill: var(--anim-halo-inner); }
-.anim_clouds_back {
-  fill: var(--anim-cloud-back);
-  transition: transform var(--anim-duration) var(--anim-ease), opacity var(--anim-duration) var(--anim-ease);
-  animation: anim-cloud-drift calc(var(--anim-duration) * 18) ease-in-out infinite alternate;
-}
-.anim_clouds_front {
-  fill: var(--anim-cloud-front);
-  transition: transform var(--anim-duration) var(--anim-ease), opacity var(--anim-duration) var(--anim-ease);
-  animation: anim-cloud-drift calc(var(--anim-duration) * 14) ease-in-out infinite alternate-reverse;
-}
-.anim_stars {
-  opacity: 0;
-  transform: translateY(var(--anim-shift-stars));
-  transition: transform var(--anim-duration) var(--anim-ease), opacity var(--anim-duration) var(--anim-ease);
-}
-.anim_star,
-.anim_star_dot {
-  fill: var(--anim-moon);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.anim_shooting_star {
-  stroke: var(--anim-moon);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 28;
-  stroke-dashoffset: 28;
-  opacity: 0;
-}
-
-.anim_decorator[data-active="true"] .anim_halo { transform: translateX(var(--anim-shift-halo)); }
-.anim_decorator[data-active="true"] .anim_clouds_back,
-.anim_decorator[data-active="true"] .anim_clouds_front {
-  transform: translateY(var(--anim-shift-cloud));
-  opacity: 0;
-}
-.anim_decorator[data-active="true"] .anim_stars { opacity: 1; transform: translateY(0); }
-.anim_decorator[data-active="true"] .anim_star_a { animation: anim-twinkle calc(var(--anim-duration) * 8) ease-in-out infinite; }
-.anim_decorator[data-active="true"] .anim_star_b { animation: anim-twinkle calc(var(--anim-duration) * 11) ease-in-out infinite; }
-.anim_decorator[data-active="true"] .anim_shooting_star { animation: anim-shoot calc(var(--anim-duration) * 16) var(--anim-ease) infinite; }
-
-.anim_decorator[data-preset="celestial-orb"],
-.anim_decorator[data-preset="sparkle-burst"],
-.anim_decorator[data-preset="channel-plane"],
-.anim_decorator[data-preset="security-padlock"],
-.anim_decorator[data-preset="time-clock"],
-.anim_decorator[data-preset="ampm-orb"] {
-  overflow: visible;
-}
-
-.anim_sun_rays {
-  stroke: var(--anim-sun);
-  stroke-width: 2.1;
-  stroke-linecap: round;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity var(--anim-duration) var(--anim-ease), transform var(--anim-duration) var(--anim-ease);
-  animation: anim-spin-slow calc(var(--anim-duration) * 40) linear infinite;
-}
-.anim_sun_disc {
-  fill: var(--anim-sun);
-  stroke: var(--anim-sun-stroke);
-  stroke-width: 1.4;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity var(--anim-duration) var(--anim-ease), transform var(--anim-duration) var(--anim-ease);
-}
-.anim_moon_group {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  transform: scale(0.45) rotate(-65deg);
-  transition: opacity var(--anim-duration) var(--anim-ease), transform var(--anim-duration) var(--anim-ease);
-}
-.anim_moon_disc { fill: var(--anim-moon); }
-.anim_moon_crater { fill: var(--anim-moon-crater); }
-
-.anim_decorator[data-active="true"] .anim_sun_rays,
-.anim_decorator[data-active="true"] .anim_sun_disc {
-  opacity: 0;
-  transform: scale(0.35) rotate(75deg);
-}
-.anim_decorator[data-active="true"] .anim_moon_group {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,12 +133,7 @@
   .reapti-fancy-border__dropGlow,
   .anim_decorator,
   .anim_decorator::before,
-  .anim_clouds_back,
-  .anim_clouds_front,
-  .anim_star_a,
-  .anim_star_b,
-  .anim_shooting_star,
-  .anim_sun_rays {
+  .anim_decorator_stage {
     animation: none;
     transition: none;
   }

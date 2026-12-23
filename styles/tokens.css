@@ -78,7 +78,11 @@
 
   /* Reapti Decoration & Fancy Switch Tokens */
   --fancy-border-width: 2px;
+  --fancy-border-width-thin: 1px;
+  --fancy-border-width-thick: 3px;
   --fancy-border-duration: 8s;
+  --fancy-border-duration-fast: 3s;
+  --fancy-border-duration-slow: 12s;
   --fancy-border-color-1: var(--colors-primary);
   --fancy-border-color-2: var(--colors-secondary);
   --fancy-border-color-3: var(--colors-inverse-primary);
@@ -102,11 +106,12 @@
   );
   --fancy-border-blur: 0.75rem;
 
-  /* Animation Decorator Palette & Motion Tokens */
+  /* Animation Decorator Palette & Motion Tokens (strictly separated Spatial vs Effects springs) */
   --anim-fast: 150ms;
   --anim-normal: 260ms;
   --anim-slow: 480ms;
-  --anim-ease: cubic-bezier(0.3, 1.15, 0.2, 1);
+  --anim-spatial-ease: cubic-bezier(0.3, 1.15, 0.2, 1);
+  --anim-effects-ease: cubic-bezier(0.34, 0.88, 0.34, 1);
   --anim-sky-day: linear-gradient(180deg, #ffb0c8 0%, #8ec5ff 100%);
   --anim-sky-night: linear-gradient(180deg, #1b1530 0%, #2d2250 100%);
   --anim-aurora-idle: linear-gradient(135deg, #ece6f0 0%, #f7dce9 100%);
@@ -138,34 +143,40 @@
   /* Candy XP Expressive Surface, Gloss, Halo & Swatch Tokens */
   --candy-swatch-pink: #f49ec3;
   --candy-swatch-rose: #c64976;
+  --candy-swatch-sky: #3bb5e8;
   --candy-swatch-cyan: #a8f4ff;
   --candy-swatch-blue: #267fd4;
   --candy-swatch-green: #75c968;
   --candy-swatch-gold: #ffc438;
+  --candy-star-clip: polygon(
+    50% 6%,
+    62% 35%,
+    93% 38%,
+    70% 59%,
+    76% 90%,
+    50% 73%,
+    24% 90%,
+    30% 59%,
+    7% 38%,
+    38% 35%
+  );
   --candy-cookie-stroke: #fffefe;
   --candy-star-stroke: var(--colors-surface);
   --candy-gradient-ink: #241b35;
+  --candy-btn-ink: var(--colors-on-tertiary);
 
   --candy-card-bg: linear-gradient(135deg, #f49ec3 0%, #a8f4ff 55%, #ffe08a 100%);
   --candy-glass-body: rgba(255, 255, 255, 0.72);
   --candy-glass-blur: 14px;
   --candy-card-shadow:
-    0 14px 32px -6px rgba(198, 73, 118, 0.18),
-    0 8px 20px -6px rgba(38, 127, 212, 0.15),
+    0 14px 32px -6px rgba(198, 73, 118, 0.18), 0 8px 20px -6px rgba(38, 127, 212, 0.15),
     inset 0 2px 0 rgba(255, 255, 255, 0.75);
-  --candy-titlebar-gloss:
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  --candy-titlebar-gloss: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
   --candy-btn-gloss:
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.16),
     0 6px 16px -4px rgba(0, 87, 189, 0.28);
-  --candy-badge-gloss:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 2px 6px rgba(31, 27, 51, 0.25);
-  --candy-chip-gloss:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 3px 8px -2px rgba(50, 38, 64, 0.14);
+  --candy-badge-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(31, 27, 51, 0.25);
+  --candy-chip-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 8px -2px rgba(50, 38, 64, 0.14);
   --candy-halo-candy: linear-gradient(95deg, #f49ec3 0%, #ffc438 38%, #75c968 70%, #3bb5e8 100%);
   --candy-halo-mint: linear-gradient(95deg, #75c968 0%, #a8f4ff 50%, #ffc438 100%);
   --candy-halo-sunset: linear-gradient(95deg, #f49ec3 0%, #ff9966 50%, #ffc438 100%);
@@ -187,12 +198,10 @@
   --candy-glass-badge-error: rgba(224, 62, 82, 0.38);
   --candy-glass-badge-surface: rgba(255, 255, 255, 0.48);
   --candy-live-pulse-start:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 0 0 rgba(117, 201, 104, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 0 0 rgba(117, 201, 104, 0.65),
     0 4px 12px rgba(94, 179, 82, 0.35);
   --candy-live-pulse-mid:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 0 6px rgba(117, 201, 104, 0),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 0 6px rgba(117, 201, 104, 0),
     0 4px 16px rgba(117, 201, 104, 0.6);
   --candy-motion-halo: 2.4s;
   --candy-motion-pulse: 1.8s;
@@ -211,15 +220,11 @@
   );
   --candy-glass-body: rgba(46, 39, 77, 0.65);
   --candy-card-shadow:
-    0 16px 36px -6px rgba(0, 0, 0, 0.65),
-    0 0 24px -4px rgba(168, 244, 255, 0.14),
+    0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 24px -4px rgba(168, 244, 255, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --candy-btn-gloss:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.35),
     0 8px 20px -4px rgba(0, 0, 0, 0.55);
-  --candy-chip-gloss:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 4px 10px -2px rgba(0, 0, 0, 0.45);
+  --candy-chip-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.45);
   --candy-star-drop: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
 }

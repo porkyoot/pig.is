@@ -15,14 +15,24 @@ function renderChipElement(args: {
 }) {
   if (args.onDismiss !== undefined) {
     return (
-      <M3eInputChip removable aria-label={args.ariaLabel} className={args.className} onRemove={args.onDismiss}>
+      <M3eInputChip
+        removable
+        aria-label={args.ariaLabel}
+        className={args.className}
+        onRemove={args.onDismiss}
+      >
         {args.inner}
       </M3eInputChip>
     );
   }
   if (args.onClick !== undefined) {
     return (
-      <M3eFilterChip selected={args.selected} aria-label={args.ariaLabel} className={args.className} onClick={args.onClick}>
+      <M3eFilterChip
+        selected={args.selected}
+        aria-label={args.ariaLabel}
+        className={args.className}
+        onClick={args.onClick}
+      >
         {args.inner}
       </M3eFilterChip>
     );
@@ -65,5 +75,12 @@ export function Chip({
     </>
   );
 
-  return renderChipElement({ selected, ariaLabel: ariaLabel ?? label, className: composedClass, inner, onClick, onDismiss });
+  return renderChipElement({
+    selected,
+    ariaLabel: ariaLabel ?? label,
+    className: composedClass,
+    inner,
+    onClick,
+    onDismiss,
+  });
 }

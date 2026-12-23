@@ -48,18 +48,8 @@ export function SnoutButton({
 
   return (
     <div className={wrapStyle}>
-      <FancyBorder
-        radius="full"
-        display="inline"
-        dropGlow
-        colors={["primary", "secondary", "tertiary"]}
-      >
-        <Button
-          ariaLabel={boopAriaLabel}
-          variant="text"
-          className="pig-snout-button"
-          onClick={handleBoop}
-        >
+      <FancyBorder radius="full" display="inline" dropGlow colors={["primary", "secondary", "tertiary"]}>
+        <Button ariaLabel={boopAriaLabel} variant="text" className="pig-snout-button" onClick={handleBoop}>
           <span className={snoutRowStyle} aria-hidden="true">
             <span className={nostrilStyle} />
             <span className={nostrilStyle} />

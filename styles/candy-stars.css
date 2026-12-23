@@ -1,0 +1,131 @@
+/* Social Halo CTA & 7-Star Character Palette Polygons */
+
+.candy-social-halo__root {
+  --m3e-button-container-color: transparent;
+  --m3e-button-small-container-height: 4.5rem;
+  --m3e-button-small-label-text-line-height: 4.5rem;
+  --m3e-button-small-leading-space: 0;
+  --m3e-button-small-trailing-space: 0;
+  min-inline-size: 4.5rem;
+  overflow: visible;
+}
+
+.candy-social-halo__icon {
+  color: var(--candy-gradient-ink);
+}
+
+@keyframes candy-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1) translateY(0.1875rem);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0.3125rem);
+  }
+}
+
+.candy-social-halo__badge::before {
+  content: "";
+  position: absolute;
+  inset: var(--candy-halo-inset-y-top) var(--candy-halo-inset-x) var(--candy-halo-inset-bottom)
+    var(--candy-halo-inset-x);
+  z-index: -1;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--candy-halo-candy);
+  filter: blur(var(--candy-halo-blur));
+  opacity: 0.85;
+  animation: candy-halo-pulse var(--candy-motion-halo) ease-in-out infinite;
+  transition:
+    filter var(--anim-fast) var(--anim-effects-ease),
+    opacity var(--anim-fast) var(--anim-effects-ease);
+}
+
+.candy-social-halo--mint .candy-social-halo__badge::before {
+  background: var(--candy-halo-mint);
+}
+.candy-social-halo--sunset .candy-social-halo__badge::before {
+  background: var(--candy-halo-sunset);
+}
+.candy-social-halo--aurora .candy-social-halo__badge::before {
+  background: var(--candy-halo-aurora);
+}
+
+.candy-social-halo__root:hover .candy-social-halo__badge,
+.candy-social-halo__root:focus-within .candy-social-halo__badge {
+  transform: translateY(-0.25rem) scale(1.05);
+}
+
+.candy-social-halo__root:hover .candy-social-halo__chipWrap,
+.candy-social-halo__root:focus-within .candy-social-halo__chipWrap {
+  max-width: var(--candy-chip-reveal-max);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.candy-social-halo__chip {
+  box-shadow: var(--candy-chip-gloss);
+}
+
+.candy-star-drop {
+  filter: var(--candy-star-drop);
+}
+
+.candy-star-shape {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  clip-path: var(--candy-star-clip);
+}
+
+.candy-star-shape[data-swatch="pink"] {
+  background-color: var(--candy-swatch-pink);
+}
+.candy-star-shape[data-swatch="rose"] {
+  background-color: var(--candy-swatch-rose);
+}
+.candy-star-shape[data-swatch="sky"] {
+  background-color: var(--candy-swatch-sky);
+}
+.candy-star-shape[data-swatch="blue"] {
+  background-color: var(--candy-swatch-blue);
+}
+.candy-star-shape[data-swatch="green"] {
+  background-color: var(--candy-swatch-green);
+}
+.candy-star-shape[data-swatch="gold"] {
+  background-color: var(--candy-swatch-gold);
+}
+.candy-star-shape[data-swatch="cyan"] {
+  background-color: var(--candy-swatch-cyan);
+}
+
+.candy-color-stars__item:hover,
+.candy-color-stars__item:focus-within {
+  transform: translateY(var(--candy-star-lift)) scale(1.1);
+  z-index: var(--candy-z-hover);
+}
+
+.candy-color-stars__list--variant_compact .candy-color-stars__item + .candy-color-stars__item {
+  margin-inline-start: var(--candy-star-overlap-compact);
+}
+
+@keyframes candy-live-badge-pulse {
+  0%,
+  100% {
+    box-shadow: var(--candy-live-pulse-start);
+  }
+
+  50% {
+    box-shadow: var(--candy-live-pulse-mid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy-social-halo__badge::before,
+  .pig-badge-pulsing {
+    animation: none;
+  }
+}

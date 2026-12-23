@@ -1,13 +1,36 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import {
-  setHostEngaged,
-  syncAnimationStage,
-  type AnimationDecoratorHost,
   type AnimationPresetName,
   type AnimationSpeed,
-  type AnimationStageHost,
   type AnimationTrigger,
+  resolveAnimationPresetGlyph,
 } from "../../tokens/animationPresets";
+import { Icon } from "./Icon";
+
+function buildEngagementHandlers(trigger: AnimationTrigger, setEngaged: (value: boolean) => void) {
+  return {
+    onPointerEnter: () => {
+      if (trigger === "hover") {
+        setEngaged(true);
+      }
+    },
+    onPointerLeave: () => {
+      if (trigger === "hover" || trigger === "press") {
+        setEngaged(false);
+      }
+    },
+    onPointerDown: () => {
+      if (trigger === "press") {
+        setEngaged(true);
+      }
+    },
+    onPointerUp: () => {
+      if (trigger === "press") {
+        setEngaged(false);
+      }
+    },
+  };
+}
 
 export function AnimationDecorator({
   preset,
@@ -22,40 +45,26 @@ export function AnimationDecorator({
   readonly speed?: AnimationSpeed;
   readonly children?: ReactNode;
 }) {
+  const [engaged, setEngaged] = useState(false);
+  const visualActive = active || engaged || trigger === "always";
+  const glyph = resolveAnimationPresetGlyph(preset, visualActive);
+  const handlers = buildEngagementHandlers(trigger, setEngaged);
+
   return (
     <span
       className="anim_decorator"
       aria-hidden="true"
       data-preset={preset}
       data-active={String(active)}
+      data-engaged={engaged ? "true" : undefined}
       data-trigger={trigger}
       data-speed={speed}
-      onPointerEnter={(e) => {
-        if (trigger === "hover") {
-          setHostEngaged(e.currentTarget as AnimationDecoratorHost, true);
-        }
-      }}
-      onPointerLeave={(e) => {
-        if (trigger === "hover") {
-          setHostEngaged(e.currentTarget as AnimationDecoratorHost, false);
-        }
-      }}
-      onPointerDown={(e) => {
-        if (trigger === "press") {
-          setHostEngaged(e.currentTarget as AnimationDecoratorHost, true);
-        }
-      }}
-      onPointerUp={(e) => {
-        if (trigger === "press") {
-          setHostEngaged(e.currentTarget as AnimationDecoratorHost, false);
-        }
-      }}
+      {...handlers}
     >
-      <span
-        ref={(el: AnimationStageHost | null) => syncAnimationStage(el, preset)}
-        className="anim_decorator_stage"
-      />
-      {children !== undefined && <span className="anim_decorator_content">{children}</span>}
+      <span className="anim_decorator_stage">
+        <Icon name={glyph} size="xs" filled={visualActive} />
+      </span>
+      {children !== undefined ? <span className="anim_decorator_content">{children}</span> : null}
     </span>
   );
 }
