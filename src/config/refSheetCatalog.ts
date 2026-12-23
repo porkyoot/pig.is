@@ -38,8 +38,8 @@ type FanartRuleItem = {
 export const REF_BANNER_COPY = {
   title: "ÉTOILE · OFFICIAL REFERENCE SHEET",
   subtitle: {
-    fr: "Le Snorklyn (hybride Cochon × Dragon × Lapin) · Dr / Gargouille · @porkyoot",
-    en: "The Snorklyn (Pig × Dragon × Rabbit hybrid) · Dr / Gargoyle · @porkyoot",
+    fr: "Le Snorklin (hybride Cochon × Dragon × Lapin) · Dr / Gargouille · @porkyoot",
+    en: "The Snorklin (Pig × Dragon × Rabbit hybrid) · Dr / Gargoyle · @porkyoot",
   } satisfies LocalizedString,
 } as const;
 

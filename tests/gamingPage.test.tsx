@@ -15,9 +15,9 @@ import {
 import { initUiStore, setLocale } from "../src/stores/uiStore";
 
 const SAMPLE_NINTENDO: GamingNintendoData = {
-  handle: "Porc Cute",
+  handle: "porkyoot",
   friendCode: "SW-1234-5678-9012",
-  islandName: "Snorklyn",
+  islandName: "Snorklin",
   dreamAddress: "DA-4321-8765-2109",
   nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
   statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
@@ -29,8 +29,8 @@ const SAMPLE_PROFILES: readonly GamingProfileItem[] = [
     platform: "VRChat",
     brandKey: "vrchat",
     iconName: "vrpano",
-    handle: "Porc Cute",
-    copyValue: "Porc Cute",
+    handle: "porkyoot",
+    copyValue: "porkyoot",
     url: "https://vrchat.com",
     note: { fr: "Social VR", en: "Social VR" },
   },
@@ -38,8 +38,8 @@ const SAMPLE_PROFILES: readonly GamingProfileItem[] = [
     id: "profile-minecraft",
     platform: "Minecraft",
     iconName: "deployed_code",
-    handle: "Porc Cute",
-    copyValue: "Porc Cute",
+    handle: "porkyoot",
+    copyValue: "porkyoot",
     note: { fr: "Fabric / Quilt", en: "Fabric / Quilt" },
   },
 ];
@@ -143,10 +143,10 @@ describe("Gaming Corner interactive components", () => {
       expect(screen.getByText("Copié : SW-1234-5678-9012").textContent).toContain("SW-1234-5678-9012");
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Copier le pseudo VRChat (Porc Cute)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Copier le pseudo VRChat (porkyoot)" }));
     await waitFor(() => {
-      expect(writeText).toHaveBeenCalledWith("Porc Cute");
-      expect(screen.getByText("Pseudo copié : VRChat (Porc Cute)").textContent).toContain("Porc Cute");
+      expect(writeText).toHaveBeenCalledWith("porkyoot");
+      expect(screen.getByText("Pseudo copié : VRChat (porkyoot)").textContent).toContain("porkyoot");
     });
   });
 });

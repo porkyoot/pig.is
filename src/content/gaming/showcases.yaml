@@ -4,11 +4,11 @@
   tone: primary
   iconName: vrpano
   title:
-    fr: "VRChat 3D Showcase (Porc Cute)"
-    en: "VRChat 3D Showcase (Porc Cute)"
+    fr: "VRChat 3D Showcase (porkyoot)"
+    en: "VRChat 3D Showcase (porkyoot)"
   subtitle:
-    fr: "Avatar Snorklyn VRChat · MToon 1.0"
-    en: "VRChat Snorklyn Avatar · MToon 1.0"
+    fr: "Avatar Snorklin VRChat · MToon 1.0"
+    en: "VRChat Snorklin Avatar · MToon 1.0"
   modelPath: /models/etoile-vrchat.glb
   fallbackModelPath: /models/Etoile5_Cutepose.glb
   placeholderNote:
@@ -28,8 +28,8 @@
     - id: vrchat-handle
       iconName: badge
       label:
-        fr: "Porc Cute"
-        en: "Porc Cute"
+        fr: "porkyoot"
+        en: "porkyoot"
 
 - id: minecraft-etoile
   anchorId: minecraft
@@ -61,8 +61,8 @@
     - id: mc-handle
       iconName: badge
       label:
-        fr: "Porc Cute"
-        en: "Porc Cute"
+        fr: "porkyoot"
+        en: "porkyoot"
 
 - id: acnh-etoile
   anchorId: acnh

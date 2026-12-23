@@ -72,7 +72,7 @@ describe("Bluesky ATProto feed parser and relative timestamps", () => {
           post: {
             uri: "at://did:plc:abc/app.bsky.feed.post/3kxyz",
             author: { handle: "porkyoot.bsky.social", displayName: "Étoile" },
-            record: { text: "Hello Snorklynverse!", createdAt: "2026-12-23T17:00:00.000Z" },
+            record: { text: "Hello Snorklinverse!", createdAt: "2026-12-23T17:00:00.000Z" },
             likeCount: 12,
             repostCount: 3,
             replyCount: 1,
@@ -112,7 +112,7 @@ describe("Bluesky ATProto feed parser and relative timestamps", () => {
 
 describe("Profile config and constellation palette tokens", () => {
   test("exposes bilingual hub profile copy and high-contrast brand bubble colors", () => {
-    expect(HUB_PROFILE_DATA.bio.fr).toContain("Snorklyn");
+    expect(HUB_PROFILE_DATA.bio.fr).toContain("Snorklin");
     expect(HUB_PROFILE_DATA.bio.en).toContain("pocket gargoyle");
 
     const dark = getConstellationTheme("dark");

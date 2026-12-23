@@ -9,12 +9,12 @@ const COPY = {
     en: "ÉTOILE'S ARCADE & GAMING CORNER",
   },
   subtitle: {
-    fr: "Avatars 3D interactifs, profils Porc Cute & soirées multi cosmiques",
-    en: "Interactive 3D avatars, Porc Cute gaming handles & cosmic co-op nights",
+    fr: "Avatars 3D interactifs, profils porkyoot & soirées multi cosmiques",
+    en: "Interactive 3D avatars, porkyoot gaming handles & cosmic co-op nights",
   },
   badge: {
-    fr: "Porc Cute",
-    en: "Porc Cute",
+    fr: "@porkyoot",
+    en: "@porkyoot",
   },
 } as const satisfies Record<string, LocalizedString>;
 

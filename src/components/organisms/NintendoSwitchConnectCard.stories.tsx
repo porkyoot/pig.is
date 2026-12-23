@@ -13,9 +13,9 @@ export const Default: Story = {
   args: {
     initialLocale: "fr",
     data: {
-      handle: "Porc Cute",
+      handle: "porkyoot",
       friendCode: "SW-0000-0000-0000",
-      islandName: "Snorklyn",
+      islandName: "Snorklin",
       dreamAddress: "DA-0000-0000-0000",
       nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
       statusNote: {

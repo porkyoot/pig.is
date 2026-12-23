@@ -15,8 +15,8 @@ export const HUB_PROFILE_DATA = {
   domain: "pig.is",
   portraitSrc: "/images/etoile/portrait-cutepose.png",
   portraitAlt: {
-    fr: "Illustration d'Étoile le Snorklyn stellaire",
-    en: "Illustration of Étoile the cosmic Snorklyn",
+    fr: "Illustration d'Étoile le Snorklin stellaire",
+    en: "Illustration of Étoile the cosmic Snorklin",
   } satisfies LocalizedString,
   snoutCta: {
     fr: "BOOP MA TRUFFE !",
@@ -61,7 +61,7 @@ export const HUB_PROFILE_DATA = {
       id: "species",
       iconName: "pets",
       tone: "secondary",
-      label: { fr: "Snorklyn · Bestiôle", en: "Snorklyn · Critter" },
+      label: { fr: "Snorklin · Bestiôle", en: "Snorklin · Critter" },
     },
     {
       id: "fatfur",
@@ -83,7 +83,7 @@ export const HUB_PROFILE_DATA = {
     },
   ] satisfies readonly ProfileChipItem[],
   bio: {
-    en: "Chaotic, chubby & full of pixels · Nerd gremlin · Playful menace. Snorklyn on the outside (pig · dragon · bunny), pocket gargoyle at heart.",
-    fr: "Rondouillet, chaotique & bourré de pixels · Gremlin nerd · Menace joueuse. Snorklyn d'apparence (cochon · dragon · lapin), bestiôle-gargouille dans l'âme.",
+    en: "Chaotic, chubby & full of pixels · Nerd gremlin · Playful menace. Snorklin on the outside (pig · dragon · bunny), pocket gargoyle at heart.",
+    fr: "Rondouillet, chaotique & bourré de pixels · Gremlin nerd · Menace joueuse. Snorklin d'apparence (cochon · dragon · lapin), bestiôle-gargouille dans l'âme.",
   } satisfies LocalizedString,
 } as const;

@@ -30,9 +30,9 @@ const showcases: readonly GamingShowcaseEntry[] = showcasesRaw
   .map((entry) => entry.data)
   .sort((a, b) => (SHOWCASE_ORDER[a.anchorId] ?? 99) - (SHOWCASE_ORDER[b.anchorId] ?? 99));
 const nintendoData: GamingNintendoData = nintendoRaw[0]?.data ?? {
-  handle: "Porc Cute",
+  handle: "porkyoot",
   friendCode: "SW-0000-0000-0000",
-  islandName: "Snorklyn",
+  islandName: "Snorklin",
   dreamAddress: "DA-0000-0000-0000",
   nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
   statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
@@ -53,7 +53,7 @@ const resolvedShowcases = showcases.map((item) => ({
 
 <BaseDesktopLayout
   title="ÉTOILE'S ARCADE & GAMING CORNER — pig.is"
-  description="Avatars 3D interactifs (VRChat, Minecraft, Animal Crossing), profils Porc Cute, Code Ami Nintendo Switch et jeux de stream."
+  description="Avatars 3D interactifs (VRChat, Minecraft, Animal Crossing), profils porkyoot, Code Ami Nintendo Switch et jeux de stream."
   activePath="/gaming/"
   initialLocale="fr"
 >

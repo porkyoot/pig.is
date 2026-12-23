@@ -3,8 +3,8 @@ profiles:
     platform: "VRChat"
     brandKey: vrchat
     iconName: vrpano
-    handle: "Porc Cute"
-    copyValue: "Porc Cute"
+    handle: "porkyoot"
+    copyValue: "porkyoot"
     url: "https://vrchat.com"
     note:
       fr: "Social VR, mondes cosy & avatars DIY"
@@ -12,8 +12,8 @@ profiles:
   - id: profile-minecraft
     platform: "Minecraft"
     iconName: deployed_code
-    handle: "Porc Cute"
-    copyValue: "Porc Cute"
+    handle: "porkyoot"
+    copyValue: "porkyoot"
     note:
       fr: "Java Fabric / Quilt · Redstone & builds"
       en: "Java Fabric / Quilt · Redstone & builds"
@@ -21,7 +21,7 @@ profiles:
     platform: "Steam"
     brandKey: steam
     iconName: sports_esports
-    handle: "@porkyoot / Porc Cute"
+    handle: "@porkyoot"
     copyValue: "porkyoot"
     url: "https://steamcommunity.com"
     note:
@@ -31,7 +31,7 @@ profiles:
     platform: "Nintendo Switch"
     brandKey: nintendoSwitch
     iconName: stadia_controller
-    handle: "Porc Cute"
+    handle: "porkyoot"
     copyValue: "SW-0000-0000-0000"
     note:
       fr: "Animal Crossing, Mario Kart & Splatoon"
