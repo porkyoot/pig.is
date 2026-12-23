@@ -1,0 +1,151 @@
+/* Setup & VR Command Center Layout — Desk View, VR Story & Solarized System Terminal */
+
+.pig-setup-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+}
+
+.pig-setup-bottomGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-bento-gap);
+  inline-size: 100%;
+  align-items: stretch;
+}
+
+@media (min-width: 68rem) {
+  .pig-setup-bottomGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pig-setup-vrGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 38rem) {
+  .pig-setup-vrGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pig-setup-vrCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--setup-vr-card-border);
+  background: var(--setup-vr-card-bg);
+}
+
+.pig-setup-vrHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pig-setup-vrIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: var(--radii-medium);
+  background: var(--setup-vr-icon-bg);
+  flex-shrink: 0;
+}
+
+.pig-setup-vrStory {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--setup-vr-story-border);
+  background: var(--setup-vr-story-bg);
+  margin: 0;
+}
+
+/* Solarized Dark System Environment Terminal */
+.pig-setup-termBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  min-block-size: 100%;
+  padding: 1rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--setup-term-border);
+  background: var(--setup-term-bg);
+  color: var(--setup-term-ink);
+  font-family: var(--fonts-mono);
+  font-size: 0.86rem;
+}
+
+.pig-setup-termPrompt {
+  margin: 0;
+  color: var(--setup-term-green);
+}
+
+.pig-setup-termCmd {
+  color: var(--setup-term-cyan);
+  font-weight: 700;
+}
+
+.pig-setup-termSplit {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 36rem) {
+  .pig-setup-termSplit {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.pig-setup-ascii {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-hairline) solid var(--setup-term-border);
+  color: var(--setup-term-cyan);
+  font-family: var(--fonts-mono);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.pig-setup-specList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.pig-setup-specRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  padding-block-end: 0.4rem;
+  border-block-end: var(--border-widths-hairline) solid var(--setup-term-border);
+}
+
+.pig-setup-specKey {
+  color: var(--setup-term-cyan);
+  font-weight: 700;
+  min-inline-size: 6.5rem;
+}
+
+.pig-setup-specVal {
+  color: var(--setup-term-bright);
+  flex: 1 1 10rem;
+}

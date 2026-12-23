@@ -46,6 +46,7 @@ export function getSetupCopy(locale: Locale) {
     colorWhite: t("setup.color_white"),
     colorPink: t("setup.color_pink"),
     colorBlack: t("setup.color_black"),
+    colorGrey: t("setup.color_grey"),
     inspectItem: t("setup.inspect_item"),
     openProduct: t("setup.open_product"),
     closeDialog: t("setup.close_dialog"),

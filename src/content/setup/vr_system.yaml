@@ -1,0 +1,68 @@
+vrItems:
+  - id: vr-headset
+    iconName: visibility
+    category:
+      fr: Casque VR
+      en: Headset
+    title: "Bigscreen Beyond 1"
+    detail:
+      fr: "Casque micro-OLED ultra-léger moulé sur mesure pour des sessions longues et confortables."
+      en: "Ultra-light custom-molded micro-OLED headset built for long, comfortable VR sessions."
+  - id: vr-tracking
+    iconName: sensors
+    category:
+      fr: Tracking
+      en: Tracking
+    title: "2× Valve Base Stations (Lighthouse) + 2× Valve Index Controllers"
+    detail:
+      fr: "Suivi infrarouge Lighthouse précis au millimètre avec tracking complet des doigts sur les Knuckles."
+      en: "Sub-millimeter Lighthouse optical tracking paired with full finger-tracking Index Knuckles."
+  - id: vr-face-tracking
+    iconName: mood
+    category:
+      fr: Face Tracking
+      en: Face Tracking
+    title: "Project Babble Mouth Tracker"
+    detail:
+      fr: "Suivi buccal et facial en direct sur le casque pour animer la truffe, les joues et le smirk d'Étoile."
+      en: "Live mouth & lower-face tracking driving Étoile's snout, cheeks, and expressive smirk in real time."
+  - id: vr-linux-env
+    iconName: view_in_ar
+    category:
+      fr: Environnement VR Linux
+      en: Linux VR Environment
+    title: "WayVR sous Linux"
+    detail:
+      fr: "Overlay Wayland natif pour afficher le chat Twitch, OBS et les fenêtres Hyprland directement dans le casque."
+      en: "Native Wayland VR overlay bringing Twitch chat, OBS, and Hyprland windows straight into the headset."
+vrNarrative:
+  fr: "Incarner Étoile en VR et streamer nativement sous Linux est un terrain d'expérimentation autant technique que créatif : entre Bigscreen Beyond, tracking Lighthouse, Project Babble et WayVR, tout tourne directement sur CachyOS avec mes propres shaders HLSL."
+  en: "Embodying Étoile in VR and streaming natively on Linux is both a creative playground and an engineering hobby: Bigscreen Beyond, Lighthouse tracking, Project Babble, and WayVR all run directly on CachyOS alongside my custom HLSL shaders."
+terminalPrompt: "[etoile@caelestia ~]$ "
+terminalCommand: "systeminfo"
+systemEntries:
+  - id: sys-os
+    key: "OS"
+    value:
+      fr: "CachyOS (Arch Linux)"
+      en: "CachyOS (Arch Linux)"
+  - id: sys-wm
+    key: "WM / Shell"
+    value:
+      fr: "Custom Hyprland + Caelestia Shell"
+      en: "Custom Hyprland + Caelestia Shell"
+  - id: sys-theme
+    key: "Theme"
+    value:
+      fr: "Solarized Dark (unifié sur toutes les applications)"
+      en: "Solarized Dark (unified across all apps)"
+  - id: sys-vr
+    key: "VR Stack"
+    value:
+      fr: "WayVR / OpenXR / SteamVR"
+      en: "WayVR / OpenXR / SteamVR"
+  - id: sys-mobile
+    key: "Mobile"
+    value:
+      fr: "Google Pixel 10 Pro XL (GrapheneOS)"
+      en: "Google Pixel 10 Pro XL (GrapheneOS)"

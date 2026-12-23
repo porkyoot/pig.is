@@ -63,6 +63,7 @@ function getColorLabel(color: SetupColorFilter, copy: SetupCopy): string {
     white: copy.colorWhite,
     pink: copy.colorPink,
     black: copy.colorBlack,
+    grey: copy.colorGrey,
   };
   return labels[color];
 }

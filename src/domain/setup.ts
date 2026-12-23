@@ -3,7 +3,7 @@ import type { LocalizedList, LocalizedText } from "./siteContent";
 
 export type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor";
 export type SetupCategoryFilter = "all" | SetupCategory;
-export type SetupColor = "white" | "pink" | "black";
+export type SetupColor = "white" | "pink" | "black" | "grey";
 export type SetupColorFilter = "all" | SetupColor;
 
 type SetupHotspotSlot =
@@ -88,7 +88,7 @@ export const SETUP_CATEGORIES: readonly SetupCategoryFilter[] = [
   "decor",
 ];
 
-export const SETUP_COLORS: readonly SetupColorFilter[] = ["all", "white", "pink", "black"];
+export const SETUP_COLORS: readonly SetupColorFilter[] = ["all", "white", "pink", "black", "grey"];
 
 export const DEFAULT_SETUP_FILTER: SetupFilterState = {
   category: "all",

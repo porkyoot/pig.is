@@ -10,3 +10,4 @@ import "./tokens/refSheet.css";
 import "./tokens/gamingPage.css";
 import "./tokens/creatifPage.css";
 import "./tokens/techPage.css";
+import "./tokens/setupPage.css";

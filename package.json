@@ -14,6 +14,7 @@
     "storybook": "panda codegen && storybook dev -p 6006",
     "build-storybook": "panda codegen && storybook build",
     "typecheck": "astro check && tsc --noEmit",
+    "sync:setup": "node scripts/sync-setup-csv.mjs",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test"
   },

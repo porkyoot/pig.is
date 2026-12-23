@@ -10,9 +10,9 @@ import {
   type SetupFilterState,
   type SetupItem,
 } from "../../domain/setup";
+import { useHydratedLocale, useHydratedTheme } from "../../hooks/useHydratedLocale";
 import { getSetupCopy, type SetupCopy } from "../../i18n/siteCopy";
 import type { Locale } from "../../i18n/translator";
-import { usePreferences } from "../../runtime/browserShell";
 import { BentoDecorator } from "../atoms/BentoDecorator";
 import { Button } from "../atoms/Button";
 import { SetupFilterBar, type SetupViewMode } from "../molecules/SetupFilterBar";
@@ -26,6 +26,8 @@ type SetupShowcaseProps = {
   readonly catalog?: readonly BilingualSetupItem[];
   readonly locale?: Locale;
   readonly defaultViewMode?: SetupViewMode;
+  readonly windowTitle?: string;
+  readonly windowSubtitle?: string;
 };
 
 const rootStyle = css({
@@ -102,51 +104,125 @@ function renderCatalogStage(args: {
   );
 }
 
-export function SetupShowcase({
-  catalog = BILINGUAL_SETUP_CATALOG,
-  locale = "en",
-  defaultViewMode = "grid",
-}: SetupShowcaseProps) {
-  const prefs = usePreferences(locale);
-  const copy = useMemo(() => getSetupCopy(prefs.locale), [prefs.locale]);
-  const items = useMemo(() => localizeSetupItems(catalog, prefs.locale), [catalog, prefs.locale]);
+function SetupWindowBody({
+  activeLocale,
+  copy,
+  filter,
+  categoryCounts,
+  viewMode,
+  fxEnabled,
+  stage,
+  onViewModeChange,
+  onFxChange,
+  onFilterChange,
+}: {
+  readonly activeLocale: Locale;
+  readonly copy: SetupCopy;
+  readonly filter: SetupFilterState;
+  readonly categoryCounts: ReturnType<typeof countItemsByCategory>;
+  readonly viewMode: SetupViewMode;
+  readonly fxEnabled: boolean;
+  readonly stage: ReturnType<typeof renderCatalogStage>;
+  readonly onViewModeChange: (mode: SetupViewMode) => void;
+  readonly onFxChange: (enabled: boolean) => void;
+  readonly onFilterChange: (next: SetupFilterState) => void;
+}) {
+  return (
+    <div className={rootStyle}>
+      <SetupSummaryTabs locale={activeLocale} copy={copy} />
+      <SetupFilterBar
+        filter={filter}
+        categoryCounts={categoryCounts}
+        copy={copy}
+        viewMode={viewMode}
+        onViewModeChange={onViewModeChange}
+        fxEnabled={fxEnabled}
+        onFxChange={onFxChange}
+        onChange={onFilterChange}
+      />
+      {stage}
+    </div>
+  );
+}
+
+function useSetupShowcaseState(
+  catalog: readonly BilingualSetupItem[],
+  locale: Locale,
+  defaultViewMode: SetupViewMode,
+) {
+  const activeLocale = useHydratedLocale(locale);
+  const activeTheme = useHydratedTheme("dark");
+  const copy = useMemo(() => getSetupCopy(activeLocale), [activeLocale]);
+  const items = useMemo(() => localizeSetupItems(catalog, activeLocale), [catalog, activeLocale]);
   const [viewMode, setViewMode] = useState<SetupViewMode>(defaultViewMode);
   const [fxEnabled, setFxEnabled] = useState(true);
   const [filter, setFilter] = useState<SetupFilterState>(DEFAULT_SETUP_FILTER);
   const [inspectedId, setInspectedId] = useState<string | null>(null);
-
   const categoryCounts = useMemo(() => countItemsByCategory(items), [items]);
   const visibleItems = useMemo(() => filterSetupItems(items, filter), [items, filter]);
   const inspectedItem = inspectedId !== null ? (items.find((item) => item.id === inspectedId) ?? null) : null;
-  const mapSrc = prefs.theme === "dark" ? SETUP_MAP_NIGHT_SRC : SETUP_MAP_DAY_SRC;
+  const mapSrc = activeTheme === "dark" ? SETUP_MAP_NIGHT_SRC : SETUP_MAP_DAY_SRC;
+  return {
+    activeLocale,
+    copy,
+    viewMode,
+    setViewMode,
+    fxEnabled,
+    setFxEnabled,
+    filter,
+    setFilter,
+    categoryCounts,
+    visibleItems,
+    inspectedItem,
+    setInspectedId,
+    mapSrc,
+  };
+}
+
+export function SetupShowcase({
+  catalog = BILINGUAL_SETUP_CATALOG,
+  locale = "en",
+  defaultViewMode = "grid",
+  windowTitle,
+  windowSubtitle,
+}: SetupShowcaseProps) {
+  const state = useSetupShowcaseState(catalog, locale, defaultViewMode);
+  const stage = renderCatalogStage({
+    viewMode: state.viewMode,
+    visibleItems: state.visibleItems,
+    mapSrc: state.mapSrc,
+    fxEnabled: state.fxEnabled,
+    copy: state.copy,
+    onReset: () => state.setFilter(DEFAULT_SETUP_FILTER),
+    onInspect: state.setInspectedId,
+  });
 
   return (
-    <section id="setup" aria-label={copy.heading}>
-      <WindowCard title={copy.heading} subtitle={copy.subheading} iconName="desk" tone="tertiary">
-        <div className={rootStyle}>
-          <SetupSummaryTabs locale={prefs.locale} copy={copy} />
-          <SetupFilterBar
-            filter={filter}
-            categoryCounts={categoryCounts}
-            copy={copy}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            fxEnabled={fxEnabled}
-            onFxChange={setFxEnabled}
-            onChange={setFilter}
-          />
-          {renderCatalogStage({
-            viewMode,
-            visibleItems,
-            mapSrc,
-            fxEnabled,
-            copy,
-            onReset: () => setFilter(DEFAULT_SETUP_FILTER),
-            onInspect: setInspectedId,
-          })}
-        </div>
+    <section id="setup" aria-label={state.copy.heading}>
+      <WindowCard
+        title={windowTitle ?? state.copy.heading}
+        subtitle={windowSubtitle ?? state.copy.subheading}
+        iconName="desk"
+        tone="tertiary"
+      >
+        <SetupWindowBody
+          activeLocale={state.activeLocale}
+          copy={state.copy}
+          filter={state.filter}
+          categoryCounts={state.categoryCounts}
+          viewMode={state.viewMode}
+          fxEnabled={state.fxEnabled}
+          stage={stage}
+          onViewModeChange={state.setViewMode}
+          onFxChange={state.setFxEnabled}
+          onFilterChange={state.setFilter}
+        />
       </WindowCard>
-      <SetupDetailDialog item={inspectedItem} copy={copy} onClose={() => setInspectedId(null)} />
+      <SetupDetailDialog
+        item={state.inspectedItem}
+        copy={state.copy}
+        onClose={() => state.setInspectedId(null)}
+      />
     </section>
   );
 }

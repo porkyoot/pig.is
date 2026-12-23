@@ -104,3 +104,14 @@ Record of the design and engineering decisions made during the `@m3e/react` + `r
   - `IotHomelabCard` pairs an interactive ESP32 / Home Assistant sensor grid (with toggleable `Étoile Neon Sign: ON/OFF`) with a nested `solarized-dark` Docker terminal listing self-hosted containers without exposing IPs/ports.
   - `GithubCodeCard` & `YoutubeRadarCard` enrich YAML entries at Astro SSG build time (`src/runtime/techBuildEnrich.ts`) via GitHub public repos API and keyless YouTube oEmbed (`3.2s` timeout + silent YAML fallback).
   - Privacy-first YouTube playback renders zero `<iframe>` initially and mounts `youtube-nocookie.com` strictly on user click.
+
+## 12. Setup & VR Command Center (`/setup/`)
+
+- **CSV Synchronization Pipeline (`scripts/sync-setup-csv.mjs` + `pnpm run sync:setup`)**:
+  - Parses all 19 rows of `.agents/refs/setup/setup.csv` into `src/content/setup/gear.json` validated by Zod (`setupGear` collection), classifying `colorCategory` (`white`, `pink-gold`, `black`, `grey`), `functionalCategory` (`compute-display`, `audio-stream`, `input-deco`), and semicolon-split `featuresList`.
+  - Preserves manually calibrated `hotspot: { x, y }` coordinates across re-syncs and resolves local static images (`/images/setup/items/...` or `/setup/gear/<slug>.jpg` with `--download-images`) so zero visitor requests hit Amazon/AliExpress CDNs.
+- **Interactive Day/Night Desk Explorer (`desk_view.exe`)**:
+  - Reuses existing `SetupShowcase`, `SetupPhotoMap`, `SetupFilterBar`, `SetupSummaryTabs`, and `SetupDetailDialog` synchronized live with `$theme` (`setup-iso-day.webp` in light mode, `setup-iso-night.webp` with amber Étoile neon & pastel RGB in dark mode) and `$locale` (`FR`/`EN`), with 4 colorway filters (`All (19)`, `White`, `Pink & Gold`, `Black`, `Grey`).
+- **VR Rig & Linux System Command Row**:
+  - `VrStoryWindow` (`vr_story.exe`) showcases Bigscreen Beyond 1, 2× Valve Base Stations + Valve Index Controllers, Project Babble Mouth Tracker, and WayVR under Linux with M3E MDI icons.
+  - `SystemEnvTerminal` (`system_env.sh`, `WindowCard variant="solarized-dark"`) displays `[etoile@caelestia ~]$ systeminfo` with cyan (`#2aa198`) ASCII star/snout art and CachyOS / Custom Hyprland + Caelestia Shell / Solarized Dark / WayVR / Pixel 10 Pro XL GrapheneOS specs.

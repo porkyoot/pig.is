@@ -10,6 +10,8 @@ import {
   gamingProfilesSchema,
   gamingShowcaseSchema,
   localizedTextSchema,
+  setupGearSchema,
+  setupVrSystemSchema,
   techHomelabSchema,
   techIotSchema,
   techProjectSchema,
@@ -108,34 +110,14 @@ const techYoutube = defineCollection({
   schema: techYoutubeSchema,
 });
 
-const setup = defineCollection({
-  loader: glob({ pattern: "*.json", base: "./src/content/setup" }),
-  schema: z.object({
-    section: z.enum(["desk", "vr-linux"]),
-    title: localizedTextSchema,
-    items: z
-      .array(
-        z.object({
-          id: z.string().min(1),
-          productName: z.string().min(1),
-          brand: z.string().min(1),
-          mainFeatures: z.string().min(1),
-          productUrl: z.url(),
-          imageUrl: z.url(),
-        }),
-      )
-      .optional(),
-    specs: z
-      .array(
-        z.object({
-          id: z.string().min(1),
-          category: z.enum(["vr", "linux", "workstation"]),
-          label: localizedTextSchema,
-          value: z.string().min(1),
-        }),
-      )
-      .optional(),
-  }),
+const setupGear = defineCollection({
+  loader: file("./src/content/setup/gear.json"),
+  schema: setupGearSchema,
+});
+
+const setupVrSystem = defineCollection({
+  loader: glob({ pattern: "vr_system.yaml", base: "./src/content/setup" }),
+  schema: setupVrSystemSchema,
 });
 
 export const collections = {
@@ -152,5 +134,6 @@ export const collections = {
   techProjects,
   techSpace,
   techYoutube,
-  setup,
+  setupGear,
+  setupVrSystem,
 };

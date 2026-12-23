@@ -1,0 +1,26 @@
+/* Setup & VR Command Center Tokens — VR Cards & Solarized Dark System Terminal */
+
+:root {
+  --setup-vr-card-bg: rgba(255, 255, 255, 0.8);
+  --setup-vr-card-border: rgba(30, 35, 66, 0.14);
+  --setup-vr-icon-bg: rgba(244, 158, 197, 0.24);
+  --setup-vr-story-bg: rgba(88, 213, 232, 0.14);
+  --setup-vr-story-border: rgba(88, 213, 232, 0.38);
+
+  --setup-term-bg: #002b36;
+  --setup-term-border: #073642;
+  --setup-term-ink: #839496;
+  --setup-term-bright: #93a1a1;
+  --setup-term-cyan: #2aa198;
+  --setup-term-green: #859900;
+  --setup-term-pink: #d33682;
+}
+
+[data-theme="dark"],
+.dark {
+  --setup-vr-card-bg: rgba(24, 27, 56, 0.8);
+  --setup-vr-card-border: rgba(168, 244, 255, 0.22);
+  --setup-vr-icon-bg: rgba(244, 158, 197, 0.2);
+  --setup-vr-story-bg: rgba(88, 213, 232, 0.12);
+  --setup-vr-story-border: rgba(168, 244, 255, 0.28);
+}
