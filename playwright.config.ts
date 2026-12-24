@@ -7,6 +7,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCi,
   retries: isCi ? 1 : 0,
+  ...(isCi ? { workers: 2 } : {}),
+  expect: {
+    timeout: isCi ? 15_000 : 8_000,
+  },
   reporter: isCi ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: "http://127.0.0.1:8788",

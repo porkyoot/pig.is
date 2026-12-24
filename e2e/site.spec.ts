@@ -84,6 +84,7 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
       expect(trayBox.y + trayBox.height).toBeLessThanOrEqual(barBox.y + barBox.height);
     }
 
+    await expect(page.locator('astro-island[component-export="SiteTaskbar"][ssr]')).toHaveCount(0);
     await expect(page.locator("html")).toHaveAttribute("data-prefs-ready", "true");
     const localeSwitch = page.getByRole("switch", {
       name: "Switch preferred language between English and French",
@@ -114,6 +115,7 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
 
     const searchbox = page.getByRole("searchbox");
     await searchbox.scrollIntoViewIfNeeded();
+    await expect(page.locator('astro-island[component-export="SetupShowcase"][ssr]')).toHaveCount(0);
     await searchbox.fill("Zen 65");
 
     const itemButton = page
