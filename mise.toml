@@ -1,5 +1,5 @@
 [tools]
-"github:aptitek/garde-fou" = "0.7.0"
-lefthook = "2.3.2"
+"github:aptitek/garde-fou" = "0.8.0"
+lefthook = "2.3.3"
 node = "26.15.1"
-pnpm = "12.15.0"
+pnpm = "12.30.1"
