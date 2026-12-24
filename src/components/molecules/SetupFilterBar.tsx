@@ -38,6 +38,7 @@ const fxControlStyle = css({
 
 const CATEGORY_ICON: Record<SetupCategoryFilter, string> = {
   all: "apps",
+  vr: "vrpano",
   audio: "headphones",
   peripherals: "keyboard",
   compute: "laptop_windows",
@@ -48,6 +49,7 @@ const CATEGORY_ICON: Record<SetupCategoryFilter, string> = {
 function getCategoryLabel(category: SetupCategoryFilter, copy: SetupCopy): string {
   const labels: Record<SetupCategoryFilter, string> = {
     all: copy.categoryAll,
+    vr: copy.categoryVr,
     audio: copy.categoryAudio,
     peripherals: copy.categoryPeripherals,
     compute: copy.categoryCompute,

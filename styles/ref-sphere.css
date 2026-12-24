@@ -1,0 +1,111 @@
+/* Celestial Sky Sphere & Pawpads/Accessories Split Card */
+
+.pig-ref-skySphereWrap {
+  position: relative;
+  inline-size: 100%;
+  block-size: 22rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--ref-dark-grid-border);
+  background-color: var(--ref-dark-grid-bg);
+  overflow: hidden;
+}
+
+.pig-ref-skySphereCanvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pig-ref-skySphereCanvas:active {
+  cursor: grabbing;
+}
+
+.pig-ref-skySphereCanvas[data-hovering="true"] {
+  cursor: pointer;
+}
+
+.pig-ref-skySphereControls {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  z-index: var(--z-index-hotspot);
+}
+
+.pig-ref-downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 3rem;
+  padding-inline: 1.1rem;
+  border-radius: var(--radii-full);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: var(--border-widths-hairline) solid var(--md-sys-color-outline-variant);
+  font-family: var(--fonts-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pig-ref-splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 38rem) {
+  .pig-ref-splitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pig-ref-splitCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-expr-card-border);
+  background: var(--ref-expr-card-bg);
+}
+
+.pig-ref-splitList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.pig-ref-splitTile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pig-ref-splitThumb {
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-hairline) solid var(--ref-dark-grid-border);
+  background-color: var(--ref-dark-grid-bg);
+  background-image: var(--ref-dark-grid-pattern);
+  background-size: var(--ref-dark-grid-size) var(--ref-dark-grid-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.pig-ref-splitImg {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  display: block;
+}

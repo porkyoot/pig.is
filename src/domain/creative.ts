@@ -17,15 +17,18 @@ export type GumroadAssetItem = {
   readonly techTags: readonly string[];
 };
 
-type ArtworkCategory = "character-art" | "friends-fanart" | "logos-badges";
+type ArtworkCategory = "character-art" | "vrchat-screenshots" | "friends-fanart" | "logos-badges";
 export type ArtworkFilter = "all" | ArtworkCategory;
+export type ArtworkVersion = "v1" | "v2" | "v3" | "v4";
+export type ArtworkVersionFilter = "all" | ArtworkVersion;
 
 export type ArtworkItem = {
   readonly id: string;
   readonly category: ArtworkCategory;
-  readonly platform: "furaffinity" | "deviantart";
+  readonly version?: ArtworkVersion | undefined;
+  readonly platform: "furaffinity" | "deviantart" | "gallery" | "vrchat";
   readonly imageSrc: string;
-  readonly originalUrl: string;
+  readonly originalUrl?: string | undefined;
   readonly artist: string;
   readonly title: LocalizedString;
   readonly caption: LocalizedString;
@@ -33,7 +36,8 @@ export type ArtworkItem = {
 
 export type StorefrontPortalItem = {
   readonly id: string;
-  readonly brandKey: BrandIconKey;
+  readonly brandKey?: BrandIconKey;
+  readonly iconName?: string;
   readonly handle: string;
   readonly url: string;
   readonly title: LocalizedString;
@@ -44,10 +48,13 @@ export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
   {
     id: "portal-gumroad",
     brandKey: "gumroad",
-    handle: "@porkyoot",
-    url: "https://porkyoot.gumroad.com",
+    handle: "@porky00t",
+    url: "https://porky00t.gumroad.com",
     title: { fr: "Gumroad Store", en: "Gumroad Store" },
-    note: { fr: "Shaders HLSL, VFX & accessoires 3D ($0+)", en: "HLSL shaders, VFX & 3D accessories ($0+)" },
+    note: {
+      fr: "Galaxy Gadget Emotes, shaders & packs VFX",
+      en: "Galaxy Gadget Emotes, shaders & VFX packs",
+    },
   },
   {
     id: "portal-furaffinity",
@@ -71,7 +78,10 @@ export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
     handle: "@porkyoot",
     url: "https://github.com/porkyoot",
     title: { fr: "GitHub Shaders / Code", en: "GitHub Shaders / Code" },
-    note: { fr: "Sources HLSL, outils Unity & vibecode", en: "HLSL sources, Unity tools & vibecode" },
+    note: {
+      fr: "Sources HLSL, outils Unity & projets open-source",
+      en: "HLSL sources, Unity tools & open-source projects",
+    },
   },
 ];
 
@@ -88,9 +98,24 @@ export function filterGumroadAssets(
   return items.filter((item) => item.category === filter);
 }
 
-export function filterArtworks(items: readonly ArtworkItem[], filter: ArtworkFilter): readonly ArtworkItem[] {
-  if (filter === "all") {
-    return items;
+export function filterArtworks(
+  items: readonly ArtworkItem[],
+  filter: ArtworkFilter,
+  versionFilter: ArtworkVersionFilter = "all",
+): readonly ArtworkItem[] {
+  return items.filter((item) => {
+    const matchesCategory = filter === "all" || item.category === filter;
+    const matchesVersion = versionFilter === "all" || item.version === versionFilter;
+    return matchesCategory && matchesVersion;
+  });
+}
+
+export function extractArtworkVersions(items: readonly ArtworkItem[]): readonly ArtworkVersion[] {
+  const seen = new Set<ArtworkVersion>();
+  for (const item of items) {
+    if (item.version !== undefined) {
+      seen.add(item.version);
+    }
   }
-  return items.filter((item) => item.category === filter);
+  return Array.from(seen).sort();
 }

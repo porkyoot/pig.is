@@ -14,8 +14,6 @@ import { Button } from "../atoms/Button";
 import { Icon } from "../atoms/Icon";
 import { SegmentedChoice } from "../atoms/SegmentedChoice";
 
-type ZoomLevel = "1" | "1.5" | "2";
-
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
 const controlsBarStyle = css({
   display: "flex",
@@ -24,7 +22,6 @@ const controlsBarStyle = css({
   justifyContent: "space-between",
   gap: "3",
 });
-const zoomRowStyle = css({ display: "inline-flex", alignItems: "center", gap: "2" });
 const captionBoxStyle = css({
   display: "flex",
   flexDirection: "column",
@@ -36,7 +33,6 @@ const captionBoxStyle = css({
 
 const COPY = {
   posesAria: { fr: "Choisir la vue de référence", en: "Select turnaround view" },
-  zoomAria: { fr: "Choisir le niveau de zoom", en: "Select zoom level" },
   showAnnotations: { fr: "Annotations ON", en: "Annotations ON" },
   hideAnnotations: { fr: "Annotations OFF", en: "Annotations OFF" },
   toggleAnnotationsAria: {
@@ -45,12 +41,6 @@ const COPY = {
   },
   anatomyLegendAria: { fr: "Annotations anatomiques d'Étoile", en: "Étoile anatomical annotations" },
 } as const satisfies Record<string, LocalizedString>;
-
-const ZOOM_OPTIONS: readonly { readonly value: ZoomLevel; readonly label: string }[] = [
-  { value: "1", label: "1x" },
-  { value: "1.5", label: "1.5x" },
-  { value: "2", label: "2x" },
-];
 
 function renderAnnotationPins(args: {
   readonly pins: readonly AnatomyAnnotationItem[];
@@ -139,13 +129,11 @@ function renderDetailCallout(
 function renderTurnaroundControls(args: {
   readonly locale: Locale;
   readonly poseId: TurnaroundPoseId;
-  readonly zoom: ZoomLevel;
   readonly showAnnotations: boolean;
   readonly onPoseChange: (id: TurnaroundPoseId) => void;
-  readonly onZoomChange: (zoom: ZoomLevel) => void;
   readonly onToggleAnnotations: () => void;
 }) {
-  const { locale, poseId, zoom, showAnnotations, onPoseChange, onZoomChange, onToggleAnnotations } = args;
+  const { locale, poseId, showAnnotations, onPoseChange, onToggleAnnotations } = args;
   const poseOptions = TURNAROUND_POSES.map((pose) => ({ value: pose.id, label: t(pose.label, locale) }));
   return (
     <div className={controlsBarStyle}>
@@ -155,22 +143,13 @@ function renderTurnaroundControls(args: {
         options={poseOptions}
         onChange={onPoseChange}
       />
-      <div className={zoomRowStyle}>
-        <Icon name="zoom_in" size="sm" />
-        <SegmentedChoice
-          ariaLabel={t(COPY.zoomAria, locale)}
-          value={zoom}
-          options={ZOOM_OPTIONS}
-          onChange={onZoomChange}
-        />
-        <Button
-          label={t(showAnnotations ? COPY.showAnnotations : COPY.hideAnnotations, locale)}
-          ariaLabel={t(COPY.toggleAnnotationsAria, locale)}
-          variant={showAnnotations ? "candy" : "tonal"}
-          iconName={showAnnotations ? "visibility" : "visibility_off"}
-          onClick={onToggleAnnotations}
-        />
-      </div>
+      <Button
+        label={t(showAnnotations ? COPY.showAnnotations : COPY.hideAnnotations, locale)}
+        ariaLabel={t(COPY.toggleAnnotationsAria, locale)}
+        variant={showAnnotations ? "candy" : "tonal"}
+        iconName={showAnnotations ? "visibility" : "visibility_off"}
+        onClick={onToggleAnnotations}
+      />
     </div>
   );
 }
@@ -196,7 +175,6 @@ function resolvePoseForPin(
 
 export function RefTurnaroundViewer({ locale }: { readonly locale: Locale }) {
   const [poseId, setPoseId] = useState<TurnaroundPoseId>("front");
-  const [zoom, setZoom] = useState<ZoomLevel>("1");
   const [showAnnotations, setShowAnnotations] = useState(true);
   const [activePin, setActivePin] = useState<AnatomyPinId>("snout");
 
@@ -220,14 +198,12 @@ export function RefTurnaroundViewer({ locale }: { readonly locale: Locale }) {
       {renderTurnaroundControls({
         locale,
         poseId,
-        zoom,
         showAnnotations,
         onPoseChange: handlePoseChange,
-        onZoomChange: setZoom,
         onToggleAnnotations: () => setShowAnnotations((prev) => !prev),
       })}
       <div className="pig-ref-viewport">
-        <div className="pig-ref-media" data-pose={activePose?.id ?? "front"} data-zoom={zoom}>
+        <div className="pig-ref-media" data-pose={activePose?.id ?? "front"}>
           {activePose !== undefined && (
             <img
               src={activePose.imageSrc}

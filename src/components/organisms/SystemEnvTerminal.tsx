@@ -2,28 +2,80 @@ import type { SystemEnvEntry } from "../../domain/setupVr";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
 
-const ASCII_STAR_SNOUT = [
-  "      /\\      ",
-  "   __/  \\__   ",
-  "   \\  ••  /   ",
-  "    /(oo)\\    ",
-  "   /__/\\__\\   ",
-  "  ★ pig.is ★  ",
+const ASCII_CAELESTIA = [
+  "   ______           __          __  _       ",
+  "  / ____/___ ____  / /__  _____/ /_(_)___ _ ",
+  " / /   / __ `/ _ \\/ / _ \\/ ___/ __/ / __ `/ ",
+  "/ /___/ /_/ /  __/ /  __(__  ) /_/ / /_/ /  ",
+  "\\____/\\__,_/\\___/_/\\___/____/\\__/_/\\__,_/   ",
 ].join("\n");
 
+const FASTFETCH_KEY_ICONS: Readonly<Record<string, string>> = {
+  kernel: "dns",
+  uptime: "schedule",
+  shell: "terminal",
+  mem: "memory",
+  pkgs: "deployed_code",
+  user: "person",
+  hname: "computer",
+  distro: "developer_board",
+};
+
 const COPY = {
-  title: { fr: "system_env.sh", en: "system_env.sh" },
+  title: { fr: "fastfetch · fish", en: "fastfetch · fish" },
   subtitle: {
-    fr: "CachyOS · Hyprland · Caelestia · Solarized Dark",
-    en: "CachyOS · Hyprland · Caelestia · Solarized Dark",
+    fr: "etoile@crowley · CachyOS · Caelestia",
+    en: "etoile@crowley · CachyOS · Caelestia",
   },
   specListAria: {
-    fr: "Spécifications système Linux et mobile",
-    en: "Linux desktop and mobile environment specifications",
+    fr: "Sortie fastfetch du poste Linux CachyOS",
+    en: "CachyOS Linux workstation fastfetch output",
   },
 } as const satisfies Record<string, LocalizedString>;
+
+function renderFastfetchRow(entry: SystemEnvEntry, locale: Locale) {
+  const iconName = entry.iconName ?? FASTFETCH_KEY_ICONS[entry.key] ?? "terminal";
+  return (
+    <li key={entry.id} className="pig-setup-specRow">
+      <span className="pig-setup-specKey">
+        <span className="pig-setup-specIcon" data-key={entry.key} aria-hidden="true">
+          <Icon name={iconName} size="xs" filled />
+        </span>
+        <span>{entry.key}</span>
+      </span>
+      <span className="pig-setup-specVal" data-key={entry.key}>
+        {t(entry.value, locale)}
+      </span>
+    </li>
+  );
+}
+
+function renderTerminalBody(args: {
+  readonly prompt: string;
+  readonly command: string;
+  readonly entries: readonly SystemEnvEntry[];
+  readonly locale: Locale;
+}) {
+  return (
+    <div className="pig-setup-termBody">
+      <pre className="pig-setup-caelestiaAscii" aria-hidden="true">
+        {ASCII_CAELESTIA}
+      </pre>
+      <div className="pig-setup-ffBox">
+        <ul className="pig-setup-specList" aria-label={t(COPY.specListAria, args.locale)}>
+          {args.entries.map((entry) => renderFastfetchRow(entry, args.locale))}
+        </ul>
+      </div>
+      <p className="pig-setup-termPrompt">
+        <span>{args.prompt}</span>
+        <span className="pig-setup-termCmd">{args.command}</span>
+      </p>
+    </div>
+  );
+}
 
 export function SystemEnvTerminal({
   prompt,
@@ -45,25 +97,7 @@ export function SystemEnvTerminal({
       iconName="terminal"
       variant="solarized-dark"
     >
-      <div className="pig-setup-termBody">
-        <p className="pig-setup-termPrompt">
-          <span>{prompt}</span>
-          <span className="pig-setup-termCmd">{command}</span>
-        </p>
-        <div className="pig-setup-termSplit">
-          <pre className="pig-setup-ascii" aria-hidden="true">
-            {ASCII_STAR_SNOUT}
-          </pre>
-          <ul className="pig-setup-specList" aria-label={t(COPY.specListAria, locale)}>
-            {entries.map((entry) => (
-              <li key={entry.id} className="pig-setup-specRow">
-                <span className="pig-setup-specKey">{entry.key}</span>
-                <span className="pig-setup-specVal">{t(entry.value, locale)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {renderTerminalBody({ prompt, command, entries, locale })}
     </WindowCard>
   );
 }

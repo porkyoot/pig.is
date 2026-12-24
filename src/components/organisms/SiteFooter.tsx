@@ -1,11 +1,17 @@
 import { css } from "../../../styled-system/css";
 import { getFooterCopy } from "../../i18n/footerCopy";
-import { getSiteCopy } from "../../i18n/siteCopy";
-import { getAlternateLocale, type Locale } from "../../i18n/translator";
-import { setLocalePreference, usePreferences } from "../../runtime/browserShell";
-import { setLocale } from "../../stores/uiStore";
+import type { Locale } from "../../i18n/translator";
+import { usePreferences } from "../../runtime/browserShell";
 import { Badge88x31 } from "../atoms/Badge88x31";
-import { SplitChip } from "../molecules/SplitChip";
+import { FancyBorder } from "../atoms/FancyBorder";
+import { SplitChip, type SplitChipSegment } from "../molecules/SplitChip";
+
+const FOOTER_META = {
+  domain: "pig.is",
+  name: "Étoile",
+  handle: "@porkyoot",
+  copyright: "© 2026",
+} as const;
 
 const footerWrapStyle = css({
   display: "flex",
@@ -16,34 +22,50 @@ const footerWrapStyle = css({
   paddingBlock: "3",
 });
 
+function renderAuthorLink() {
+  return (
+    <a href="/about/" className="pig-footer-chip__link">
+      <span className="pig-footer-chip__yellow">{FOOTER_META.name}</span>
+      <span className="pig-footer-chip__blue">{FOOTER_META.handle}</span>
+    </a>
+  );
+}
+
 export function SiteFooter({ initialLocale = "en" }: { readonly initialLocale?: Locale }) {
   const prefs = usePreferences(initialLocale);
   const footerCopy = getFooterCopy(prefs.locale);
-  const siteCopy = getSiteCopy(prefs.locale);
 
-  const segments = [
-    { id: "notice", label: footerCopy.notice, iconName: "cloud_done" },
-    { id: "credits", label: footerCopy.creditsLabel, iconName: "auto_awesome" },
-    { id: "collabs", label: footerCopy.collabsStatus, iconName: "handshake" },
-    { id: "ref", label: footerCopy.refLink, iconName: "palette", href: "/ref/" },
-    { id: "about", label: siteCopy.about, iconName: "info", href: "/about/" },
+  const segments: readonly SplitChipSegment[] = [
     {
-      id: "locale",
-      label: siteCopy.switchLocale,
-      iconName: "translate",
-      ariaLabel: siteCopy.switchLocaleAria,
-      onClick: () => {
-        const nextLocale = getAlternateLocale(prefs.locale);
-        setLocalePreference(nextLocale);
-        setLocale(nextLocale);
-      },
+      id: "domain",
+      content: (
+        <a href="/" className="pig-footer-chip__link pig-footer-chip__pink">
+          {FOOTER_META.domain}
+        </a>
+      ),
     },
+    { id: "author", content: renderAuthorLink() },
+    {
+      id: "copyright",
+      content: <span className="pig-footer-chip__green">{FOOTER_META.copyright}</span>,
+    },
+    { id: "badge", content: <Badge88x31 /> },
   ];
 
   return (
     <footer className={footerWrapStyle}>
-      <SplitChip segments={segments} tone="secondary" ariaLabel={footerCopy.navAria} showDividers />
-      <Badge88x31 />
+      <FancyBorder
+        radius="full"
+        display="inline"
+        dropGlow
+        thickness="thick"
+        speed="normal"
+        colors={["primary", "secondary", "tertiary"]}
+      >
+        <div className="pig-footer-chip">
+          <SplitChip segments={segments} tone="surface" ariaLabel={footerCopy.navAria} showDividers />
+        </div>
+      </FancyBorder>
     </footer>
   );
 }

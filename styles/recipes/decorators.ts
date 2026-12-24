@@ -79,6 +79,7 @@ export const switchControlRecipe = defineSlotRecipe({
       position: "relative",
       display: "inline-flex",
       alignItems: "center",
+      justifyContent: "center",
       minWidth: "targetMin",
       minHeight: "targetMin",
       padding: "0",
@@ -88,6 +89,7 @@ export const switchControlRecipe = defineSlotRecipe({
     },
     track: {
       position: "relative",
+      boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
       borderRadius: "full",
@@ -155,7 +157,7 @@ export const switchControlRecipe = defineSlotRecipe({
     },
     hasCustomHandle: {
       true: {
-        handle: { backgroundColor: "transparent", boxShadow: "elevation.level0" },
+        handle: { backgroundColor: "transparent", boxShadow: "elevation.level0", overflow: "visible" },
       },
       false: {},
     },
@@ -165,8 +167,8 @@ export const switchControlRecipe = defineSlotRecipe({
     },
   },
   compoundVariants: [
-    { size: "medium", checked: true, css: { handle: { transform: "translateX(1.25rem)" } } },
-    { size: "large", checked: true, css: { handle: { transform: "translateX(2.5rem)" } } },
+    { size: "medium", checked: true, css: { handle: { transform: "translateX(1rem)" } } },
+    { size: "large", checked: true, css: { handle: { transform: "translateX(2.25rem)" } } },
   ],
   defaultVariants: {
     size: "medium",

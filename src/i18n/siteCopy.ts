@@ -37,6 +37,7 @@ export function getSetupCopy(locale: Locale) {
     categoryFilterAria: t("setup.category_filter_aria"),
     colorFilterAria: t("setup.color_filter_aria"),
     categoryAll: t("setup.category_all"),
+    categoryVr: t("setup.category_vr"),
     categoryAudio: t("setup.category_audio"),
     categoryPeripherals: t("setup.category_peripherals"),
     categoryCompute: t("setup.category_compute"),

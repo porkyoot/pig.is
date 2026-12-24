@@ -148,9 +148,9 @@
   {
     "id": "sat-gumroad",
     "kind": "satellite",
-    "label": { "fr": "Gumroad Shaders & 3D", "en": "Gumroad Shaders & 3D" },
-    "handle": "@porkyoot",
-    "url": "https://porkyoot.gumroad.com",
+    "label": { "fr": "Gumroad Emotes & 3D", "en": "Gumroad Emotes & 3D" },
+    "handle": "@porky00t",
+    "url": "https://porky00t.gumroad.com",
     "brandKey": "gumroad",
     "parentHub": "hub-creative",
     "group": "creative"

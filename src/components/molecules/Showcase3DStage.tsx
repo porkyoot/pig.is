@@ -130,12 +130,15 @@ function renderSceneControls(args: {
   );
 }
 
-function renderMissingPlaceholder(message: string, expectedPath?: string) {
+function renderMissingPlaceholder(message: string, expectedPath?: string, comingSoonLabel?: string) {
   return (
     <div className={placeholderBoxStyle} role="status">
+      {comingSoonLabel !== undefined && <span className="pig-coming-soon-banner">{comingSoonLabel}</span>}
       <Icon name="deployed_code" size="xl" />
       <p className={typography({ role: "body" })}>{message}</p>
-      {expectedPath !== undefined && <code className={typography({ role: "mono" })}>{expectedPath}</code>}
+      {expectedPath !== undefined && comingSoonLabel === undefined && (
+        <code className={typography({ role: "mono" })}>{expectedPath}</code>
+      )}
     </div>
   );
 }
@@ -145,6 +148,7 @@ type Showcase3DStageProps = {
   readonly modelUrl?: string | null;
   readonly expectedModelPath?: string;
   readonly placeholderMessage?: string;
+  readonly comingSoonLabel?: string;
   readonly frameloop?: "always" | "demand";
   readonly sceneControlsCopy?: SceneControlsCopy;
   readonly ariaLabel: string;
@@ -190,12 +194,18 @@ function renderStageBody(args: {
   const placeholder = renderMissingPlaceholder(
     props.placeholderMessage ?? props.ariaLabel,
     props.expectedModelPath,
+    props.comingSoonLabel,
   );
   if (resolvedUrl === null) {
     return placeholder;
   }
   return (
     <>
+      {props.comingSoonLabel !== undefined && (
+        <span className="pig-coming-soon-banner pig-coming-soon-banner--overlay">
+          {props.comingSoonLabel}
+        </span>
+      )}
       {renderSceneControls({
         copy: props.sceneControlsCopy,
         autoRotate: state.autoRotate,

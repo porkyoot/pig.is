@@ -1,26 +1,40 @@
 /* Gaming Corner Tokens — Pastel Nintendo Switch Joy-Cons, Console Screen & Arcade Tiles */
 
 :root {
-  --gaming-joycon-mint-bg: linear-gradient(180deg, #a7e698 0%, #75c960 65%, #5eb14a 100%);
-  --gaming-joycon-pink-bg: linear-gradient(180deg, #fbc2dc 0%, #f49ec5 65%, #de7ba8 100%);
+  --gaming-switch-radius: 2.5rem;
+  --gaming-joycon-mint-bg: linear-gradient(175deg, #c1f4b0 0%, #83d96c 48%, #5ab84a 100%);
+  --gaming-joycon-pink-bg: linear-gradient(175deg, #ffd3e8 0%, #f79dc7 48%, #df6ea3 100%);
   --gaming-joycon-ink: #241b35;
-  --gaming-joycon-stick: #2c2842;
-  --gaming-joycon-stick-ring: rgba(255, 255, 255, 0.55);
-  --gaming-joycon-highlight: inset 0 2px 4px rgba(255, 255, 255, 0.55);
+  --gaming-joycon-stick: radial-gradient(circle at 38% 32%, #4a456a 0%, #242138 68%, #151324 100%);
+  --gaming-joycon-stick-ring: rgba(255, 255, 255, 0.72);
+  --gaming-joycon-stick-shadow: 0 3px 6px rgba(18, 14, 38, 0.36), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  --gaming-joycon-btn-shadow: 0 2px 3px rgba(18, 14, 38, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  --gaming-joycon-highlight:
+    inset 0 2px 6px rgba(255, 255, 255, 0.74), inset 0 -3px 8px rgba(36, 27, 53, 0.18);
+  --gaming-switch-rail-seam: rgba(15, 13, 32, 0.32);
 
-  --gaming-switch-bezel: #1b1e34;
+  --gaming-switch-bezel: linear-gradient(180deg, #282c4a 0%, #171a30 55%, #111326 100%);
   --gaming-switch-screen-bg: radial-gradient(
-    circle at 50% 20%,
-    rgba(58, 181, 232, 0.24) 0%,
-    #141831 58%,
-    #0c0f22 100%
+    circle at 50% 18%,
+    rgba(96, 206, 255, 0.28) 0%,
+    #171c3a 54%,
+    #0e1127 100%
   );
-  --gaming-switch-screen-border: rgba(168, 244, 255, 0.32);
-  --gaming-switch-screen-ink: #f4f7ff;
-  --gaming-switch-screen-muted: #b8c4e8;
-  --gaming-switch-code-bg: rgba(168, 244, 255, 0.14);
-  --gaming-switch-code-border: rgba(168, 244, 255, 0.45);
-  --gaming-switch-shadow: 0 12px 28px rgba(15, 13, 38, 0.34);
+  --gaming-switch-screen-border: rgba(184, 246, 255, 0.42);
+  --gaming-switch-screen-ink: #f6f8ff;
+  --gaming-switch-screen-muted: #c2cef0;
+  --gaming-switch-code-bg: linear-gradient(
+    180deg,
+    rgba(168, 244, 255, 0.2) 0%,
+    rgba(168, 244, 255, 0.1) 100%
+  );
+  --gaming-switch-code-hover-bg: linear-gradient(
+    180deg,
+    rgba(244, 158, 197, 0.32) 0%,
+    rgba(168, 244, 255, 0.22) 100%
+  );
+  --gaming-switch-code-border: rgba(184, 246, 255, 0.52);
+  --gaming-switch-shadow: 0 18px 34px -8px rgba(18, 14, 42, 0.38), 0 4px 12px rgba(244, 158, 197, 0.2);
 
   --gaming-tile-bg: rgba(255, 255, 255, 0.72);
   --gaming-tile-bg-hover: rgba(255, 247, 252, 0.96);

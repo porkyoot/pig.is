@@ -22,6 +22,7 @@ export type GamingShowcaseEntry = {
   readonly modelPath: string;
   readonly fallbackModelPath?: string | undefined;
   readonly dreamAddress?: string | undefined;
+  readonly comingSoon?: boolean | undefined;
   readonly placeholderNote: LocalizedString;
   readonly chips: readonly GamingShowcaseChip[];
 };
@@ -31,6 +32,7 @@ export type GamingNintendoData = {
   readonly friendCode: string;
   readonly islandName: string;
   readonly dreamAddress: string;
+  readonly creatorId?: string | undefined;
   readonly nativeFruit: LocalizedString;
   readonly statusNote: LocalizedString;
 };
@@ -51,6 +53,13 @@ export type GamingPlaystyleTag = {
   readonly iconName: string;
   readonly tone: GamingTone;
   readonly label: LocalizedString;
+};
+
+export type GamingMinecraftMapConfig = {
+  readonly embedUrl: string;
+  readonly coordsLabel: string;
+  readonly serverLabel: string;
+  readonly note: LocalizedString;
 };
 
 export type GamingArchiveItem = {

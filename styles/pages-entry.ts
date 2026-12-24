@@ -1,11 +1,13 @@
 import "./bento-home.css";
 import "./ref-page.css";
+import "./ref-sphere.css";
 import "./ref-pins.css";
 import "./gaming-page.css";
 import "./creative-page.css";
 import "./tech-page.css";
 import "./tech-media.css";
 import "./setup-page.css";
+import "./setup-terminal.css";
 import "./night-sky.css";
 import "./candy-desktop.css";
 import "./hub-bento.css";

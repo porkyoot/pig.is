@@ -22,6 +22,7 @@ const COPY = {
   toggleRotateAria: { fr: "Activer ou mettre en pause la rotation auto", en: "Toggle auto-rotation" },
   fullscreenAria: { fr: "Basculer le mode plein écran", en: "Toggle fullscreen mode" },
   copiedSuffix: { fr: "copié !", en: "copied!" },
+  comingSoon: { fr: "BIENTÔT DISPONIBLE", en: "COMING SOON" },
 } as const satisfies Record<string, LocalizedString>;
 
 type Hub3DShowcaseProps = {
@@ -30,6 +31,7 @@ type Hub3DShowcaseProps = {
   readonly modelUrl?: string | null;
   readonly expectedModelPath?: string;
   readonly placeholderNote?: LocalizedString;
+  readonly comingSoon?: boolean;
   readonly frameloop?: "always" | "demand";
   readonly showSceneControls?: boolean;
   readonly showSwitcher?: boolean;
@@ -90,6 +92,7 @@ function buildStageProps(props: Hub3DShowcaseProps, locale: Locale) {
     ...(props.modelUrl !== undefined ? { modelUrl: props.modelUrl } : {}),
     ...(props.expectedModelPath !== undefined ? { expectedModelPath: props.expectedModelPath } : {}),
     ...(props.placeholderNote !== undefined ? { placeholderMessage: t(props.placeholderNote, locale) } : {}),
+    ...(props.comingSoon === true ? { comingSoonLabel: t(COPY.comingSoon, locale) } : {}),
     ...(props.showSceneControls ? { sceneControlsCopy: buildSceneControlsCopy(locale) } : {}),
     ...(props.showSwitcher
       ? {

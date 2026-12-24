@@ -97,6 +97,17 @@ export const SETUP_ITEM_IMAGES: Readonly<Record<string, readonly string[]>> = {
     "/images/setup/items/hp-omen-17-ck2000nf-02.png",
     "/images/setup/items/hp-omen-17-ck2000nf-03.png",
   ],
+  "bigscreen-beyond": ["/images/setup/items/bigscreen-beyond-01.webp"],
+  "valve-base-stations": [
+    "/images/setup/items/valve-base-station-01.webp",
+    "/images/setup/items/valve-base-station-02.webp",
+  ],
+  "valve-index-controllers": [
+    "/images/setup/items/valve-index-controllers-01.webp",
+    "/images/setup/items/valve-index-controllers-02.webp",
+    "/images/setup/items/valve-index-controllers-03.webp",
+  ],
+  "project-babble-tracker": ["/images/setup/items/project-babble-tracker-01.webp"],
 };
 
 export function resolveSetupItemImages(id: string): readonly string[] {

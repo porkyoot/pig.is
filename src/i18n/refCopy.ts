@@ -1,7 +1,5 @@
 import { createTranslator, type Locale } from "./translator";
 
-export type RefCopy = ReturnType<typeof getRefCopy>;
-
 export function getRefCopy(locale: Locale) {
   const t = createTranslator(locale);
   return {

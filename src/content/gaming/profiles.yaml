@@ -17,25 +17,15 @@ profiles:
     note:
       fr: "Java Fabric / Quilt · Redstone & builds"
       en: "Java Fabric / Quilt · Redstone & builds"
-  - id: profile-steam
-    platform: "Steam"
-    brandKey: steam
-    iconName: sports_esports
-    handle: "@porkyoot"
-    copyValue: "porkyoot"
-    url: "https://steamcommunity.com"
-    note:
-      fr: "Indés, co-op chaotique & sandbox"
-      en: "Indies, chaotic co-op & sandbox"
   - id: profile-nintendo
     platform: "Nintendo Switch"
     brandKey: nintendoSwitch
     iconName: stadia_controller
-    handle: "porkyoot"
-    copyValue: "SW-0000-0000-0000"
+    handle: "Porkyoot"
+    copyValue: "SW-6605-2681-5219"
     note:
-      fr: "Animal Crossing, Mario Kart & Splatoon"
-      en: "Animal Crossing, Mario Kart & Splatoon"
+      fr: "Animal Crossing (Roquille), Mario Kart & Splatoon"
+      en: "Animal Crossing (Roquille), Mario Kart & Splatoon"
 playstyleTags:
   - id: cozy-sandbox
     iconName: cottage
@@ -67,3 +57,10 @@ playstyleTags:
     label:
       fr: "Co-op Nights"
       en: "Co-op Nights"
+minecraftMap:
+  embedUrl: "https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective"
+  coordsLabel: "world · X:381 Y:80 Z:110"
+  serverLabel: "map.fluff.care"
+  note:
+    fr: "Explorer mon coin en 3D sur la carte BlueMap en direct (glisser, zoomer, tourner)."
+    en: "Explore my base in 3D on the live BlueMap world viewer (drag, zoom, orbit)."

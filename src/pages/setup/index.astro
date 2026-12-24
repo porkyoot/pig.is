@@ -2,23 +2,22 @@
 import { getCollection } from "astro:content";
 import { PageHeroBanner } from "../../components/organisms/PageHeroBanner";
 import { SetupShowcase } from "../../components/organisms/SetupShowcase";
+import { SoftwareStackCard } from "../../components/organisms/SoftwareStackCard";
 import { SystemEnvTerminal } from "../../components/organisms/SystemEnvTerminal";
-import { VrStoryWindow } from "../../components/organisms/VrStoryWindow";
 import { BILINGUAL_SETUP_CATALOG } from "../../config/siteCatalog";
-import type { SetupGearEntry, SetupVrSystemData } from "../../domain/setupVr";
+import type { SetupVrSystemData } from "../../domain/setupVr";
 import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
 
-const gearRaw = await getCollection("setupGear");
 const vrSystemRaw = await getCollection("setupVrSystem");
+const gearCount = BILINGUAL_SETUP_CATALOG.length;
 
-const gearItems: readonly SetupGearEntry[] = gearRaw.map((entry) => entry.data);
-const gearCount = gearItems.length;
 const vrSystem: SetupVrSystemData = vrSystemRaw[0]?.data ?? {
   vrItems: [],
   vrNarrative: { fr: "", en: "" },
-  terminalPrompt: "[etoile@caelestia ~]$ ",
-  terminalCommand: "systeminfo",
+  terminalPrompt: "◀ 0s · ",
+  terminalCommand: "fastfetch",
   systemEntries: [],
+  softwareGroups: [],
 };
 
 const BANNER = {
@@ -27,8 +26,8 @@ const BANNER = {
     en: "SETUP & VR COMMAND CENTER",
   },
   subtitle: {
-    fr: "Explorateur interactif Jour/Nuit du bureau (19 équipements), rig VR Linux & environnement CachyOS / Hyprland",
-    en: "Interactive Day/Night desk explorer (19 gear items), Linux VR rig & CachyOS / Hyprland environment",
+    fr: `Explorateur interactif Jour/Nuit (${String(gearCount)} équipements bureau & VR), rig Bigscreen Beyond + Lighthouse + Babble & poste CachyOS`,
+    en: `Interactive Day/Night desk explorer (${String(gearCount)} desk & VR items), Bigscreen Beyond + Lighthouse + Babble rig & CachyOS workstation`,
   },
   badge: {
     fr: `${String(gearCount)} GEAR · VR · LINUX`,
@@ -39,19 +38,35 @@ const BANNER = {
 
 <BaseDesktopLayout
   title="SETUP & VR COMMAND CENTER — pig.is"
-  description="Setup bureau interactif Jour/Nuit (19 équipements locaux), rig VR Bigscreen Beyond + Project Babble + WayVR et poste CachyOS / Hyprland / GrapheneOS."
+  description="Setup bureau et VR interactif Jour/Nuit (Bigscreen Beyond, 2× Valve Base Stations, Valve Index Controllers, Project Babble) et poste CachyOS / Hyprland / Caelestia."
   activePath="/setup/"
   initialLocale="fr"
 >
   <div class="pig-setup-shell">
-    <PageHeroBanner
-      title={BANNER.title}
-      subtitle={BANNER.subtitle}
-      badgeLabel={BANNER.badge}
-      badgeTone="tertiary"
-      initialLocale="fr"
-      client:visible
-    />
+    <div class="pig-setup-topGrid">
+      <SystemEnvTerminal
+        prompt={vrSystem.terminalPrompt}
+        command={vrSystem.terminalCommand}
+        entries={vrSystem.systemEntries}
+        initialLocale="fr"
+        client:visible
+      />
+      <div class="pig-setup-topMain">
+        <PageHeroBanner
+          title={BANNER.title}
+          subtitle={BANNER.subtitle}
+          badgeLabel={BANNER.badge}
+          badgeTone="tertiary"
+          initialLocale="fr"
+          client:visible
+        />
+        <SoftwareStackCard
+          groups={vrSystem.softwareGroups ?? []}
+          initialLocale="fr"
+          client:visible
+        />
+      </div>
+    </div>
 
     <SetupShowcase
       catalog={BILINGUAL_SETUP_CATALOG}
@@ -60,21 +75,5 @@ const BANNER = {
       windowTitle="desk_view.exe"
       client:visible
     />
-
-    <div class="pig-setup-bottomGrid">
-      <VrStoryWindow
-        items={vrSystem.vrItems}
-        narrative={vrSystem.vrNarrative}
-        initialLocale="fr"
-        client:visible
-      />
-      <SystemEnvTerminal
-        prompt={vrSystem.terminalPrompt}
-        command={vrSystem.terminalCommand}
-        entries={vrSystem.systemEntries}
-        initialLocale="fr"
-        client:visible
-      />
-    </div>
   </div>
 </BaseDesktopLayout>

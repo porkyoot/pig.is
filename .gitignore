@@ -55,3 +55,9 @@ storybook-static/
 # Playwright E2E
 playwright-report/
 test-results/
+
+# Local untracked oversized design reference mockups
+.agents/refs/background.jpeg
+.agents/refs/badge-88x31.jpeg
+.agents/refs/etoile/
+.agents/refs/mockups/

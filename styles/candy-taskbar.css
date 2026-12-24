@@ -84,16 +84,17 @@
 }
 
 .candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb {
-  --m3e-button-small-container-height: 4.9rem;
-  --m3e-button-small-label-text-line-height: 4.9rem;
   inline-size: 4.9rem;
   block-size: 4.9rem;
   margin-block: -1.1rem;
-  margin-inline-start: -0.4rem;
+  margin-inline-start: 0;
+  padding: 0;
   background: transparent;
   border: 0;
+  border-radius: 0;
   box-shadow: none;
   overflow: visible;
+  text-decoration: none;
 }
 
 .candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb::before {
@@ -147,6 +148,11 @@
 }
 
 /* Horizontal inline label expansion */
+.candy-xp-taskbar__inlineLabel {
+  line-height: 1.4;
+  padding-block: 0.1rem;
+}
+
 .candy-xp-taskbar__inlineLabel[data-expanded="false"] {
   max-inline-size: 0;
   opacity: 0;

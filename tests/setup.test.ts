@@ -16,13 +16,13 @@ import {
 } from "../src/domain/setup";
 
 describe("bilingual setup catalog and domain logic", () => {
-  test("translates all 19 setup items across French and English with existing local images", () => {
+  test("translates all 23 setup items across French and English with existing local images", () => {
     const enCatalog = getLocalizedSetupCatalog("en");
     const frCatalog = getLocalizedSetupCatalog("fr");
 
-    expect(BILINGUAL_SETUP_CATALOG).toHaveLength(19);
-    expect(enCatalog).toHaveLength(19);
-    expect(frCatalog).toHaveLength(19);
+    expect(BILINGUAL_SETUP_CATALOG).toHaveLength(23);
+    expect(enCatalog).toHaveLength(23);
+    expect(frCatalog).toHaveLength(23);
     expect(existsSync(path.resolve(`public${SETUP_MAP_DAY_SRC}`))).toBe(true);
     expect(existsSync(path.resolve(`public${SETUP_MAP_NIGHT_SRC}`))).toBe(true);
 
@@ -45,8 +45,8 @@ describe("bilingual setup catalog and domain logic", () => {
     const frItems = getLocalizedSetupCatalog("fr");
     const enItems = getLocalizedSetupCatalog("en");
 
-    expect(filterSetupItems(enItems, DEFAULT_SETUP_FILTER)).toHaveLength(19);
-    expect(filterSetupItems(enItems, { category: "all", color: "all", query: "   " })).toHaveLength(19);
+    expect(filterSetupItems(enItems, DEFAULT_SETUP_FILTER)).toHaveLength(23);
+    expect(filterSetupItems(enItems, { category: "all", color: "all", query: "   " })).toHaveLength(23);
     expect(
       filterSetupItems(frItems, { category: "peripherals", color: "pink", query: "  Clavier  " }).map(
         (i) => i.id,
@@ -61,7 +61,8 @@ describe("bilingual setup catalog and domain logic", () => {
   test("counts categories, wraps indices, and looks up items by id", () => {
     const counts = countItemsByCategory(getLocalizedSetupCatalog("en"));
     expect(counts).toEqual({
-      all: 19,
+      all: 23,
+      vr: 4,
       audio: 4,
       peripherals: 5,
       compute: 3,

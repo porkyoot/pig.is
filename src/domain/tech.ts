@@ -78,7 +78,7 @@ export type GithubRepoApiItem = {
   readonly html_url?: unknown;
 };
 
-export type YoutubeOEmbedPayload = {
+type YoutubeOEmbedPayload = {
   readonly title?: unknown;
   readonly author_name?: unknown;
   readonly thumbnail_url?: unknown;

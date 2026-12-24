@@ -105,6 +105,28 @@
   --xp-tab-min-width: 7.5rem;
   --xp-press-shift: 1px;
   --xp-lift-shift: -1px;
+
+  /* Individual Colorful Navrail Button Tokens (Light) */
+  --xp-nav-ref-ink: #a11657;
+  --xp-nav-ref-tint: rgba(244, 158, 197, 0.24);
+  --xp-nav-ref-active-bg: #ffcee5;
+  --xp-nav-ref-active-ink: #660734;
+  --xp-nav-gaming-ink: #1a6d2b;
+  --xp-nav-gaming-tint: rgba(117, 201, 96, 0.24);
+  --xp-nav-gaming-active-bg: #c7f6c0;
+  --xp-nav-gaming-active-ink: #0d4518;
+  --xp-nav-creative-ink: #8f4f00;
+  --xp-nav-creative-tint: rgba(255, 196, 56, 0.28);
+  --xp-nav-creative-active-bg: #ffe799;
+  --xp-nav-creative-active-ink: #4d2900;
+  --xp-nav-tech-ink: #0e5a8a;
+  --xp-nav-tech-tint: rgba(88, 213, 232, 0.26);
+  --xp-nav-tech-active-bg: #c2f0ff;
+  --xp-nav-tech-active-ink: #063554;
+  --xp-nav-setup-ink: #5b2c91;
+  --xp-nav-setup-tint: rgba(184, 146, 255, 0.26);
+  --xp-nav-setup-active-bg: #e2cfff;
+  --xp-nav-setup-active-ink: #34115e;
 }
 
 [data-theme="dark"],
@@ -181,4 +203,26 @@
   --xp-tray-bg: linear-gradient(180deg, rgba(24, 20, 42, 0.78) 0%, rgba(32, 27, 56, 0.84) 100%);
   --xp-tray-border: rgba(168, 244, 255, 0.18);
   --xp-tray-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+
+  /* Individual Colorful Navrail Button Tokens (Dark) */
+  --xp-nav-ref-ink: #ffa0d0;
+  --xp-nav-ref-tint: rgba(244, 158, 197, 0.14);
+  --xp-nav-ref-active-bg: rgba(244, 158, 197, 0.3);
+  --xp-nav-ref-active-ink: #ffe6f3;
+  --xp-nav-gaming-ink: #8ef297;
+  --xp-nav-gaming-tint: rgba(117, 201, 96, 0.14);
+  --xp-nav-gaming-active-bg: rgba(117, 201, 96, 0.28);
+  --xp-nav-gaming-active-ink: #e8ffe8;
+  --xp-nav-creative-ink: #ffdc66;
+  --xp-nav-creative-tint: rgba(255, 196, 56, 0.14);
+  --xp-nav-creative-active-bg: rgba(255, 196, 56, 0.28);
+  --xp-nav-creative-active-ink: #fff6d4;
+  --xp-nav-tech-ink: #82ebff;
+  --xp-nav-tech-tint: rgba(88, 213, 232, 0.14);
+  --xp-nav-tech-active-bg: rgba(88, 213, 232, 0.28);
+  --xp-nav-tech-active-ink: #e5fcff;
+  --xp-nav-setup-ink: #d6b4ff;
+  --xp-nav-setup-tint: rgba(184, 146, 255, 0.16);
+  --xp-nav-setup-active-bg: rgba(184, 146, 255, 0.3);
+  --xp-nav-setup-active-ink: #f4ebff;
 }

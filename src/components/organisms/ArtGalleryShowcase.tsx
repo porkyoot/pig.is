@@ -1,27 +1,31 @@
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import { type ArtworkFilter, type ArtworkItem, filterArtworks } from "../../domain/creative";
+import {
+  type ArtworkFilter,
+  type ArtworkItem,
+  type ArtworkVersion,
+  type ArtworkVersionFilter,
+  extractArtworkVersions,
+  filterArtworks,
+} from "../../domain/creative";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
-import { syncModalOpenState } from "../../runtime/dialogModal";
 import { type LocalizedString, t } from "../../stores/uiStore";
-import { BrandIcon } from "../atoms/BrandIcon";
-import { Button } from "../atoms/Button";
 import { Chip } from "../atoms/Chip";
+import { ArtworkLightboxDialog, renderArtworkPlatformBadge } from "../molecules/ArtworkLightboxDialog";
 import { WindowCard } from "./WindowCard";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
-const metaRowStyle = css({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "2",
-});
-const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3", padding: "5" });
-const modalFooterStyle = css({
+const filtersBarStyle = css({
   display: "flex",
   flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
+});
+const metaRowStyle = css({
+  display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
@@ -30,14 +34,14 @@ const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
   title: { fr: "art_gallery.exe", en: "art_gallery.exe" },
-  subtitle: { fr: "Galerie 2D · FurAffinity & deviantArt", en: "2D Art Gallery · FurAffinity & deviantArt" },
+  subtitle: {
+    fr: "Galerie 2D · Commissions, VRChat, FurAffinity & deviantArt",
+    en: "2D Art Gallery · Commissions, VRChat, FurAffinity & deviantArt",
+  },
   filterAria: { fr: "Filtrer la galerie 2D", en: "Filter 2D art gallery" },
+  versionAria: { fr: "Filtrer par version d'Étoile", en: "Filter by Étoile version" },
+  allVersions: { fr: "Toutes", en: "All" },
   openPrefix: { fr: "Ouvrir l'illustration", en: "Inspect artwork" },
-  close: { fr: "Fermer", en: "Close" },
-  prev: { fr: "Précédente", en: "Previous" },
-  next: { fr: "Suivante", en: "Next" },
-  viewOriginalFa: { fr: "Voir sur FurAffinity", en: "View on FurAffinity" },
-  viewOriginalDa: { fr: "Voir sur deviantArt", en: "View on deviantArt" },
 } as const satisfies Record<string, LocalizedString>;
 
 const FILTERS: readonly {
@@ -46,8 +50,13 @@ const FILTERS: readonly {
   readonly label: LocalizedString;
 }[] = [
   { id: "all", iconName: "apps", label: { fr: "Tous", en: "All" } },
-  { id: "character-art", iconName: "palette", label: { fr: "Character Art", en: "Character Art" } },
-  { id: "friends-fanart", iconName: "favorite", label: { fr: "Friends & Fanart", en: "Friends & Fanart" } },
+  { id: "character-art", iconName: "palette", label: { fr: "Commissions & Art", en: "Commissions & Art" } },
+  {
+    id: "vrchat-screenshots",
+    iconName: "vrpano",
+    label: { fr: "Captures VRChat", en: "VRChat Screenshots" },
+  },
+  { id: "friends-fanart", iconName: "favorite", label: { fr: "Emotes & Fanart", en: "Emotes & Fanart" } },
   { id: "logos-badges", iconName: "verified", label: { fr: "Logos & Badges", en: "Logos & Badges" } },
 ];
 
@@ -64,104 +73,77 @@ function renderArtworkTile(item: ArtworkItem, idx: number, locale: Locale, onOpe
       <img src={item.imageSrc} alt={title} className="pig-creative-artThumb" loading="lazy" />
       <div className={metaRowStyle}>
         <strong className={typography({ role: "label" })}>{title}</strong>
-        <BrandIcon brandKey={item.platform} useBrandColor size="xs" />
+        {renderArtworkPlatformBadge(item.platform, "xs")}
+      </div>
+      <div className={metaRowStyle}>
+        <span className={`${typography({ role: "mono" })} ${mutedStyle}`}>{item.artist}</span>
+        {item.version !== undefined && (
+          <span className="pig-version-pill" data-version={item.version}>
+            {item.version}
+          </span>
+        )}
       </div>
     </button>
   );
 }
 
-function renderLightboxFooter(args: {
-  readonly item: ArtworkItem;
-  readonly index: number;
-  readonly total: number;
+function renderVersionSegmented(args: {
+  readonly versions: readonly ArtworkVersion[];
+  readonly selected: ArtworkVersionFilter;
   readonly locale: Locale;
-  readonly onStep: (delta: number) => void;
+  readonly onSelect: (next: ArtworkVersionFilter) => void;
 }) {
-  const cta = args.item.platform === "furaffinity" ? COPY.viewOriginalFa : COPY.viewOriginalDa;
+  if (args.versions.length === 0) {
+    return null;
+  }
+  const options: readonly ArtworkVersionFilter[] = ["all", ...args.versions];
   return (
-    <div className={modalFooterStyle}>
-      <Button
-        label={t(COPY.prev, args.locale)}
-        ariaLabel={t(COPY.prev, args.locale)}
-        variant="tonal"
-        iconName="chevron_left"
-        onClick={() => args.onStep(-1)}
-      />
-      <a
-        href={args.item.originalUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pig-creative-gumroadBtn"
-      >
-        <BrandIcon brandKey={args.item.platform} size="sm" />
-        <span>{t(cta, args.locale)}</span>
-      </a>
-      <Button
-        label={t(COPY.next, args.locale)}
-        ariaLabel={t(COPY.next, args.locale)}
-        variant="tonal"
-        iconName="chevron_right"
-        onClick={() => args.onStep(1)}
-      />
-    </div>
-  );
-}
-
-function renderArtworkLightbox(args: {
-  readonly dialogRef: RefObject<HTMLDialogElement | null>;
-  readonly item: ArtworkItem | undefined;
-  readonly index: number;
-  readonly total: number;
-  readonly locale: Locale;
-  readonly onStep: (delta: number) => void;
-  readonly onClose: () => void;
-}) {
-  const { dialogRef, item, index, total, locale, onStep, onClose } = args;
-  const label = item !== undefined ? t(item.title, locale) : t(COPY.title, locale);
-  return (
-    <dialog ref={dialogRef} className="pig-ref-dialog" aria-label={label} onClose={onClose}>
-      {item !== undefined && (
-        <div className={modalBodyStyle}>
-          <div className={metaRowStyle}>
-            <h3 className={typography({ role: "headline" })}>{label}</h3>
-            <Button
-              label={t(COPY.close, locale)}
-              ariaLabel={t(COPY.close, locale)}
-              variant="tonal"
-              iconName="close"
-              onClick={onClose}
-            />
-          </div>
-          <img src={item.imageSrc} alt={label} className="pig-ref-dialog__img" />
-          <p className={typography({ role: "body" })}>{t(item.caption, locale)}</p>
-          <p className={`${typography({ role: "mono" })} ${mutedStyle}`}>
-            {`${item.artist} · ${index + 1} / ${total}`}
-          </p>
-          {renderLightboxFooter({ item, index, total, locale, onStep })}
-        </div>
-      )}
-    </dialog>
-  );
-}
-
-function renderGalleryFilterBar(
-  filter: ArtworkFilter,
-  locale: Locale,
-  onSelect: (next: ArtworkFilter) => void,
-) {
-  return (
-    <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, locale)}>
-      {FILTERS.map((entry) => (
-        <Chip
-          key={entry.id}
-          label={t(entry.label, locale)}
-          iconName={entry.iconName}
-          tone="secondary"
-          selected={filter === entry.id}
-          onClick={() => onSelect(entry.id)}
-        />
+    <section className="pig-version-seg" aria-label={t(COPY.versionAria, args.locale)}>
+      {options.map((ver) => (
+        <button
+          key={ver}
+          type="button"
+          className="pig-version-seg__btn"
+          data-version={ver}
+          aria-pressed={args.selected === ver}
+          onClick={() => args.onSelect(ver)}
+        >
+          {ver === "all" ? t(COPY.allVersions, args.locale) : ver}
+        </button>
       ))}
     </section>
+  );
+}
+
+function renderGalleryFilterBar(args: {
+  readonly filter: ArtworkFilter;
+  readonly versionFilter: ArtworkVersionFilter;
+  readonly versions: readonly ArtworkVersion[];
+  readonly locale: Locale;
+  readonly onSelectCategory: (next: ArtworkFilter) => void;
+  readonly onSelectVersion: (next: ArtworkVersionFilter) => void;
+}) {
+  return (
+    <div className={filtersBarStyle}>
+      <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, args.locale)}>
+        {FILTERS.map((entry) => (
+          <Chip
+            key={entry.id}
+            label={t(entry.label, args.locale)}
+            iconName={entry.iconName}
+            tone="secondary"
+            selected={args.filter === entry.id}
+            onClick={() => args.onSelectCategory(entry.id)}
+          />
+        ))}
+      </section>
+      {renderVersionSegmented({
+        versions: args.versions,
+        selected: args.versionFilter,
+        locale: args.locale,
+        onSelect: args.onSelectVersion,
+      })}
+    </div>
   );
 }
 
@@ -170,6 +152,33 @@ function stepCircularIndex(prev: number | null, delta: number, total: number): n
     return null;
   }
   return prev === null ? 0 : (prev + delta + total) % total;
+}
+
+function renderGalleryContent(args: {
+  readonly filter: ArtworkFilter;
+  readonly versionFilter: ArtworkVersionFilter;
+  readonly versions: readonly ArtworkVersion[];
+  readonly visible: readonly ArtworkItem[];
+  readonly locale: Locale;
+  readonly onSelectCategory: (next: ArtworkFilter) => void;
+  readonly onSelectVersion: (next: ArtworkVersionFilter) => void;
+  readonly onOpenTile: (index: number) => void;
+}) {
+  return (
+    <div className={stackStyle}>
+      {renderGalleryFilterBar({
+        filter: args.filter,
+        versionFilter: args.versionFilter,
+        versions: args.versions,
+        locale: args.locale,
+        onSelectCategory: args.onSelectCategory,
+        onSelectVersion: args.onSelectVersion,
+      })}
+      <div className="pig-creative-galleryGrid">
+        {args.visible.map((item, idx) => renderArtworkTile(item, idx, args.locale, args.onOpenTile))}
+      </div>
+    </div>
+  );
 }
 
 export function ArtGalleryShowcase({
@@ -181,14 +190,11 @@ export function ArtGalleryShowcase({
 }) {
   const locale = useHydratedLocale(initialLocale);
   const [filter, setFilter] = useState<ArtworkFilter>("all");
+  const [versionFilter, setVersionFilter] = useState<ArtworkVersionFilter>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const visible = filterArtworks(artworks, filter);
+  const versions = extractArtworkVersions(artworks);
+  const visible = filterArtworks(artworks, filter, versionFilter);
   const activeItem = selectedIndex !== null ? visible[selectedIndex] : undefined;
-
-  useEffect(() => {
-    syncModalOpenState(dialogRef.current, selectedIndex !== null && activeItem !== undefined);
-  }, [selectedIndex, activeItem]);
 
   return (
     <WindowCard
@@ -197,24 +203,30 @@ export function ArtGalleryShowcase({
       iconName="brush"
       tone="secondary"
     >
-      <div className={stackStyle}>
-        {renderGalleryFilterBar(filter, locale, (next) => {
+      {renderGalleryContent({
+        filter,
+        versionFilter,
+        versions,
+        visible,
+        locale,
+        onSelectCategory: (next) => {
           setFilter(next);
           setSelectedIndex(null);
-        })}
-        <div className="pig-creative-galleryGrid">
-          {visible.map((item, idx) => renderArtworkTile(item, idx, locale, setSelectedIndex))}
-        </div>
-      </div>
-      {renderArtworkLightbox({
-        dialogRef,
-        item: activeItem,
-        index: selectedIndex ?? 0,
-        total: visible.length,
-        locale,
-        onStep: (delta) => setSelectedIndex((prev) => stepCircularIndex(prev, delta, visible.length)),
-        onClose: () => setSelectedIndex(null),
+        },
+        onSelectVersion: (next) => {
+          setVersionFilter(next);
+          setSelectedIndex(null);
+        },
+        onOpenTile: setSelectedIndex,
       })}
+      <ArtworkLightboxDialog
+        item={activeItem}
+        index={selectedIndex ?? 0}
+        total={visible.length}
+        locale={locale}
+        onStep={(delta) => setSelectedIndex((prev) => stepCircularIndex(prev, delta, visible.length))}
+        onClose={() => setSelectedIndex(null)}
+      />
     </WindowCard>
   );
 }

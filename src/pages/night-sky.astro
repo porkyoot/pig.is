@@ -19,6 +19,7 @@ const canonicalUrl = new URL("/night-sky/", Astro.site ?? "https://pig.is").href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{copy.pageTitle}</title>
     <meta name="description" content={copy.pageDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
   </head>

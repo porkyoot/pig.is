@@ -153,13 +153,19 @@
         {
           "id": "vrHeadset",
           "label": { "fr": "Casque VR & contrôleurs", "en": "VR Headset & Controllers" },
-          "value": { "fr": "À renseigner", "en": "To be updated" },
+          "value": {
+            "fr": "Bigscreen Beyond · 2× Valve Base Stations 2.0 · 2× Valve Index Controllers",
+            "en": "Bigscreen Beyond · 2× Valve Base Stations 2.0 · 2× Valve Index Controllers"
+          },
           "editable": true
         },
         {
           "id": "vtuberTracking",
-          "label": { "fr": "Suivi facial / logiciel VTuber", "en": "Facial Tracking / VTuber Software" },
-          "value": { "fr": "À renseigner", "en": "To be updated" },
+          "label": { "fr": "Suivi facial / logiciel VR", "en": "Facial Tracking / VR Software" },
+          "value": {
+            "fr": "Project Babble (Bleu) · Baballonia · VRCFaceTracking · WayVR / Envision",
+            "en": "Project Babble (Blue) · Baballonia · VRCFaceTracking · WayVR / Envision"
+          },
           "editable": true
         },
         {

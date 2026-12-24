@@ -6,6 +6,7 @@ import { PageHeroBanner } from "../src/components/organisms/PageHeroBanner";
 import { StorefrontPortalsCard } from "../src/components/organisms/StorefrontPortalsCard";
 import {
   type ArtworkItem,
+  extractArtworkVersions,
   filterArtworks,
   filterGumroadAssets,
   type GumroadAssetItem,
@@ -19,8 +20,8 @@ const SAMPLE_ASSETS: readonly GumroadAssetItem[] = [
     category: "shader",
     isFree: true,
     priceLabel: "$0+ (Free / PWYW)",
-    previewImage: "/images/creative/shader-blackhole.svg",
-    gumroadUrl: "https://porkyoot.gumroad.com",
+    previewImage: "/images/creative/gumroad-gg-all.webp",
+    gumroadUrl: "https://porky00t.gumroad.com/l/gg-ALL",
     title: {
       fr: "Relativistic Black Hole & Wormhole Shader",
       en: "Relativistic Black Hole & Wormhole Shader",
@@ -45,6 +46,7 @@ const SAMPLE_ARTWORKS: readonly ArtworkItem[] = [
   {
     id: "art-1",
     category: "character-art",
+    version: "v3",
     platform: "furaffinity",
     imageSrc: "/images/etoile/portrait-cutepose.png",
     originalUrl: "https://www.furaffinity.net/user/porkyoot",
@@ -55,6 +57,7 @@ const SAMPLE_ARTWORKS: readonly ArtworkItem[] = [
   {
     id: "art-2",
     category: "logos-badges",
+    version: "v1",
     platform: "deviantart",
     imageSrc: "/badge-88x31.svg",
     originalUrl: "https://www.deviantart.com/porkyoot",
@@ -88,11 +91,13 @@ describe("Creative domain filters & portals", () => {
 
     expect(filterArtworks(SAMPLE_ARTWORKS, "all")).toHaveLength(2);
     expect(filterArtworks(SAMPLE_ARTWORKS, "logos-badges").map((i) => i.id)).toEqual(["art-2"]);
-    expect(STOREFRONT_PORTALS.map((p) => p.brandKey)).toEqual([
-      "gumroad",
-      "furaffinity",
-      "deviantart",
-      "github",
+    expect(filterArtworks(SAMPLE_ARTWORKS, "all", "v3").map((i) => i.id)).toEqual(["art-1"]);
+    expect(extractArtworkVersions(SAMPLE_ARTWORKS)).toEqual(["v1", "v3"]);
+    expect(STOREFRONT_PORTALS.map((p) => p.id)).toEqual([
+      "portal-gumroad",
+      "portal-furaffinity",
+      "portal-deviantart",
+      "portal-github",
     ]);
   });
 });
@@ -120,7 +125,7 @@ describe("Creative Workshop interactive components", () => {
     expect(screen.getByText("gumroad_assets.exe").textContent).toBe("gumroad_assets.exe");
     expect(screen.getByText("storefront_hubs.exe").textContent).toBe("storefront_hubs.exe");
     expect(screen.getByText("art_gallery.exe").textContent).toBe("art_gallery.exe");
-    expect(screen.getByText("Vibecode Tech & Creations").textContent).toBe("Vibecode Tech & Creations");
+    expect(screen.getByText("Gumroad Store").textContent).toBe("Gumroad Store");
 
     // Filter Gumroad assets to Free / $0+
     fireEvent.click(screen.getByText("Free / $0+"));

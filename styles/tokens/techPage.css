@@ -24,6 +24,12 @@
   --tech-yt-play-ink: #ffffff;
   --tech-github-btn-bg: linear-gradient(180deg, #323956 0%, #1d2238 100%);
   --tech-github-btn-ink: #f4f7ff;
+
+  --gh-level-0: rgba(116, 101, 136, 0.16);
+  --gh-level-1: rgba(117, 201, 104, 0.38);
+  --gh-level-2: rgba(117, 201, 104, 0.65);
+  --gh-level-3: rgba(59, 181, 232, 0.82);
+  --gh-level-4: #f49ec5;
 }
 
 [data-theme="dark"],
@@ -31,4 +37,5 @@
   --tech-card-bg: rgba(24, 27, 56, 0.78);
   --tech-card-bg-hover: rgba(38, 42, 82, 0.94);
   --tech-card-border: rgba(168, 244, 255, 0.22);
+  --gh-level-0: rgba(168, 244, 255, 0.1);
 }

@@ -198,8 +198,8 @@ export const FANART_GUIDELINES: readonly FanartRuleItem[] = [
     id: "chubby",
     iconName: "favorite",
     text: {
-      fr: "Proportions toujours rondouillettes / chubby (ventre rond, pattes potelées, silhouette douce).",
-      en: "Always keep chubby / plump proportions (soft belly, rounded paws, plush silhouette).",
+      fr: "Proportions toujours rondouillettes / chubby — dessine Étoile aussi rond et gros que tu veux ! (ventre doux, pattes potelées, silhouette bien moelleuse).",
+      en: "Always keep chubby / plump proportions — feel free to draw Étoile as fat as you want! (soft belly, rounded paws, plush silhouette).",
     },
   },
   {
@@ -222,7 +222,7 @@ export const FANART_GUIDELINES: readonly FanartRuleItem[] = [
 
 export const REF_CREDITS = {
   baseAvatarName: "AmaamaDaifukuDragons v1.0.3",
-  defaultBoothUrl: "https://booth.pm/en/search/AmaamaDaifukuDragons",
+  defaultBoothUrl: "https://booth.pm/en/items/7793252",
   diyCredit: {
     fr: "Fait maison (DIY) par Étoile (@porkyoot) avec outillage assisté / vibecode.",
     en: "DIY by Étoile (@porkyoot) using custom assisted tooling & vibecode.",

@@ -1,6 +1,6 @@
 import type { LocalizedString } from "../stores/uiStore";
 
-export type MarkingCategory = "constellation" | "marking" | "accessory";
+type MarkingCategory = "constellation" | "marking" | "accessory";
 
 export type MarkingDetailItem = {
   readonly id: string;

@@ -49,6 +49,7 @@ export function Chip({
   selected = false,
   tone = "default",
   iconName,
+  leading,
   count,
   ariaLabel,
   className,
@@ -59,6 +60,7 @@ export function Chip({
   readonly selected?: boolean;
   readonly tone?: ChipTone;
   readonly iconName?: string;
+  readonly leading?: ReactNode;
   readonly count?: number;
   readonly ariaLabel?: string;
   readonly className?: string;
@@ -68,12 +70,18 @@ export function Chip({
   const toneClass = ` pig-chip-tone--${tone}`;
   const composedClass = `${chip({ selected, tone })} pig-chip-pill${toneClass}${className ? ` ${className}` : ""}`;
   const textLabel = count !== undefined ? `${label} (${count})` : label;
-  const inner = (
-    <>
-      {iconName !== undefined && <M3eIcon slot="icon" name={iconName} filled={selected} />}
-      {textLabel}
-    </>
-  );
+  const inner =
+    leading !== undefined ? (
+      <span className="pig-chip-inline">
+        <span className="pig-chip-leading">{leading}</span>
+        <span>{textLabel}</span>
+      </span>
+    ) : (
+      <>
+        {iconName !== undefined && <M3eIcon slot="icon" name={iconName} filled={selected} />}
+        {textLabel}
+      </>
+    );
 
   return renderChipElement({
     selected,

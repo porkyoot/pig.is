@@ -3,6 +3,7 @@ import identityRaw from "../../content/data/identity.json";
 import setupCoreRaw from "../../content/data/setupCore.json";
 import setupMountsRaw from "../../content/data/setupMounts.json";
 import setupPeripheralsRaw from "../../content/data/setupPeripherals.json";
+import setupVrRaw from "../../content/data/setupVr.json";
 import universeRaw from "../../content/data/universe.json";
 import { type BilingualSetupItem, localizeSetupItems, type SetupItem } from "../domain/setup";
 import {
@@ -96,6 +97,7 @@ export const BILINGUAL_SETUP_CATALOG: readonly BilingualSetupItem[] = attachImag
   ...(setupCoreRaw as readonly RawSetupSeed[]),
   ...(setupMountsRaw as readonly RawSetupSeed[]),
   ...(setupPeripheralsRaw as readonly RawSetupSeed[]),
+  ...(setupVrRaw as readonly RawSetupSeed[]),
 ]);
 
 export function getLocalizedSetupCatalog(locale: Locale): readonly SetupItem[] {

@@ -1,6 +1,5 @@
-import { forceCollide, forceX, forceY } from "d3-force";
 import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ForceGraph2D, { type ForceGraphMethods, type LinkObject, type NodeObject } from "react-force-graph-2d";
+import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
 import {
   buildConstellationGraph,
   type ConstellationEntry,
@@ -8,46 +7,21 @@ import {
   type ConstellationGraphNode,
 } from "../../domain/constellationGraph";
 import type { ThemeMode } from "../../domain/preferences";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { Locale } from "../../i18n/translator";
+import { drawConstellationNode } from "../../runtime/constellationCanvas";
 import {
-  drawConstellationLink,
-  drawConstellationNode,
-  drawHoveredNodeToast,
-} from "../../runtime/constellationCanvas";
+  configureConstellationForces,
+  type FgLink,
+  type FgNode,
+  paintConstellationLink,
+  paintConstellationPointerArea,
+  renderConstellationOverlay,
+} from "../../runtime/constellationGraphSetup";
+import { ConstellationSparklePool } from "../../runtime/constellationSparkles";
 import { getConstellationTheme } from "../../tokens/constellationPalette";
 
-type FgNode = NodeObject<ConstellationGraphNode>;
-type FgLink = LinkObject<ConstellationGraphNode, ConstellationGraphLink>;
-
 const DEFAULT_SIZE = { width: 560, height: 560 };
-
-function configureSimulationForces(fg: ForceGraphMethods<FgNode, FgLink>) {
-  const collideForce = forceCollide<FgNode>((node) => (node.radius ?? 20) + 22).iterations(3);
-  fg.d3Force("collide", collideForce);
-  fg.d3Force(
-    "x",
-    forceX<FgNode>(0).strength((node) => (node.kind === "hub" ? 0.24 : 0.03)),
-  );
-  fg.d3Force(
-    "y",
-    forceY<FgNode>(0).strength((node) => (node.kind === "hub" ? 0.24 : 0.03)),
-  );
-
-  const charge = fg.d3Force("charge");
-  if (charge !== undefined && typeof charge.strength === "function") {
-    charge.strength(-205);
-  }
-  const linkForce = fg.d3Force("link");
-  if (linkForce !== undefined && typeof linkForce.distance === "function") {
-    linkForce.distance((link: FgLink) => {
-      if (link.dashed) {
-        return 128;
-      }
-      return link.kind === "backbone" ? 96 : 74;
-    });
-  }
-  fg.d3ReheatSimulation();
-}
 
 function useContainerSize(ref: RefObject<HTMLDivElement | null>) {
   const [size, setSize] = useState(DEFAULT_SIZE);
@@ -74,13 +48,6 @@ function useContainerSize(ref: RefObject<HTMLDivElement | null>) {
   }, [ref]);
 
   return size;
-}
-
-function paintNodePointerArea(node: FgNode, color: string, ctx: CanvasRenderingContext2D) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(node.x ?? 0, node.y ?? 0, node.radius * 1.25 + 6, 0, Math.PI * 2);
-  ctx.fill();
 }
 
 function useHoverFreeze() {
@@ -110,7 +77,7 @@ function useGraphFitEffects(
 ) {
   useEffect(() => {
     if (fgRef.current !== undefined && nodeCount > 0) {
-      configureSimulationForces(fgRef.current);
+      configureConstellationForces(fgRef.current);
     }
   }, [fgRef, nodeCount]);
 
@@ -123,28 +90,68 @@ function useGraphFitEffects(
   }, [fgRef, size.width, size.height]);
 }
 
-function paintGraphLink(
-  link: FgLink,
-  ctx: CanvasRenderingContext2D,
-  palette: ReturnType<typeof getConstellationTheme>,
-) {
-  drawConstellationLink(
-    ctx,
-    {
-      kind: link.kind,
-      dashed: link.dashed,
-      source: link.source ?? "",
-      target: link.target ?? "",
-    },
-    palette,
-  );
-}
-
 function useBuiltGraphData(entries: readonly ConstellationEntry[]) {
   return useMemo(() => {
     const built = buildConstellationGraph(entries);
     return { nodes: built.nodes.map((n) => ({ ...n })), links: built.links.map((l) => ({ ...l })) };
   }, [entries]);
+}
+
+function useSparklePool(): ConstellationSparklePool {
+  const poolRef = useRef<ConstellationSparklePool | null>(null);
+  if (poolRef.current === null) {
+    poolRef.current = new ConstellationSparklePool();
+  }
+  return poolRef.current;
+}
+
+function renderForceGraphStage(args: {
+  readonly fgRef: RefObject<ForceGraphMethods<FgNode, FgLink> | undefined>;
+  readonly size: { readonly width: number; readonly height: number };
+  readonly graphData: { readonly nodes: FgNode[]; readonly links: FgLink[] };
+  readonly palette: ReturnType<typeof getConstellationTheme>;
+  readonly hoveredId: string | null;
+  readonly hoveredNode: FgNode | undefined;
+  readonly sparklePool: ConstellationSparklePool;
+  readonly reducedMotion: boolean;
+  readonly locale: Locale;
+  readonly onNodeHover: (node: FgNode | null, prev: FgNode | null) => void;
+  readonly onSelectNode: (node: ConstellationGraphNode) => void;
+}) {
+  return (
+    <ForceGraph2D<ConstellationGraphNode, ConstellationGraphLink>
+      ref={args.fgRef}
+      width={args.size.width}
+      height={args.size.height}
+      graphData={args.graphData}
+      backgroundColor={args.palette.canvasBg}
+      d3VelocityDecay={0.34}
+      d3AlphaDecay={0.025}
+      warmupTicks={40}
+      cooldownTicks={140}
+      nodeCanvasObject={(node, ctx) =>
+        drawConstellationNode({ ctx, node, theme: args.palette, hoveredId: args.hoveredId })
+      }
+      nodePointerAreaPaint={paintConstellationPointerArea}
+      linkCanvasObject={(link, ctx) => paintConstellationLink(link, ctx, args.palette)}
+      onNodeHover={args.onNodeHover}
+      onNodeClick={args.onSelectNode}
+      onNodeDrag={() => args.sparklePool.unlockAudio()}
+      onRenderFramePost={(ctx) =>
+        renderConstellationOverlay({
+          ctx,
+          nodes: args.graphData.nodes,
+          hoveredNode: args.hoveredNode,
+          sparklePool: args.sparklePool,
+          reducedMotion: args.reducedMotion,
+          palette: args.palette,
+          locale: args.locale,
+        })
+      }
+      onEngineStop={() => args.fgRef.current?.zoomToFit(320, 32)}
+      showPointerCursor={(obj) => obj !== undefined}
+    />
+  );
 }
 
 export function ConstellationCanvasStage({
@@ -160,6 +167,8 @@ export function ConstellationCanvasStage({
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const fgRef = useRef<ForceGraphMethods<FgNode, FgLink> | undefined>(undefined);
+  const sparklePool = useSparklePool();
+  const reducedMotion = useReducedMotion();
   const size = useContainerSize(containerRef);
   const { hoveredId, onNodeHover } = useHoverFreeze();
   const palette = useMemo(() => getConstellationTheme(theme), [theme]);
@@ -169,26 +178,24 @@ export function ConstellationCanvasStage({
   useGraphFitEffects(fgRef, graphData.nodes.length, size);
 
   return (
-    <div ref={containerRef} className="hub-constellation__stage">
-      <ForceGraph2D<ConstellationGraphNode, ConstellationGraphLink>
-        ref={fgRef}
-        width={size.width}
-        height={size.height}
-        graphData={graphData}
-        backgroundColor={palette.canvasBg}
-        d3VelocityDecay={0.34}
-        d3AlphaDecay={0.025}
-        warmupTicks={40}
-        cooldownTicks={140}
-        nodeCanvasObject={(node, ctx) => drawConstellationNode({ ctx, node, theme: palette, hoveredId })}
-        nodePointerAreaPaint={paintNodePointerArea}
-        linkCanvasObject={(link, ctx) => paintGraphLink(link, ctx, palette)}
-        onNodeHover={onNodeHover}
-        onNodeClick={onSelectNode}
-        onRenderFramePost={(ctx) => drawHoveredNodeToast({ ctx, node: hoveredNode, theme: palette, locale })}
-        onEngineStop={() => fgRef.current?.zoomToFit(320, 32)}
-        showPointerCursor={(obj) => obj !== undefined}
-      />
+    <div
+      ref={containerRef}
+      className="hub-constellation__stage"
+      onPointerDown={() => sparklePool.unlockAudio()}
+    >
+      {renderForceGraphStage({
+        fgRef,
+        size,
+        graphData,
+        palette,
+        hoveredId,
+        hoveredNode,
+        sparklePool,
+        reducedMotion,
+        locale,
+        onNodeHover,
+        onSelectNode,
+      })}
     </div>
   );
 }

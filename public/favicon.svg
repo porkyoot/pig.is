@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 70 70" width="64" height="64">
+  <title>Étoile — Home</title>
+  <defs>
+    <radialGradient id="starBody" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffe0ef" />
+      <stop offset="52%" stop-color="#f9a4cb" />
+      <stop offset="100%" stop-color="#e36d9f" />
+    </radialGradient>
+    <linearGradient id="starSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="snoutGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd2e6" />
+      <stop offset="100%" stop-color="#f38bb8" />
+    </linearGradient>
+  </defs>
+  <!-- Plump rounded 5-pointed star body -->
+  <path
+    d="M32 4.5 C36.2 4.5 38.6 15.2 42.2 17.8 C45.8 20.4 57.2 19.6 58.6 23.6 C60 27.6 50.8 33.4 49.4 37.6 C48 41.8 52.6 52.2 49.2 54.8 C45.8 57.4 36.4 50.2 32 50.2 C27.6 50.2 18.2 57.4 14.8 54.8 C11.4 52.2 16 41.8 14.6 37.6 C13.2 33.4 4 27.6 5.4 23.6 C6.8 19.6 18.2 20.4 21.8 17.8 C25.4 15.2 27.8 4.5 32 4.5 Z"
+    fill="url(#starBody)"
+    stroke="#c74b83"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <!-- Glossy top highlight -->
+  <ellipse cx="32" cy="18.5" rx="9" ry="6.5" fill="url(#starSheen)" />
+  <!-- Cute dark eyes with specular dots -->
+  <ellipse cx="23.5" cy="30.5" rx="3.1" ry="3.7" fill="#2d1724" />
+  <circle cx="22.4" cy="29.1" r="1.2" fill="#ffffff" />
+  <ellipse cx="40.5" cy="30.5" rx="3.1" ry="3.7" fill="#2d1724" />
+  <circle cx="39.4" cy="29.1" r="1.2" fill="#ffffff" />
+  <!-- Rosy blush cheeks -->
+  <ellipse cx="18.2" cy="35.8" rx="3.4" ry="1.8" fill="#ff7db6" fill-opacity="0.52" />
+  <ellipse cx="45.8" cy="35.8" rx="3.4" ry="1.8" fill="#ff7db6" fill-opacity="0.52" />
+  <!-- Pig snout & nostrils -->
+  <ellipse cx="32" cy="37.2" rx="7.6" ry="5.1" fill="url(#snoutGrad)" stroke="#c74b83" stroke-width="1.5" />
+  <ellipse cx="29.2" cy="37.3" rx="1.45" ry="2.1" fill="#8f2956" />
+  <ellipse cx="34.8" cy="37.3" rx="1.45" ry="2.1" fill="#8f2956" />
+</svg>

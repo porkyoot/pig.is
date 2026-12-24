@@ -1,68 +1,222 @@
+# ==============================================================================
+# Setup, Fastfetch & Installed Software — Easy to edit!
+# Edit fastfetch rows under `systemEntries` or add/remove apps in `softwareGroups`.
+# Icons live in `public/icons/software/<icon>.svg` (from simple-icons + custom VR SVGs).
+# ==============================================================================
+
 vrItems:
   - id: vr-headset
     iconName: visibility
     category:
       fr: Casque VR
       en: Headset
-    title: "Bigscreen Beyond 1"
+    title: "Bigscreen Beyond"
     detail:
-      fr: "Casque micro-OLED ultra-léger moulé sur mesure pour des sessions longues et confortables."
-      en: "Ultra-light custom-molded micro-OLED headset built for long, comfortable VR sessions."
-  - id: vr-tracking
-    iconName: sensors
-    category:
-      fr: Tracking
-      en: Tracking
-    title: "2× Valve Base Stations (Lighthouse) + 2× Valve Index Controllers"
-    detail:
-      fr: "Suivi infrarouge Lighthouse précis au millimètre avec tracking complet des doigts sur les Knuckles."
-      en: "Sub-millimeter Lighthouse optical tracking paired with full finger-tracking Index Knuckles."
-  - id: vr-face-tracking
-    iconName: mood
-    category:
-      fr: Face Tracking
-      en: Face Tracking
-    title: "Project Babble Mouth Tracker"
-    detail:
-      fr: "Suivi buccal et facial en direct sur le casque pour animer la truffe, les joues et le smirk d'Étoile."
-      en: "Live mouth & lower-face tracking driving Étoile's snout, cheeks, and expressive smirk in real time."
-  - id: vr-linux-env
-    iconName: view_in_ar
-    category:
-      fr: Environnement VR Linux
-      en: Linux VR Environment
-    title: "WayVR sous Linux"
-    detail:
-      fr: "Overlay Wayland natif pour afficher le chat Twitch, OBS et les fenêtres Hyprland directement dans le casque."
-      en: "Native Wayland VR overlay bringing Twitch chat, OBS, and Hyprland windows straight into the headset."
+      fr: "Casque micro-OLED ultra-léger moulé sur mesure."
+      en: "Ultra-light custom-molded micro-OLED headset."
+
 vrNarrative:
-  fr: "Incarner Étoile en VR et streamer nativement sous Linux est un terrain d'expérimentation autant technique que créatif : entre Bigscreen Beyond, tracking Lighthouse, Project Babble et WayVR, tout tourne directement sur CachyOS avec mes propres shaders HLSL."
-  en: "Embodying Étoile in VR and streaming natively on Linux is both a creative playground and an engineering hobby: Bigscreen Beyond, Lighthouse tracking, Project Babble, and WayVR all run directly on CachyOS alongside my custom HLSL shaders."
-terminalPrompt: "[etoile@caelestia ~]$ "
-terminalCommand: "systeminfo"
+  fr: "Bigscreen Beyond, 2× Valve Base Stations 2.0, 2× Valve Index Controllers & Project Babble bleu nativement sous CachyOS / Hyprland."
+  en: "Bigscreen Beyond, 2× Valve Base Stations 2.0, 2× Valve Index Controllers & Blue Project Babble running natively on CachyOS / Hyprland."
+
+terminalPrompt: "◀ 0s · "
+terminalCommand: "fastfetch"
+
 systemEntries:
-  - id: sys-os
-    key: "OS"
+  - id: ff-kernel
+    key: "kernel"
+    iconName: "dns"
     value:
-      fr: "CachyOS (Arch Linux)"
-      en: "CachyOS (Arch Linux)"
-  - id: sys-wm
-    key: "WM / Shell"
+      fr: "7.3.9-1-cachyos"
+      en: "7.3.9-1-cachyos"
+  - id: ff-uptime
+    key: "uptime"
+    iconName: "schedule"
     value:
-      fr: "Custom Hyprland + Caelestia Shell"
-      en: "Custom Hyprland + Caelestia Shell"
-  - id: sys-theme
-    key: "Theme"
+      fr: "37 minutes"
+      en: "37 minutes"
+  - id: ff-shell
+    key: "shell"
+    iconName: "terminal"
     value:
-      fr: "Solarized Dark (unifié sur toutes les applications)"
-      en: "Solarized Dark (unified across all apps)"
-  - id: sys-vr
-    key: "VR Stack"
+      fr: "fish"
+      en: "fish"
+  - id: ff-mem
+    key: "mem"
+    iconName: "memory"
     value:
-      fr: "WayVR / OpenXR / SteamVR"
-      en: "WayVR / OpenXR / SteamVR"
-  - id: sys-mobile
-    key: "Mobile"
+      fr: "5.87 GiB / 30.98 GiB"
+      en: "5.87 GiB / 30.98 GiB"
+  - id: ff-pkgs
+    key: "pkgs"
+    iconName: "inventory_2"
     value:
-      fr: "Google Pixel 10 Pro XL (GrapheneOS)"
-      en: "Google Pixel 10 Pro XL (GrapheneOS)"
+      fr: "1429"
+      en: "1429"
+  - id: ff-user
+    key: "user"
+    iconName: "person"
+    value:
+      fr: "etoile"
+      en: "etoile"
+  - id: ff-hname
+    key: "hname"
+    iconName: "computer"
+    value:
+      fr: "crowley"
+      en: "crowley"
+  - id: ff-distro
+    key: "distro"
+    iconName: "deployed_code"
+    value:
+      fr: "CachyOS"
+      en: "CachyOS"
+
+softwareGroups:
+  - id: sw-vr
+    iconName: "vrpano"
+    tone: "secondary"
+    title:
+      fr: "VR & Suivi Facial Linux"
+      en: "Linux VR & Face Tracking"
+    apps:
+      - name: "WayVR"
+        icon: "wayvr"
+        source: "pacman"
+        note: { fr: "Overlay Wayland natif dans le casque", en: "Native Wayland VR desktop overlay" }
+      - name: "Envision XR"
+        icon: "envision"
+        source: "pacman"
+        note: { fr: "Orchestrateur OpenXR / Monado", en: "OpenXR / Monado orchestrator" }
+      - name: "Baballonia"
+        icon: "babble"
+        source: "pacman"
+        note: { fr: "Suivi buccal Project Babble", en: "Project Babble mouth tracking" }
+      - name: "VRCFaceTracking"
+        icon: "vrcft"
+        source: "pacman"
+        note: { fr: "Pont OSC expressions VRChat", en: "VRChat OSC face tracking bridge" }
+      - name: "ALCOM"
+        icon: "alcom"
+        source: "pacman"
+        note: { fr: "VRChat Creator Companion natif Linux", en: "Native Linux VRChat Creator Companion" }
+      - name: "OpenDeck"
+        icon: "opendeck"
+        source: "pacman"
+        note: { fr: "Contrôleur macros Stream Deck", en: "Linux Stream Deck macro host" }
+
+  - id: sw-creative
+    iconName: "brush"
+    tone: "accent"
+    title:
+      fr: "3D, Art & Game Dev"
+      en: "3D, Art & Game Dev"
+    apps:
+      - name: "Blender"
+        icon: "blender"
+        source: "flatpak"
+        note: { fr: "Modélisation 3D, avatars & rigging", en: "3D modeling, avatars & rigging" }
+      - name: "Krita"
+        icon: "krita"
+        source: "flatpak"
+        note: { fr: "Peinture numérique & textures", en: "Digital painting & textures" }
+      - name: "Unity Hub"
+        icon: "unity"
+        source: "flatpak"
+        note: { fr: "Avatars VRChat & shaders HLSL", en: "VRChat avatars & HLSL shaders" }
+      - name: "Blockbench"
+        icon: "blockbench"
+        source: "flatpak"
+        note: { fr: "Modèles voxel Minecraft CPM", en: "Minecraft CPM voxel modeling" }
+      - name: "Inkscape"
+        icon: "inkscape"
+        source: "flatpak"
+        note: { fr: "Illustration vectorielle & SVG", en: "Vector graphics & SVG" }
+
+  - id: sw-desktop
+    iconName: "desktop_windows"
+    tone: "primary"
+    title:
+      fr: "Système, Shell & Bureautique"
+      en: "Desktop, Shell & System"
+    apps:
+      - name: "CachyOS (Arch)"
+        icon: "arch"
+        source: "pacman"
+        note: { fr: "Distribution Linux optimisée v3/v4", en: "Performance-tuned Arch Linux" }
+      - name: "Hyprland"
+        icon: "hyprland"
+        source: "pacman"
+        note: { fr: "Compositeur Wayland dynamique", en: "Dynamic Wayland tiling compositor" }
+      - name: "Caelestia Shell"
+        icon: "caelestia"
+        source: "pacman"
+        note: { fr: "Shell Quickshell personnalisé", en: "Custom Quickshell desktop environment" }
+      - name: "Fish + Fastfetch"
+        icon: "fish"
+        source: "pacman"
+        note: { fr: "Shell interactif & prompt Starship", en: "Interactive shell & Starship prompt" }
+      - name: "Alacritty / Kitty"
+        icon: "alacritty"
+        source: "pacman"
+        note: { fr: "Terminaux GPU accélérés", en: "GPU-accelerated terminals" }
+      - name: "LibreOffice & Zotero"
+        icon: "libreoffice"
+        source: "flatpak"
+        note: { fr: "Bureautique & recherche scientifique", en: "Office suite & research citations" }
+      - name: "Zotero"
+        icon: "zotero"
+        source: "flatpak"
+        note: { fr: "Bibliothèque d'articles & citations", en: "Research papers & citations" }
+
+  - id: sw-apps
+    iconName: "public"
+    tone: "tertiary"
+    title:
+      fr: "Web, Comms, Gaming & Dev"
+      en: "Web, Comms, Gaming & Dev"
+    apps:
+      - name: "Zen Browser"
+        icon: "zen"
+        source: "flatpak"
+        note: { fr: "Navigateur Firefox quotidien", en: "Firefox-based daily browser" }
+      - name: "Equibop (Discord)"
+        icon: "discord"
+        source: "flatpak"
+        note: { fr: "Client Discord custom", en: "Custom Discord client" }
+      - name: "materialgram"
+        icon: "telegram"
+        source: "flatpak"
+        note: { fr: "Client Telegram Material", en: "Material Telegram client" }
+      - name: "Proton VPN"
+        icon: "protonvpn"
+        source: "flatpak"
+        note: { fr: "VPN chiffré vie privée", en: "Encrypted privacy VPN" }
+      - name: "Proton Mail & Pass"
+        icon: "protonmail"
+        source: "flatpak"
+        note: { fr: "Messagerie & coffre-fort chiffrés", en: "Encrypted mail & password vault" }
+      - name: "Prism Launcher"
+        icon: "prism"
+        source: "flatpak"
+        note: { fr: "Instances Minecraft moddées", en: "Modded Minecraft launcher" }
+      - name: "Stremio"
+        icon: "stremio"
+        source: "flatpak"
+        note: { fr: "Lecteur média & séries", en: "Media & streaming hub" }
+      - name: "Docker & Tailscale"
+        icon: "docker"
+        source: "pacman"
+        note: { fr: "Conteneurs & réseau mesh", en: "Containers & mesh VPN" }
+      - name: "Tailscale"
+        icon: "tailscale"
+        source: "pacman"
+        note: { fr: "Tunnel WireGuard privé", en: "Private WireGuard mesh" }
+      - name: "Lazygit & Mise"
+        icon: "git"
+        source: "pacman"
+        note: { fr: "Git TUI & gestionnaire toolchains", en: "Git TUI & toolchain manager" }
+      - name: "Flatpak"
+        icon: "flatpak"
+        source: "flatpak"
+        note: { fr: "Sandbox applicative Flathub", en: "Flathub application sandboxing" }

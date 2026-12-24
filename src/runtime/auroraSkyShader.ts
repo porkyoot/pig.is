@@ -51,16 +51,19 @@ float snoise(vec2 v) {
   return 130.0 * dot(m, g);
 }
 
-float fbm(vec2 p) {
+float cloudFbm(vec2 p) {
   float value = 0.0;
-  float amp = 0.5;
-  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-  for (int i = 0; i < 4; i++) {
-    value += amp * snoise(p);
-    p = rot * p * 2.02 + vec2(1.7, 9.2);
+  float amp = 0.52;
+  float norm = 0.0;
+  mat2 rot = mat2(0.82, 0.57, -0.57, 0.82);
+  for (int i = 0; i < 5; i++) {
+    float puff = 0.5 + 0.5 * snoise(p);
+    value += amp * (puff * puff * (3.0 - 2.0 * puff));
+    norm += amp;
+    p = rot * p * 2.12 + vec2(3.1, 7.4);
     amp *= 0.5;
   }
-  return value;
+  return value / max(norm, 0.001);
 }
 
 vec2 rotate2d(vec2 p, float angle) {
@@ -90,30 +93,37 @@ vec3 evalSkyGradient(vec2 uv, float morning) {
 }
 
 vec3 evalNebula(vec2 p, float t, float morning) {
-  vec2 diag = rotate2d(p, -0.52);
-  float bandMask = exp(-pow(diag.y * 2.15, 2.0));
-  vec2 drift = vec2(t * 0.022, -t * 0.014);
-  float baseFbm = fbm(diag * 2.1 + drift);
-  float detailFbm = fbm(diag * 4.2 - drift * 1.4 + vec2(baseFbm * 0.7));
+  vec2 diag = rotate2d(p, -0.46);
+  float bandMask = exp(-pow(diag.y * 1.65, 2.0));
+  vec2 driftA = vec2(t * 0.012, -t * 0.007);
+  vec2 driftB = vec2(-t * 0.009, t * 0.006);
 
-  float magentaCloud = smoothstep(-0.18, 0.62, baseFbm + detailFbm * 0.45) * bandMask;
-  float cyanCloud = smoothstep(-0.08, 0.68, detailFbm - baseFbm * 0.28) * bandMask;
-  float coreDust = exp(-pow((diag.x - 0.12) * 1.8, 2.0)) * exp(-pow(diag.y * 3.4, 2.0));
+  float broadCloud = cloudFbm(diag * 1.55 + driftA);
+  float puffCloud = cloudFbm(diag * 3.1 + driftB + vec2(5.2, 2.8));
+  float mistDust = cloudFbm(diag * 5.8 - driftA * 0.8 + vec2(11.4, 4.1));
 
-  vec3 magentaNight = vec3(0.851, 0.275, 0.937);
-  vec3 roseNight = vec3(0.910, 0.475, 0.690);
-  vec3 cyanNight = vec3(0.369, 0.918, 0.831);
+  float softBillow = smoothstep(0.32, 0.78, broadCloud * 0.65 + puffCloud * 0.35);
+  float magentaCloud = softBillow * smoothstep(0.30, 0.82, puffCloud) * bandMask;
+  float cyanCloud = smoothstep(0.36, 0.82, broadCloud * 0.45 + mistDust * 0.55) * bandMask;
+  float coreDust =
+    exp(-pow((diag.x - 0.1) * 1.55, 2.0)) *
+    exp(-pow(diag.y * 2.45, 2.0)) *
+    smoothstep(0.28, 0.80, broadCloud);
 
-  vec3 magentaDawn = vec3(0.955, 0.790, 0.945);
-  vec3 roseDawn = vec3(0.990, 0.875, 0.935);
-  vec3 cyanDawn = vec3(0.765, 0.955, 0.965);
+  vec3 magentaNight = vec3(0.820, 0.340, 0.910);
+  vec3 roseNight = vec3(0.930, 0.540, 0.740);
+  vec3 cyanNight = vec3(0.410, 0.880, 0.860);
+
+  vec3 magentaDawn = vec3(0.955, 0.810, 0.945);
+  vec3 roseDawn = vec3(0.990, 0.890, 0.940);
+  vec3 cyanDawn = vec3(0.790, 0.955, 0.970);
 
   vec3 magentaCol = mix(magentaNight, magentaDawn, morning);
   vec3 roseCol = mix(roseNight, roseDawn, morning);
   vec3 cyanCol = mix(cyanNight, cyanDawn, morning);
 
-  vec3 cloud = magentaCol * magentaCloud * 0.34 + roseCol * coreDust * 0.36 + cyanCol * cyanCloud * 0.30;
-  float morningFade = mix(1.0, 0.36, morning);
+  vec3 cloud = magentaCol * magentaCloud * 0.38 + roseCol * coreDust * 0.34 + cyanCol * cyanCloud * 0.32;
+  float morningFade = mix(1.0, 0.38, morning);
   return cloud * morningFade;
 }
 

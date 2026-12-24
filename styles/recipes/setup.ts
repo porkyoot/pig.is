@@ -32,6 +32,10 @@ export const setupHotspotSlotRecipe = defineRecipe({
       keyboard: { left: "51.9%", top: "59.0%" },
       desk: { left: "70.7%", top: "68.5%" },
       laptop: { left: "69.7%", top: "41.5%" },
+      vrHeadset: { left: "31.8%", top: "80.5%" },
+      baseStationLeft: { left: "25.4%", top: "24.0%" },
+      vrControllers: { left: "36.8%", top: "80.2%" },
+      babbleTracker: { left: "33.1%", top: "85.4%" },
     },
   },
   defaultVariants: {
@@ -45,7 +49,7 @@ export const setupMapLayoutRecipe = defineRecipe({
     display: "grid",
     gridTemplateColumns: "1fr",
     gap: "6",
-    alignItems: "start",
+    alignItems: "stretch",
     "@media (min-width: 64rem)": {
       gridTemplateColumns: "1.8fr 1fr",
     },

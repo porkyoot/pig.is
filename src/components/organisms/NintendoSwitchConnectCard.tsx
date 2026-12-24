@@ -25,39 +25,63 @@ const COPY = {
   subtitle: { fr: "Code Ami & Île Animal Crossing", en: "Friend Code & Animal Crossing Island" },
   friendCodeLabel: { fr: "Code Ami Switch", en: "Switch Friend Code" },
   copyFriendAria: { fr: "Copier le Code Ami Nintendo Switch", en: "Copy Nintendo Switch Friend Code" },
-  copyDreamAria: { fr: "Copier le Code Onirique ACNH", en: "Copy ACNH Dream Address" },
+  copyDreamAria: { fr: "Copier le Dream ID ACNH", en: "Copy ACNH Dream ID" },
+  copyCreatorAria: { fr: "Copier le Creator ID ACNH", en: "Copy ACNH Creator ID" },
+  dreamLabel: { fr: "Dream ID", en: "Dream ID" },
+  creatorLabel: { fr: "Creator ID", en: "Creator ID" },
   islandPrefix: { fr: "Île ACNH :", en: "ACNH Island:" },
   copiedToast: { fr: "Copié :", en: "Copied:" },
 } as const satisfies Record<string, LocalizedString>;
 
 const TOAST_MS = 2400;
 
-function renderJoyConLeft() {
+function renderJoyCon(side: "left" | "right") {
+  const isLeft = side === "left";
+  const stick = <span className="pig-switch-stick" />;
+  const buttons = (
+    <div className="pig-switch-dpad">
+      <span className="pig-switch-btnDot pig-switch-btnDot--top" />
+      <span className="pig-switch-btnDot pig-switch-btnDot--left" />
+      <span className="pig-switch-btnDot pig-switch-btnDot--right" />
+      <span className="pig-switch-btnDot pig-switch-btnDot--bottom" />
+    </div>
+  );
   return (
-    <div className="pig-switch-joycon pig-switch-joycon--left" aria-hidden="true">
-      <span className="pig-switch-symbol">−</span>
-      <span className="pig-switch-stick" />
-      <div className="pig-switch-dpad">
-        <span className="pig-switch-btnDot pig-switch-btnDot--top" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--left" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--right" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--bottom" />
-      </div>
+    <div className={`pig-switch-joycon pig-switch-joycon--${side}`} aria-hidden="true">
+      <span className="pig-switch-symbol">{isLeft ? "−" : "+"}</span>
+      {isLeft ? stick : buttons}
+      {isLeft ? buttons : stick}
+      <span className={isLeft ? "pig-switch-capture" : "pig-switch-home"} />
     </div>
   );
 }
 
-function renderJoyConRight() {
+function renderAcnhCodes(data: GamingNintendoData, locale: Locale, onCopy: (value: string) => void) {
   return (
-    <div className="pig-switch-joycon pig-switch-joycon--right" aria-hidden="true">
-      <span className="pig-switch-symbol">+</span>
-      <div className="pig-switch-dpad">
-        <span className="pig-switch-btnDot pig-switch-btnDot--top" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--left" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--right" />
-        <span className="pig-switch-btnDot pig-switch-btnDot--bottom" />
-      </div>
-      <span className="pig-switch-stick" />
+    <div className={acnhBoxStyle}>
+      <p className={`${typography({ role: "label" })} pig-switch-screen__muted`}>
+        {`${t(COPY.islandPrefix, locale)} ${data.islandName} · ${t(data.nativeFruit, locale)}`}
+      </p>
+      <button
+        type="button"
+        className="pig-switch-codeBtn"
+        aria-label={t(COPY.copyDreamAria, locale)}
+        onClick={() => onCopy(data.dreamAddress)}
+      >
+        <span>{`${t(COPY.dreamLabel, locale)}: ${data.dreamAddress}`}</span>
+        <Icon name="bedtime" size="sm" />
+      </button>
+      {data.creatorId !== undefined && (
+        <button
+          type="button"
+          className="pig-switch-codeBtn"
+          aria-label={t(COPY.copyCreatorAria, locale)}
+          onClick={() => onCopy(data.creatorId ?? "")}
+        >
+          <span>{`${t(COPY.creatorLabel, locale)}: ${data.creatorId}`}</span>
+          <Icon name="brush" size="sm" />
+        </button>
+      )}
     </div>
   );
 }
@@ -91,20 +115,7 @@ function renderSwitchScreen(args: {
           <Icon name="content_copy" size="sm" />
         </button>
 
-        <div className={acnhBoxStyle}>
-          <p className={`${typography({ role: "label" })} pig-switch-screen__muted`}>
-            {`${t(COPY.islandPrefix, locale)} ${data.islandName} · ${t(data.nativeFruit, locale)}`}
-          </p>
-          <button
-            type="button"
-            className="pig-switch-codeBtn"
-            aria-label={t(COPY.copyDreamAria, locale)}
-            onClick={() => onCopy(data.dreamAddress)}
-          >
-            <span>{data.dreamAddress}</span>
-            <Icon name="bedtime" size="sm" />
-          </button>
-        </div>
+        {renderAcnhCodes(data, locale, onCopy)}
       </div>
     </div>
   );
@@ -145,9 +156,9 @@ export function NintendoSwitchConnectCard({
     >
       <div className={stackStyle}>
         <div className="pig-switch-console">
-          {renderJoyConLeft()}
+          {renderJoyCon("left")}
           {renderSwitchScreen({ data, locale, onCopy: handleCopy })}
-          {renderJoyConRight()}
+          {renderJoyCon("right")}
         </div>
         <p className={typography({ role: "body" })}>{t(data.statusNote, locale)}</p>
         {copiedValue !== null && (

@@ -98,7 +98,7 @@
   background: transparent;
   cursor: pointer;
   border-radius: var(--radii-small);
-  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }
 
 .pig-badge-button:hover {
@@ -149,14 +149,73 @@
   -webkit-backdrop-filter: none;
 }
 
+/* Floating Share Action Button (FAB) */
+.pig-share-fab-wrap {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: var(--sidebar-z-index);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pig-share-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--star-start-border);
+  background: var(--star-start-bg);
+  color: var(--star-start-ink);
+  box-shadow: var(--star-start-shadow);
+  cursor: pointer;
+  transition:
+    transform var(--durations-short) var(--easings-spring-spatial-fast),
+    background var(--durations-short) var(--easings-spring-effects-fast);
+}
+
+.pig-share-fab:hover {
+  background: var(--star-start-bg-hover);
+  transform: translateY(-0.18rem) scale(1.06);
+}
+
+.pig-share-fab:active {
+  transform: scale(0.95);
+}
+
+.pig-share-fab-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--badge-toast-border);
+  background: var(--badge-toast-bg);
+  color: var(--badge-toast-ink);
+  box-shadow: var(--badge-toast-shadow);
+  font-family: var(--fonts-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 @media (max-width: 48rem) {
   .candy-desktop {
     padding-inline: 0.75rem;
   }
+
+  .pig-share-fab-wrap {
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pig-badge-button {
+  .pig-badge-button,
+  .pig-share-fab {
     transition: none;
   }
 }

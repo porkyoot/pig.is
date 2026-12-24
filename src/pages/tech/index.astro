@@ -1,59 +1,68 @@
 ---
 import { getCollection } from "astro:content";
 import { GithubCodeCard } from "../../components/organisms/GithubCodeCard";
-import { IotHomelabCard } from "../../components/organisms/IotHomelabCard";
 import { PageHeroBanner } from "../../components/organisms/PageHeroBanner";
-import { SpaceCurationsCard } from "../../components/organisms/SpaceCurationsCard";
-import { YoutubeRadarCard } from "../../components/organisms/YoutubeRadarCard";
-import type {
-  TechHomelabService,
-  TechIotData,
-  TechProjectYaml,
-  TechSpaceCuration,
-  TechYoutubeYaml,
-} from "../../domain/tech";
+import { TechRssFeedCard } from "../../components/organisms/TechRssFeedCard";
+import type { GithubLatestProject } from "../../domain/githubActivity";
+import type { RssFeedSourceConfig } from "../../domain/rssParser";
+import type { TechEnrichedProject, TechProjectYaml } from "../../domain/tech";
 import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
-import { enrichGithubProjectsAtBuild, enrichYoutubeRadarAtBuild } from "../../runtime/techBuildEnrich";
+import {
+  fetchGithubActivityAtBuild,
+  fetchLatestGithubProjectsAtBuild,
+  fetchRssFeedsAtBuild,
+} from "../../runtime/rssFeedClient";
 
-const iotRaw = await getCollection("techIot");
-const homelabRaw = await getCollection("techHomelab");
+const rssRaw = await getCollection("techRssFeeds");
 const projectsRaw = await getCollection("techProjects");
-const spaceRaw = await getCollection("techSpace");
-const youtubeRaw = await getCollection("techYoutube");
 
-const iotData: TechIotData = iotRaw[0]?.data ?? {
-  boardTitle: { fr: "ESP32 & Home Assistant", en: "ESP32 & Home Assistant" },
-  boardSubtitle: { fr: "Capteurs locaux", en: "Local sensors" },
-  boardImage: "/images/tech/esp32-board.svg",
-  sensors: [],
+const RSS_ORDER: Readonly<Record<string, number>> = {
+  "anton-petrov": 0,
+  "two-minute-papers": 1,
+  "pbs-space-time": 2,
+  "nasa-news": 3,
+  "home-assistant": 4,
+  esphome: 5,
 };
 
-const homelabOrder: Readonly<Record<string, number>> = {
-  "svc-home-assistant": 0,
-  "svc-caddy": 1,
-  "svc-gitea": 2,
-  "svc-esphome": 3,
-  "svc-media": 4,
-};
-const homelabServices: readonly TechHomelabService[] = homelabRaw
+const rssSources: readonly RssFeedSourceConfig[] = rssRaw
   .map((entry) => entry.data)
-  .sort((a, b) => (homelabOrder[a.id] ?? 99) - (homelabOrder[b.id] ?? 99));
+  .sort((a, b) => (RSS_ORDER[a.id] ?? 99) - (RSS_ORDER[b.id] ?? 99));
 
-const projectOrder: Readonly<Record<string, number>> = {
-  "repo-pig-is": 0,
-  "repo-gumctl": 1,
-  "repo-vr-shaders": 2,
-  "repo-esp32-lab": 3,
-};
-const yamlProjects: readonly TechProjectYaml[] = projectsRaw
-  .map((entry) => entry.data)
-  .sort((a, b) => (projectOrder[a.id] ?? 99) - (projectOrder[b.id] ?? 99));
+const yamlProjects: readonly TechProjectYaml[] = projectsRaw.map((entry) => entry.data);
+const fallbackLatest: readonly GithubLatestProject[] = yamlProjects.map((p) => ({
+  id: p.id,
+  repoName: p.repoName,
+  url: p.url,
+  language: p.languages[0] ?? "Code",
+  stars: p.fallbackStars,
+  updatedAt: p.fallbackUpdated,
+  description: p.summary.en,
+}));
 
-const spaceCurations: readonly TechSpaceCuration[] = spaceRaw.map((entry) => entry.data);
-const yamlYoutube: readonly TechYoutubeYaml[] = youtubeRaw.map((entry) => entry.data);
+async function loadTechFeedBundle() {
+  const rssEntries = await fetchRssFeedsAtBuild(rssSources);
+  const githubActivity = await fetchGithubActivityAtBuild();
+  const latestRepos = await fetchLatestGithubProjectsAtBuild(fallbackLatest);
+  return { rssEntries, githubActivity, latestRepos };
+}
 
-const enrichedProjects = await enrichGithubProjectsAtBuild(yamlProjects);
-const enrichedVideos = await enrichYoutubeRadarAtBuild(yamlYoutube);
+const { rssEntries, githubActivity, latestRepos } = await loadTechFeedBundle();
+
+const latestProjects: readonly TechEnrichedProject[] = latestRepos.map((repo) => ({
+  id: repo.id,
+  repoName: repo.repoName,
+  url: repo.url,
+  languages: [repo.language],
+  fallbackStars: repo.stars,
+  fallbackUpdated: repo.updatedAt,
+  stars: repo.stars,
+  updatedAt: repo.updatedAt,
+  summary: {
+    fr: repo.description.length > 0 ? repo.description : `Dépôt open-source @porkyoot/${repo.repoName}`,
+    en: repo.description.length > 0 ? repo.description : `Open-source repository @porkyoot/${repo.repoName}`,
+  },
+}));
 
 const BANNER = {
   title: {
@@ -61,19 +70,19 @@ const BANNER = {
     en: "ÉTOILE'S TECH LAB & SCIENCE RADAR",
   },
   subtitle: {
-    fr: "Bricolage ESP32 & Home Assistant, homelab Docker, dépôts GitHub, découvertes JWST/Roman & veille Science/IA",
-    en: "ESP32 & Home Assistant tinkering, Docker homelab, GitHub repos, JWST/Roman finds & Science/AI radar",
+    fr: "Flux RSS Science, Espace, IA & Domotique + activité et derniers projets GitHub @porkyoot",
+    en: "Science, Space, AI & Smart Home RSS feed + @porkyoot GitHub activity graph & latest projects",
   },
   badge: {
-    fr: "ESP32 · JWST · AI",
-    en: "ESP32 · JWST · AI",
+    fr: "RSS · GITHUB",
+    en: "RSS · GITHUB",
   },
 } as const;
 ---
 
 <BaseDesktopLayout
   title="ÉTOILE'S TECH LAB & SCIENCE RADAR — pig.is"
-  description="Bricolage IoT ESP32 & Home Assistant, serveur Homelab Docker, projets GitHub @porkyoot, découvertes JWST/Roman et radar YouTube Science & IA."
+  description="Flux RSS (Anton Petrov, Two Minute Papers, PBS Space Time, NASA, Home Assistant, ESPHome) et activité GitHub @porkyoot."
   activePath="/tech/"
   initialLocale="fr"
 >
@@ -88,10 +97,13 @@ const BANNER = {
     />
 
     <div class="pig-tech-bento2x2">
-      <IotHomelabCard iot={iotData} services={homelabServices} initialLocale="fr" client:visible />
-      <GithubCodeCard projects={enrichedProjects} initialLocale="fr" client:visible />
-      <SpaceCurationsCard curations={spaceCurations} initialLocale="fr" client:visible />
-      <YoutubeRadarCard videos={enrichedVideos} initialLocale="fr" client:visible />
+      <TechRssFeedCard sources={rssSources} entries={rssEntries} initialLocale="fr" client:visible />
+      <GithubCodeCard
+        projects={latestProjects}
+        activity={githubActivity}
+        initialLocale="fr"
+        client:visible
+      />
     </div>
   </div>
 </BaseDesktopLayout>

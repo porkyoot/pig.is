@@ -11,19 +11,27 @@ const gumroadRaw = await getCollection("creativeGumroad");
 const artworkRaw = await getCollection("creativeArtwork");
 
 const GUMROAD_ORDER: Readonly<Record<string, number>> = {
-  "relativistic-black-hole-shader": 0,
-  "celestial-aurora-water-shaders": 1,
-  "anim-vfx-expressions-pack": 2,
-  "starry-3d-accessories-props": 3,
+  "gg-all": 0,
+  "gg-mad": 1,
+  "gg-bad": 2,
+  "gg-cute": 3,
+  "gg-special": 4,
 };
 
 const ARTWORK_ORDER: Readonly<Record<string, number>> = {
-  "art-etoile-cutepose": 0,
-  "art-etoile-gargoyle": 1,
-  "art-starry-wings-study": 2,
-  "art-star-eyes-sticker": 3,
-  "art-pig-badge-88x31": 4,
-  "art-star-pig-emblem": 5,
+  "gallery-v3-porkyoot": 0,
+  "gallery-v2-porkyoot": 1,
+  "gallery-v1-etoile-fruit": 2,
+  "gallery-v1-ref-chubby": 3,
+  "gallery-v2-chibi-apose": 4,
+  "gallery-v1-vrc-beach": 5,
+  "gallery-v1-vrc-snout": 6,
+  "gallery-v2-emote-fire": 7,
+  "gallery-v2-emote-nerd": 8,
+  "gallery-v2-emote-grin": 9,
+  "gallery-v2-emote-stare": 10,
+  "art-etoile-cutepose": 11,
+  "art-pig-badge-88x31": 12,
 };
 
 const gumroadAssets: readonly GumroadAssetItem[] = gumroadRaw
@@ -40,41 +48,22 @@ const BANNER = {
     en: "ÉTOILE'S CREATIVE WORKSHOP & ASSETS",
   },
   subtitle: {
-    fr: "Shaders HLSL relativistes & aurores, packs d'animations/VFX, accessoires 3D & galerie 2D",
-    en: "Relativistic & aurora HLSL shaders, animation/VFX packs, 3D accessories & 2D art gallery",
-  },
-  badge: {
-    fr: "Vibecode · $0+",
-    en: "Vibecode · $0+",
+    fr: "Packs d'emotes & VFX Galaxy Gadget sur Gumroad, commissions d'art & galerie 2D",
+    en: "Galaxy Gadget VRChat emote & VFX packs on Gumroad, art commissions archive & 2D gallery",
   },
 } as const;
 ---
 
 <BaseDesktopLayout
   title="ÉTOILE'S CREATIVE WORKSHOP & ASSETS — pig.is"
-  description="Shaders HLSL Unity/VRChat (trou noir relativiste, aurores célestes), packs d'animations & VFX Gumroad, accessoires 3D et galerie 2D FurAffinity / deviantArt."
+  description="Packs d'emotes VRChat Galaxy Gadget sur porky00t.gumroad.com, archive de commissions & galerie 2D FurAffinity / deviantArt."
   activePath="/creative/"
   initialLocale="fr"
 >
   <div class="pig-creative-shell">
-    <PageHeroBanner
-      title={BANNER.title}
-      subtitle={BANNER.subtitle}
-      badgeLabel={BANNER.badge}
-      badgeTone="accent"
-      initialLocale="fr"
-      client:visible
-    />
-
-    <div class="pig-creative-grid">
-      <div class="pig-creative-mainCol">
-        <GumroadAssetGrid assets={gumroadAssets} initialLocale="fr" client:visible />
-        <ArtGalleryShowcase artworks={artworks} initialLocale="fr" client:visible />
-      </div>
-
-      <aside class="pig-creative-sideCol">
-        <StorefrontPortalsCard initialLocale="fr" client:visible />
-      </aside>
-    </div>
+    <PageHeroBanner title={BANNER.title} subtitle={BANNER.subtitle} initialLocale="fr" client:visible />
+    <StorefrontPortalsCard initialLocale="fr" client:visible />
+    <GumroadAssetGrid assets={gumroadAssets} initialLocale="fr" client:visible />
+    <ArtGalleryShowcase artworks={artworks} initialLocale="fr" client:visible />
   </div>
 </BaseDesktopLayout>

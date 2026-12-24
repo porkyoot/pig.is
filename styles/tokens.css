@@ -192,7 +192,7 @@
   --candy-star-overlap-compact: -1.75rem;
   --candy-star-lift: -0.375rem;
   --candy-star-drop: drop-shadow(0 4px 6px rgba(31, 27, 51, 0.18));
-  --candy-snout-bg: linear-gradient(180deg, #ffbdd9 0%, #f49ec3 55%, #db6c99 100%);
+  --candy-snout-bg: linear-gradient(115deg, #e84fa3 0%, #ff79b0 32%, #ff9c6e 64%, #f46eb5 84%, #e84fa3 100%);
   --candy-glass-badge-primary: rgba(244, 158, 195, 0.62);
   --candy-glass-badge-secondary: rgba(168, 244, 255, 0.66);
   --candy-glass-badge-tertiary: rgba(117, 201, 104, 0.56);

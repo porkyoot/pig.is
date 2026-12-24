@@ -2,7 +2,7 @@
 
 .pig-card {
   --m3e-card-padding: 0;
-  --m3e-card-shape: var(--radii-extraLarge);
+  --m3e-card-shape: var(--radii-extra-large);
   --m3e-outlined-card-outline-thickness: 0;
   --m3e-outlined-card-container-color: transparent;
   --m3e-elevated-card-container-color: var(--md-sys-color-surface-container-low);
@@ -168,7 +168,7 @@ a.pig-button.pig-button--variant_elevated {
 
 .pig-detail-carousel {
   --m3e-carousel-height: 19rem;
-  --m3e-carousel-item-shape: var(--radii-extraLarge);
+  --m3e-carousel-item-shape: var(--radii-extra-large);
   --m3e-carousel-item-outline-color: var(--md-sys-color-outline-variant);
   --m3e-carousel-item-hover-outline-color: var(--md-sys-color-primary);
   inline-size: 100%;
@@ -187,6 +187,38 @@ a.pig-button.pig-button--variant_elevated {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
   border-color: var(--md-sys-color-primary);
+}
+
+.reapti-split-chip__root[data-separated="true"] {
+  gap: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  border: var(--border-widths-hairline) solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: var(--candy-chip-gloss);
+  overflow: visible;
+}
+
+.reapti-split-chip__root[data-separated="true"] .reapti-split-chip__segment {
+  border-radius: 0;
+  border: 0;
+  background-color: transparent;
+  padding-inline: 0.9rem;
+  min-block-size: 2.75rem;
+}
+
+.reapti-split-chip__root[data-separated="true"] .reapti-split-chip__segment:first-child {
+  border-start-start-radius: var(--md-sys-shape-corner-full);
+  border-end-start-radius: var(--md-sys-shape-corner-full);
+}
+
+.reapti-split-chip__root[data-separated="true"] .reapti-split-chip__segment:last-child {
+  border-start-end-radius: var(--md-sys-shape-corner-full);
+  border-end-end-radius: var(--md-sys-shape-corner-full);
+}
+
+.reapti-split-chip__root[data-separated="true"] .reapti-split-chip__segment + .reapti-split-chip__segment {
+  border-inline-start: var(--border-widths-hairline) solid var(--md-sys-color-outline-variant);
 }
 
 @media (prefers-reduced-motion: reduce) {

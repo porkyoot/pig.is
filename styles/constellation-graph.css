@@ -1,5 +1,10 @@
 /* Constellation Force Graph Stage & Keyboard-Navigable List Fallback */
 
+.hub-constellation__viewToggle {
+  box-shadow: var(--star-start-shadow);
+  border-color: var(--star-start-border);
+}
+
 .hub-constellation__stage {
   position: relative;
   inline-size: 100%;
@@ -8,6 +13,25 @@
   background: var(--hub-constellation-bg);
   border: var(--border-widths-hairline) solid var(--hub-feed-item-border);
   overflow: hidden;
+  isolation: isolate;
+}
+
+.hub-constellation__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hub-constellation-galaxy);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--hub-constellation-galaxy-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hub-constellation__stage > * {
+  position: relative;
+  z-index: var(--z-index-base);
 }
 
 @media (min-width: 75rem) {

@@ -1,10 +1,11 @@
 import type { LocalizedString } from "../stores/uiStore";
+import type { CuteEmojiId } from "../tokens/emojiPack";
 
 type ProfileChipTone = "primary" | "secondary" | "tertiary" | "accent";
 
 export type ProfileChipItem = {
   readonly id: string;
-  readonly iconName: string;
+  readonly emojis: readonly CuteEmojiId[];
   readonly tone: ProfileChipTone;
   readonly label: LocalizedString;
 };
@@ -13,7 +14,7 @@ export const HUB_PROFILE_DATA = {
   name: "Étoile",
   handle: "@porkyoot",
   domain: "pig.is",
-  portraitSrc: "/images/etoile/portrait-cutepose.png",
+  portraitSrc: "/images/etoile/profile-avatar.webp",
   portraitAlt: {
     fr: "Illustration d'Étoile le Snorklin stellaire",
     en: "Illustration of Étoile the cosmic Snorklin",
@@ -38,52 +39,72 @@ export const HUB_PROFILE_DATA = {
     fr: "Copier le pseudo @porkyoot",
     en: "Copy @porkyoot handle",
   } satisfies LocalizedString,
-  copyDomainAria: {
-    fr: "Copier le domaine pig.is",
-    en: "Copy pig.is domain",
-  } satisfies LocalizedString,
   pronounBadges: [
     {
       id: "pronouns",
-      iconName: "badge",
+      emojis: ["speechPronouns"],
       tone: "primary",
       label: { fr: "iel / il", en: "they/them · he/him" },
     },
     {
-      id: "title-gargoyle",
-      iconName: "auto_awesome",
+      id: "langs",
+      emojis: ["flagFr", "flagGb"],
+      tone: "secondary",
+      label: { fr: "FR / EN", en: "FR / EN" },
+    },
+    {
+      id: "gargoyle",
+      emojis: ["gargoyle"],
       tone: "accent",
       label: { fr: "Dr / Gargouille", en: "Dr / Gargoyle" },
     },
   ] satisfies readonly ProfileChipItem[],
   identityBadges: [
     {
-      id: "species",
-      iconName: "pets",
+      id: "snorklin",
+      emojis: ["pig"],
       tone: "secondary",
-      label: { fr: "Snorklin · Bestiôle", en: "Snorklin · Critter" },
+      label: { fr: "Snorklin", en: "Snorklin" },
     },
     {
       id: "fatfur",
-      iconName: "star",
+      emojis: ["sparkles"],
       tone: "primary",
-      label: { fr: "Fat Fur FR/EN", en: "Fat Fur FR/EN" },
+      label: { fr: "Fat Fur", en: "Fat Fur" },
     },
     {
       id: "queer",
-      iconName: "favorite",
+      emojis: ["flagPride"],
       tone: "tertiary",
-      label: { fr: "Queer Ace/NB", en: "Queer Ace/NB" },
+      label: { fr: "Queer", en: "Queer" },
+    },
+    {
+      id: "ace",
+      emojis: ["flagAce"],
+      tone: "tertiary",
+      label: { fr: "Ace", en: "Ace" },
+    },
+    {
+      id: "nb",
+      emojis: ["flagNb"],
+      tone: "tertiary",
+      label: { fr: "NB", en: "NB" },
     },
     {
       id: "phd",
-      iconName: "school",
+      emojis: ["gradCap"],
       tone: "accent",
-      label: { fr: "Docteur en IA & Enseignant", en: "AI PhD & Lecturer" },
+      label: { fr: "Docteur en IA", en: "AI PhD" },
+    },
+    {
+      id: "lecturer",
+      emojis: ["teacher"],
+      tone: "accent",
+      label: { fr: "Enseignant", en: "Lecturer" },
     },
   ] satisfies readonly ProfileChipItem[],
   bio: {
-    en: "Chaotic, chubby & full of pixels · Nerd gremlin · Playful menace. Snorklin on the outside (pig · dragon · bunny), pocket gargoyle at heart.",
-    fr: "Rondouillet, chaotique & bourré de pixels · Gremlin nerd · Menace joueuse. Snorklin d'apparence (cochon · dragon · lapin), bestiôle-gargouille dans l'âme.",
+    en: "✨ Chaotic, chubby & full of pixels 👾 · Nerd gremlin 🍋 · Playful menace 💫. Snorklin on the outside (🐷 pig · 🐉 dragon · 🐰 bunny), pocket gargoyle at heart 🪨💖.",
+    fr: "✨ Rondouillet, chaotique & bourré de pixels 👾 · Gremlin nerd 🍋 · Menace joueuse 💫. Snorklin d'apparence (🐷 cochon · 🐉 dragon · 🐰 lapin), bestiôle-gargouille dans l'âme 🪨💖.",
   } satisfies LocalizedString,
 } as const;

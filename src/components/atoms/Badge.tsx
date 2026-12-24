@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { css } from "../../../styled-system/css";
 import { badge } from "../../../styled-system/recipes";
 
-export type BadgeTone = "primary" | "secondary" | "tertiary" | "accent" | "error" | "surface";
+type BadgeTone = "primary" | "secondary" | "tertiary" | "accent" | "error" | "surface";
 type BadgeVariant = "solid" | "glass";
 
 type BadgeClassOptions = {

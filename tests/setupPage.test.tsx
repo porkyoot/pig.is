@@ -104,7 +104,7 @@ describe("Setup & VR Command Center components", () => {
 
     expect(html).toContain("desk_view.exe");
     expect(html).toContain(SETUP_MAP_NIGHT_SRC);
-    expect(html).toContain("Tous (19)");
+    expect(html).toContain("Tous (23)");
     expect(html).toContain("Rose &amp; Or");
     expect(html).toContain("Gris");
     expect(html).not.toContain("m.media-amazon.com");
@@ -145,7 +145,7 @@ describe("Setup & VR Command Center components", () => {
       "Bigscreen Beyond 1",
     );
     expect(screen.getByText("vr_story.exe").textContent).toBe("vr_story.exe");
-    expect(screen.getByText("system_env.sh").textContent).toBe("system_env.sh");
+    expect(screen.getByText("fastfetch · fish").textContent).toBe("fastfetch · fish");
     expect(screen.getByText("systeminfo").textContent).toBe("systeminfo");
     expect(screen.getByText("CachyOS (Arch Linux)").textContent).toBe("CachyOS (Arch Linux)");
     expect(screen.getByText("Google Pixel 10 Pro XL (GrapheneOS)").textContent).toBe(

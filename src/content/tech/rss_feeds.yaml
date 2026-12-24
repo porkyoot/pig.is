@@ -1,0 +1,65 @@
+# ==============================================================================
+# Tech & Science RSS Feeds — Easy to edit!
+# Add, remove, or reorder feeds below. Each entry supports standard RSS 2.0
+# and Atom feeds (including YouTube channel feeds and GitHub releases.atom).
+# ==============================================================================
+
+- id: anton-petrov
+  name: "Anton Petrov"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCciQ8wFcVoIIMi-lfu8-cjQ"
+  siteUrl: "https://www.youtube.com/@whatdamath"
+  category: "Space & Science"
+  iconName: "rocket_launch"
+  tone: "primary"
+  maxItems: 4
+  fallbackTitle: "Daily Space & Science Discoveries with Anton Petrov"
+
+- id: two-minute-papers
+  name: "Two Minute Papers"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+  siteUrl: "https://www.youtube.com/@TwoMinutePapers"
+  category: "AI & Graphics"
+  iconName: "psychology"
+  tone: "accent"
+  maxItems: 4
+  fallbackTitle: "Latest AI & Graphics Research Papers Explained"
+
+- id: pbs-space-time
+  name: "PBS Space Time"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UC7_gcs09iThXybpVgjHZ_7g"
+  siteUrl: "https://www.youtube.com/@pbsspacetime"
+  category: "Astrophysics"
+  iconName: "public"
+  tone: "secondary"
+  maxItems: 4
+  fallbackTitle: "Deep-Dive Astrophysics & Cosmology"
+
+- id: nasa-news
+  name: "NASA"
+  feedUrl: "https://www.nasa.gov/rss/dyn/breaking_news.rss"
+  siteUrl: "https://www.nasa.gov/news/"
+  category: "NASA"
+  iconName: "satellite_alt"
+  tone: "secondary"
+  maxItems: 4
+  fallbackTitle: "NASA Missions, JWST & Space Exploration Updates"
+
+- id: home-assistant
+  name: "Home Assistant"
+  feedUrl: "https://www.home-assistant.io/atom.xml"
+  siteUrl: "https://www.home-assistant.io/blog/"
+  category: "Smart Home"
+  iconName: "home_iot_device"
+  tone: "tertiary"
+  maxItems: 4
+  fallbackTitle: "Open Home & Home Assistant Releases"
+
+- id: esphome
+  name: "ESPHome"
+  feedUrl: "https://github.com/esphome/esphome/releases.atom"
+  siteUrl: "https://esphome.io/"
+  category: "IoT & ESP32"
+  iconName: "memory"
+  tone: "tertiary"
+  maxItems: 4
+  fallbackTitle: "ESPHome Firmware Releases & Microcontroller Updates"

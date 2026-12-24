@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+  <title>Cosmic Spiral Galaxy Background</title>
+  <defs>
+    <radialGradient id="galOuter" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#6b3fa0" stop-opacity="0.42" />
+      <stop offset="38%" stop-color="#312468" stop-opacity="0.28" />
+      <stop offset="72%" stop-color="#17193f" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0b0e23" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="galCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e8" stop-opacity="0.72" />
+      <stop offset="24%" stop-color="#ffd0ec" stop-opacity="0.44" />
+      <stop offset="56%" stop-color="#7cdcf5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#3b2d7a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f49ec5" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#c64976" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#c64976" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58d5e8" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#267fd4" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#267fd4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc438" stop-opacity="0.34" />
+      <stop offset="58%" stop-color="#ff9966" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ff9966" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9cf2c6" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#58d5e8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#58d5e8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g transform="rotate(-24 400 400)">
+    <ellipse cx="400" cy="400" rx="410" ry="245" fill="url(#galOuter)" />
+
+    <ellipse cx="265" cy="345" rx="190" ry="86" transform="rotate(-14 265 345)" fill="url(#nebCyan)" />
+    <ellipse cx="535" cy="455" rx="190" ry="86" transform="rotate(-14 535 455)" fill="url(#nebPink)" />
+    <ellipse cx="515" cy="315" rx="165" ry="74" transform="rotate(24 515 315)" fill="url(#nebCyan)" />
+    <ellipse cx="285" cy="485" rx="165" ry="74" transform="rotate(24 285 485)" fill="url(#nebPink)" />
+    <ellipse cx="360" cy="378" rx="130" ry="62" transform="rotate(10 360 378)" fill="url(#nebGold)" />
+    <ellipse cx="445" cy="422" rx="125" ry="58" transform="rotate(-16 445 422)" fill="url(#nebMint)" />
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M400 400 C335 338 220 336 146 396 C92 440 88 518 144 568" stroke="#a8f4ff" stroke-opacity="0.22" stroke-width="26" />
+      <path d="M400 400 C335 338 220 336 146 396 C92 440 88 518 144 568" stroke="#dffaff" stroke-opacity="0.28" stroke-width="7" />
+      <path d="M400 400 C465 462 580 464 654 404 C708 360 712 282 656 232" stroke="#f49ec5" stroke-opacity="0.24" stroke-width="26" />
+      <path d="M400 400 C465 462 580 464 654 404 C708 360 712 282 656 232" stroke="#ffe4f0" stroke-opacity="0.28" stroke-width="7" />
+      <path d="M400 400 C456 346 538 308 618 332 C680 350 712 406 688 468" stroke="#c89bff" stroke-opacity="0.16" stroke-width="18" />
+      <path d="M400 400 C344 454 262 492 182 468 C120 450 88 394 112 332" stroke="#ffc438" stroke-opacity="0.14" stroke-width="18" />
+    </g>
+
+    <ellipse cx="400" cy="400" rx="145" ry="96" fill="url(#galCore)" />
+    <ellipse cx="400" cy="400" rx="52" ry="34" fill="#fffdf5" fill-opacity="0.34" />
+  </g>
+
+  <g fill="#fff8e8" fill-opacity="0.82">
+    <path d="M168 182 L171 190 L179 193 L171 196 L168 204 L165 196 L157 193 L165 190 Z" />
+    <path d="M642 204 L645 213 L654 216 L645 219 L642 228 L639 219 L630 216 L639 213 Z" fill="#a8f4ff" />
+    <path d="M214 584 L217 592 L225 595 L217 598 L214 606 L211 598 L203 595 L211 592 Z" fill="#ffb8dc" />
+    <path d="M618 590 L620 596 L626 598 L620 600 L618 606 L616 600 L610 598 L616 596 Z" fill="#ffe082" />
+    <path d="M482 152 L484 157 L489 159 L484 161 L482 166 L480 161 L475 159 L480 157 Z" />
+    <path d="M310 648 L312 653 L317 655 L312 657 L310 662 L308 657 L303 655 L308 653 Z" fill="#a8f4ff" />
+  </g>
+
+  <g fill="#ffffff">
+    <circle cx="98" cy="142" r="1.5" opacity="0.6" />
+    <circle cx="132" cy="288" r="1.8" opacity="0.72" />
+    <circle cx="246" cy="134" r="1.4" opacity="0.55" />
+    <circle cx="318" cy="216" r="2.1" opacity="0.76" fill="#a8f4ff" />
+    <circle cx="384" cy="128" r="1.5" opacity="0.5" />
+    <circle cx="546" cy="176" r="1.9" opacity="0.72" fill="#ffd0ec" />
+    <circle cx="696" cy="144" r="1.6" opacity="0.6" />
+    <circle cx="722" cy="296" r="2.0" opacity="0.72" fill="#a8f4ff" />
+    <circle cx="662" cy="364" r="1.5" opacity="0.66" />
+    <circle cx="584" cy="488" r="2.2" opacity="0.75" fill="#ffd0ec" />
+    <circle cx="694" cy="542" r="1.5" opacity="0.55" />
+    <circle cx="512" cy="642" r="1.8" opacity="0.64" fill="#ffe082" />
+    <circle cx="412" cy="692" r="1.4" opacity="0.52" />
+    <circle cx="268" cy="532" r="2.1" opacity="0.74" fill="#a8f4ff" />
+    <circle cx="122" cy="492" r="1.7" opacity="0.66" fill="#ffd0ec" />
+    <circle cx="156" cy="648" r="1.6" opacity="0.58" />
+    <circle cx="88" cy="384" r="1.5" opacity="0.56" />
+    <circle cx="222" cy="396" r="2.2" opacity="0.78" fill="#ffe082" />
+    <circle cx="496" cy="292" r="2.0" opacity="0.76" fill="#a8f4ff" />
+    <circle cx="348" cy="496" r="1.9" opacity="0.72" fill="#ffd0ec" />
+    <circle cx="462" cy="472" r="1.6" opacity="0.68" />
+    <circle cx="332" cy="312" r="1.7" opacity="0.7" />
+    <circle cx="578" cy="264" r="1.5" opacity="0.62" />
+    <circle cx="242" cy="256" r="1.6" opacity="0.64" />
+  </g>
+</svg>

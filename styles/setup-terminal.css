@@ -1,0 +1,114 @@
+/* Caelestia Fish Fastfetch Terminal — Recursive Mono Casual */
+
+.pig-setup-termBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 0.85rem;
+  min-block-size: 100%;
+  padding: 1rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-thick) solid var(--setup-term-border);
+  background: var(--setup-term-bg);
+  color: var(--setup-term-ink);
+  font-family: var(--fonts-mono);
+  font-variation-settings:
+    "MONO" 1,
+    "CASL" 1,
+    "slnt" 0,
+    "CRSV" 0;
+  font-variant-ligatures: none;
+  font-kerning: none;
+  font-size: 0.84rem;
+}
+
+.pig-setup-caelestiaAscii {
+  margin: 0;
+  color: var(--setup-term-pink);
+  font-family: var(--fonts-mono);
+  font-variation-settings:
+    "MONO" 1,
+    "CASL" 1,
+    "slnt" 0,
+    "CRSV" 0;
+  font-variant-ligatures: none;
+  font-kerning: none;
+  letter-spacing: 0;
+  white-space: pre;
+  font-size: clamp(0.62rem, 1.05vw, 0.78rem);
+  line-height: 1.15;
+  overflow-x: auto;
+}
+
+.pig-setup-ffBox {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-hairline) solid var(--setup-term-box-border);
+}
+
+.pig-setup-specList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pig-setup-specRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pig-setup-specKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--setup-term-bright);
+  font-weight: 700;
+}
+
+.pig-setup-specVal {
+  color: var(--setup-term-bright);
+  text-align: end;
+}
+
+.pig-setup-specIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--setup-term-bright);
+}
+
+.pig-setup-specIcon[data-key="kernel"],
+.pig-setup-specIcon[data-key="shell"],
+.pig-setup-specIcon[data-key="user"],
+.pig-setup-specVal[data-key="kernel"],
+.pig-setup-specVal[data-key="shell"],
+.pig-setup-specVal[data-key="user"] {
+  color: var(--setup-term-pink);
+}
+
+.pig-setup-specIcon[data-key="mem"],
+.pig-setup-specVal[data-key="uptime"],
+.pig-setup-specVal[data-key="mem"] {
+  color: var(--setup-term-blue);
+}
+
+.pig-setup-specIcon[data-key="distro"],
+.pig-setup-specVal[data-key="distro"] {
+  color: var(--setup-term-green);
+}
+
+.pig-setup-termPrompt {
+  margin: 0;
+  color: var(--setup-term-bright);
+}
+
+.pig-setup-termCmd {
+  color: var(--setup-term-cyan);
+  font-weight: 700;
+}

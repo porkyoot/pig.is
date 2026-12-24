@@ -32,12 +32,24 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.pig-ref-grid {
+.pig-ref-bentoTop,
+.pig-ref-bentoMid,
+.pig-ref-bentoBot {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hub-bento-gap);
   inline-size: 100%;
-  align-items: start;
+  align-items: stretch;
+}
+
+.pig-ref-bentoCell {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.pig-ref-bentoCell > * {
+  flex: 1 1 auto;
 }
 
 .pig-ref-col {
@@ -48,8 +60,16 @@
 }
 
 @media (min-width: 68rem) {
-  .pig-ref-grid {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  .pig-ref-bentoTop {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  }
+
+  .pig-ref-bentoMid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .pig-ref-bentoBot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -74,17 +94,7 @@
   justify-content: center;
   max-inline-size: 100%;
   max-block-size: 34rem;
-  transition: transform var(--durations-medium) var(--easings-springSpatialDefault);
-}
-
-.pig-ref-media[data-zoom="1"] {
-  transform: scale(1);
-}
-.pig-ref-media[data-zoom="1.5"] {
-  transform: scale(1.45);
-}
-.pig-ref-media[data-zoom="2"] {
-  transform: scale(1.9);
+  transition: transform var(--durations-medium) var(--easings-spring-spatial-default);
 }
 
 .pig-ref-turnaroundImg {
@@ -116,7 +126,7 @@
   max-inline-size: 100%;
   max-block-size: 14rem;
   object-fit: contain;
-  transition: transform var(--durations-medium) var(--easings-springSpatialDefault);
+  transition: transform var(--durations-medium) var(--easings-spring-spatial-default);
 }
 
 .pig-ref-darkGrid__img[data-zoom="1.5"] {
@@ -158,7 +168,7 @@
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
-  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }
 
 .pig-ref-exprCard:hover {
@@ -176,7 +186,7 @@
 
 .pig-ref-dialog {
   padding: 0;
-  border-radius: var(--radii-extraLarge);
+  border-radius: var(--radii-extra-large);
   border: var(--border-widths-thick) solid var(--ref-dialog-border);
   background: var(--ref-dialog-bg);
   color: var(--md-sys-color-on-surface);

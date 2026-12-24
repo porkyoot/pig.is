@@ -399,12 +399,89 @@
       "Bespoke acrylic-backed cursive Etoile and 5-pointed star LED neon wall sign",
       "warm golden-amber glow mounted above the multi-monitor setup"
     ],
-    "productUrl": "https://pig.is",
+    "productUrl": "https://fr.aliexpress.com/item/1005011664170902.html",
     "localImage": "/images/setup/items/etoile-neon-sign-01.png",
     "hotspotSlot": "etoileSign",
     "hotspot": {
       "x": 44.5,
       "y": 21
+    }
+  },
+  {
+    "id": "bigscreen-beyond",
+    "index": 20,
+    "productName": "Bigscreen Beyond Micro-OLED VR Headset",
+    "brand": "Bigscreen",
+    "colorCategory": "black",
+    "functionalCategory": "compute-display",
+    "featuresList": [
+      "Ultra-lightweight 127g custom-molded Micro-OLED VR headset",
+      "Dual 2560x2560 per-eye displays with pancake optics",
+      "SteamVR Lighthouse tracking on Linux"
+    ],
+    "productUrl": "https://store.bigscreenvr.com/products/bigscreen-beyond",
+    "localImage": "/images/setup/items/bigscreen-beyond-01.webp",
+    "hotspotSlot": "vrHeadset",
+    "hotspot": {
+      "x": 32.0,
+      "y": 80.2
+    }
+  },
+  {
+    "id": "valve-base-stations",
+    "index": 21,
+    "productName": "2x Valve Index Base Station 2.0 (Wall Mounted)",
+    "brand": "Valve",
+    "colorCategory": "black",
+    "functionalCategory": "compute-display",
+    "featuresList": [
+      "Pair of Lighthouse 2.0 optical tracking stations flanking the Etoile wall neon",
+      "Wide 160x115 degree coverage and sub-millimeter tracking"
+    ],
+    "productUrl": "https://store.steampowered.com/app/1059570/Valve_Index_Base_Station/",
+    "localImage": "/images/setup/items/valve-base-station-01.webp",
+    "hotspotSlot": "baseStationLeft",
+    "hotspot": {
+      "x": 25.4,
+      "y": 24.2
+    }
+  },
+  {
+    "id": "valve-index-controllers",
+    "index": 22,
+    "productName": "2x Valve Index Controllers (Knuckles)",
+    "brand": "Valve",
+    "colorCategory": "black",
+    "functionalCategory": "input-deco",
+    "featuresList": [
+      "87 sensors per controller with full 5-finger capacitive tracking",
+      "Hands-free grip strap and SteamVR 2.0 Lighthouse tracking"
+    ],
+    "productUrl": "https://store.steampowered.com/app/1059550/Valve_Index_Controllers/",
+    "localImage": "/images/setup/items/valve-index-controllers-01.webp",
+    "hotspotSlot": "vrControllers",
+    "hotspot": {
+      "x": 36.8,
+      "y": 80.2
+    }
+  },
+  {
+    "id": "project-babble-tracker",
+    "index": 23,
+    "productName": "Project Babble Mouth Tracker (Blue Edition)",
+    "brand": "Project Babble",
+    "colorCategory": "pink-gold",
+    "functionalCategory": "input-deco",
+    "featuresList": [
+      "Open-source IR lower-face and mouth tracker in translucent blue casing",
+      "Runs natively on Linux via Baballonia and VRCFaceTracking"
+    ],
+    "productUrl": "https://babble.diy/store",
+    "localImage": "/images/setup/items/project-babble-tracker-01.webp",
+    "hotspotSlot": "babbleTracker",
+    "hotspot": {
+      "x": 32.6,
+      "y": 84.4
     }
   }
 ]

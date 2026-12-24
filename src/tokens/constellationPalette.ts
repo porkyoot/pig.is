@@ -78,6 +78,8 @@ export const CONSTELLATION_THEMES: Readonly<Record<ThemeMode, ConstellationCanva
 
 const LIGHT_BRAND_HEXES: ReadonlySet<string> = new Set(["FF90E8", "FFC438", "FFE082"]);
 
+export const CONSTELLATION_SPARKLE_COLORS = ["#FFD94A", "#FF9EC9", "#A8F4FF", "#D8B4FF", "#FFF7D6"] as const;
+
 export function getConstellationTheme(mode: ThemeMode): ConstellationCanvasTheme {
   return CONSTELLATION_THEMES[mode];
 }

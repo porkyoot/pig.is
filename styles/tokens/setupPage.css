@@ -1,4 +1,4 @@
-/* Setup & VR Command Center Tokens — VR Cards & Solarized Dark System Terminal */
+/* Setup & VR Command Center Tokens — Software Cards & Caelestia Fish Fastfetch */
 
 :root {
   --setup-vr-card-bg: rgba(255, 255, 255, 0.8);
@@ -7,13 +7,15 @@
   --setup-vr-story-bg: rgba(88, 213, 232, 0.14);
   --setup-vr-story-border: rgba(88, 213, 232, 0.38);
 
-  --setup-term-bg: #002b36;
-  --setup-term-border: #073642;
-  --setup-term-ink: #839496;
-  --setup-term-bright: #93a1a1;
-  --setup-term-cyan: #2aa198;
-  --setup-term-green: #859900;
-  --setup-term-pink: #d33682;
+  --setup-term-bg: #082d38;
+  --setup-term-border: #174c5b;
+  --setup-term-box-border: #c9d7dc;
+  --setup-term-ink: #b9cdd2;
+  --setup-term-bright: #e4f2f7;
+  --setup-term-cyan: #58d5e8;
+  --setup-term-blue: #4699e8;
+  --setup-term-green: #9bd654;
+  --setup-term-pink: #db4b94;
 }
 
 [data-theme="dark"],

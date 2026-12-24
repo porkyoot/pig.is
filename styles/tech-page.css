@@ -29,7 +29,7 @@
   border-radius: var(--radii-large);
   border: var(--border-widths-thick) solid var(--tech-card-border);
   background: var(--tech-card-bg);
-  transition: box-shadow var(--durations-medium) var(--easings-springEffectsDefault);
+  transition: box-shadow var(--durations-medium) var(--easings-spring-effects-default);
 }
 
 .pig-tech-espBox[data-neon="on"] {
@@ -66,7 +66,7 @@
 .pig-tech-sensorBtn {
   cursor: pointer;
   inline-size: 100%;
-  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }
 
 .pig-tech-sensorBtn:hover {

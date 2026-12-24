@@ -26,7 +26,7 @@ export function WindowCard({
   const styles = windowCard({ tone });
 
   const titlebar = (
-    <header className={styles.titlebar}>
+    <header slot="header" className={styles.titlebar}>
       <div className={styles.titleGroup}>
         {iconName !== undefined && (
           <span className={styles.titleIcon} aria-hidden="true">
@@ -47,7 +47,9 @@ export function WindowCard({
 
   return (
     <Card variant="glass" className={rootClass} header={titlebar}>
-      <div className={styles.body}>{children}</div>
+      <div slot="content" className={styles.body}>
+        {children}
+      </div>
     </Card>
   );
 }

@@ -1,4 +1,4 @@
-/* Gaming Corner Layout, Pastel Switch Console Card, Profiles & Arcade Grid */
+/* Gaming Corner Layout, Pastel Switch Console Card, Profiles & BlueMap Embed */
 
 .pig-gaming-shell {
   display: flex;
@@ -7,7 +7,8 @@
   inline-size: 100%;
 }
 
-.pig-gaming-row3 {
+.pig-gaming-row3,
+.pig-gaming-row2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hub-bento-gap);
@@ -16,7 +17,8 @@
 }
 
 @media (min-width: 56rem) {
-  .pig-gaming-row3 {
+  .pig-gaming-row3,
+  .pig-gaming-row2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -25,6 +27,30 @@
   .pig-gaming-row3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.pig-coming-soon-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1.15rem;
+  border-radius: var(--radii-full);
+  background: var(--candy-halo-sunset);
+  color: var(--candy-gradient-ink);
+  border: var(--border-widths-thick) solid var(--star-start-border);
+  box-shadow: var(--candy-chip-gloss);
+  font-family: var(--fonts-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pig-coming-soon-banner--overlay {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-start: 0.85rem;
+  z-index: var(--z-index-hotspot-active);
 }
 
 .pig-gaming-anchor {
@@ -41,13 +67,13 @@
 /* Pastel Nintendo Switch Console */
 .pig-switch-console {
   display: grid;
-  grid-template-columns: 3.1rem minmax(0, 1fr) 3.1rem;
+  grid-template-columns: 3.45rem minmax(0, 1fr) 3.45rem;
   align-items: stretch;
-  border-radius: var(--radii-extraExtraLarge);
+  border-radius: var(--gaming-switch-radius);
   box-shadow: var(--gaming-switch-shadow);
   overflow: hidden;
   inline-size: 100%;
-  min-block-size: 15.5rem;
+  min-block-size: 16.5rem;
 }
 
 .pig-switch-joycon {
@@ -55,39 +81,43 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 0.35rem;
+  padding: 1.05rem 0.4rem;
   color: var(--gaming-joycon-ink);
   box-shadow: var(--gaming-joycon-highlight);
 }
 
 .pig-switch-joycon--left {
   background: var(--gaming-joycon-mint-bg);
+  border-inline-end: var(--border-widths-thick) solid var(--gaming-switch-rail-seam);
 }
 
 .pig-switch-joycon--right {
   background: var(--gaming-joycon-pink-bg);
+  border-inline-start: var(--border-widths-thick) solid var(--gaming-switch-rail-seam);
 }
 
 .pig-switch-stick {
-  inline-size: 1.45rem;
-  block-size: 1.45rem;
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
   border-radius: var(--radii-full);
   background: var(--gaming-joycon-stick);
   border: var(--border-widths-thick) solid var(--gaming-joycon-stick-ring);
+  box-shadow: var(--gaming-joycon-stick-shadow);
 }
 
 .pig-switch-dpad {
   display: grid;
-  grid-template-columns: repeat(3, 0.52rem);
-  grid-template-rows: repeat(3, 0.52rem);
-  gap: 0.14rem;
+  grid-template-columns: repeat(3, 0.54rem);
+  grid-template-rows: repeat(3, 0.54rem);
+  gap: 0.16rem;
 }
 
 .pig-switch-btnDot {
-  inline-size: 0.52rem;
-  block-size: 0.52rem;
+  inline-size: 0.54rem;
+  block-size: 0.54rem;
   border-radius: var(--radii-full);
   background: var(--gaming-joycon-stick);
+  box-shadow: var(--gaming-joycon-btn-shadow);
 }
 
 .pig-switch-btnDot--top {
@@ -107,31 +137,48 @@
   grid-row: 3;
 }
 
+.pig-switch-capture,
+.pig-switch-home {
+  inline-size: 0.72rem;
+  block-size: 0.72rem;
+  background: var(--gaming-joycon-stick);
+  box-shadow: var(--gaming-joycon-btn-shadow);
+}
+
+.pig-switch-capture {
+  border-radius: var(--radii-extra-small);
+}
+
+.pig-switch-home {
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--gaming-joycon-stick-ring);
+}
+
 .pig-switch-symbol {
   font-family: var(--fonts-heading);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 800;
   line-height: 1;
 }
 
 .pig-switch-bezel {
   background: var(--gaming-switch-bezel);
-  padding: 0.65rem;
+  padding: 0.75rem;
   display: flex;
   flex-direction: column;
 }
 
 .pig-switch-screen {
   flex: 1 1 auto;
-  border-radius: var(--radii-large);
+  border-radius: var(--radii-extra-large);
   border: var(--border-widths-hairline) solid var(--gaming-switch-screen-border);
   background: var(--gaming-switch-screen-bg);
   color: var(--gaming-switch-screen-ink);
-  padding: 0.85rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .pig-switch-screen strong {
@@ -149,22 +196,22 @@
   justify-content: space-between;
   gap: 0.5rem;
   inline-size: 100%;
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--radii-medium);
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radii-full);
   border: var(--border-widths-hairline) solid var(--gaming-switch-code-border);
   background: var(--gaming-switch-code-bg);
   color: var(--gaming-switch-screen-ink);
   font-family: var(--fonts-mono);
   font-size: 0.88rem;
   cursor: pointer;
-  transition: transform var(--durations-short) var(--easings-springSpatialFast);
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }
 
 .pig-switch-codeBtn:hover {
-  transform: translateY(-0.1rem);
+  background: var(--gaming-switch-code-hover-bg);
+  transform: translateY(-0.12rem);
 }
 
-/* Gaming Handles & Arcade Tiles */
 .pig-gaming-list {
   list-style: none;
   margin: 0;
@@ -192,37 +239,8 @@
   min-inline-size: 0;
 }
 
-.pig-gaming-archiveGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.65rem;
-}
-
-@media (min-width: 34rem) {
-  .pig-gaming-archiveGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.pig-gaming-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.75rem;
-  border-radius: var(--radii-large);
-  border: var(--border-widths-hairline) solid var(--gaming-tile-border);
-  background: var(--gaming-tile-bg);
-  transition: transform var(--durations-short) var(--easings-springSpatialFast);
-}
-
-.pig-gaming-tile:hover {
-  background: var(--gaming-tile-bg-hover);
-  transform: translateY(-0.12rem);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pig-switch-codeBtn,
-  .pig-gaming-tile {
+  .pig-switch-codeBtn {
     transition: none;
   }
 }

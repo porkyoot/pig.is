@@ -1,3 +1,4 @@
+// Content Collections schema entrypoint — keep synchronized with src/config/contentSchemas.ts
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
@@ -10,14 +11,14 @@ import {
   gamingProfilesSchema,
   gamingShowcaseSchema,
   localizedTextSchema,
-  setupGearSchema,
-  setupVrSystemSchema,
   techHomelabSchema,
   techIotSchema,
   techProjectSchema,
+  techRssFeedSchema,
   techSpaceSchema,
   techYoutubeSchema,
 } from "./config/contentSchemas";
+import { setupGearSchema, setupVrSystemSchema } from "./config/setupSchemas";
 
 const linkHrefSchema = z
   .string()
@@ -110,6 +111,11 @@ const techYoutube = defineCollection({
   schema: techYoutubeSchema,
 });
 
+const techRssFeeds = defineCollection({
+  loader: file("./src/content/tech/rss_feeds.yaml"),
+  schema: techRssFeedSchema,
+});
+
 const setupGear = defineCollection({
   loader: file("./src/content/setup/gear.json"),
   schema: setupGearSchema,
@@ -134,6 +140,7 @@ export const collections = {
   techProjects,
   techSpace,
   techYoutube,
+  techRssFeeds,
   setupGear,
   setupVrSystem,
 };

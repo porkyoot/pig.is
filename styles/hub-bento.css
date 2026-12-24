@@ -76,7 +76,7 @@
   font-size: clamp(2.15rem, 3vw, 2.75rem);
   font-weight: 400;
   line-height: 1.25;
-  padding-inline-end: 0.25rem;
+  padding-inline: 0.25rem;
   background-image: var(--etoile-rainbow-gradient);
   background-size: 240% 100%;
   background-position: 0% 50%;
@@ -107,25 +107,6 @@
   gap: 0.875rem;
 }
 
-.hub-profile__portraitFrame {
-  inline-size: var(--hub-portrait-size);
-  block-size: var(--hub-portrait-size);
-  border-radius: var(--radii-extraLarge);
-  border: var(--border-widths-thick) solid var(--hub-portrait-border);
-  background: var(--hub-portrait-bg);
-  box-shadow: var(--hub-portrait-shadow);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.hub-profile__portraitImg {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
 .hub-profile__chipsRow {
   display: flex;
   flex-wrap: wrap;
@@ -152,8 +133,8 @@
   color: var(--md-sys-color-on-surface);
   text-decoration: none;
   transition:
-    transform var(--durations-short) var(--easings-springSpatialFast),
-    background var(--durations-short) var(--easings-springEffectsFast);
+    transform var(--durations-short) var(--easings-spring-spatial-fast),
+    background var(--durations-short) var(--easings-spring-effects-fast);
 }
 
 .hub-feed__link:hover {

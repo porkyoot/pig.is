@@ -50,6 +50,20 @@
   --star-start-shadow:
     inset 0 2px 1px rgba(255, 255, 255, 0.72), inset 0 -2px 4px rgba(125, 32, 69, 0.32),
     0 6px 16px -4px rgba(201, 59, 123, 0.42);
+
+  /* Colorful Footer Segmented Chip Tokens */
+  --footer-chip-bg: linear-gradient(
+    95deg,
+    rgba(255, 240, 248, 0.88) 0%,
+    rgba(255, 250, 232, 0.88) 34%,
+    rgba(236, 252, 238, 0.88) 68%,
+    rgba(232, 247, 255, 0.88) 100%
+  );
+  --footer-chip-pink: #b81d69;
+  --footer-chip-yellow: #995c00;
+  --footer-chip-green: #1d7536;
+  --footer-chip-blue: #1560a8;
+  --footer-chip-divider: rgba(120, 92, 168, 0.28);
 }
 
 [data-theme="dark"],
@@ -70,4 +84,17 @@
 
   --twitch-offline-bg: rgba(207, 198, 227, 0.14);
   --twitch-offline-ink: #faf4f9;
+
+  --footer-chip-bg: linear-gradient(
+    95deg,
+    rgba(52, 26, 56, 0.88) 0%,
+    rgba(46, 36, 52, 0.88) 36%,
+    rgba(24, 46, 46, 0.88) 68%,
+    rgba(24, 38, 66, 0.88) 100%
+  );
+  --footer-chip-pink: #ffa6d5;
+  --footer-chip-yellow: #ffe270;
+  --footer-chip-green: #8ef29e;
+  --footer-chip-blue: #8ae5ff;
+  --footer-chip-divider: rgba(196, 184, 240, 0.28);
 }

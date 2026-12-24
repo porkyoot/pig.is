@@ -1,7 +1,7 @@
 import type { Locale } from "../i18n/translator";
 import type { LocalizedList, LocalizedText } from "./siteContent";
 
-export type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor";
+export type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor" | "vr";
 export type SetupCategoryFilter = "all" | SetupCategory;
 export type SetupColor = "white" | "pink" | "black" | "grey";
 export type SetupColorFilter = "all" | SetupColor;
@@ -25,7 +25,11 @@ type SetupHotspotSlot =
   | "streamDeck"
   | "keyboard"
   | "desk"
-  | "laptop";
+  | "laptop"
+  | "vrHeadset"
+  | "baseStationLeft"
+  | "vrControllers"
+  | "babbleTracker";
 
 type SetupBrandId =
   | "fifine"
@@ -43,6 +47,7 @@ type SetupBrandId =
   | "parisot"
   | "hp"
   | "samsung"
+  | "steam"
   | "custom";
 
 export type BilingualSetupItem = {
@@ -81,6 +86,7 @@ export type SetupFilterState = {
 
 export const SETUP_CATEGORIES: readonly SetupCategoryFilter[] = [
   "all",
+  "vr",
   "audio",
   "peripherals",
   "compute",
@@ -131,6 +137,7 @@ export function filterSetupItems(
 export function countItemsByCategory(items: readonly SetupItem[]): Record<SetupCategoryFilter, number> {
   const counts: Record<SetupCategoryFilter, number> = {
     all: items.length,
+    vr: 0,
     audio: 0,
     peripherals: 0,
     compute: 0,

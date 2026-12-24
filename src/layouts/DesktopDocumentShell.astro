@@ -1,5 +1,6 @@
 ---
 import "../../styles/theme-entry";
+import { SharePageFab } from "../components/molecules/SharePageFab";
 import { SiteFooter } from "../components/organisms/SiteFooter";
 import { type ActiveRouteId, SiteTaskbar } from "../components/organisms/SiteTaskbar";
 import { ALL_NIGHT_SKY_FEATURES } from "../domain/nightSky";
@@ -26,6 +27,7 @@ const desktopClass = fitViewport ? "candy-desktop candy-desktop--fit" : "candy-d
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalUrl} />
 </head>
 <body>
@@ -40,6 +42,7 @@ const desktopClass = fitViewport ? "candy-desktop candy-desktop--fit" : "candy-d
       </main>
       <SiteFooter initialLocale={locale} client:visible />
     </div>
+    <SharePageFab initialLocale={locale} client:idle />
   </NightSkyBackground>
   <script>
     import { initUiStore } from "../stores/uiStore";

@@ -21,11 +21,13 @@
 
   --hub-constellation-min-h: 35rem;
   --hub-constellation-mobile-h: 24rem;
+  --hub-constellation-galaxy: url("/images/home/constellation-galaxy.svg");
+  --hub-constellation-galaxy-opacity: 0.42;
   --hub-constellation-bg: radial-gradient(
     circle at 50% 42%,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(199, 215, 247, 0.18) 68%,
-    rgba(230, 218, 248, 0.14) 100%
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(199, 215, 247, 0.24) 68%,
+    rgba(230, 218, 248, 0.2) 100%
   );
 
   --hub-portrait-size: 9rem;
@@ -57,6 +59,7 @@
   );
   --etoile-rainbow-shadow: 0 0 18px rgba(244, 158, 195, 0.28);
 
+  --hub-constellation-galaxy-opacity: 0.92;
   --hub-constellation-bg: radial-gradient(
     circle at 50% 42%,
     rgba(59, 181, 232, 0.12) 0%,

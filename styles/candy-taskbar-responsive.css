@@ -5,7 +5,7 @@
     flex-wrap: wrap;
     row-gap: 0.5rem;
     padding-block: 0.5rem;
-    border-radius: var(--radii-extraLarge);
+    border-radius: var(--radii-extra-large);
   }
 
   .candy-xp-taskbar__vistaOrb.candy-xp-taskbar__starOrb {
@@ -96,6 +96,60 @@
     border-radius: var(--radii-large);
     padding-block: 0.375rem;
   }
+}
+
+/* Colorful Per-Route Navrail Buttons */
+.candy-xp-taskbar__entry[data-nav-id] {
+  border-radius: var(--radii-full);
+}
+
+.candy-xp-taskbar__entry[data-selected="true"][data-nav-id] {
+  background: transparent;
+}
+
+.candy-xp-taskbar__entry[data-nav-id="ref"] {
+  background: var(--xp-nav-ref-tint);
+  --m3e-nav-item-inactive-icon-color: var(--xp-nav-ref-ink);
+  --m3e-nav-item-inactive-label-text-color: var(--xp-nav-ref-ink);
+  --m3e-nav-item-active-container-color: var(--xp-nav-ref-active-bg);
+  --m3e-nav-item-active-icon-color: var(--xp-nav-ref-active-ink);
+  --m3e-nav-item-active-label-text-color: var(--xp-nav-ref-active-ink);
+}
+
+.candy-xp-taskbar__entry[data-nav-id="gaming"] {
+  background: var(--xp-nav-gaming-tint);
+  --m3e-nav-item-inactive-icon-color: var(--xp-nav-gaming-ink);
+  --m3e-nav-item-inactive-label-text-color: var(--xp-nav-gaming-ink);
+  --m3e-nav-item-active-container-color: var(--xp-nav-gaming-active-bg);
+  --m3e-nav-item-active-icon-color: var(--xp-nav-gaming-active-ink);
+  --m3e-nav-item-active-label-text-color: var(--xp-nav-gaming-active-ink);
+}
+
+.candy-xp-taskbar__entry[data-nav-id="creative"] {
+  background: var(--xp-nav-creative-tint);
+  --m3e-nav-item-inactive-icon-color: var(--xp-nav-creative-ink);
+  --m3e-nav-item-inactive-label-text-color: var(--xp-nav-creative-ink);
+  --m3e-nav-item-active-container-color: var(--xp-nav-creative-active-bg);
+  --m3e-nav-item-active-icon-color: var(--xp-nav-creative-active-ink);
+  --m3e-nav-item-active-label-text-color: var(--xp-nav-creative-active-ink);
+}
+
+.candy-xp-taskbar__entry[data-nav-id="tech"] {
+  background: var(--xp-nav-tech-tint);
+  --m3e-nav-item-inactive-icon-color: var(--xp-nav-tech-ink);
+  --m3e-nav-item-inactive-label-text-color: var(--xp-nav-tech-ink);
+  --m3e-nav-item-active-container-color: var(--xp-nav-tech-active-bg);
+  --m3e-nav-item-active-icon-color: var(--xp-nav-tech-active-ink);
+  --m3e-nav-item-active-label-text-color: var(--xp-nav-tech-active-ink);
+}
+
+.candy-xp-taskbar__entry[data-nav-id="setup"] {
+  background: var(--xp-nav-setup-tint);
+  --m3e-nav-item-inactive-icon-color: var(--xp-nav-setup-ink);
+  --m3e-nav-item-inactive-label-text-color: var(--xp-nav-setup-ink);
+  --m3e-nav-item-active-container-color: var(--xp-nav-setup-active-bg);
+  --m3e-nav-item-active-icon-color: var(--xp-nav-setup-active-ink);
+  --m3e-nav-item-active-label-text-color: var(--xp-nav-setup-active-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

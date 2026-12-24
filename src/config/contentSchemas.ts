@@ -36,6 +36,7 @@ export const gamingShowcaseSchema = z.object({
   modelPath: z.string().min(1),
   fallbackModelPath: z.string().min(1).optional(),
   dreamAddress: z.string().min(1).optional(),
+  comingSoon: z.boolean().optional(),
   placeholderNote: localizedTextSchema,
   chips: z.array(
     z.object({
@@ -52,6 +53,7 @@ export const gamingNintendoSchema = z.object({
   friendCode: z.string().min(1),
   islandName: z.string().min(1),
   dreamAddress: z.string().min(1),
+  creatorId: z.string().min(1).optional(),
   nativeFruit: localizedTextSchema,
   statusNote: localizedTextSchema,
 });
@@ -77,6 +79,14 @@ export const gamingProfilesSchema = z.object({
       label: localizedTextSchema,
     }),
   ),
+  minecraftMap: z
+    .object({
+      embedUrl: z.url(),
+      coordsLabel: z.string().min(1),
+      serverLabel: z.string().min(1),
+      note: localizedTextSchema,
+    })
+    .optional(),
 });
 
 export const gamingArchiveSchema = z.object({
@@ -104,10 +114,11 @@ export const creativeGumroadSchema = z.object({
 
 export const creativeArtworkSchema = z.object({
   id: z.string().min(1),
-  category: z.enum(["character-art", "friends-fanart", "logos-badges"]),
-  platform: z.enum(["furaffinity", "deviantart"]),
+  category: z.enum(["character-art", "vrchat-screenshots", "friends-fanart", "logos-badges"]),
+  version: z.enum(["v1", "v2", "v3", "v4"]).optional(),
+  platform: z.enum(["furaffinity", "deviantart", "gallery", "vrchat"]),
   imageSrc: z.string().min(1),
-  originalUrl: z.url(),
+  originalUrl: z.url().optional(),
   artist: z.string().min(1),
   title: localizedTextSchema,
   caption: localizedTextSchema,
@@ -168,44 +179,14 @@ export const techYoutubeSchema = z.object({
   note: localizedTextSchema,
 });
 
-export const setupGearSchema = z.object({
+export const techRssFeedSchema = z.object({
   id: z.string().min(1),
-  index: z.number().int().positive(),
-  productName: z.string().min(1),
-  brand: z.string().min(1),
-  colorCategory: z.enum(["white", "pink-gold", "black", "grey"]),
-  functionalCategory: z.enum(["compute-display", "audio-stream", "input-deco"]),
-  featuresList: z.array(z.string().min(1)).min(1),
-  productUrl: z.url(),
-  localImage: z
-    .string()
-    .min(1)
-    .refine((val) => val.startsWith("/"), { message: "Setup gear images must be local paths" }),
-  hotspotSlot: z.string().min(1),
-  hotspot: z.object({
-    x: z.number(),
-    y: z.number(),
-  }),
-});
-
-export const setupVrSystemSchema = z.object({
-  vrItems: z.array(
-    z.object({
-      id: z.string().min(1),
-      iconName: z.string().min(1),
-      category: localizedTextSchema,
-      title: z.string().min(1),
-      detail: localizedTextSchema,
-    }),
-  ),
-  vrNarrative: localizedTextSchema,
-  terminalPrompt: z.string().min(1),
-  terminalCommand: z.string().min(1),
-  systemEntries: z.array(
-    z.object({
-      id: z.string().min(1),
-      key: z.string().min(1),
-      value: localizedTextSchema,
-    }),
-  ),
+  name: z.string().min(1),
+  feedUrl: z.url(),
+  siteUrl: z.url(),
+  category: z.string().min(1),
+  iconName: z.string().min(1),
+  tone: toneSchema,
+  maxItems: z.number().int().positive(),
+  fallbackTitle: z.string().min(1),
 });

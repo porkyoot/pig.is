@@ -5,7 +5,6 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { BrandIcon } from "../atoms/BrandIcon";
-import { Chip } from "../atoms/Chip";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
 
@@ -16,15 +15,21 @@ const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
   title: { fr: "storefront_hubs.exe", en: "storefront_hubs.exe" },
-  subtitle: { fr: "Boutiques, galeries & dépôts", en: "Stores, galleries & shader repos" },
-  vibecodeBadge: { fr: "Vibecode Tech & Creations", en: "Vibecode Tech & Creations" },
+  subtitle: { fr: "Boutiques, commissions & galeries", en: "Stores, commissions & galleries" },
   portalsAria: { fr: "Portails créatifs de @porkyoot", en: "@porkyoot creative portals" },
-  aboutTechHeading: { fr: "À propos de la tech", en: "About the Tech" },
+  aboutTechHeading: { fr: "À propos des créations", en: "About the Creations" },
   aboutTechBody: {
-    fr: "Shaders HLSL/Cg et assets conçus en vibecode, profilés pour tourner de façon fluide en VRChat (PC & Quest) et partagés en grande majorité gratuitement ($0+ PWYW).",
-    en: "HLSL/Cg shaders and 3D assets crafted with vibecode, profiled for smooth VRChat framerates (PC & Quest), and shared mostly for free ($0+ PWYW).",
+    fr: "Packs d'emotes cartoon Galaxy Gadget pour VRChat, shaders HLSL profilés et archive complète des commissions & illustrations d'Étoile.",
+    en: "Galaxy Gadget cartoon emote packs for VRChat, profiled HLSL shaders, and Étoile's complete art commissions & illustrations archive.",
   },
 } as const satisfies Record<string, LocalizedString>;
+
+function renderPortalIcon(portal: StorefrontPortalItem) {
+  if (portal.brandKey !== undefined) {
+    return <BrandIcon brandKey={portal.brandKey} useBrandColor size="md" />;
+  }
+  return <Icon name={portal.iconName ?? "link"} size="md" filled />;
+}
 
 function renderPortalItem(portal: StorefrontPortalItem, locale: Locale) {
   const title = t(portal.title, locale);
@@ -39,7 +44,7 @@ function renderPortalItem(portal: StorefrontPortalItem, locale: Locale) {
       >
         <span className={rowMainStyle}>
           <span className="pig-creative-portalIcon" aria-hidden="true">
-            <BrandIcon brandKey={portal.brandKey} useBrandColor size="md" />
+            {renderPortalIcon(portal)}
           </span>
           <span className={textColStyle}>
             <strong className={typography({ role: "title" })}>{title}</strong>
@@ -64,9 +69,6 @@ export function StorefrontPortalsCard({ initialLocale = "fr" }: { readonly initi
       tone="accent"
     >
       <div className={stackStyle}>
-        <div className="hub-profile__chipsRow">
-          <Chip label={t(COPY.vibecodeBadge, locale)} iconName="bolt" tone="accent" selected />
-        </div>
         <ul className="pig-creative-portalList" aria-label={t(COPY.portalsAria, locale)}>
           {STOREFRONT_PORTALS.map((portal) => renderPortalItem(portal, locale))}
         </ul>

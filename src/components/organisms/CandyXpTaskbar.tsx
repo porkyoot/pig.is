@@ -64,7 +64,7 @@ function renderRailEntry(
   return (
     <Fragment key={item.id}>
       {item.separator === true ? <span className={state.styles.divider} aria-hidden="true" /> : null}
-      <span className={state.styles.entry} data-selected={String(isSelected)}>
+      <span className={state.styles.entry} data-selected={String(isSelected)} data-nav-id={item.id}>
         <M3eNavItem
           selected={isSelected}
           disabled={item.disabled === true}
@@ -156,15 +156,51 @@ type CandyXpTaskbarProps = {
   readonly clockAriaLabel?: string;
 };
 
+function renderStartControl(props: CandyXpTaskbarProps, styles: TaskbarStyles) {
+  const orbClass = props.startFrameless ? `${styles.vistaOrb} candy-xp-taskbar__starOrb` : styles.vistaOrb;
+  const startInner = props.startContent ?? (
+    <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
+  );
+  if (props.startFrameless && props.startHref !== undefined) {
+    return (
+      <a
+        href={props.startHref}
+        aria-label={props.startAriaLabel}
+        className={orbClass}
+        onClick={props.onStartClick}
+      >
+        {startInner}
+      </a>
+    );
+  }
+  if (props.startFrameless) {
+    return (
+      <button
+        type="button"
+        aria-label={props.startAriaLabel}
+        className={orbClass}
+        onClick={props.onStartClick}
+      >
+        {startInner}
+      </button>
+    );
+  }
+  const optionalStartProps = {
+    ...(props.startHref !== undefined ? { href: props.startHref } : {}),
+    ...(props.onStartClick !== undefined ? { onClick: props.onStartClick } : {}),
+  };
+  return (
+    <Button ariaLabel={props.startAriaLabel} variant="text" className={orbClass} {...optionalStartProps}>
+      {startInner}
+    </Button>
+  );
+}
+
 export function CandyXpTaskbar(props: CandyXpTaskbarProps) {
   const placement = props.placement ?? "floating";
   const orientation = props.orientation ?? "horizontal";
   const mode = props.mode ?? "compact";
   const styles = candyXpTaskbar({ placement, orientation });
-  const optionalStartProps = {
-    ...(props.startHref !== undefined ? { href: props.startHref } : {}),
-    ...(props.onStartClick !== undefined ? { onClick: props.onStartClick } : {}),
-  };
   const state: RailDisplayState = {
     orientation,
     mode,
@@ -173,15 +209,9 @@ export function CandyXpTaskbar(props: CandyXpTaskbarProps) {
     isCompact: mode === "compact",
   };
 
-  const orbClass = props.startFrameless ? `${styles.vistaOrb} candy-xp-taskbar__starOrb` : styles.vistaOrb;
-
   return (
     <nav aria-label={props.ariaLabel} className={styles.root} data-orientation={orientation} data-mode={mode}>
-      <Button ariaLabel={props.startAriaLabel} variant="text" className={orbClass} {...optionalStartProps}>
-        {props.startContent ?? (
-          <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
-        )}
-      </Button>
+      {renderStartControl(props, styles)}
       {renderNavRail(props.items, state, props.onSelect)}
       {renderTaskbarTray({
         traySlot: props.traySlot,

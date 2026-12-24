@@ -23,7 +23,11 @@
 }
 
 /* Resting Layer Rules (Specificity 0,3,0) */
-.anim_decorator[data-preset="aurora-waves"] .anim_layer,
+.anim_decorator[data-preset="aurora-waves"] .anim_layer {
+  inset: 0 -22%;
+  background-size: 100% 100%;
+}
+
 .anim_decorator[data-preset="channel-map"] .anim_layer {
   background-size: cover;
 }
@@ -118,7 +122,7 @@
 
 .anim_decorator[data-preset="channel-plane"] .anim_layer_a {
   background-image: var(--anim-art-channel-plane);
-  transform: rotate(90deg);
+  transform: scaleX(-1);
   transition: transform var(--anim-duration) var(--anim-spatial-ease);
 }
 
@@ -157,18 +161,18 @@
 
 .anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_layer_b {
   background-color: var(--anim-sun);
-  transform: rotate(45deg) scale(1.06);
+  transform: rotate(45deg) scale(1);
   animation: anim-twinkle calc(var(--anim-duration) * 7) ease-in-out infinite;
 }
 
 .anim_decorator[data-preset="sparkle-burst"][data-active="true"] .anim_layer_c {
   opacity: 1;
-  transform: scale(1.08);
+  transform: scale(0.94);
   animation: anim-twinkle calc(var(--anim-duration) * 5) ease-in-out infinite;
 }
 
 .anim_decorator[data-preset="channel-plane"][data-active="true"] .anim_layer_a {
-  transform: rotate(-90deg);
+  transform: scaleX(1);
 }
 
 .anim_decorator[data-preset="locale-flag-orb"][data-active="true"] .anim_layer_a {

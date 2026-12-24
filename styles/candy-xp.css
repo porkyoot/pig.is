@@ -27,7 +27,7 @@
 }
 
 .pig-card-glass {
-  --m3e-card-shape: calc(var(--radii-extraLarge) - var(--border-widths-thick));
+  --m3e-card-shape: calc(var(--radii-extra-large) - var(--border-widths-thick));
   background: var(--pig-glass-surface);
   backdrop-filter: blur(var(--candy-glass-blur));
   -webkit-backdrop-filter: blur(var(--candy-glass-blur));
@@ -129,6 +129,26 @@
   block-size: calc(100% - var(--fancy-border-width) * 2);
 }
 
+.pig-snout-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-inline-size: 9.5rem;
+  flex-shrink: 0;
+}
+
+.pig-snout-cta,
+.pig-snout-count {
+  display: block;
+  min-block-size: 1.25rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 .pig-snout-button {
   --m3e-button-container-color: transparent;
   --m3e-button-label-text-color: currentColor;
@@ -145,10 +165,23 @@
   --m3e-button-small-shape-round: var(--md-sys-shape-corner-full);
   --m3e-button-small-shape-pressed-morph: var(--md-sys-shape-corner-full);
   border: none;
-  background: var(--candy-snout-bg);
+  background-image: var(--candy-snout-bg);
+  background-size: 240% 240%;
+  background-position: 0% 50%;
   box-shadow: var(--candy-btn-gloss);
   border-radius: var(--md-sys-shape-corner-full);
   overflow: hidden;
+  animation: pigSnoutGradientFlow 6s ease-in-out infinite;
+}
+
+@keyframes pigSnoutGradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .pig-icon-button {
@@ -191,16 +224,6 @@
   box-shadow: var(--candy-card-shadow);
 }
 
-.candy-window-card__titlebar {
-  box-shadow: var(--candy-titlebar-gloss);
-}
-
-.candy-window-card__body {
-  background: var(--candy-glass-body);
-  backdrop-filter: blur(var(--candy-glass-blur));
-  -webkit-backdrop-filter: blur(var(--candy-glass-blur));
-}
-
 .candy-color-stars__label,
 .candy-window-card__subtitle {
   font-style: oblique 15deg;
@@ -208,7 +231,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pig-shape-fancy-glow {
+  .pig-shape-fancy-glow,
+  .pig-snout-button {
     animation: none;
   }
 }

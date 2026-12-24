@@ -1,5 +1,6 @@
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
+import type { GithubActivitySummary } from "../../domain/githubActivity";
 import type { TechEnrichedProject } from "../../domain/tech";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
@@ -22,10 +23,16 @@ const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const GITHUB_PROFILE_URL = "https://github.com/porkyoot";
 
 const COPY = {
-  title: { fr: "github_code.exe", en: "github_code.exe" },
-  subtitle: { fr: "Software & Experiments (@porkyoot)", en: "Software & Experiments (@porkyoot)" },
+  title: { fr: "github_activity.exe", en: "github_activity.exe" },
+  subtitle: {
+    fr: "Graphe d'activité & derniers projets (@porkyoot)",
+    en: "Activity graph & latest projects (@porkyoot)",
+  },
   ctaLabel: { fr: "Explorer @porkyoot sur GitHub", en: "Explore @porkyoot on GitHub" },
   updatedPrefix: { fr: "Màj", en: "Updated" },
+  contribSuffix: { fr: "contributions sur l'année", en: "contributions in the last year" },
+  graphAria: { fr: "Graphe de contributions GitHub de @porkyoot", en: "@porkyoot GitHub contribution graph" },
+  latestHeading: { fr: "Derniers projets", en: "Latest Projects" },
 } as const satisfies Record<string, LocalizedString>;
 
 function RepoLanguageList({
@@ -61,6 +68,35 @@ function RepoMetaStats({
   );
 }
 
+function ContributionHeatmap({
+  activity,
+  locale,
+}: {
+  readonly activity: GithubActivitySummary;
+  readonly locale: Locale;
+}) {
+  return (
+    <section className="pig-gh-graphBox" aria-label={t(COPY.graphAria, locale)}>
+      <div className={topRowStyle}>
+        <strong className={typography({ role: "label" })}>{`@${activity.username}`}</strong>
+        <span className={`${typography({ role: "mono" })} ${mutedStyle}`}>
+          {`${String(activity.totalContributions)} ${t(COPY.contribSuffix, locale)}`}
+        </span>
+      </div>
+      <div className="pig-gh-grid" role="img" aria-label={t(COPY.graphAria, locale)}>
+        {activity.days.map((day) => (
+          <span
+            key={day.date}
+            className="pig-gh-cell"
+            data-level={String(day.level)}
+            title={`${day.date} · level ${String(day.level)}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonly locale: Locale }) {
   return (
     <li className="pig-tech-repoCard">
@@ -78,9 +114,11 @@ function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonl
 
 export function GithubCodeCard({
   projects,
+  activity,
   initialLocale = "fr",
 }: {
   readonly projects: readonly TechEnrichedProject[];
+  readonly activity?: GithubActivitySummary;
   readonly initialLocale?: Locale;
 }) {
   const locale = useHydratedLocale(initialLocale);
@@ -93,6 +131,8 @@ export function GithubCodeCard({
       tone="secondary"
     >
       <div className={stackStyle}>
+        {activity !== undefined && <ContributionHeatmap activity={activity} locale={locale} />}
+        <h3 className={typography({ role: "label" })}>{t(COPY.latestHeading, locale)}</h3>
         <ul className="pig-tech-repoList">
           {projects.map((repo) => (
             <RepoRow key={repo.id} repo={repo} locale={locale} />

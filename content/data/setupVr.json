@@ -1,0 +1,117 @@
+[
+  {
+    "id": "bigscreen-beyond",
+    "name": {
+      "fr": "Casque VR Bigscreen Beyond (Micro-OLED)",
+      "en": "Bigscreen Beyond Micro-OLED VR Headset"
+    },
+    "brand": "Bigscreen",
+    "brandId": "custom",
+    "category": "vr",
+    "color": "black",
+    "iconName": "visibility",
+    "hotspotSlot": "vrHeadset",
+    "features": {
+      "fr": [
+        "Casque VR ultra-léger (127 g) moulé sur mesure avec lentilles pancake",
+        "Double dalle Micro-OLED 2560 × 2560 par œil (5K combiné)",
+        "Suivi SteamVR Lighthouse natif sous Linux (Envision / WayVR / SteamVR)"
+      ],
+      "en": [
+        "Ultra-lightweight (127g) custom-molded VR headset with pancake optics",
+        "Dual 2560 × 2560 per-eye Micro-OLED displays (5K combined)",
+        "Native SteamVR Lighthouse tracking on Linux (Envision / WayVR / SteamVR)"
+      ]
+    },
+    "productUrl": "https://store.bigscreenvr.com/products/bigscreen-beyond",
+    "images": ["/images/setup/items/bigscreen-beyond-01.webp"]
+  },
+  {
+    "id": "valve-base-stations",
+    "name": {
+      "fr": "2× Valve Index Base Station 2.0 (Tracking Mural)",
+      "en": "2× Valve Index Base Station 2.0 (Wall Mounted)"
+    },
+    "brand": "Valve",
+    "brandId": "steam",
+    "category": "vr",
+    "color": "black",
+    "iconName": "sensors",
+    "hotspotSlot": "baseStationLeft",
+    "features": {
+      "fr": [
+        "Paire de stations de suivi laser SteamVR Lighthouse 2.0 montées de part et d'autre du néon Étoile",
+        "Champ de vision large 160° × 115° avec suivi infrarouge sub-millimétrique",
+        "Synchronisation optique sans câble entre stations"
+      ],
+      "en": [
+        "Pair of SteamVR Lighthouse 2.0 laser tracking stations wall-mounted on both sides of the Étoile neon sign",
+        "Wide 160° × 115° field of view with sub-millimeter optical tracking",
+        "Cable-free optical sync between base stations"
+      ]
+    },
+    "productUrl": "https://store.steampowered.com/app/1059570/Valve_Index_Base_Station/",
+    "images": [
+      "/images/setup/items/valve-base-station-01.webp",
+      "/images/setup/items/valve-base-station-02.webp"
+    ]
+  },
+  {
+    "id": "valve-index-controllers",
+    "name": {
+      "fr": "2× Contrôleurs Valve Index (Knuckles)",
+      "en": "2× Valve Index Controllers (Knuckles)"
+    },
+    "brand": "Valve",
+    "brandId": "steam",
+    "category": "vr",
+    "color": "black",
+    "iconName": "sports_esports",
+    "hotspotSlot": "vrControllers",
+    "features": {
+      "fr": [
+        "87 capteurs par manette avec suivi capacitif individuel des 5 doigts",
+        "Sangles main libre permettant de lâcher et saisir naturellement les objets en VR",
+        "Capteurs de pression sur la poignée et suivi SteamVR 2.0"
+      ],
+      "en": [
+        "87 sensors per controller with full capacitive 5-finger tracking",
+        "Hands-free straps for natural grab, throw, and open-hand VR gestures",
+        "Force-sensing grip and SteamVR 2.0 Lighthouse tracking"
+      ]
+    },
+    "productUrl": "https://store.steampowered.com/app/1059550/Valve_Index_Controllers/",
+    "images": [
+      "/images/setup/items/valve-index-controllers-01.webp",
+      "/images/setup/items/valve-index-controllers-02.webp",
+      "/images/setup/items/valve-index-controllers-03.webp"
+    ]
+  },
+  {
+    "id": "project-babble-tracker",
+    "name": {
+      "fr": "Project Babble Mouth Tracker (Édition Bleue)",
+      "en": "Project Babble Mouth Tracker (Blue Edition)"
+    },
+    "brand": "Project Babble",
+    "brandId": "custom",
+    "category": "vr",
+    "color": "pink",
+    "iconName": "mood",
+    "hotspotSlot": "babbleTracker",
+    "features": {
+      "fr": [
+        "Caméra infrarouge de suivi buccal open-source en boîtier bleu translucide",
+        "Montée sous le Bigscreen Beyond pour animer la truffe, les joues et le smirk d'Étoile",
+        "Pilotée nativement sous Linux avec Baballonia & VRCFaceTracking"
+      ],
+      "en": [
+        "Open-source IR lower-face & mouth tracker in a translucent blue shell",
+        "Mounted on the Bigscreen Beyond to drive Étoile's snout, cheeks, and smirk in real time",
+        "Runs natively on Linux via Baballonia & VRCFaceTracking"
+      ]
+    },
+    "productUrl": "https://babble.diy/store",
+    "images": ["/images/setup/items/project-babble-tracker-01.webp"]
+  }
+]

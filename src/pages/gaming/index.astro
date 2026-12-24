@@ -1,12 +1,12 @@
 ---
 import { getCollection } from "astro:content";
-import { ArcadeStreamArchiveCard } from "../../components/organisms/ArcadeStreamArchiveCard";
 import { GamingBanner } from "../../components/organisms/GamingBanner";
 import { GamingHandlesCard } from "../../components/organisms/GamingHandlesCard";
 import { Hub3DShowcase } from "../../components/organisms/Hub3DShowcase";
+import { MinecraftMapCard } from "../../components/organisms/MinecraftMapCard";
 import { NintendoSwitchConnectCard } from "../../components/organisms/NintendoSwitchConnectCard";
 import {
-  type GamingArchiveItem,
+  type GamingMinecraftMapConfig,
   type GamingNintendoData,
   type GamingPlaystyleTag,
   type GamingProfileItem,
@@ -18,7 +18,6 @@ import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
 const showcasesRaw = await getCollection("gamingShowcases");
 const nintendoRaw = await getCollection("gamingNintendo");
 const profilesRaw = await getCollection("gamingProfiles");
-const archiveRaw = await getCollection("gamingArchive");
 
 const SHOWCASE_ORDER: Readonly<Record<string, number>> = {
   vrchat: 0,
@@ -30,16 +29,25 @@ const showcases: readonly GamingShowcaseEntry[] = showcasesRaw
   .map((entry) => entry.data)
   .sort((a, b) => (SHOWCASE_ORDER[a.anchorId] ?? 99) - (SHOWCASE_ORDER[b.anchorId] ?? 99));
 const nintendoData: GamingNintendoData = nintendoRaw[0]?.data ?? {
-  handle: "porkyoot",
-  friendCode: "SW-0000-0000-0000",
-  islandName: "Snorklin",
-  dreamAddress: "DA-0000-0000-0000",
-  nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
+  handle: "Porkyoot",
+  friendCode: "SW-6605-2681-5219",
+  islandName: "Roquille",
+  dreamAddress: "DA-6650-7402-4172",
+  creatorId: "MA-6160-5088-5288",
+  nativeFruit: { fr: "Orange · Hémisphère Nord", en: "Orange · Northern Hemisphere" },
   statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
 };
 const profiles: readonly GamingProfileItem[] = profilesRaw[0]?.data.profiles ?? [];
 const playstyleTags: readonly GamingPlaystyleTag[] = profilesRaw[0]?.data.playstyleTags ?? [];
-const archiveGames: readonly GamingArchiveItem[] = archiveRaw.map((entry) => entry.data);
+const minecraftMap: GamingMinecraftMapConfig = profilesRaw[0]?.data.minecraftMap ?? {
+  embedUrl: "https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective",
+  coordsLabel: "world · X:381 Y:80 Z:110",
+  serverLabel: "map.fluff.care",
+  note: {
+    fr: "Explorer mon coin en 3D sur la carte BlueMap en direct (glisser, zoomer, tourner).",
+    en: "Explore my base in 3D on the live BlueMap world viewer (drag, zoom, orbit).",
+  },
+};
 
 const existingModelPaths = new Set(
   Object.keys(import.meta.glob("/public/models/*.glb")).map((p) => p.replace(/^\/public/, "")),
@@ -53,7 +61,7 @@ const resolvedShowcases = showcases.map((item) => ({
 
 <BaseDesktopLayout
   title="ÉTOILE'S ARCADE & GAMING CORNER — pig.is"
-  description="Avatars 3D interactifs (VRChat, Minecraft, Animal Crossing), profils porkyoot, Code Ami Nintendo Switch et jeux de stream."
+  description="Avatars 3D interactifs (VRChat, Minecraft, Animal Crossing), profils porkyoot et passeport Nintendo Switch / ACNH."
   activePath="/gaming/"
   initialLocale="fr"
 >
@@ -70,6 +78,7 @@ const resolvedShowcases = showcases.map((item) => ({
               modelUrl={showcase.resolvedModelUrl}
               expectedModelPath={showcase.modelPath}
               placeholderNote={showcase.placeholderNote}
+              comingSoon={showcase.comingSoon === true}
               frameloop="demand"
               showSceneControls={true}
               showSwitcher={false}
@@ -85,7 +94,7 @@ const resolvedShowcases = showcases.map((item) => ({
       }
     </section>
 
-    <section class="pig-gaming-row3" aria-label="Profils & Archive Gaming">
+    <section class="pig-gaming-row2" aria-label="Nintendo Switch & Profils Gaming">
       <div id="nintendo" class="pig-gaming-anchor">
         <NintendoSwitchConnectCard data={nintendoData} initialLocale="fr" client:visible />
       </div>
@@ -97,9 +106,10 @@ const resolvedShowcases = showcases.map((item) => ({
           client:visible
         />
       </div>
-      <div class="pig-gaming-anchor">
-        <ArcadeStreamArchiveCard games={archiveGames} initialLocale="fr" client:visible />
-      </div>
+    </section>
+
+    <section id="minecraft-map" class="pig-gaming-anchor" aria-label="Carte 3D Minecraft BlueMap">
+      <MinecraftMapCard mapConfig={minecraftMap} initialLocale="fr" client:visible />
     </section>
   </div>
 </BaseDesktopLayout>

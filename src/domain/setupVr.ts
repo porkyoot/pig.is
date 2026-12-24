@@ -1,25 +1,5 @@
 import type { LocalizedString } from "../stores/uiStore";
 
-type SetupGearColorCategory = "white" | "pink-gold" | "black" | "grey";
-type SetupGearFunctionalCategory = "compute-display" | "audio-stream" | "input-deco";
-
-export type SetupGearEntry = {
-  readonly id: string;
-  readonly index: number;
-  readonly productName: string;
-  readonly brand: string;
-  readonly colorCategory: SetupGearColorCategory;
-  readonly functionalCategory: SetupGearFunctionalCategory;
-  readonly featuresList: readonly string[];
-  readonly productUrl: string;
-  readonly localImage: string;
-  readonly hotspotSlot: string;
-  readonly hotspot: {
-    readonly x: number;
-    readonly y: number;
-  };
-};
-
 export type VrRigCard = {
   readonly id: string;
   readonly iconName: string;
@@ -31,7 +11,23 @@ export type VrRigCard = {
 export type SystemEnvEntry = {
   readonly id: string;
   readonly key: string;
+  readonly iconName?: string | undefined;
   readonly value: LocalizedString;
+};
+
+type SoftwareAppEntry = {
+  readonly name: string;
+  readonly icon?: string | undefined;
+  readonly source: "flatpak" | "pacman";
+  readonly note: LocalizedString;
+};
+
+export type SoftwareGroup = {
+  readonly id: string;
+  readonly iconName: string;
+  readonly tone: "primary" | "secondary" | "tertiary" | "accent";
+  readonly title: LocalizedString;
+  readonly apps: readonly SoftwareAppEntry[];
 };
 
 export type SetupVrSystemData = {
@@ -40,4 +36,5 @@ export type SetupVrSystemData = {
   readonly terminalPrompt: string;
   readonly terminalCommand: string;
   readonly systemEntries: readonly SystemEnvEntry[];
+  readonly softwareGroups?: readonly SoftwareGroup[] | undefined;
 };

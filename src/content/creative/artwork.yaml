@@ -1,54 +1,165 @@
+# ==============================================================================
+# Art Gallery & Commissions — Easy to edit!
+# Add or edit artworks below. Each image lives under `public/images/creative/gallery/`.
+# Set `version: v1 | v2 | v3 | v4` to tag an artwork with its colored badge & filter.
+# ==============================================================================
+
+- id: gallery-v3-porkyoot
+  category: character-art
+  version: v3
+  platform: gallery
+  imageSrc: /images/creative/gallery/v3-porkyoot.webp
+  artist: "@FairyRolls"
+  title:
+    fr: "Ailes Constellées"
+    en: "Starry Wings Lounge"
+  caption:
+    fr: "Illustration d'Étoile avec ailes lumineuses et constellations par @FairyRolls."
+    en: "Illustration of Étoile featuring glowing starry wings and constellations by @FairyRolls."
+
+- id: gallery-v2-porkyoot
+  category: character-art
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-porkyoot.webp
+  artist: "@Zaaru"
+  title:
+    fr: "Portrait Nuit Étoilée"
+    en: "Starry Night Portrait"
+  caption:
+    fr: "Portrait doux d'Étoile sous un ciel nocturne étoilé par @Zaaru."
+    en: "Soft portrait of Étoile beneath a starry night sky by @Zaaru."
+
+- id: gallery-v1-etoile-fruit
+  category: character-art
+  version: v1
+  platform: gallery
+  imageSrc: /images/creative/gallery/v1-etoile-fruit.webp
+  artist: "@GhostBellies"
+  title:
+    fr: "Étoile & Myrtilles"
+    en: "Étoile & Berries"
+  caption:
+    fr: "Illustration gourmande d'Étoile avec des fruits par @GhostBellies."
+    en: "Playful berry-snacking illustration of Étoile by @GhostBellies."
+
+- id: gallery-v1-ref-chubby
+  category: character-art
+  version: v1
+  platform: gallery
+  imageSrc: /images/creative/gallery/v1-art-01.webp
+  artist: "@GhostBellies"
+  title:
+    fr: "Planche Ref Étoile"
+    en: "Étoile Reference Sheet"
+  caption:
+    fr: "Première planche de référence rondouillette d'Étoile par @GhostBellies."
+    en: "Original chubby reference sheet of Étoile by @GhostBellies."
+
+- id: gallery-v2-chibi-apose
+  category: character-art
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-art-04.webp
+  artist: "@porkyoot"
+  title:
+    fr: "Étoile Chibi A-Pose"
+    en: "Étoile Chibi A-Pose"
+  caption:
+    fr: "Croquis couleur chibi d'Étoile en A-pose avec bandana vert par @porkyoot."
+    en: "Colored chibi A-pose illustration of Étoile with green bandana by @porkyoot."
+
+- id: gallery-v1-vrc-beach
+  category: vrchat-screenshots
+  version: v1
+  platform: vrchat
+  imageSrc: /images/creative/gallery/v1-art-02.webp
+  artist: "@porkyoot (VRChat Screenshot)"
+  title:
+    fr: "VRChat — Plage Vaporwave"
+    en: "VRChat — Vaporwave Beach Wave"
+  caption:
+    fr: "Capture VRChat d'Étoile saluant sur une plage synthwave."
+    en: "VRChat screenshot of Étoile waving on a vaporwave beach."
+
+- id: gallery-v1-vrc-snout
+  category: vrchat-screenshots
+  version: v1
+  platform: vrchat
+  imageSrc: /images/creative/gallery/v1-art-03.webp
+  artist: "@porkyoot (VRChat Screenshot)"
+  title:
+    fr: "VRChat — Boop en Gros Plan"
+    en: "VRChat — Close-Up Snout Boop"
+  caption:
+    fr: "Gros plan VRChat sur la truffe étoilée d'Étoile."
+    en: "Close-up VRChat screenshot of Étoile's starry snout."
+
+- id: gallery-v2-emote-fire
+  category: friends-fanart
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-art-03.webp
+  artist: "@Vennessaarts"
+  title:
+    fr: "Emote Chaos Gremlin"
+    en: "Chaos Fire Gremlin Emote"
+  caption:
+    fr: "Emote gremlin chaotique en mode flammes par @Vennessaarts."
+    en: "Chaotic gremlin emote in full fire mode by @Vennessaarts."
+
+- id: gallery-v2-emote-nerd
+  category: friends-fanart
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-art-05.webp
+  artist: "@Vennessaarts"
+  title:
+    fr: "Emote Nerd Lunettes"
+    en: "Nerd Glasses Emote"
+  caption:
+    fr: "Emote nerd à grosses lunettes par @Vennessaarts."
+    en: "Goofy big-glasses nerd emote by @Vennessaarts."
+
+- id: gallery-v2-emote-grin
+  category: friends-fanart
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-art-02.webp
+  artist: "@Vennessaarts"
+  title:
+    fr: "Emote Sourire Crocs"
+    en: "Happy Fang Grin Emote"
+  caption:
+    fr: "Emote sourire espiègle à petits crocs par @Vennessaarts."
+    en: "Playful happy fang grin emote by @Vennessaarts."
+
+- id: gallery-v2-emote-stare
+  category: friends-fanart
+  version: v2
+  platform: gallery
+  imageSrc: /images/creative/gallery/v2-art-01.webp
+  artist: "@Vennessaarts"
+  title:
+    fr: "Emote Regard Intense"
+    en: "Wide-Eyed Reaction Emote"
+  caption:
+    fr: "Emote réaction grands yeux perplexes par @Vennessaarts."
+    en: "Wide-eyed reaction emote by @Vennessaarts."
+
 - id: art-etoile-cutepose
   category: character-art
+  version: v3
   platform: furaffinity
   imageSrc: /images/etoile/portrait-cutepose.png
   originalUrl: "https://www.furaffinity.net/user/porkyoot"
   artist: "@porkyoot"
   title:
-    fr: "Étoile — Cutepose Cosmique"
-    en: "Étoile — Cosmic Cutepose"
+    fr: "Cutepose Cosmique"
+    en: "Cosmic Cutepose"
   caption:
-    fr: "Illustration signature d'Étoile le Snorklin avec ailes constellées et sourire complice."
-    en: "Signature illustration of Étoile the Snorklin with starry translucent wings and playful smirk."
-
-- id: art-etoile-gargoyle
-  category: character-art
-  platform: deviantart
-  imageSrc: /images/ref/turnaround/gargoyle.png
-  originalUrl: "https://www.deviantart.com/porkyoot"
-  artist: "@porkyoot"
-  title:
-    fr: "Étoile — Pose Gargouille"
-    en: "Étoile — Gargoyle Perch"
-  caption:
-    fr: "Pose accroupie de petite gargouille cosmique, ailes déployées et foulard LED espiègle."
-    en: "Perched pocket-gargoyle crouch with spread aurora wings and cheeky LED scarf."
-
-- id: art-starry-wings-study
-  category: friends-fanart
-  platform: furaffinity
-  imageSrc: /images/ref/turnaround/back.png
-  originalUrl: "https://www.furaffinity.net/user/porkyoot"
-  artist: "@porkyoot & friends"
-  title:
-    fr: "Ailes Constellées — Vue Dos"
-    en: "Starry Wings — Back Wave"
-  caption:
-    fr: "Étude d'ailes translucides et de constellations lumineuses pour commissions et fanarts."
-    en: "Translucent starry wing and bioluminescent constellation showcase for commissions and fanart."
-
-- id: art-star-eyes-sticker
-  category: friends-fanart
-  platform: deviantart
-  imageSrc: /images/ref/expressions/03_smirk.png
-  originalUrl: "https://www.deviantart.com/porkyoot"
-  artist: "@porkyoot"
-  title:
-    fr: "Sticker Telegram — Smirk"
-    en: "Telegram Sticker — Smirk"
-  caption:
-    fr: "Pack d'expressions et stickers pour Telegram, Discord et soirées stream."
-    en: "Expressive sticker pack artwork crafted for Telegram, Discord, and stream overlays."
+    fr: "Illustration signature d'Étoile le Snorklin avec ailes constellées."
+    en: "Signature illustration of Étoile the Snorklin with starry wings."
 
 - id: art-pig-badge-88x31
   category: logos-badges
@@ -60,18 +171,5 @@
     fr: "Badge Indie Web 88x31 pig.is"
     en: "pig.is 88x31 Indie Web Badge"
   caption:
-    fr: "Bouton rétro Frutiger Aero / Candy XP conçu pour les échanges de liens Indie Web."
-    en: "Glossy Candy XP / Frutiger Aero 88x31 button crafted for Indie Web link exchanges."
-
-- id: art-star-pig-emblem
-  category: logos-badges
-  platform: furaffinity
-  imageSrc: /icons/star-pig-orb.svg
-  originalUrl: "https://www.furaffinity.net/user/porkyoot"
-  artist: "@porkyoot"
-  title:
-    fr: "Emblème Étoile-Cochon"
-    en: "Star-Pig Mascot Emblem"
-  caption:
-    fr: "Icône vectorielle de l'étoile rose rondouillette à groin servant de bouton Démarrer sur pig.is."
-    en: "Plump 5-point pink star-pig vector mascot powering the pig.is taskbar Start button."
+    fr: "Bouton rétro Candy XP conçu pour les échanges de liens Indie Web."
+    en: "Glossy Candy XP 88x31 button crafted for Indie Web link exchanges."

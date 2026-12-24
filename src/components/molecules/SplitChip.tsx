@@ -1,11 +1,13 @@
+import type { ReactNode } from "react";
 import { splitChip } from "../../../styled-system/recipes";
 import { Icon } from "../atoms/Icon";
 
 type SplitChipTone = "surface" | "primary" | "secondary" | "tertiary" | "accent";
 
-type SplitChipSegment = {
+export type SplitChipSegment = {
   readonly id: string;
-  readonly label: string;
+  readonly label?: string;
+  readonly content?: ReactNode;
   readonly iconName?: string;
   readonly href?: string;
   readonly target?: "_blank" | "_self";
@@ -14,10 +16,13 @@ type SplitChipSegment = {
 };
 
 function renderSegmentContent(segment: SplitChipSegment, linkClass: string) {
+  if (segment.content !== undefined) {
+    return segment.content;
+  }
   const inner = (
     <>
       {segment.iconName !== undefined && <Icon name={segment.iconName} size="sm" filled />}
-      <span>{segment.label}</span>
+      {segment.label !== undefined && <span>{segment.label}</span>}
     </>
   );
 

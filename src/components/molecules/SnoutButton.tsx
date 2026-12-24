@@ -3,13 +3,6 @@ import { css } from "../../../styled-system/css";
 import { Button } from "../atoms/Button";
 import { FancyBorder } from "../atoms/FancyBorder";
 
-const wrapStyle = css({
-  display: "inline-flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "2",
-});
-
 const snoutRowStyle = css({
   display: "inline-flex",
   alignItems: "center",
@@ -29,14 +22,8 @@ const counterStyle = css({
   fontFamily: "mono",
 });
 
-function formatSnoutStatus(ctaLabel: string | undefined, boops: number, boopLabel: string): string {
-  if (ctaLabel === undefined) {
-    return `${boops} ${boopLabel}`;
-  }
-  if (boops === 0) {
-    return ctaLabel;
-  }
-  return `${ctaLabel} (${boops} ${boopLabel})`;
+function formatSnoutCounter(boops: number, boopLabel: string): string {
+  return `${String(boops)} ${boopLabel}`;
 }
 
 export function SnoutButton({
@@ -58,10 +45,8 @@ export function SnoutButton({
     onBoop?.(next);
   };
 
-  const statusText = formatSnoutStatus(ctaLabel, boops, boopLabel);
-
   return (
-    <div className={wrapStyle}>
+    <div className="pig-snout-wrap">
       <FancyBorder radius="full" display="inline" dropGlow colors={["primary", "secondary", "tertiary"]}>
         <Button ariaLabel={boopAriaLabel} variant="text" className="pig-snout-button" onClick={handleBoop}>
           <span className={snoutRowStyle} aria-hidden="true">
@@ -70,8 +55,9 @@ export function SnoutButton({
           </span>
         </Button>
       </FancyBorder>
-      <span role="status" aria-live="polite" className={counterStyle}>
-        {statusText}
+      {ctaLabel !== undefined && <span className={`${counterStyle} pig-snout-cta`}>{ctaLabel}</span>}
+      <span role="status" aria-live="polite" className={`${counterStyle} pig-snout-count`}>
+        {boops > 0 || ctaLabel === undefined ? formatSnoutCounter(boops, boopLabel) : "\u00A0"}
       </span>
     </div>
   );

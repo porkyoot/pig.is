@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
   <title>Celestial Atmospheric Halo</title>
-  <circle cx="30" cy="28" r="34" fill="#fdf9fc" fill-opacity="0.16" />
-  <circle cx="30" cy="28" r="24" fill="#fdf9fc" fill-opacity="0.22" />
-  <circle cx="30" cy="28" r="15" fill="#fdf9fc" fill-opacity="0.30" />
+  <defs>
+    <radialGradient id="skyHaloGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fdf9fc" stop-opacity="0.42" />
+      <stop offset="48%" stop-color="#fdf9fc" stop-opacity="0.22" />
+      <stop offset="80%" stop-color="#fdf9fc" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#fdf9fc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="28" r="26" fill="url(#skyHaloGlow)" />
 </svg>

@@ -76,19 +76,26 @@
     fr: "Habitant 3D extrait · Île cosy"
     en: "Extracted 3D Villager · Cozy Island"
   modelPath: /models/etoile-acnh.glb
-  dreamAddress: "DA-0000-0000-0000"
+  dreamAddress: "DA-6650-7402-4172"
+  comingSoon: true
   placeholderNote:
-    fr: "Modèle 3D Animal Crossing en préparation — déposer /public/models/etoile-acnh.glb."
-    en: "Animal Crossing 3D villager coming soon — drop /public/models/etoile-acnh.glb."
+    fr: "Modèle 3D Animal Crossing en préparation — bientôt disponible !"
+    en: "Animal Crossing 3D villager coming soon!"
   chips:
     - id: acnh-asset
       iconName: forest
       label:
-        fr: "Extracted 3D Villager Asset"
-        en: "Extracted 3D Villager Asset"
+        fr: "Île Roquille · Orange"
+        en: "Roquille Island · Orange"
     - id: acnh-dream
       iconName: bedtime
-      copyValue: "DA-0000-0000-0000"
+      copyValue: "DA-6650-7402-4172"
       label:
-        fr: "Code Onirique : DA-0000-0000-0000"
-        en: "Dream Address: DA-0000-0000-0000"
+        fr: "Dream ID : 6650-7402-4172"
+        en: "Dream ID: 6650-7402-4172"
+    - id: acnh-creator
+      iconName: brush
+      copyValue: "MA-6160-5088-5288"
+      label:
+        fr: "Creator ID : 6160-5088-5288"
+        en: "Creator ID: 6160-5088-5288"

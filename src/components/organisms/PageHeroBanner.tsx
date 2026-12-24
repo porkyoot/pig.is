@@ -13,7 +13,7 @@ export function PageHeroBanner({
 }: {
   readonly title: LocalizedString;
   readonly subtitle: LocalizedString;
-  readonly badgeLabel: LocalizedString;
+  readonly badgeLabel?: LocalizedString;
   readonly badgeTone?: GamingTone;
   readonly initialLocale?: Locale;
 }) {
@@ -25,7 +25,7 @@ export function PageHeroBanner({
         <h1 className="pig-ref-banner__title">{t(title, locale)}</h1>
         <p className="pig-ref-banner__subtitle">{t(subtitle, locale)}</p>
       </div>
-      <Badge label={t(badgeLabel, locale)} tone={badgeTone} variant="glass" />
+      {badgeLabel !== undefined && <Badge label={t(badgeLabel, locale)} tone={badgeTone} variant="glass" />}
     </section>
   );
 }
