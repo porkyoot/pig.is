@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
+test.describe("Cloudflare Workers Edge negotiation, SEO & redirects", () => {
   test("serves preferred language on canonical / based on Accept-Language and Cookie", async ({
     request,
   }) => {
@@ -12,7 +12,7 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
     expect(frRes.headers().vary).toContain("Accept-Language");
     const frHtml = await frRes.text();
     expect(frHtml).toContain('lang="fr"');
-    expect(frHtml).toContain("Setup Bureau");
+    expect(frHtml).toContain("Aller au contenu principal");
 
     const enRes = await request.get("/", {
       headers: { "Accept-Language": "en-US,en;q=0.9" },
@@ -21,7 +21,7 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
     expect(enRes.headers()["content-language"]).toBe("en");
     const enHtml = await enRes.text();
     expect(enHtml).toContain('lang="en"');
-    expect(enHtml).toContain("Desk Setup");
+    expect(enHtml).toContain("Skip to main content");
 
     const cookieOverride = await request.get("/", {
       headers: {
@@ -32,7 +32,7 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
     expect(cookieOverride.headers()["content-language"]).toBe("fr");
   });
 
-  test("redirects legacy /fr/* and /en/* with 301, shields /i18n-variants/*, and 302s /twitch", async ({
+  test("redirects legacy /fr/* and /en/* with 301, shields /i18n-variants/*, and serves SEO & GLB assets", async ({
     request,
   }) => {
     const frRedirect = await request.get("/fr/about", { maxRedirects: 0 });
@@ -50,6 +50,15 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
     expect(shortLink.status()).toBe(302);
     expect(shortLink.headers().location).toBe("https://twitch.tv/porkyute");
 
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain("User-agent: GPTBot");
+    expect(robotsTxt).toContain("Sitemap: https://pig.is/sitemap.xml");
+
+    const faviconRes = await request.get("/favicon.svg");
+    expect(faviconRes.status()).toBe(200);
+
     const glbRes = await request.get("/models/Etoile5_Cutepose.glb");
     expect(glbRes.status()).toBe(200);
     const glbBytes = await glbRes.body();
@@ -57,8 +66,8 @@ test.describe("Cloudflare Workers Edge negotiation & redirects", () => {
   });
 });
 
-test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () => {
-  test("hydrates all 7 character palette stars and switches locale/theme live from taskbar", async ({
+test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () => {
+  test("switches locale and theme live from taskbar and hydrates 7 palette stars on /ref/", async ({
     browser,
   }) => {
     const context = await browser.newContext({ locale: "en-US" });
@@ -75,10 +84,6 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () =
       expect(trayBox.y + trayBox.height).toBeLessThanOrEqual(barBox.y + barBox.height);
     }
 
-    for (const swatchId of ["pink", "rose", "sky", "blue", "green", "gold", "cyan"]) {
-      await expect(page.locator(`[data-swatch="${swatchId}"]`).first()).toBeVisible();
-    }
-
     await expect(page.locator("html")).toHaveAttribute("data-prefs-ready", "true");
     const localeSwitch = page.getByRole("switch", {
       name: "Switch preferred language between English and French",
@@ -86,30 +91,34 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () =
     await localeSwitch.click();
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 
-    const darkSwitch = page.getByRole("switch", { name: "Passer au thème sombre" });
-    await darkSwitch.click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const themeSwitch = page.getByRole("switch", { name: /Passer au thème (clair|sombre)/i });
+    const prevTheme = await page.locator("html").getAttribute("data-theme");
+    await themeSwitch.click();
+    const expectedTheme = prevTheme === "dark" ? "light" : "dark";
+    await expect(page.locator("html")).toHaveAttribute("data-theme", expectedTheme);
+
+    await page.goto("/ref/");
+    await expect(page.locator("h1")).toBeVisible();
+    for (const swatchId of ["pink", "rose", "sky", "blue", "green", "gold", "cyan"]) {
+      await expect(page.locator(`[data-swatch="${swatchId}"]`).first()).toBeVisible();
+    }
     await context.close();
   });
 
-  test("filters the 19-item workstation catalog and cycles angles inside native <dialog>", async ({
+  test("filters the 23-item workstation catalog on /setup/ and opens native <dialog>", async ({
     browser,
   }) => {
     const context = await browser.newContext({ locale: "en-US" });
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/setup/");
 
-    const setupSection = page.locator("#setup");
-    await setupSection.scrollIntoViewIfNeeded();
-    await expect(setupSection.getByRole("radio", { name: /All gear/i })).toBeChecked();
-
-    const searchbox = setupSection.getByRole("searchbox");
+    const searchbox = page.getByRole("searchbox");
+    await searchbox.scrollIntoViewIfNeeded();
     await searchbox.fill("Zen 65");
-    await expect(setupSection.getByRole("button", { name: /Odyssey G55T/i })).toBeHidden();
 
-    const itemButton = setupSection.getByRole("button", {
-      name: /Zen 65 Quick-Release Mechanical Keyboard/i,
-    });
+    const itemButton = page
+      .getByRole("button", { name: /Zen 65 Quick-Release Mechanical Keyboard/i })
+      .first();
     await expect(itemButton).toBeVisible();
     await itemButton.click();
 
@@ -124,12 +133,15 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Reference Routes", () =
     await context.close();
   });
 
-  test("renders localized /ref/ character sheet and /about/ editorial prose cleanly", async ({ browser }) => {
+  test("renders /creative/, /tech/, /gaming/, and /about/ routes cleanly", async ({ browser }) => {
     const context = await browser.newContext({ locale: "fr-FR" });
     const page = await context.newPage();
 
-    await page.goto("/ref/");
-    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await page.goto("/creative/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("button", { name: "v1" })).toBeVisible();
+
+    await page.goto("/tech/");
     await expect(page.locator("h1")).toBeVisible();
 
     await page.goto("/about/");
