@@ -117,7 +117,7 @@ export function validateExportMetrics(locale, metrics) {
   if (metrics.brokenImages.length > 0) {
     throw new Error(`Broken images on '${locale}' refsheet: ${metrics.brokenImages.join(", ")}`);
   }
-  if (metrics.swatchCount !== 7 || metrics.expressionCount !== 6) {
+  if (metrics.swatchCount !== 7 || metrics.expressionCount !== 9) {
     throw new Error(`Unexpected refsheet counts for '${locale}'.`);
   }
 }

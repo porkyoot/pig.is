@@ -15,7 +15,17 @@ import {
   TURNAROUND_POSES,
 } from "./refSheetCatalog";
 
-const KEY_EXPRESSION_IDS = ["standard", "smirk", "happy", "starry-eyed", "booped", "grumpy"] as const;
+const KEY_EXPRESSION_IDS = [
+  "smirk",
+  "happy",
+  "starry-eyed",
+  "excited",
+  "nerd-derp",
+  "booped",
+  "grumpy",
+  "blushing",
+  "dizzy",
+] as const;
 
 function swatchHex(id: (typeof OFFICIAL_PALETTE)[number]["swatchId"]): string {
   return OFFICIAL_PALETTE.find((s) => s.swatchId === id)?.hex ?? "";
@@ -52,8 +62,8 @@ export const REF_EXPORT_COPY = {
     en: "Pawpads, Belly Star & Accessories",
   },
   expressionsHeading: {
-    fr: "6 Expressions clés (Visage & Bandana)",
-    en: "6 Key Expressions (Face & Bandana)",
+    fr: "9 Expressions clés (Visage & Bandana)",
+    en: "9 Key Expressions (Face & Bandana)",
   },
   ruleChubby: {
     fr: "Proportions chubby / bien rondes toujours !",

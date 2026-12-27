@@ -79,16 +79,16 @@
   position: relative;
   z-index: var(--ref-export-z-content);
   max-inline-size: 100%;
-  block-size: 20.5rem;
-  max-block-size: 20.5rem;
+  block-size: 19.5rem;
+  max-block-size: 19.5rem;
   inline-size: auto;
   object-fit: contain;
   display: block;
 }
 
 .ref-export-poseImg[data-pose="gargoyle"] {
-  block-size: 18.5rem;
-  max-block-size: 18.5rem;
+  block-size: 17.5rem;
+  max-block-size: 17.5rem;
 }
 
 .ref-export-poseCap {
@@ -117,15 +117,15 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.35rem;
+  gap: 0.24rem;
 }
 
 .ref-export-anatomyItem {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.32rem 0.5rem;
+  gap: 0.5rem;
+  padding: 0.24rem 0.45rem;
   border-radius: var(--radii-medium);
   background: var(--ref-export-tile-bg);
   border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);

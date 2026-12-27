@@ -138,8 +138,17 @@
   block-size: var(--ref-export-expr-grid-h);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.ref-export-exprGrid .ref-export-tile {
+  padding: 0.16rem 0.25rem;
+  gap: 0.08rem;
+}
+
+.ref-export-exprGrid .ref-export-tileCap {
+  font-size: 0.64rem;
 }
 
 .ref-export-rulesBar {

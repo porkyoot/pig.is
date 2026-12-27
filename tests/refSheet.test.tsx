@@ -78,12 +78,15 @@ describe("Official Reference Sheet catalog & T-Pose 3D config", () => {
     expect(getExportMarkings()).toHaveLength(3);
     expect(getExportAccessories()).toHaveLength(2);
     expect(getExportKeyExpressions().map((e) => e.id)).toEqual([
-      "standard",
       "smirk",
       "happy",
       "starry-eyed",
+      "excited",
+      "nerd-derp",
       "booped",
       "grumpy",
+      "blushing",
+      "dizzy",
     ]);
     expect(FANART_GUIDELINES).toHaveLength(3);
     expect(REF_CREDITS.baseAvatarName).toBe("AmaamaDaifukuDragons v1.0.3");

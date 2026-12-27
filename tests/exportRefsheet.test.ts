@@ -70,7 +70,7 @@ describe("export-refsheet build pipeline helpers", () => {
         scrollHeight: VIEWPORT_HEIGHT,
         brokenImages: [],
         swatchCount: 7,
-        expressionCount: 6,
+        expressionCount: 9,
       }),
     ).not.toThrow();
     expect(() =>
@@ -79,7 +79,7 @@ describe("export-refsheet build pipeline helpers", () => {
         scrollHeight: VIEWPORT_HEIGHT,
         brokenImages: [],
         swatchCount: 7,
-        expressionCount: 6,
+        expressionCount: 9,
       }),
     ).toThrow(/overflow/);
     expect(() =>
@@ -88,7 +88,7 @@ describe("export-refsheet build pipeline helpers", () => {
         scrollHeight: VIEWPORT_HEIGHT,
         brokenImages: ["/virtual/missing-image"],
         swatchCount: 7,
-        expressionCount: 6,
+        expressionCount: 9,
       }),
     ).toThrow(/Broken images/);
     expect(() =>
@@ -97,7 +97,7 @@ describe("export-refsheet build pipeline helpers", () => {
         scrollHeight: VIEWPORT_HEIGHT,
         brokenImages: [],
         swatchCount: 5,
-        expressionCount: 6,
+        expressionCount: 9,
       }),
     ).toThrow(/Unexpected refsheet counts/);
   });
@@ -131,7 +131,7 @@ describe("export-refsheet build pipeline helpers", () => {
               scrollHeight: VIEWPORT_HEIGHT,
               brokenImages: [],
               swatchCount: 7,
-              expressionCount: 6,
+              expressionCount: 9,
             }),
             screenshot: async () => buildFakePngHeader(EXPECTED_PNG_WIDTH, EXPECTED_PNG_HEIGHT),
             emulateMedia: async () => undefined,
