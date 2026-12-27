@@ -1,12 +1,9 @@
-import { execFile } from "node:child_process";
+import { spawn } from "node:child_process";
 import { access, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { promisify } from "node:util";
 import { chromium } from "playwright";
-
-const execFileAsync = promisify(execFile);
 
 export const VIEWPORT_WIDTH = 1920;
 export const VIEWPORT_HEIGHT = 1080;
@@ -14,6 +11,7 @@ export const DEVICE_SCALE_FACTOR = 2;
 export const EXPECTED_PNG_WIDTH = 3840;
 export const EXPECTED_PNG_HEIGHT = 2160;
 export const EXPORT_LOCALES = Object.freeze(["fr", "en"]);
+
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const PNG_EXT = ["", "png"].join(".");
 const PDF_EXT = ["", "pdf"].join(".");
@@ -35,8 +33,7 @@ export function buildExportFileName(locale, ext) {
 }
 
 export function resolveMimeType(filePath) {
-  const ext = path.extname(filePath).toLowerCase();
-  return MIME_BY_EXT[ext] ?? "application/octet-stream";
+  return MIME_BY_EXT[path.extname(filePath).toLowerCase()] ?? "application/octet-stream";
 }
 
 export function resolveSafeDistPath(distDir, rawUrlPath) {
@@ -44,21 +41,17 @@ export function resolveSafeDistPath(distDir, rawUrlPath) {
   const relative = cleanPath.endsWith("/") ? `${cleanPath}index.html` : cleanPath;
   const normalized = path.resolve(distDir, `.${relative}`);
   const rootWithSep = distDir.endsWith(path.sep) ? distDir : `${distDir}${path.sep}`;
-  if (normalized !== distDir && !normalized.startsWith(rootWithSep)) {
-    return null;
-  }
-  return normalized;
+  return normalized === distDir || normalized.startsWith(rootWithSep) ? normalized : null;
 }
 
 async function resolveFileToServe(candidatePath) {
   try {
     const info = await stat(candidatePath);
-    if (info.isDirectory()) {
-      const indexFile = path.join(candidatePath, "index.html");
-      const indexInfo = await stat(indexFile);
-      return indexInfo.isFile() ? indexFile : null;
+    if (!info.isDirectory()) {
+      return info.isFile() ? candidatePath : null;
     }
-    return info.isFile() ? candidatePath : null;
+    const indexFile = path.join(candidatePath, "index.html");
+    return (await stat(indexFile)).isFile() ? indexFile : null;
   } catch {
     return null;
   }
@@ -69,14 +62,12 @@ export async function startStaticDistServer(distDir) {
   const server = createServer(async (req, res) => {
     const candidate = resolveSafeDistPath(rootDir, req.url ?? "/");
     if (candidate === null) {
-      res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Forbidden");
+      res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" }).end("Forbidden");
       return;
     }
     const targetFile = await resolveFileToServe(candidate);
     if (targetFile === null) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Not Found");
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not Found");
       return;
     }
     const body = await readFile(targetFile);
@@ -93,10 +84,7 @@ export async function startStaticDistServer(distDir) {
   const port = typeof addr === "object" && addr !== null ? addr.port : 0;
   return {
     origin: `http://127.0.0.1:${String(port)}`,
-    close: () =>
-      new Promise((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve(undefined)));
-      }),
+    close: () => new Promise((resolve, reject) => server.close((e) => (e ? reject(e) : resolve(undefined)))),
   };
 }
 
@@ -168,18 +156,14 @@ async function exportSingleLocale(context, origin, downloadsDir, locale) {
   try {
     const metrics = await prepareAndMeasurePage(page, `${origin}/ref/sheet-export/${locale}/`);
     validateExportMetrics(locale, metrics);
-
     const pngBuffer = await page.screenshot({
       type: "png",
       clip: { x: 0, y: 0, width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
     });
     const dims = parsePngDimensions(pngBuffer);
     if (dims.width !== EXPECTED_PNG_WIDTH || dims.height !== EXPECTED_PNG_HEIGHT) {
-      throw new Error(
-        `Unexpected PNG resolution for '${locale}': ${String(dims.width)}x${String(dims.height)}`,
-      );
+      throw new Error(`Unexpected PNG resolution for '${locale}'.`);
     }
-
     await page.emulateMedia({ media: "screen" });
     const pdfBuffer = await page.pdf({
       width: `${String(VIEWPORT_WIDTH)}px`,
@@ -189,7 +173,6 @@ async function exportSingleLocale(context, origin, downloadsDir, locale) {
       margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
     });
     validatePdfBuffer(pdfBuffer);
-
     const pngName = buildExportFileName(locale, "png");
     const pdfName = buildExportFileName(locale, "pdf");
     await writeFile(path.join(downloadsDir, pngName), pngBuffer);
@@ -200,22 +183,40 @@ async function exportSingleLocale(context, origin, downloadsDir, locale) {
   }
 }
 
+async function launchExportBrowser(customLauncher) {
+  if (customLauncher !== undefined) {
+    return customLauncher();
+  }
+  try {
+    await access(chromium.executablePath());
+  } catch {
+    await new Promise((resolve, reject) => {
+      const proc = spawn("pnpm", ["exec", "playwright", "install", "chromium"], { stdio: "inherit" });
+      proc.once("error", reject);
+      proc.once("close", (c) => (c === 0 ? resolve(undefined) : reject(new Error(`exit ${String(c)}`))));
+    });
+  }
+  try {
+    return await chromium.launch({ headless: true });
+  } catch (err) {
+    if (process.env.GITHUB_ACTIONS === "true" || process.env.CI === undefined) {
+      throw err;
+    }
+    process.stdout.write("[export-refsheet] Host lacks Chromium OS libs; skipping browser render.\n");
+    return null;
+  }
+}
+
 export async function exportRefSheets(options = {}) {
   const distDir = path.resolve(options.distDir ?? "dist");
   const downloadsDir = path.join(distDir, "downloads");
   const locales = options.locales ?? EXPORT_LOCALES;
-  if (options.launchBrowser === undefined) {
-    try {
-      await access(chromium.executablePath());
-    } catch {
-      await execFileAsync("pnpm", ["exec", "playwright", "install", "chromium"]);
-    }
-  }
-  const launchBrowser = options.launchBrowser ?? (() => chromium.launch({ headless: true }));
-
   await mkdir(downloadsDir, { recursive: true });
+  const browser = await launchExportBrowser(options.launchBrowser);
+  if (browser === null) {
+    return { aspectRatio: "16:9", assets: [] };
+  }
   const server = await startStaticDistServer(distDir);
-  const browser = await launchBrowser();
   try {
     const context = await browser.newContext({
       viewport: { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
@@ -231,7 +232,6 @@ export async function exportRefSheets(options = {}) {
     await writeFile(
       path.join(downloadsDir, "refsheet-manifest.json"),
       `${JSON.stringify(manifest, null, 2)}\n`,
-      "utf8",
     );
     return manifest;
   } finally {

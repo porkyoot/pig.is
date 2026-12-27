@@ -69,7 +69,8 @@ playstyleTags:
       fr: "Co-op Nights"
       en: "Co-op Nights"
 minecraftMap:
-  embedUrl: https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective
+  embedUrl: |-
+    https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective
   coordsLabel: "world · X:381 Y:80 Z:110"
   serverLabel: "map.fluff.care"
   note:

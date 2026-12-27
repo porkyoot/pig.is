@@ -10,7 +10,8 @@
 - id: anton-petrov
   name: "Anton Petrov"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCciQ8wFcVoIIMi-lfu8-cjQ
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCciQ8wFcVoIIMi-lfu8-cjQ
   siteUrl: "https://www.youtube.com/@whatdamath"
   category: "Space & Science"
   iconName: "rocket_launch"
@@ -21,7 +22,8 @@
 - id: astrum
   name: "Astrum"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UC-9b7aDP6ZN0coj9-xFnrtw
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UC-9b7aDP6ZN0coj9-xFnrtw
   siteUrl: "https://www.youtube.com/@astrumspace"
   category: "Space & Science"
   iconName: "rocket_launch"
@@ -32,7 +34,8 @@
 - id: kurzgesagt
   name: "Kurzgesagt – In a Nutshell"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q
   siteUrl: "https://www.youtube.com/@kurzgesagt"
   category: "Science & Big Ideas"
   iconName: "science"
@@ -43,7 +46,8 @@
 - id: pbs-space-time
   name: "PBS Space Time"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UC7_gcs09iThXybpVgjHZ_7g
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UC7_gcs09iThXybpVgjHZ_7g
   siteUrl: "https://www.youtube.com/@pbsspacetime"
   category: "Astrophysics"
   iconName: "public"
@@ -54,7 +58,8 @@
 - id: cosmos-elementary
   name: "cosmos:elementary"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCBTUsDJaEqU-1rWBW1F0oog
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCBTUsDJaEqU-1rWBW1F0oog
   siteUrl: "https://www.youtube.com/@Cosmos_elementary"
   category: "Astrophysics"
   iconName: "public"
@@ -65,7 +70,8 @@
 - id: dr-becky
   name: "Dr. Becky"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCYNbYGl89UUowy8oXkipC-Q
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCYNbYGl89UUowy8oXkipC-Q
   siteUrl: "https://www.youtube.com/@DrBecky"
   category: "Astrophysics"
   iconName: "auto_awesome"
@@ -76,7 +82,8 @@
 - id: minute-earth
   name: "MinuteEarth"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCeiYXex_fwgYDonaTcSIk6w
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCeiYXex_fwgYDonaTcSIk6w
   siteUrl: "https://www.youtube.com/@MinuteEarth"
   category: "Earth & Biology"
   iconName: "eco"
@@ -87,7 +94,8 @@
 - id: the-thought-emporium
   name: "The Thought Emporium"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCV5vCi3jPJdURZwAOO_FNfQ
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCV5vCi3jPJdURZwAOO_FNfQ
   siteUrl: "https://www.youtube.com/@thethoughtemporium"
   category: "Bio & DIY Science"
   iconName: "biotech"
@@ -98,7 +106,8 @@
 - id: the-action-lab
   name: "The Action Lab"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UC1VLQPn9cYSqx8plbk9RxxQ
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UC1VLQPn9cYSqx8plbk9RxxQ
   siteUrl: "https://www.youtube.com/@TheActionLab"
   category: "Physics & Experiments"
   iconName: "science"
@@ -109,7 +118,8 @@
 - id: two-minute-papers
   name: "Two Minute Papers"
   lang: "en"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg
   siteUrl: "https://www.youtube.com/@TwoMinutePapers"
   category: "AI & Graphics"
   iconName: "psychology"
@@ -199,7 +209,8 @@
 - id: astronogeek
   name: "AstronoGeek"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UC5X4e8ScZI2AFd_vkjSoyoQ
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UC5X4e8ScZI2AFd_vkjSoyoQ
   siteUrl: "https://www.youtube.com/@AstronoGeek"
   category: "Spatial & Astrophysique"
   iconName: "rocket_launch"
@@ -210,7 +221,8 @@
 - id: hugo-lisoir
   name: "Hugo Lisoir"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCDC6DBi0kRp6Jk21xqfvFLA
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCDC6DBi0kRp6Jk21xqfvFLA
   siteUrl: "https://www.youtube.com/@HugoLisoir"
   category: "Spatial & Astrophysique"
   iconName: "rocket_launch"
@@ -221,7 +233,8 @@
 - id: le-sense-of-wonder
   name: "Le Sense of Wonder"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCjsHDXUU3BjBCG7OaCbNDyQ
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCjsHDXUU3BjBCG7OaCbNDyQ
   siteUrl: "https://www.youtube.com/@LeSenseOfWonder"
   category: "Spatial & Astrophysique"
   iconName: "auto_awesome"
@@ -289,7 +302,8 @@
   name: "Journal du hacker (Blog)"
   lang: "fr"
   feedUrl: "https://blog.journalduhacker.net/feed.php?rss/categorie7"
-  siteUrl: https://blog.journalduhacker.net/index.php?categorie7/liens-hebdomadaires
+  siteUrl: |-
+    https://blog.journalduhacker.net/index.php?categorie7/liens-hebdomadaires
   category: "Domotique & Libre"
   iconName: "rss_feed"
   tone: "tertiary"
@@ -311,7 +325,8 @@
 - id: balade-mentale
   name: "Balade Mentale"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCS_7tplUgzJG4DhA16re5Yg
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCS_7tplUgzJG4DhA16re5Yg
   siteUrl: "https://www.youtube.com/@BaladeMentale"
   category: "Sciences & Esprit Critique"
   iconName: "science"
@@ -323,7 +338,8 @@
 - id: hygiene-mentale
   name: "Hygiène Mentale"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCMFcMhePnH4onVHt2-ItPZw
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCMFcMhePnH4onVHt2-ItPZw
   siteUrl: "https://www.youtube.com/@HygieneMentale"
   category: "Sciences & Esprit Critique"
   iconName: "psychology"
@@ -334,7 +350,8 @@
 - id: scienceclic
   name: "ScienceClic"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCV6uM3y-8TeO7JlCtcEN-Bg
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCV6uM3y-8TeO7JlCtcEN-Bg
   siteUrl: "https://www.youtube.com/@ScienceClic"
   category: "Sciences & Esprit Critique"
   iconName: "public"
@@ -345,7 +362,8 @@
 - id: science-etonnante
   name: "ScienceÉtonnante"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCaNlbnghtwlsGF-KzAFThqA
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCaNlbnghtwlsGF-KzAFThqA
   siteUrl: "https://www.youtube.com/@ScienceEtonnante"
   category: "Sciences & Esprit Critique"
   iconName: "science"
@@ -356,7 +374,8 @@
 - id: passe-science
   name: "Passe-Science"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCsz9DiwPtgDvxJ-njWnieZw
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCsz9DiwPtgDvxJ-njWnieZw
   siteUrl: "https://www.youtube.com/@PasseScience"
   category: "Sciences & Esprit Critique"
   iconName: "science"
@@ -367,7 +386,8 @@
 - id: scilabus
   name: "Scilabus"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCeR8BYZS7IHYjk_9Mh5JgkA
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCeR8BYZS7IHYjk_9Mh5JgkA
   siteUrl: "https://www.youtube.com/@scilabus"
   category: "Sciences & Esprit Critique"
   iconName: "biotech"
@@ -379,7 +399,8 @@
 - id: deus-ex-silicium
   name: "Deus Ex Silicium"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCH6ppHEvV3_WIXEwmhv9HEg
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCH6ppHEvV3_WIXEwmhv9HEg
   siteUrl: "https://www.youtube.com/@DeusExSilicium"
   category: "Électronique, Ingénierie & IA"
   iconName: "memory"
@@ -390,7 +411,8 @@
 - id: monsieur-bidouille
   name: "Monsieur Bidouille"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCSULDz1yaHLVQWHpm4g_GHA
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCSULDz1yaHLVQWHpm4g_GHA
   siteUrl: "https://www.youtube.com/@monsieurbidouille"
   category: "Électronique, Ingénierie & IA"
   iconName: "build"
@@ -401,7 +423,8 @@
 - id: monsieur-phi
   name: "Monsieur Phi"
   lang: "fr"
-  feedUrl: https://www.youtube.com/feeds/videos.xml?channel_id=UCqA8H22FwgBVcF3GJpp0MQw
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCqA8H22FwgBVcF3GJpp0MQw
   siteUrl: "https://www.youtube.com/@MonsieurPhi"
   category: "Électronique, Ingénierie & IA"
   iconName: "psychology"
