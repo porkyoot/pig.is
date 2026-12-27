@@ -15,8 +15,8 @@ type FittedCameraSpec = {
 };
 
 const MIN_ASPECT = 0.35;
-const FIT_PADDING = 1.08;
-const DEPTH_BIAS = 0.24;
+const FIT_PADDING = 1.02;
+const DEPTH_BIAS = 0.16;
 
 export function measureModelWithPedestal(
   scene: THREE.Object3D,

@@ -63,6 +63,8 @@ function drawSpriteImage(args: {
   const maxSpan = radius * 1.72;
   const drawW = aspect >= 1 ? maxSpan : maxSpan * aspect;
   const drawH = aspect >= 1 ? maxSpan / aspect : maxSpan;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(image, x - drawW * 0.5, y - drawH * 0.5, drawW, drawH);
 }
 

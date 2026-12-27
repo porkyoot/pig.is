@@ -90,6 +90,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   min-block-size: 2.5rem;
   padding: 0.2rem 0.25rem;
   border: 0;
@@ -209,6 +210,17 @@
   font-size: 0.88rem;
   font-weight: 800;
   white-space: nowrap;
+}
+
+/* SiteFooter "Étoile" Identity Typography (Pacifico with full accented É glyph) */
+.pig-footer-chip__yellow {
+  color: var(--footer-chip-yellow);
+  font-family: var(--fonts-display);
+  font-weight: 400;
+  font-size: 1.15em;
+  line-height: 1.4;
+  padding-inline: 0.1rem;
+  overflow: visible;
 }
 
 @media (max-width: 48rem) {

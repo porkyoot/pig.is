@@ -4,6 +4,7 @@ import { STOREFRONT_PORTALS, type StorefrontPortalItem } from "../../domain/crea
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
@@ -17,43 +18,55 @@ const COPY = {
   title: { fr: "storefront_hubs.md", en: "storefront_hubs.md" },
   subtitle: { fr: "Boutiques, commissions & galeries", en: "Stores, commissions & galleries" },
   portalsAria: { fr: "Portails créatifs de @porkyoot", en: "@porkyoot creative portals" },
+  openPrefix: { fr: "Ouvrir", en: "Open" },
   aboutTechHeading: { fr: "À propos des créations", en: "About the Creations" },
   aboutTechBody: {
-    fr: "Packs d'emotes cartoon Galaxy Gadget pour VRChat, shaders HLSL profilés et archive complète des commissions & illustrations d'Étoile.",
-    en: "Galaxy Gadget cartoon emote packs for VRChat, profiled HLSL shaders, and Étoile's complete art commissions & illustrations archive.",
+    fr: "4 familles de créations (majoritairement gratuites / $0+) : packs d'animations Galaxy Gadget pour VRChat, shaders HLSL optimisés (trou noir relativiste & aurores boréales), accessoires 3D modulaires, ainsi que logos, badges et dessins sur Gumroad, FurAffinity & deviantArt.",
+    en: "4 creation families (mostly free / $0+ PWYW): Galaxy Gadget VRChat animation packs, optimized HLSL shaders (relativistic black hole & aurora borealis), modular 3D accessories, plus logos, badges & drawings across Gumroad, FurAffinity & deviantArt.",
   },
 } as const satisfies Record<string, LocalizedString>;
 
 function renderPortalIcon(portal: StorefrontPortalItem) {
   if (portal.brandKey !== undefined) {
-    return <BrandIcon brandKey={portal.brandKey} useBrandColor size="md" />;
+    return <BrandIcon brandKey={portal.brandKey} useBrandColor decorative size="md" />;
   }
   return <Icon name={portal.iconName ?? "link"} size="md" filled />;
 }
 
 function renderPortalItem(portal: StorefrontPortalItem, locale: Locale) {
   const title = t(portal.title, locale);
+  const openAria = `${t(COPY.openPrefix, locale)} ${title} (${portal.handle})`;
   return (
     <li key={portal.id}>
-      <a
-        href={portal.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pig-creative-portalLink"
-        aria-label={`${title} (${portal.handle})`}
-      >
-        <span className={rowMainStyle}>
-          <span className="pig-creative-portalIcon" aria-hidden="true">
-            {renderPortalIcon(portal)}
-          </span>
-          <span className={textColStyle}>
-            <strong className={typography({ role: "title" })}>{title}</strong>
-            <span className={typography({ role: "mono" })}>{portal.handle}</span>
-            <span className={`${typography({ role: "label" })} ${mutedStyle}`}>{t(portal.note, locale)}</span>
-          </span>
-        </span>
-        <Icon name="open_in_new" size="sm" />
-      </a>
+      <ActionTooltip text={openAria}>
+        {(tooltipId) => (
+          <a
+            href={portal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pig-creative-portalLink"
+            data-action="open"
+            aria-label={openAria}
+            aria-describedby={tooltipId}
+          >
+            <span className={rowMainStyle}>
+              <span className="pig-creative-portalIcon" aria-hidden="true">
+                {renderPortalIcon(portal)}
+              </span>
+              <span className={textColStyle}>
+                <strong className={typography({ role: "title" })}>{title}</strong>
+                <span className={typography({ role: "mono" })}>{portal.handle}</span>
+                <span className={`${typography({ role: "label" })} ${mutedStyle}`}>
+                  {t(portal.note, locale)}
+                </span>
+              </span>
+            </span>
+            <span className="pig-action-cue--open" aria-hidden="true">
+              <Icon name="open_in_new" size="sm" filled />
+            </span>
+          </a>
+        )}
+      </ActionTooltip>
     </li>
   );
 }

@@ -7,6 +7,7 @@ import {
 } from "../domain/githubActivity";
 import {
   buildFallbackFeedEntry,
+  isExcludedRssSource,
   parseRssOrAtomXml,
   type RssFeedEntry,
   type RssFeedSourceConfig,
@@ -40,8 +41,9 @@ async function fetchTextWithTimeout(url: string, accept: string): Promise<string
 export async function fetchRssFeedsAtBuild(
   sources: readonly RssFeedSourceConfig[],
 ): Promise<readonly RssFeedEntry[]> {
+  const allowedSources = sources.filter((source) => !isExcludedRssSource(source));
   const batches = await Promise.all(
-    sources.map(async (source) => {
+    allowedSources.map(async (source) => {
       const xml = await fetchTextWithTimeout(
         source.feedUrl,
         "application/atom+xml, application/rss+xml, text/xml",

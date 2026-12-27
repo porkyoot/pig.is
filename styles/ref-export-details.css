@@ -53,6 +53,7 @@
   inline-size: auto;
   block-size: 100%;
   object-fit: contain;
+  image-rendering: auto;
   display: block;
 }
 
@@ -102,6 +103,7 @@
   inline-size: 4.5rem;
   block-size: 4.5rem;
   object-fit: contain;
+  image-rendering: auto;
   display: block;
 }
 

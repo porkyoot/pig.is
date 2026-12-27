@@ -73,6 +73,7 @@ describe("Official Reference Sheet catalog & T-Pose 3D config", () => {
     expect(MARKINGS_AND_ACCESSORIES).toHaveLength(11);
     expect(MARKINGS_AND_ACCESSORIES.filter((m) => m.category === "constellation")).toHaveLength(6);
     expect(EXPRESSION_SHEET_ITEMS).toHaveLength(12);
+    expect(EXPRESSION_SHEET_ITEMS[11]?.id).toBe("dizzy");
     expect(getExportConstellations()).toHaveLength(6);
     expect(getExportMarkings()).toHaveLength(3);
     expect(getExportAccessories()).toHaveLength(2);
@@ -137,7 +138,7 @@ describe("CharacterRefSheet interactive behavior", () => {
     expect(pdfLink.getAttribute("href")).toBe(buildRefsheetDownloadPath("fr", "pdf"));
     fireEvent.click(pngLink);
     expect(screen.getByText(/Téléchargement de la Ref Sheet lancé/)).toBeTruthy();
-    expect(screen.getByText(/ref_turnaround\.exe/)).toBeTruthy();
+    expect(screen.getByText(/ref_turnaround\.map/)).toBeTruthy();
     expect(screen.getByText(/color_palette\.gpl/)).toBeTruthy();
     expect(screen.getByText(/expressions\.dat/)).toBeTruthy();
     expect(screen.getByText(/AmaamaDaifukuDragons v1\.0\.3/)).toBeTruthy();
@@ -152,10 +153,10 @@ describe("CharacterRefSheet interactive behavior", () => {
 
     // Copy HEX directly from star button (no duplicate copy-badge chips) and verify toast feedback
     expect(screen.queryByRole("button", { name: "#F49EC5 — Corps" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Copier #F49EC5 — Corps" }));
+    fireEvent.click(screen.getByRole("button", { name: "Copier Corps (#F49EC5)" }));
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith("#F49EC5");
-      expect(screen.getByText(/Couleur HEX copiée : #F49EC5/)).toBeTruthy();
+      expect(screen.getByText(/Couleur copiée : Corps \(#F49EC5\)/)).toBeTruthy();
     });
 
     // Open expression modal and navigate

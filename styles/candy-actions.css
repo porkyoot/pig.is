@@ -1,0 +1,247 @@
+/* Unified Copy vs Open Action Models, Dialog Headers, Card Footers & Tooltip Edge Alignment */
+
+.pig-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  transition:
+    transform var(--durations-short) var(--easings-spring-spatial-fast),
+    background var(--durations-short) var(--easings-spring-effects-fast);
+}
+
+.pig-action-btn:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.pig-action-btn--copy {
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-thick) dashed var(--pig-action-copy-border);
+  background: var(--pig-action-copy-bg);
+  color: var(--pig-action-copy-ink);
+  box-shadow: var(--pig-action-copy-shadow);
+}
+
+.pig-action-btn--copy:hover {
+  background: var(--pig-action-copy-bg-hover);
+  transform: translateY(-0.12rem) scale(1.06);
+}
+
+.pig-action-btn--open {
+  border-radius: var(--radii-full);
+  border: var(--border-widths-thick) solid var(--pig-action-open-border);
+  background: var(--pig-action-open-bg);
+  color: var(--pig-action-open-ink);
+  box-shadow: var(--pig-action-open-shadow);
+}
+
+.pig-action-btn--open:hover {
+  background: var(--pig-action-open-bg-hover);
+  transform: translateY(-0.12rem) scale(1.06);
+}
+
+.pig-action-btn--copy:active,
+.pig-action-btn--open:active {
+  transform: scale(0.95);
+}
+
+.pig-action-pill--copy,
+.pig-action-pill--open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--fonts-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: visible;
+  box-sizing: border-box;
+  transition:
+    transform var(--durations-short) var(--easings-spring-spatial-fast),
+    background var(--durations-short) var(--easings-spring-effects-fast);
+}
+
+.pig-action-pill--copy {
+  border-radius: var(--radii-medium);
+  border: var(--border-widths-thick) dashed var(--pig-action-copy-border);
+  background: var(--pig-action-copy-bg);
+  color: var(--pig-action-copy-ink);
+  box-shadow: var(--pig-action-copy-shadow);
+}
+
+.pig-action-pill--copy:hover {
+  background: var(--pig-action-copy-bg-hover);
+  transform: translateY(-0.12rem);
+}
+
+.pig-action-pill--open {
+  border-radius: var(--radii-full);
+  border: var(--border-widths-thick) solid var(--pig-action-open-border);
+  background: var(--pig-action-open-bg);
+  color: var(--pig-action-open-ink);
+  box-shadow: var(--pig-action-open-shadow);
+}
+
+.pig-action-pill--open:hover {
+  background: var(--pig-action-open-bg-hover);
+  transform: translateY(-0.12rem);
+}
+
+.pig-action-pill--copy:active,
+.pig-action-pill--open:active {
+  transform: scale(0.97);
+}
+
+.pig-action-cue--open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--pig-action-open-border);
+  background: var(--pig-action-open-bg);
+  color: var(--pig-action-open-ink);
+  box-shadow: var(--pig-action-open-shadow);
+  flex-shrink: 0;
+}
+
+.pig-action-cue--copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  border-radius: var(--radii-small);
+  border: var(--border-widths-hairline) dashed var(--pig-action-copy-border);
+  background: var(--pig-action-copy-bg);
+  color: var(--pig-action-copy-ink);
+  flex-shrink: 0;
+}
+
+.pig-star-copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* Uniform Top-Right Card Handle & WindowCard Trailing Alignment */
+.pig-card-handle-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  inline-size: 100%;
+  overflow: visible;
+}
+
+.candy-window-card__trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  align-self: flex-start;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Uniform Right-Aligned Card Footer Actions */
+.pig-card-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  inline-size: 100%;
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Uniform Top-Right Dialog Header (Never Wraps or Clips CloseButton) */
+.pig-dialog-header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  padding: 0.25rem;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.pig-dialog-header__title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.pig-dialog-header__close {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  align-self: flex-start;
+  overflow: visible;
+}
+
+/* Right-Aligned Action Tooltips (No Right-Edge Clipping) */
+.pig-tooltip-anchor[data-align="end"] .pig-tooltip-bubble {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: translateY(0.25rem) scale(0.94);
+}
+
+.pig-tooltip-anchor[data-align="end"][data-placement="bottom"] .pig-tooltip-bubble {
+  transform: translateY(-0.25rem) scale(0.94);
+}
+
+.pig-tooltip-anchor[data-align="end"][data-open="true"] .pig-tooltip-bubble,
+.pig-tooltip-anchor[data-align="end"]:has(:focus-visible) .pig-tooltip-bubble {
+  transform: translateY(0) scale(1);
+}
+
+@media (hover: hover) {
+  .pig-tooltip-anchor[data-align="end"]:hover .pig-tooltip-bubble {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scrollbar-Free Segmented Control Wrapper */
+.pig-segmented-wrap {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+}
+
+.pig-segmented-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-action-btn,
+  .pig-action-pill--copy,
+  .pig-action-pill--open {
+    transition: none;
+  }
+}

@@ -45,21 +45,24 @@ export function SharePageFab({ initialLocale = "fr" }: { readonly initialLocale?
 
   return (
     <div className="pig-share-fab-wrap">
-      <ActionTooltip text={label}>
-        <button
-          type="button"
-          className="pig-share-fab"
-          aria-label={label}
-          onClick={() => {
-            void performPageShare(locale).then((msg) => {
-              if (msg !== null) {
-                showSnackbar({ text: msg, iconName: "share", tone: "success" });
-              }
-            });
-          }}
-        >
-          <Icon name="share" size="md" filled />
-        </button>
+      <ActionTooltip text={label} align="end">
+        {(tooltipId) => (
+          <button
+            type="button"
+            className="pig-share-fab"
+            aria-label={label}
+            aria-describedby={tooltipId}
+            onClick={() => {
+              void performPageShare(locale).then((msg) => {
+                if (msg !== null) {
+                  showSnackbar({ text: msg, iconName: "share", tone: "success" });
+                }
+              });
+            }}
+          >
+            <Icon name="share" size="md" filled />
+          </button>
+        )}
       </ActionTooltip>
     </div>
   );

@@ -7,6 +7,7 @@ import {
   type SetupFilterState,
 } from "../../domain/setup";
 import type { SetupCopy } from "../../i18n/siteCopy";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { BentoDecorator } from "../atoms/BentoDecorator";
 import { Chip } from "../atoms/Chip";
 import { SearchInput } from "../atoms/SearchInput";
@@ -96,11 +97,13 @@ function renderTopToolbar(args: {
       {showFx ? (
         <span className={fxControlStyle}>
           <span>{args.copy.fxLabel}</span>
-          <Switch
-            checked={args.fxEnabled ?? true}
-            ariaLabel={args.copy.fxToggleAria}
-            onChange={args.onFxChange}
-          />
+          <ActionTooltip text={args.copy.fxToggleAria} align="end">
+            <Switch
+              checked={args.fxEnabled ?? true}
+              ariaLabel={args.copy.fxToggleAria}
+              onChange={args.onFxChange}
+            />
+          </ActionTooltip>
         </span>
       ) : null}
     </div>

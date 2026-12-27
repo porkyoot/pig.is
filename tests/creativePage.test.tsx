@@ -136,12 +136,12 @@ describe("Creative Workshop interactive components", () => {
     // Open artwork lightbox and step to next artwork
     fireEvent.click(screen.getByRole("button", { name: "Ouvrir l'illustration: Étoile Cutepose" }));
     expect(screen.getByText("@porkyoot · 1 / 2").textContent).toBe("@porkyoot · 1 / 2");
-    expect(screen.getByText("Voir sur FurAffinity").closest("a")?.getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "Voir sur FurAffinity" }).getAttribute("href")).toBe(
       "https://www.furaffinity.net/user/porkyoot",
     );
     fireEvent.click(screen.getByRole("button", { name: "Suivante" }));
     expect(screen.getByText("@porkyoot · 2 / 2").textContent).toBe("@porkyoot · 2 / 2");
-    expect(screen.getByText("Voir sur deviantArt").closest("a")?.getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "Voir sur deviantArt" }).getAttribute("href")).toBe(
       "https://www.deviantart.com/porkyoot",
     );
   });

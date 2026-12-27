@@ -6,9 +6,9 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { BrandIcon } from "../atoms/BrandIcon";
-import { Button } from "../atoms/Button";
 import { Chip } from "../atoms/Chip";
 import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
 const metaRowStyle = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" });
@@ -57,7 +57,7 @@ function renderVideoSurface(args: {
         onClick={onActivate}
       >
         <span className="pig-tech-ytPlayPill">
-          <BrandIcon brandKey="youtube" useBrandColor size="sm" />
+          <BrandIcon brandKey="youtube" useBrandColor decorative size="sm" />
           <Icon name="play_arrow" size="sm" filled />
           <span>{t(COPY.playLabel, locale)}</span>
         </span>
@@ -78,19 +78,19 @@ function renderYoutubeCard(args: {
       {renderVideoSurface({ video, active, locale, onActivate })}
       <div className={metaRowStyle}>
         <span className={channelStyle}>
-          <BrandIcon brandKey="youtube" useBrandColor size="xs" />
+          <BrandIcon brandKey="youtube" useBrandColor decorative size="xs" />
           <strong className={typography({ role: "label" })}>{video.channel}</strong>
         </span>
         <Chip label={video.tag} iconName="science" tone="accent" />
       </div>
       <h3 className={typography({ role: "title" })}>{video.title}</h3>
       <p className={`${typography({ role: "body" })} ${mutedStyle}`}>{t(video.note, locale)}</p>
-      <div>
-        <Button
-          label={t(COPY.watchExternal, locale)}
+      <div className="pig-card-footer-actions">
+        <IconButton
+          actionKind="open"
           ariaLabel={`${t(COPY.watchExternal, locale)} — ${video.title}`}
-          variant="tonal"
-          iconName="open_in_new"
+          tooltip={t(COPY.watchExternal, locale)}
+          tooltipAlign="end"
           href={video.url}
           target="_blank"
         />

@@ -86,7 +86,7 @@ function useGraphFitEffects(
     if (size.width <= 0 || size.height <= 0) {
       return undefined;
     }
-    const raf = window.requestAnimationFrame(() => fgRef.current?.zoomToFit(240, 32));
+    const raf = window.requestAnimationFrame(() => fgRef.current?.zoomToFit(240, 14));
     return () => window.cancelAnimationFrame(raf);
   }, [fgRef, size.width, size.height]);
 }
@@ -170,7 +170,7 @@ function renderForceGraphStage(
       onNodeClick={onSelectNode}
       onNodeDrag={() => state.sparklePool.unlockAudio()}
       onRenderFramePost={paintOverlay}
-      onEngineStop={() => state.fgRef.current?.zoomToFit(320, 32)}
+      onEngineStop={() => state.fgRef.current?.zoomToFit(320, 14)}
       enableNodeDrag={!state.isCoarsePointer}
       enableZoomInteraction={false}
       enablePanInteraction={false}

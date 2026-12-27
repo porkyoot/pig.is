@@ -14,7 +14,7 @@ const COPY = {
   },
   paletteAria: { fr: "Palette officielle des 7 couleurs d'Étoile", en: "Étoile's 7 official colors" },
   copyPrefix: { fr: "Copier", en: "Copy" },
-  copiedToast: { fr: "Couleur HEX copiée :", en: "HEX color copied:" },
+  copiedToast: { fr: "Couleur copiée :", en: "Color copied:" },
 } as const satisfies Record<string, LocalizedString>;
 
 function buildPaletteCaptions(locale: Locale): Readonly<Record<string, string>> {
@@ -23,12 +23,15 @@ function buildPaletteCaptions(locale: Locale): Readonly<Record<string, string>> 
 }
 
 export function RefPaletteCard({ locale }: { readonly locale: Locale }) {
-  const copyHex = (hex: string) => {
+  const captions = buildPaletteCaptions(locale);
+  const copyHex = (swatchId: string, hex: string) => {
+    const colorName = captions[swatchId];
+    const summary = colorName !== undefined ? `${colorName} (${hex})` : hex;
     void copyTextToClipboard(hex).then((ok) => {
       if (ok) {
         showSnackbar({
-          text: `${t(COPY.copiedToast, locale)} ${hex}`,
-          iconName: "palette",
+          text: `${t(COPY.copiedToast, locale)} ${summary}`,
+          iconName: "content_copy",
           tone: "success",
         });
       }
@@ -45,9 +48,9 @@ export function RefPaletteCard({ locale }: { readonly locale: Locale }) {
       <ColorPaletteStars
         ariaLabel={t(COPY.paletteAria, locale)}
         variant="labeled"
-        captionById={buildPaletteCaptions(locale)}
+        captionById={captions}
         copyPrefix={t(COPY.copyPrefix, locale)}
-        onSelectSwatch={(swatch) => copyHex(swatch.hexLabel)}
+        onSelectSwatch={(swatch) => copyHex(swatch.id, swatch.hexLabel)}
       />
     </WindowCard>
   );

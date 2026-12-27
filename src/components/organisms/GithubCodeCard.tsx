@@ -6,9 +6,9 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { resolveLanguageIconId } from "../../tokens/languageIcons";
-import { ActionTooltip } from "../atoms/ActionTooltip";
-import { BrandIcon } from "../atoms/BrandIcon";
+import { ActionPill } from "../atoms/ActionPill";
 import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
@@ -30,6 +30,7 @@ const COPY = {
     en: "Activity graph & latest projects (@porkyoot)",
   },
   ctaLabel: { fr: "Explorer @porkyoot sur GitHub", en: "Explore @porkyoot on GitHub" },
+  openRepoPrefix: { fr: "Ouvrir le dépôt GitHub", en: "Open GitHub repository" },
   githubBadge: { fr: "GitHub", en: "GitHub" },
   githubTooltip: { fr: "Ouvrir le profil GitHub @porkyoot", en: "Open @porkyoot GitHub profile" },
   updatedPrefix: { fr: "Màj", en: "Updated" },
@@ -95,10 +96,10 @@ function ContributionHeatmap({
   return (
     <section className="pig-gh-graphBox" aria-label={t(COPY.graphAria, locale)}>
       <div className={topRowStyle}>
-        <strong className={typography({ role: "label" })}>{`@${activity.username}`}</strong>
         <span className={`${typography({ role: "mono" })} ${mutedStyle}`}>
           {`${String(activity.totalContributions)} ${t(COPY.contribSuffix, locale)}`}
         </span>
+        <strong className={typography({ role: "label" })}>{`@${activity.username}`}</strong>
       </div>
       <div className="pig-gh-grid" role="img" aria-label={t(COPY.graphAria, locale)}>
         {activity.days.map((day) => (
@@ -115,6 +116,7 @@ function ContributionHeatmap({
 }
 
 function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonly locale: Locale }) {
+  const openLabel = `${t(COPY.openRepoPrefix, locale)} ${repo.repoName}`;
   return (
     <li className="pig-tech-repoCard">
       <header className={topRowStyle}>
@@ -124,27 +126,33 @@ function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonl
         <RepoMetaStats stars={repo.stars} updatedAt={repo.updatedAt} prefix={t(COPY.updatedPrefix, locale)} />
       </header>
       <p className={`${typography({ role: "body" })} ${mutedStyle}`}>{t(repo.summary, locale)}</p>
-      <RepoLanguageList repoId={repo.id} languages={repo.languages} />
+      <div className={topRowStyle}>
+        <RepoLanguageList repoId={repo.id} languages={repo.languages} />
+        <IconButton
+          actionKind="open"
+          ariaLabel={openLabel}
+          tooltip={openLabel}
+          tooltipAlign="end"
+          href={repo.url}
+          target="_blank"
+        />
+      </div>
     </li>
   );
 }
 
-function renderGithubHeaderAction(locale: Locale) {
-  const tip = t(COPY.githubTooltip, locale);
+function renderProfileFooter(profileCta: string) {
   return (
-    <ActionTooltip text={tip} placement="bottom">
-      <a
+    <div className="pig-card-footer-actions">
+      <IconButton
+        actionKind="open"
+        ariaLabel={profileCta}
+        tooltip={profileCta}
+        tooltipAlign="end"
         href={GITHUB_PROFILE_URL}
         target="_blank"
-        rel="noopener noreferrer"
-        className="pig-banner-action"
-        data-tone="secondary"
-        aria-label={tip}
-      >
-        <BrandIcon brandKey="github" size="sm" />
-        <span>{t(COPY.githubBadge, locale)}</span>
-      </a>
-    </ActionTooltip>
+      />
+    </div>
   );
 }
 
@@ -165,7 +173,18 @@ export function GithubCodeCard({
       subtitle={t(COPY.subtitle, locale)}
       iconName="code"
       tone="secondary"
-      trailing={renderGithubHeaderAction(locale)}
+      trailing={
+        <ActionPill
+          actionKind="open"
+          label={t(COPY.githubBadge, locale)}
+          ariaLabel={t(COPY.githubTooltip, locale)}
+          tooltipPlacement="bottom"
+          tooltipAlign="end"
+          brandKey="github"
+          href={GITHUB_PROFILE_URL}
+          target="_blank"
+        />
+      }
     >
       <div className={stackStyle}>
         {activity !== undefined && <ContributionHeatmap activity={activity} locale={locale} />}
@@ -175,11 +194,7 @@ export function GithubCodeCard({
             <RepoRow key={repo.id} repo={repo} locale={locale} />
           ))}
         </ul>
-        <a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="pig-tech-githubBtn">
-          <BrandIcon brandKey="github" size="sm" />
-          <span>{t(COPY.ctaLabel, locale)}</span>
-          <Icon name="open_in_new" size="sm" />
-        </a>
+        {renderProfileFooter(t(COPY.ctaLabel, locale))}
       </div>
     </WindowCard>
   );

@@ -62,7 +62,7 @@ function useParisClock(timeZone: string, locale: Locale): string {
 
 function renderLocaleSwitch(isFrench: boolean, ariaLabel: string, onChange: (fr: boolean) => void) {
   return (
-    <ActionTooltip text={ariaLabel} placement="bottom">
+    <ActionTooltip text={ariaLabel} placement="bottom" align="end">
       <Switch
         checked={isFrench}
         ariaLabel={ariaLabel}

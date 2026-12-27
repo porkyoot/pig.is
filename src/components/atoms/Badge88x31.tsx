@@ -3,6 +3,7 @@ import { copyTextToClipboard } from "../../runtime/browserShell";
 import { showSnackbar } from "../../runtime/snackbar";
 import { $locale, t } from "../../stores/uiStore";
 import { ActionTooltip } from "./ActionTooltip";
+import { Icon } from "./Icon";
 
 const BADGE_HTML_SNIPPET =
   '<a href="https://pig.is"><img src="https://pig.is/badge-88x31.png" width="88" height="31" alt="pig.is — Étoile" /></a>';
@@ -38,17 +39,24 @@ export function Badge88x31() {
 
   return (
     <span className="pig-badge-wrap">
-      <ActionTooltip text={t(COPY_ARIA, locale)}>
-        <button
-          type="button"
-          className="pig-badge-button"
-          aria-label={t(COPY_ARIA, locale)}
-          onClick={() => {
-            void handleCopy();
-          }}
-        >
-          <img src="/badge-88x31.svg" width={88} height={31} alt={t(BADGE_ALT, locale)} />
-        </button>
+      <ActionTooltip text={t(COPY_ARIA, locale)} align="end">
+        {(tooltipId) => (
+          <button
+            type="button"
+            className="pig-badge-button"
+            data-action="copy"
+            aria-label={t(COPY_ARIA, locale)}
+            aria-describedby={tooltipId}
+            onClick={() => {
+              void handleCopy();
+            }}
+          >
+            <img src="/badge-88x31.svg" width={88} height={31} alt={t(BADGE_ALT, locale)} />
+            <span className="pig-action-cue--copy" aria-hidden="true">
+              <Icon name="content_copy" size="xs" />
+            </span>
+          </button>
+        )}
       </ActionTooltip>
     </span>
   );

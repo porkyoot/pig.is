@@ -2,6 +2,7 @@ import { css } from "../../../styled-system/css";
 import { colorStars } from "../../../styled-system/recipes";
 import { CANDY_XP_STAR_SWATCHES, type CandyStarSwatch } from "../../tokens/candyShapes";
 import { ActionTooltip } from "./ActionTooltip";
+import { Icon } from "./Icon";
 
 type ColorPaletteStarsVariant = "compact" | "labeled";
 
@@ -27,22 +28,31 @@ const captionStyle = css({
   color: "onSurfaceVariant",
 });
 
+function renderHexPill(labelClass: string, hexLabel: string, interactive: boolean) {
+  return (
+    <span className={labelClass}>
+      <span className="pig-star-copy-row">
+        <span>{hexLabel}</span>
+        {interactive ? <Icon name="content_copy" size="xs" /> : null}
+      </span>
+    </span>
+  );
+}
+
 function renderStarContent(args: {
   readonly swatch: CandyStarSwatch;
   readonly starClass: string;
   readonly labelClass: string;
   readonly showLabel: boolean;
-  readonly copiedHex: string | null;
+  readonly interactive: boolean;
   readonly caption?: string;
 }) {
-  const displayLabel =
-    args.copiedHex === args.swatch.hexLabel ? `✓ ${args.swatch.hexLabel}` : args.swatch.hexLabel;
   return (
     <>
       <span className={args.starClass} aria-hidden="true">
         <span data-swatch={args.swatch.id} className="candy-star-shape candy-star-drop" />
       </span>
-      {args.showLabel ? <span className={args.labelClass}>{displayLabel}</span> : null}
+      {args.showLabel ? renderHexPill(args.labelClass, args.swatch.hexLabel, args.interactive) : null}
       {args.showLabel && args.caption !== undefined ? (
         <span className={captionStyle}>{args.caption}</span>
       ) : null}
@@ -56,36 +66,41 @@ function renderSwatchItem(args: {
   readonly showLabel: boolean;
   readonly caption?: string;
   readonly copyPrefix?: string;
-  readonly copiedHex: string | null;
   readonly onSelectSwatch?: (swatch: CandyStarSwatch) => void;
 }) {
-  const { swatch, styles, showLabel, caption, copyPrefix, copiedHex, onSelectSwatch } = args;
-  const baseLabel = copyPrefix ? `${copyPrefix} ${swatch.hexLabel}` : swatch.hexLabel;
-  const itemLabel = caption !== undefined ? `${baseLabel} — ${caption}` : baseLabel;
+  const { swatch, styles, showLabel, caption, copyPrefix, onSelectSwatch } = args;
+  const swatchName = caption ?? swatch.id;
+  const baseLabel = copyPrefix
+    ? `${copyPrefix} ${swatchName} (${swatch.hexLabel})`
+    : `${swatchName} (${swatch.hexLabel})`;
   const inner = renderStarContent({
     swatch,
     starClass: styles.star,
     labelClass: styles.label,
     showLabel,
-    copiedHex,
+    interactive: onSelectSwatch !== undefined,
     ...(caption !== undefined ? { caption } : {}),
   });
 
   return (
     <li key={swatch.id} className={styles.item}>
       {onSelectSwatch !== undefined ? (
-        <ActionTooltip text={itemLabel}>
-          <button
-            type="button"
-            aria-label={itemLabel}
-            className={swatchButtonStyle}
-            onClick={() => onSelectSwatch(swatch)}
-          >
-            {inner}
-          </button>
+        <ActionTooltip text={baseLabel}>
+          {(tooltipId) => (
+            <button
+              type="button"
+              aria-label={baseLabel}
+              aria-describedby={tooltipId}
+              data-action="copy"
+              className={swatchButtonStyle}
+              onClick={() => onSelectSwatch(swatch)}
+            >
+              {inner}
+            </button>
+          )}
         </ActionTooltip>
       ) : (
-        <ActionTooltip text={itemLabel}>
+        <ActionTooltip text={baseLabel}>
           <span>{inner}</span>
         </ActionTooltip>
       )}
@@ -99,7 +114,6 @@ export function ColorPaletteStars({
   swatches = CANDY_XP_STAR_SWATCHES,
   captionById,
   copyPrefix,
-  copiedHex = null,
   onSelectSwatch,
 }: {
   readonly ariaLabel: string;
@@ -121,7 +135,6 @@ export function ColorPaletteStars({
           swatch,
           styles,
           showLabel,
-          copiedHex,
           ...(caption !== undefined ? { caption } : {}),
           ...(copyPrefix !== undefined ? { copyPrefix } : {}),
           ...(onSelectSwatch !== undefined ? { onSelectSwatch } : {}),

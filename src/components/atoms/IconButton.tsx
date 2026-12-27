@@ -1,14 +1,19 @@
 import { type AnchorTarget, buildAnchorAttrs } from "../../lib/anchorAttrs";
-import { ActionTooltip, type TooltipPlacement } from "./ActionTooltip";
+import { ActionTooltip, type TooltipAlign, type TooltipPlacement } from "./ActionTooltip";
 import type { PigButtonVariant } from "./Button";
 import { Icon } from "./Icon";
 import { ShapeDecorator, type ShapeName, type ShapeTone } from "./ShapeDecorator";
 
+type ActionKind = "copy" | "open";
+
 type IconButtonProps = {
-  readonly iconName: string;
+  readonly iconName?: string;
+  readonly actionKind?: ActionKind;
   readonly ariaLabel: string;
+  readonly pressedState?: "true" | "false";
   readonly tooltip?: string;
   readonly tooltipPlacement?: TooltipPlacement;
+  readonly tooltipAlign?: TooltipAlign;
   readonly variant?: PigButtonVariant;
   readonly shape?: ShapeName;
   readonly tone?: ShapeTone;
@@ -19,12 +24,32 @@ type IconButtonProps = {
   readonly onClick?: () => void;
 };
 
-function renderControl(props: IconButtonProps) {
-  const icon = <Icon name={props.iconName} size="md" filled={props.filled ?? false} />;
+function resolveIconName(props: IconButtonProps): string {
+  if (props.actionKind === "copy") {
+    return "content_copy";
+  }
+  if (props.actionKind === "open") {
+    return "open_in_new";
+  }
+  return props.iconName ?? "star";
+}
+
+function renderControl(props: IconButtonProps, controlClass: string, tooltipId: string) {
+  const icon = (
+    <Icon name={resolveIconName(props)} size="md" filled={props.filled ?? props.actionKind !== undefined} />
+  );
+  const dataAction = props.actionKind;
   if (props.href !== undefined) {
     const attrs = buildAnchorAttrs({ target: props.target, onClick: props.onClick });
     return (
-      <a href={props.href} aria-label={props.ariaLabel} className="pig-icon-button" {...attrs}>
+      <a
+        href={props.href}
+        aria-label={props.ariaLabel}
+        aria-describedby={tooltipId}
+        data-action={dataAction}
+        className={controlClass}
+        {...attrs}
+      >
         {icon}
       </a>
     );
@@ -33,8 +58,11 @@ function renderControl(props: IconButtonProps) {
     <button
       type="button"
       aria-label={props.ariaLabel}
+      aria-describedby={tooltipId}
+      aria-pressed={props.pressedState !== undefined ? props.pressedState === "true" : undefined}
+      data-action={dataAction}
       disabled={props.disabled ?? false}
-      className="pig-icon-button"
+      className={controlClass}
       {...(props.onClick !== undefined ? { onClick: props.onClick } : {})}
     >
       {icon}
@@ -43,15 +71,28 @@ function renderControl(props: IconButtonProps) {
 }
 
 export function IconButton(props: IconButtonProps) {
+  const tooltipText = props.tooltip ?? props.ariaLabel;
+  const placement = props.tooltipPlacement ?? "top";
+  const align = props.tooltipAlign ?? "center";
+
+  if (props.actionKind !== undefined) {
+    const actionClass = `pig-action-btn pig-action-btn--${props.actionKind}`;
+    return (
+      <ActionTooltip text={tooltipText} placement={placement} align={align}>
+        {(tooltipId) => renderControl(props, actionClass, tooltipId)}
+      </ActionTooltip>
+    );
+  }
+
   const shape = props.shape ?? "circle";
   const tone = props.tone ?? "primary";
-  const tooltipText = props.tooltip ?? props.ariaLabel;
-
   return (
-    <ActionTooltip text={tooltipText} placement={props.tooltipPlacement ?? "top"}>
-      <ShapeDecorator name={shape} size="sm" tone={tone}>
-        {renderControl(props)}
-      </ShapeDecorator>
+    <ActionTooltip text={tooltipText} placement={placement} align={align}>
+      {(tooltipId) => (
+        <ShapeDecorator name={shape} size="sm" tone={tone}>
+          {renderControl(props, "pig-icon-button", tooltipId)}
+        </ShapeDecorator>
+      )}
     </ActionTooltip>
   );
 }

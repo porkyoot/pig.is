@@ -142,7 +142,9 @@ describe("Gaming Corner interactive components", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copier le Code Ami Nintendo Switch" }));
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith("SW-1234-5678-9012");
-      expect(screen.getByText("Copié : SW-1234-5678-9012").textContent).toContain("SW-1234-5678-9012");
+      expect(screen.getByText("Code Ami Switch copié (SW-1234-5678-9012)").textContent).toContain(
+        "SW-1234-5678-9012",
+      );
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Copier le pseudo VRChat (porkyoot)" }));

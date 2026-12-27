@@ -21,7 +21,7 @@ export type BannerActionItem = {
 
 function renderActionGlyph(action: BannerActionItem) {
   if (action.brandKey !== undefined) {
-    return <BrandIcon brandKey={action.brandKey} size="sm" />;
+    return <BrandIcon brandKey={action.brandKey} decorative size="sm" />;
   }
   if (action.iconName !== undefined) {
     return <Icon name={action.iconName} size="sm" filled />;
@@ -37,17 +37,20 @@ function renderBannerActions(actions: readonly BannerActionItem[], locale: Local
         const tooltipText = t(action.tooltip, locale);
         const isExternal = action.target === "_blank";
         return (
-          <ActionTooltip key={action.id} text={tooltipText} placement="bottom">
-            <a
-              href={action.href}
-              className="pig-banner-action"
-              data-tone={action.tone ?? "primary"}
-              aria-label={tooltipText}
-              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-              {renderActionGlyph(action)}
-              <span>{label}</span>
-            </a>
+          <ActionTooltip key={action.id} text={tooltipText} placement="bottom" align="end">
+            {(tooltipId) => (
+              <a
+                href={action.href}
+                className="pig-banner-action"
+                data-tone={action.tone ?? "primary"}
+                aria-label={tooltipText}
+                aria-describedby={tooltipId}
+                {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {renderActionGlyph(action)}
+                <span>{label}</span>
+              </a>
+            )}
           </ActionTooltip>
         );
       })}

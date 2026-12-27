@@ -169,6 +169,19 @@ export function buildFallbackFeedEntry(source: RssFeedSourceConfig): RssFeedEntr
   };
 }
 
+const EXCLUDED_SOURCE_PATTERNS: readonly RegExp[] = [
+  /\blinus\s*tech\s*tips\b/i,
+  /\bhacker\s*news\b/i,
+  /\bhacker-news\b/i,
+  /news\.ycombinator\.com/i,
+  /hnrss\.org/i,
+];
+
+export function isExcludedRssSource(source: RssFeedSourceConfig): boolean {
+  const haystack = `${source.id} ${source.name} ${source.feedUrl} ${source.siteUrl}`;
+  return EXCLUDED_SOURCE_PATTERNS.some((pattern) => pattern.test(haystack));
+}
+
 export function sortRssEntriesNewestFirst(entries: readonly RssFeedEntry[]): readonly RssFeedEntry[] {
   return [...entries].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }

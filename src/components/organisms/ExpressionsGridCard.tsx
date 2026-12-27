@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import { EXPRESSION_SHEET_ITEMS, type ExpressionItem } from "../../config/refExpressionsCatalog";
@@ -10,12 +10,6 @@ import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
 const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3", padding: "5" });
-const modalHeaderStyle = css({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "3",
-});
 const modalNavStyle = css({
   display: "flex",
   alignItems: "center",
@@ -59,26 +53,33 @@ function renderModalNav(index: number, locale: Locale, onStep: (delta: number) =
 
 function renderExpressionModal(args: {
   readonly dialogRef: React.RefObject<HTMLDialogElement | null>;
+  readonly titleId: string;
   readonly item: ExpressionItem | undefined;
   readonly index: number;
   readonly locale: Locale;
   readonly onStep: (delta: number) => void;
   readonly onClose: () => void;
 }) {
-  const { dialogRef, item, index, locale, onStep, onClose } = args;
+  const { dialogRef, titleId, item, index, locale, onStep, onClose } = args;
   return (
     <dialog
       ref={dialogRef}
+      aria-modal="true"
+      aria-labelledby={item !== undefined ? titleId : undefined}
+      aria-label={item === undefined ? t(COPY.title, locale) : undefined}
       className="pig-ref-dialog"
-      aria-label={item !== undefined ? t(item.label, locale) : "Expression"}
       onClose={onClose}
     >
       {item !== undefined && (
         <div className={modalBodyStyle}>
-          <div className={modalHeaderStyle}>
-            <h3 className={typography({ role: "headline" })}>{t(item.label, locale)}</h3>
-            <CloseButton ariaLabel={t(COPY.close, locale)} onClick={onClose} />
-          </div>
+          <header className="pig-dialog-header">
+            <h3 id={titleId} className={`${typography({ role: "headline" })} pig-dialog-header__title`}>
+              {t(item.label, locale)}
+            </h3>
+            <span className="pig-dialog-header__close">
+              <CloseButton ariaLabel={t(COPY.close, locale)} onClick={onClose} />
+            </span>
+          </header>
           <img src={item.imageSrc} alt={t(item.label, locale)} className="pig-ref-dialog__img" />
           <p className={typography({ role: "body" })}>{t(item.note, locale)}</p>
           {renderModalNav(index, locale, onStep)}
@@ -120,6 +121,7 @@ function renderExpressionTile(
 export function ExpressionsGridCard({ locale }: { readonly locale: Locale }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const titleId = useId();
   const activeItem = selectedIndex !== null ? EXPRESSION_SHEET_ITEMS[selectedIndex] : undefined;
 
   useEffect(() => {
@@ -145,6 +147,7 @@ export function ExpressionsGridCard({ locale }: { readonly locale: Locale }) {
       </div>
       {renderExpressionModal({
         dialogRef,
+        titleId,
         item: activeItem,
         index: selectedIndex ?? 0,
         locale,

@@ -117,18 +117,12 @@ softwareGroups:
         note:
           fr: "Terminaux GPU accélérés"
           en: "GPU-accelerated terminals"
-      - name: "LibreOffice"
+      - name: "LibreOffice & Zotero"
         icon: "libreoffice"
         source: "flatpak"
         note:
-          fr: "Suite bureautique libre"
-          en: "Open-source office suite"
-      - name: "Zotero"
-        icon: "zotero"
-        source: "flatpak"
-        note:
-          fr: "Bibliothèque d'articles & citations"
-          en: "Research papers & citations"
+          fr: "Suite bureautique libre & bibliothèque d'articles / citations"
+          en: "Open-source office suite & research papers / citations"
 
   - id: sw-vr
     iconName: "vrpano"

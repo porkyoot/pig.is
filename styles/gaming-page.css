@@ -191,29 +191,10 @@
 }
 
 .pig-switch-codeBtn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
   inline-size: 100%;
   min-block-size: 3rem;
-  padding: 0.58rem 0.95rem;
-  border-radius: var(--radii-full);
-  border: var(--border-widths-hairline) solid var(--gaming-switch-code-border);
-  background: var(--gaming-switch-code-bg);
-  color: var(--gaming-switch-screen-ink);
   font-family: var(--fonts-mono);
   font-size: 0.88rem;
-  line-height: 1.25;
-  overflow: visible;
-  box-sizing: border-box;
-  cursor: pointer;
-  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
-}
-
-.pig-switch-codeBtn:hover {
-  background: var(--gaming-switch-code-hover-bg);
-  transform: translateY(-0.12rem);
 }
 
 .pig-gaming-list {

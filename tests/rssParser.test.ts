@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFallbackFeedEntry,
+  isExcludedRssSource,
   parseRssOrAtomXml,
   type RssFeedSourceConfig,
   sortRssEntriesNewestFirst,
@@ -157,5 +158,19 @@ describe("buildFallbackFeedEntry & sortRssEntriesNewestFirst", () => {
     const sorted = sortRssEntriesNewestFirst(input);
     expect(sorted.map((e) => e.id)).toEqual(["b", "a"]);
     expect(input.map((e) => e.id)).toEqual(["a", "b"]);
+  });
+
+  it("excludes Linus Tech Tips and Hacker News while keeping allowed science & French feeds", () => {
+    expect(isExcludedRssSource({ ...SAMPLE_SOURCE, id: "hacker-news", name: "Hacker News" })).toBe(true);
+    expect(isExcludedRssSource({ ...SAMPLE_SOURCE, feedUrl: "https://news.ycombinator.com/rss" })).toBe(true);
+    expect(isExcludedRssSource({ ...SAMPLE_SOURCE, id: "ltt", name: "Linus Tech Tips" })).toBe(true);
+    expect(isExcludedRssSource({ ...SAMPLE_SOURCE, id: "computerphile", name: "Computerphile" })).toBe(false);
+    expect(
+      isExcludedRssSource({
+        ...SAMPLE_SOURCE,
+        id: "journal-du-hacker-blog",
+        name: "Journal du hacker (Blog)",
+      }),
+    ).toBe(false);
   });
 });

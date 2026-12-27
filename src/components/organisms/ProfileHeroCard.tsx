@@ -8,7 +8,7 @@ import { copyTextToClipboard } from "../../runtime/browserShell";
 import { showSnackbar } from "../../runtime/snackbar";
 import { t } from "../../stores/uiStore";
 import { parseCuteEmojiText } from "../../tokens/emojiPack";
-import { ActionTooltip } from "../atoms/ActionTooltip";
+import { ActionPill } from "../atoms/ActionPill";
 import { Card } from "../atoms/Card";
 import { Chip } from "../atoms/Chip";
 import { EmojiGlyph } from "../atoms/EmojiGlyph";
@@ -69,6 +69,16 @@ function renderProfileHero(args: { readonly locale: Locale; readonly onCopyHandl
 
   return (
     <div className="hub-profile__heroBlock">
+      <div className="pig-card-handle-bar">
+        <ActionPill
+          actionKind="copy"
+          label={HUB_PROFILE_DATA.handle}
+          ariaLabel={copyAria}
+          tooltipPlacement="bottom"
+          tooltipAlign="end"
+          onClick={onCopyHandle}
+        />
+      </div>
       <h1 id="profile-hero-title" className="hub-profile__etoileHeading">
         <span className="hub-profile__etoileTitle">{HUB_PROFILE_DATA.name}</span>
         <span className="hub-profile__etoileStar" aria-hidden="true">
@@ -92,17 +102,6 @@ function renderProfileHero(args: { readonly locale: Locale; readonly onCopyHandl
           boopLabel={t(HUB_PROFILE_DATA.snoutCountUnit, locale)}
           ctaLabel={t(HUB_PROFILE_DATA.snoutCta, locale)}
         />
-      </div>
-      <div className="hub-profile__handleRow">
-        <ActionTooltip text={copyAria}>
-          <Chip
-            label={HUB_PROFILE_DATA.handle}
-            tone="primary"
-            iconName="content_copy"
-            ariaLabel={copyAria}
-            onClick={onCopyHandle}
-          />
-        </ActionTooltip>
       </div>
     </div>
   );

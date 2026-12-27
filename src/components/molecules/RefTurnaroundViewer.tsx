@@ -146,6 +146,8 @@ function renderTurnaroundControls(args: {
       <Button
         label={t(showAnnotations ? COPY.showAnnotations : COPY.hideAnnotations, locale)}
         ariaLabel={t(COPY.toggleAnnotationsAria, locale)}
+        tooltip={t(COPY.toggleAnnotationsAria, locale)}
+        tooltipAlign="end"
         variant={showAnnotations ? "candy" : "tonal"}
         iconName={showAnnotations ? "visibility" : "visibility_off"}
         onClick={onToggleAnnotations}
@@ -208,8 +210,7 @@ export function RefTurnaroundViewer({ locale }: { readonly locale: Locale }) {
             <img
               src={activePose.imageSrc}
               alt={t(activePose.label, locale)}
-              width={640}
-              height={768}
+              data-pose={activePose.id}
               className="pig-ref-turnaroundImg"
               decoding="async"
             />

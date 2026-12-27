@@ -94,14 +94,9 @@ const featureStyle = css({
 
 const toastBarStyle = css({
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   gap: "2",
   width: "full",
-});
-
-const toastDismissWrapStyle = css({
-  paddingInlineEnd: "3",
-  flexShrink: "0",
 });
 
 function renderLeadingIndicator(index: number | undefined, active: boolean, iconName: string) {
@@ -123,7 +118,9 @@ function renderPreviewBody(item: SetupItem, copy: SetupCopy) {
           <Badge
             label={item.brand}
             tone="tertiary"
-            leading={<BrandIcon brandId={item.brandId} brand={item.brand} fallbackIcon={item.iconName} />}
+            leading={
+              <BrandIcon brandId={item.brandId} brand={item.brand} fallbackIcon={item.iconName} decorative />
+            }
           />
         </span>
         <span className={featureStyle}>{item.features[0] ?? ""}</span>
@@ -170,7 +167,7 @@ function renderToastDismiss(mode: SetupLegendMode, closeLabel: string, onDismiss
     return null;
   }
   return (
-    <span className={toastDismissWrapStyle}>
+    <span className="pig-dialog-header__close">
       <CloseButton ariaLabel={closeLabel} onClick={onDismiss} />
     </span>
   );

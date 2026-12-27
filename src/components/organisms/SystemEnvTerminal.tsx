@@ -24,6 +24,8 @@ const FASTFETCH_KEY_ICONS: Readonly<Record<string, string>> = {
   distro: "developer_board",
 };
 
+const PALETTE_SWATCH_IDS = ["pink", "rose", "sky", "blue", "green", "gold", "cyan"] as const;
+
 const COPY = {
   title: { fr: "fastfetch.sh", en: "fastfetch.sh" },
   subtitle: {
@@ -69,6 +71,11 @@ function renderTerminalBody(args: {
           {args.entries.map((entry) => renderFastfetchRow(entry, args.locale))}
         </ul>
       </div>
+      <div className="pig-setup-termSwatches" aria-hidden="true">
+        {PALETTE_SWATCH_IDS.map((swatchId) => (
+          <span key={swatchId} className="pig-setup-termSwatch" data-swatch={swatchId} />
+        ))}
+      </div>
       <p className="pig-setup-termPrompt">
         <span>{args.prompt}</span>
         <span className="pig-setup-termCmd">{args.command}</span>
@@ -95,7 +102,7 @@ export function SystemEnvTerminal({
       title={t(COPY.title, locale)}
       subtitle={t(COPY.subtitle, locale)}
       iconName="terminal"
-      variant="solarized-dark"
+      tone="primary"
     >
       {renderTerminalBody({ prompt, command, entries, locale })}
     </WindowCard>

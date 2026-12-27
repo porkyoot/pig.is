@@ -130,7 +130,7 @@ export type SetupSpecField = {
   readonly editable?: boolean | undefined;
 };
 
-export type SetupSubTabId = "pc" | "vrStack";
+export type SetupSubTabId = "pc" | "vrStack" | "audioWorkflow";
 
 export type SetupSubTab = {
   readonly id: SetupSubTabId;

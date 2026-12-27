@@ -182,7 +182,7 @@ a.pig-button.pig-button--variant_elevated {
 }
 
 .pig-detail-carousel {
-  --m3e-carousel-height: 19rem;
+  --m3e-carousel-height: 22rem;
   --m3e-carousel-item-shape: var(--radii-extra-large);
   --m3e-carousel-item-outline-color: var(--md-sys-color-outline-variant);
   --m3e-carousel-item-hover-outline-color: var(--md-sys-color-primary);

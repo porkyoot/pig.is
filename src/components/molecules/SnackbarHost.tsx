@@ -19,6 +19,24 @@ function hasOpenModalDialog(): boolean {
   return document.querySelector("dialog[open]") !== null;
 }
 
+function renderSnackbarBanner(active: ActiveSnackbar, closeLabel: string, onDismiss: () => void) {
+  return (
+    <div key={active.seq} className="pig-snackbar" data-tone={active.tone}>
+      <span className="pig-snackbar__icon" aria-hidden="true">
+        <Icon name={active.iconName} size="sm" filled />
+      </span>
+      <span className="pig-snackbar__text">{active.text}</span>
+      <CloseButton
+        size="compact"
+        tooltipPlacement="top"
+        tooltipAlign="end"
+        ariaLabel={closeLabel}
+        onClick={onDismiss}
+      />
+    </div>
+  );
+}
+
 export function SnackbarHost({
   initialLocale = "fr",
   inDialog = false,
@@ -56,16 +74,8 @@ export function SnackbarHost({
   const regionClass = inDialog ? "pig-snackbar-region pig-snackbar-region--dialog" : "pig-snackbar-region";
 
   return (
-    <div className={regionClass} aria-live="polite" aria-atomic="true">
-      {active !== null ? (
-        <output key={active.seq} className="pig-snackbar" data-tone={active.tone}>
-          <span className="pig-snackbar__icon" aria-hidden="true">
-            <Icon name={active.iconName} size="sm" filled />
-          </span>
-          <span className="pig-snackbar__text">{active.text}</span>
-          <CloseButton size="compact" ariaLabel={CLOSE_LABEL[locale]} onClick={() => setActive(null)} />
-        </output>
-      ) : null}
+    <div className={regionClass} role="status" aria-live="polite" aria-atomic="true">
+      {active !== null ? renderSnackbarBanner(active, CLOSE_LABEL[locale], () => setActive(null)) : null}
     </div>
   );
 }

@@ -27,7 +27,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .pig-creative-assetCard:first-child:nth-last-child(5) {
+  .pig-creative-assetCard:first-child:nth-last-child(5),
+  .pig-creative-assetCard:first-child:nth-last-child(8) {
     grid-column: span 2;
   }
 }

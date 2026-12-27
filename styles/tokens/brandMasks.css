@@ -139,13 +139,13 @@
   background-color: #ff0000;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="tiktok"] {
-  background-color: #000000;
+  background-color: var(--colors-on-surface);
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="bluesky"] {
   background-color: #1185fe;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="x"] {
-  background-color: #000000;
+  background-color: var(--colors-on-surface);
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="telegram"] {
   background-color: #26a5e4;
@@ -154,7 +154,7 @@
   background-color: #5865f2;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="github"] {
-  background-color: #181717;
+  background-color: var(--colors-on-surface);
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="gumroad"] {
   background-color: #ff90e8;
@@ -166,7 +166,7 @@
   background-color: #36566f;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="vrchat"] {
-  background-color: #000000;
+  background-color: var(--colors-on-surface);
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="steam"] {
   background-color: #1b66c9;

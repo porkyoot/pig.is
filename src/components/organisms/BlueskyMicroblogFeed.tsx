@@ -81,7 +81,7 @@ function renderPostCard(post: BlueskyPost, now: Date | null, locale: Locale) {
       <a href={post.url} target="_blank" rel="noopener noreferrer" className="hub-feed__link">
         <div className="hub-feed__meta">
           <span className="hub-feed__author">
-            <BrandIcon brandKey="bluesky" useBrandColor size="xs" />
+            <BrandIcon brandKey="bluesky" useBrandColor decorative size="xs" />
             <span>{post.authorName}</span>
           </span>
           {relativeDate.length > 0 && <time dateTime={post.createdAt}>{relativeDate}</time>}
@@ -110,17 +110,22 @@ function renderPostCard(post: BlueskyPost, now: Date | null, locale: Locale) {
 function renderProfileBadge(locale: Locale) {
   const openAria = t(OPEN_PROFILE_ARIA, locale);
   return (
-    <ActionTooltip text={openAria} placement="bottom">
-      <a
-        href={BLUESKY_PROFILE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hub-feed__profileLink"
-        aria-label={openAria}
-      >
-        <BrandIcon brandKey="bluesky" useBrandColor size="xs" />
-        <span>{`@${BLUESKY_ACTOR}`}</span>
-      </a>
+    <ActionTooltip text={openAria} placement="bottom" align="end">
+      {(tooltipId) => (
+        <a
+          href={BLUESKY_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hub-feed__profileLink"
+          data-action="open"
+          aria-label={openAria}
+          aria-describedby={tooltipId}
+        >
+          <BrandIcon brandKey="bluesky" useBrandColor decorative size="xs" />
+          <span>{`@${BLUESKY_ACTOR}`}</span>
+          <Icon name="open_in_new" size="xs" />
+        </a>
+      )}
     </ActionTooltip>
   );
 }

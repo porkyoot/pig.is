@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import type { ArtworkItem } from "../../domain/creative";
@@ -48,7 +48,7 @@ export function renderArtworkPlatformBadge(platform: ArtworkItem["platform"], si
   if (platform === "gallery") {
     return <Icon name="palette" size={size} filled />;
   }
-  return <BrandIcon brandKey={platform} useBrandColor={size === "xs"} size={size} />;
+  return <BrandIcon brandKey={platform} useBrandColor={size === "xs"} decorative size={size} />;
 }
 
 function renderLightboxFooter(args: {
@@ -56,7 +56,7 @@ function renderLightboxFooter(args: {
   readonly locale: Locale;
   readonly onStep: (delta: number) => void;
 }) {
-  const cta = PLATFORM_CTA[args.item.platform];
+  const cta = t(PLATFORM_CTA[args.item.platform], args.locale);
   return (
     <div className={modalFooterStyle}>
       <IconButton
@@ -66,15 +66,13 @@ function renderLightboxFooter(args: {
         onClick={() => args.onStep(-1)}
       />
       {args.item.originalUrl !== undefined && (
-        <a
+        <IconButton
+          actionKind="open"
+          ariaLabel={cta}
+          tooltip={cta}
           href={args.item.originalUrl}
           target="_blank"
-          rel="noopener noreferrer"
-          className="pig-creative-gumroadBtn"
-        >
-          {renderArtworkPlatformBadge(args.item.platform, "sm")}
-          <span>{t(cta, args.locale)}</span>
-        </a>
+        />
       )}
       <IconButton
         ariaLabel={t(COPY.next, args.locale)}
@@ -88,6 +86,7 @@ function renderLightboxFooter(args: {
 
 function renderLightboxBody(args: {
   readonly item: ArtworkItem;
+  readonly titleId: string;
   readonly label: string;
   readonly index: number;
   readonly total: number;
@@ -97,10 +96,14 @@ function renderLightboxBody(args: {
 }) {
   return (
     <div className={modalBodyStyle}>
-      <div className={metaRowStyle}>
-        <h3 className={typography({ role: "headline" })}>{args.label}</h3>
-        <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
-      </div>
+      <header className="pig-dialog-header">
+        <h3 id={args.titleId} className={`${typography({ role: "headline" })} pig-dialog-header__title`}>
+          {args.label}
+        </h3>
+        <span className="pig-dialog-header__close">
+          <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
+        </span>
+      </header>
       <img src={args.item.imageSrc} alt={args.label} className="pig-ref-dialog__img" />
       <p className={typography({ role: "body" })}>{t(args.item.caption, args.locale)}</p>
       <div className={metaRowStyle}>
@@ -134,6 +137,7 @@ export function ArtworkLightboxDialog({
   readonly onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const titleId = useId();
   const label = item !== undefined ? t(item.title, locale) : t(COPY.fallbackTitle, locale);
 
   useEffect(() => {
@@ -141,8 +145,16 @@ export function ArtworkLightboxDialog({
   }, [item]);
 
   return (
-    <dialog ref={dialogRef} className="pig-ref-dialog" aria-label={label} onClose={onClose}>
-      {item !== undefined && renderLightboxBody({ item, label, index, total, locale, onStep, onClose })}
+    <dialog
+      ref={dialogRef}
+      aria-modal="true"
+      aria-labelledby={item !== undefined ? titleId : undefined}
+      aria-label={item === undefined ? label : undefined}
+      className="pig-ref-dialog"
+      onClose={onClose}
+    >
+      {item !== undefined &&
+        renderLightboxBody({ item, titleId, label, index, total, locale, onStep, onClose })}
     </dialog>
   );
 }

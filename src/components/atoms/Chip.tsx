@@ -78,7 +78,9 @@ export function Chip({
       </span>
     ) : (
       <>
-        {iconName !== undefined && <M3eIcon slot="icon" name={iconName} filled={selected} />}
+        {iconName !== undefined && (
+          <M3eIcon slot="icon" name={iconName} filled={selected} aria-hidden="true" />
+        )}
         {textLabel}
       </>
     );

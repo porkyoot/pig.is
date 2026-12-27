@@ -14,6 +14,30 @@ const canvasBoxStyle = css({
   height: "galleryStage",
 });
 
+export function useElementInViewport(sectionRef: RefObject<HTMLElement | null>): boolean {
+  const [inViewport, setInViewport] = useState(true);
+
+  useEffect(() => {
+    const target = sectionRef.current;
+    if (target === null || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry !== undefined) {
+          setInViewport(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [sectionRef]);
+
+  return inViewport;
+}
+
 export function useFullscreenToggle(sectionRef: RefObject<HTMLElement | null>) {
   const [isFullscreen, setIsFullscreen] = useState(false);
 

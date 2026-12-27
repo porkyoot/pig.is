@@ -123,10 +123,10 @@ export const MARKINGS_AND_ACCESSORIES: readonly MarkingDetailItem[] = [
     category: "accessory",
     iconName: "emoji_emotions",
     imageSrc: "/images/ref/details/scarf-led.png",
-    label: { fr: "Foulard / Bandana LED", en: "Scarf / Bandana" },
+    label: { fr: "Bandana LED complet", en: "Full LED Bandana" },
     description: {
-      fr: "Bandana vert citron à 16 expressions animées synchronisées à l'humeur et aux clignements auto.",
-      en: "Lime-green neck bandana with 16 animated expressions synced to mood and auto-blinks.",
+      fr: "Bandana vert citron complet (noué autour du cou) à 16 expressions animées synchronisées à l'humeur.",
+      en: "Complete lime-green neck bandana with 16 animated expressions synced to mood and auto-blinks.",
     },
   },
   {
@@ -225,12 +225,12 @@ export const EXPRESSION_SHEET_ITEMS: readonly ExpressionItem[] = [
     },
   },
   {
-    id: "chaotic",
+    id: "dizzy",
     imageSrc: "/images/ref/expressions/12_dizzy.png",
-    label: { fr: "Chaotic", en: "Chaotic" },
+    label: { fr: "Dizzy / Étourdi", en: "Dizzy" },
     note: {
-      fr: "Mode chaos total après trop de shaders et de bonbons au citron.",
-      en: "Full dizzy chaos after too many shaders and lemon candies.",
+      fr: "Mode étourdi / vertiges après trop de shaders et de bonbons au citron.",
+      en: "Full dizzy spin after too many shaders and lemon candies.",
     },
   },
 ];

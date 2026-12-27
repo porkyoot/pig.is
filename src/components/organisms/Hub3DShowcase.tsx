@@ -9,6 +9,7 @@ import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Chip } from "../atoms/Chip";
+import { Icon } from "../atoms/Icon";
 import { type SceneControlsCopy, Showcase3DStage } from "../molecules/Showcase3DStage";
 import { WindowCard } from "./WindowCard";
 
@@ -23,6 +24,7 @@ const COPY = {
   toggleRotateAria: { fr: "Activer ou mettre en pause la rotation auto", en: "Toggle auto-rotation" },
   fullscreenAria: { fr: "Basculer le mode plein écran", en: "Toggle fullscreen mode" },
   copyPrefix: { fr: "Copier", en: "Copy" },
+  copyHandlePrefix: { fr: "Copier le pseudo", en: "Copy handle" },
   copiedSuffix: { fr: "copié !", en: "copied!" },
   comingSoon: { fr: "BIENTÔT DISPONIBLE", en: "COMING SOON" },
 } as const satisfies Record<string, LocalizedString>;
@@ -52,14 +54,51 @@ function buildSceneControlsCopy(locale: Locale): SceneControlsCopy {
   };
 }
 
+function isHandleChip(chip: GamingShowcaseChip): boolean {
+  return chip.id.endsWith("-handle");
+}
+
+function renderHandleTrailingBadge(args: {
+  readonly handleChip: GamingShowcaseChip | undefined;
+  readonly locale: Locale;
+  readonly onCopy: (label: string, text: string) => void;
+}) {
+  const { handleChip, locale, onCopy } = args;
+  if (handleChip === undefined) {
+    return undefined;
+  }
+  const raw = t(handleChip.label, locale);
+  const display = raw.startsWith("@") ? raw : `@${raw}`;
+  const copyVal = handleChip.copyValue ?? raw;
+  const aria = `${t(COPY.copyHandlePrefix, locale)} ${display}`;
+
+  return (
+    <ActionTooltip text={aria} placement="bottom" align="end">
+      {(tooltipId) => (
+        <button
+          type="button"
+          className="pig-action-pill--copy"
+          data-action="copy"
+          aria-label={aria}
+          aria-describedby={tooltipId}
+          onClick={() => onCopy(display, copyVal)}
+        >
+          <span>{display}</span>
+          <Icon name="content_copy" size="sm" filled />
+        </button>
+      )}
+    </ActionTooltip>
+  );
+}
+
 function renderShowcaseChips(args: {
-  readonly chips: readonly GamingShowcaseChip[] | undefined;
+  readonly chips: readonly GamingShowcaseChip[];
   readonly tone: GamingTone;
   readonly locale: Locale;
   readonly onCopy: (label: string, text: string) => void;
 }) {
   const { chips, tone, locale, onCopy } = args;
-  if (chips === undefined || chips.length === 0) {
+  if (chips.length === 0) {
     return null;
   }
   return (
@@ -67,23 +106,27 @@ function renderShowcaseChips(args: {
       {chips.map((chip) => {
         const text = t(chip.label, locale);
         const copyVal = chip.copyValue;
-        const rendered = (
-          <Chip
-            key={chip.id}
-            label={text}
-            iconName={chip.iconName}
-            tone={tone}
-            {...(copyVal !== undefined ? { onClick: () => onCopy(text, copyVal) } : {})}
-          />
-        );
         if (copyVal !== undefined) {
+          const tip = `${t(COPY.copyPrefix, locale)} ${copyVal}`;
           return (
-            <ActionTooltip key={chip.id} text={`${t(COPY.copyPrefix, locale)} ${copyVal}`}>
-              {rendered}
+            <ActionTooltip key={chip.id} text={tip}>
+              {(tooltipId) => (
+                <button
+                  type="button"
+                  className="pig-action-pill--copy"
+                  data-action="copy"
+                  aria-label={`${tip} (${text})`}
+                  aria-describedby={tooltipId}
+                  onClick={() => onCopy(text, copyVal)}
+                >
+                  <span>{text}</span>
+                  <Icon name="content_copy" size="sm" filled />
+                </button>
+              )}
             </ActionTooltip>
           );
         }
-        return rendered;
+        return <Chip key={chip.id} label={text} iconName={chip.iconName} tone={tone} />;
       })}
     </div>
   );
@@ -135,6 +178,9 @@ export function Hub3DShowcase(props: Hub3DShowcaseProps) {
   const resolvedTitle =
     typeof props.windowTitle === "string" ? props.windowTitle : t(props.windowTitle, locale);
   const windowTone = props.windowTone ?? "secondary";
+  const allChips = props.chips ?? [];
+  const handleChip = allChips.find(isHandleChip);
+  const bodyChips = allChips.filter((chip) => !isHandleChip(chip));
 
   return (
     <WindowCard
@@ -142,11 +188,12 @@ export function Hub3DShowcase(props: Hub3DShowcaseProps) {
       subtitle={t(props.windowSubtitle ?? COPY.tposeSubtitle, locale)}
       iconName={props.windowIcon ?? "view_in_ar"}
       tone={windowTone}
+      trailing={renderHandleTrailingBadge({ handleChip, locale, onCopy: handleCopyChip })}
     >
       <div className={stackStyle}>
         {stage}
         {renderShowcaseChips({
-          chips: props.chips,
+          chips: bodyChips,
           tone: windowTone,
           locale,
           onCopy: handleCopyChip,

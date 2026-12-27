@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import type { MarkingDetailItem } from "../../config/refExpressionsCatalog";
@@ -8,19 +8,11 @@ import { syncModalOpenState } from "../../runtime/dialogModal";
 import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { ActionTooltip } from "../atoms/ActionTooltip";
-import { Button } from "../atoms/Button";
 import { CloseButton } from "../atoms/CloseButton";
 import { Icon } from "../atoms/Icon";
 import { SnackbarHost } from "./SnackbarHost";
 
 const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3", padding: "5" });
-const rowBetweenStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "2",
-});
 const actionRowStyle = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" });
 
 const COPY = {
@@ -64,19 +56,33 @@ function renderDialogActions(args: {
 
   return (
     <div className={actionRowStyle}>
-      <Button
-        label={copyLabel}
-        ariaLabel={`${copyLabel} — ${args.title}`}
-        tooltip={copyLabel}
-        variant="candy"
-        iconName="content_copy"
-        onClick={args.onCopy}
-      />
+      <ActionTooltip text={copyLabel}>
+        {(tooltipId) => (
+          <button
+            type="button"
+            className="pig-action-pill--copy"
+            data-action="copy"
+            aria-label={`${copyLabel} — ${args.title}`}
+            aria-describedby={tooltipId}
+            onClick={args.onCopy}
+          >
+            <Icon name="content_copy" size="sm" filled />
+            <span>{copyLabel}</span>
+          </button>
+        )}
+      </ActionTooltip>
       <ActionTooltip text={saveLabel}>
-        <a href={args.item.imageSrc} download={downloadName} className="pig-ref-downloadBtn">
-          <Icon name="download" size="sm" filled />
-          <span>{saveLabel}</span>
-        </a>
+        {(tooltipId) => (
+          <a
+            href={args.item.imageSrc}
+            download={downloadName}
+            aria-describedby={tooltipId}
+            className="pig-ref-downloadBtn"
+          >
+            <Icon name="download" size="sm" filled />
+            <span>{saveLabel}</span>
+          </a>
+        )}
       </ActionTooltip>
     </div>
   );
@@ -84,6 +90,7 @@ function renderDialogActions(args: {
 
 function renderDialogBody(args: {
   readonly item: MarkingDetailItem;
+  readonly titleId: string;
   readonly title: string;
   readonly locale: Locale;
   readonly onCopy: () => void;
@@ -91,10 +98,14 @@ function renderDialogBody(args: {
 }) {
   return (
     <div className={modalBodyStyle}>
-      <div className={rowBetweenStyle}>
-        <h3 className={typography({ role: "headline" })}>{args.title}</h3>
-        <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
-      </div>
+      <header className="pig-dialog-header">
+        <h3 id={args.titleId} className={`${typography({ role: "headline" })} pig-dialog-header__title`}>
+          {args.title}
+        </h3>
+        <span className="pig-dialog-header__close">
+          <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
+        </span>
+      </header>
       <div className="pig-ref-darkGrid">
         <img src={args.item.imageSrc} alt={args.title} className="pig-ref-dialog__img" />
       </div>
@@ -120,6 +131,7 @@ export function FlatConstellationDialog({
   readonly onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const titleId = useId();
 
   useEffect(() => {
     syncModalOpenState(dialogRef.current, item !== null);
@@ -136,14 +148,21 @@ export function FlatConstellationDialog({
         return;
       }
       if (res === "link") {
-        showSnackbar({ text: t(COPY.copiedLink, locale), iconName: "link", tone: "success" });
+        showSnackbar({ text: t(COPY.copiedLink, locale), iconName: "content_copy", tone: "success" });
       }
     });
   };
 
   return (
-    <dialog ref={dialogRef} className="pig-ref-dialog" aria-label={title} onClose={onClose}>
-      {item !== null && renderDialogBody({ item, title, locale, onCopy: handleCopy, onClose })}
+    <dialog
+      ref={dialogRef}
+      aria-modal="true"
+      aria-labelledby={item !== null ? titleId : undefined}
+      aria-label={item === null ? title : undefined}
+      className="pig-ref-dialog"
+      onClose={onClose}
+    >
+      {item !== null && renderDialogBody({ item, titleId, title, locale, onCopy: handleCopy, onClose })}
     </dialog>
   );
 }

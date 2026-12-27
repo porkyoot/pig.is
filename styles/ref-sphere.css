@@ -127,6 +127,7 @@
   max-inline-size: 100%;
   max-block-size: 100%;
   object-fit: contain;
+  image-rendering: auto;
   display: block;
 }
 

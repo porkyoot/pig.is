@@ -2,7 +2,8 @@
 # ==============================================================================
 # Tech & Science RSS Feeds — Easy to edit!
 # Each entry supports RSS 2.0 / Atom feeds (including YouTube channel feeds).
-# Note: Linus Tech Tips is intentionally excluded from this radar.
+# Note: Linus Tech Tips and Hacker News are intentionally excluded from this
+# radar.
 # ==============================================================================
 
 # --- English / International Sources (lang: en) ---
@@ -126,6 +127,30 @@
   tone: "accent"
   maxItems: 3
   fallbackTitle: "Latest AI & Graphics Research Papers Explained"
+
+- id: computerphile
+  name: "Computerphile"
+  lang: "en"
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA
+  siteUrl: "https://www.youtube.com/@Computerphile"
+  category: "Computer Science"
+  iconName: "code"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Computer Science, Security & Algorithms by Computerphile"
+
+- id: numberphile
+  name: "Numberphile"
+  lang: "en"
+  feedUrl: |-
+    https://www.youtube.com/feeds/videos.xml?channel_id=UCoxcjq-8xIDTYp3uz647V5A
+  siteUrl: "https://www.youtube.com/@numberphile"
+  category: "Mathematics"
+  iconName: "functions"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Fascinating Numbers & Mathematics by Numberphile"
 
 - id: nasa-news
   name: "NASA"
@@ -312,7 +337,7 @@
     Liens intéressants de la semaine — Le Blog du Journal du hacker
 
 - id: linuxfr-depeches
-  name: "LinuxFr.org"
+  name: "LinuxFr Dépêches"
   lang: "fr"
   feedUrl: "https://linuxfr.org/news.atom"
   siteUrl: "https://linuxfr.org/news"

@@ -3,7 +3,7 @@ import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import { getModelPreset, type ModelId } from "../../config/models";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
-import { StageCanvasBox, useFullscreenToggle } from "../../runtime/StageCanvasBox";
+import { StageCanvasBox, useElementInViewport, useFullscreenToggle } from "../../runtime/StageCanvasBox";
 import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 import { SegmentedChoice } from "../atoms/SegmentedChoice";
@@ -65,12 +65,7 @@ const placeholderBoxStyle = css({
   color: "onSurfaceVariant",
 });
 
-const hintStyle = css({
-  margin: "0",
-  textAlign: "center",
-  textStyle: "label",
-  color: "onSurfaceVariant",
-});
+const hintStyle = css({ margin: "0", textAlign: "center", textStyle: "label", color: "onSurfaceVariant" });
 
 function renderSwitcherToolbar(
   switcherCopy: SwitcherCopy | undefined,
@@ -116,12 +111,15 @@ function renderSceneControls(args: {
       />
       <IconButton
         ariaLabel={args.copy.toggleRotateAria}
+        pressedState={args.autoRotate ? "true" : "false"}
         iconName={args.autoRotate ? "pause_circle" : "360"}
         variant="tonal"
         onClick={args.onToggleRotate}
       />
       <IconButton
         ariaLabel={args.copy.fullscreenAria}
+        pressedState={args.isFullscreen ? "true" : "false"}
+        tooltipAlign="end"
         iconName={args.isFullscreen ? "fullscreen_exit" : "fullscreen"}
         variant="tonal"
         onClick={args.onToggleFullscreen}
@@ -132,7 +130,7 @@ function renderSceneControls(args: {
 
 function renderMissingPlaceholder(message: string, expectedPath?: string, comingSoonLabel?: string) {
   return (
-    <div className={placeholderBoxStyle} role="status">
+    <div className={placeholderBoxStyle} role="status" aria-live="polite">
       {comingSoonLabel !== undefined && <span className="pig-coming-soon-banner">{comingSoonLabel}</span>}
       <Icon name="deployed_code" size="xl" />
       <p className={typography({ role: "body" })}>{message}</p>
@@ -156,12 +154,13 @@ type Showcase3DStageProps = {
   readonly switcherCopy?: SwitcherCopy;
 };
 
-function useStageInteraction(defaultModelId: ModelId, frameloop: "always" | "demand") {
+function useStageInteraction(defaultModelId: ModelId) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeModel, setActiveModel] = useState<ModelId>(defaultModelId);
   const [hovered, setHovered] = useState(false);
-  const [autoRotate, setAutoRotate] = useState(frameloop !== "demand");
+  const [autoRotate, setAutoRotate] = useState(true);
   const [resetSignal, setResetSignal] = useState(0);
+  const inViewport = useElementInViewport(sectionRef);
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreenToggle(sectionRef);
   const reducedMotion = useReducedMotion();
 
@@ -172,6 +171,7 @@ function useStageInteraction(defaultModelId: ModelId, frameloop: "always" | "dem
     hovered,
     setHovered,
     autoRotate,
+    inViewport,
     toggleRotate: () => setAutoRotate((prev) => !prev),
     resetSignal,
     resetCamera: () => setResetSignal((prev) => prev + 1),
@@ -218,7 +218,7 @@ function renderStageBody(args: {
         preset={preset}
         modelUrl={resolvedUrl}
         frameloop={frameloop}
-        animated={state.autoRotate && !state.reducedMotion && !state.hovered}
+        animated={state.autoRotate && state.inViewport && !state.reducedMotion && !state.hovered}
         hovered={state.hovered}
         resetSignal={state.resetSignal}
         fallback={placeholder}
@@ -232,7 +232,7 @@ function renderStageBody(args: {
 export function Showcase3DStage(props: Showcase3DStageProps) {
   const frameloop = props.frameloop ?? "always";
   const modelId = props.modelId ?? "etoile5-cutepose";
-  const state = useStageInteraction(modelId, frameloop);
+  const state = useStageInteraction(modelId);
   const resolvedId = props.switcherCopy !== undefined ? state.activeModel : modelId;
 
   return (

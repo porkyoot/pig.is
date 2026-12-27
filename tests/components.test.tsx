@@ -105,8 +105,9 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
       />,
     );
 
-    const skyButton = screen.getByRole("button", { name: "Copy color #58D5E8" });
-    expect(skyButton.textContent).toContain("✓ #58D5E8");
+    const skyButton = screen.getByRole("button", { name: "Copy color sky (#58D5E8)" });
+    expect(skyButton.textContent).toContain("#58D5E8");
+    expect(skyButton.textContent).not.toContain("✓");
     fireEvent.click(skyButton);
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect.mock.calls[0]?.[0]?.id).toBe("sky");
@@ -169,7 +170,7 @@ describe("React 19 SSR purity, W3C HTML5 validity, and interactive behavior", ()
     fireEvent.click(screen.getByRole("button", { name: copy.nextAngle }));
     expect(screen.getByText("1 / 3")).toBeTruthy();
 
-    const productLink = screen.getByRole("link", { name: copy.openProduct });
+    const productLink = screen.getByRole("link", { name: new RegExp(copy.openProduct) });
     expect(productLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 

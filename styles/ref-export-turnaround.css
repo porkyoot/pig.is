@@ -39,7 +39,7 @@
   flex: 1 1 auto;
   min-block-size: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.01fr) minmax(0, 0.81fr) minmax(0, 1.25fr) minmax(0, 0.93fr);
   gap: 0.6rem;
   align-items: end;
 }
@@ -79,15 +79,16 @@
   position: relative;
   z-index: var(--ref-export-z-content);
   max-inline-size: 100%;
-  max-block-size: 27.5rem;
+  block-size: 20.5rem;
+  max-block-size: 20.5rem;
   inline-size: auto;
-  block-size: auto;
   object-fit: contain;
   display: block;
 }
 
 .ref-export-poseImg[data-pose="gargoyle"] {
-  max-block-size: 22.8rem;
+  block-size: 18.5rem;
+  max-block-size: 18.5rem;
 }
 
 .ref-export-poseCap {

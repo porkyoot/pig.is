@@ -10,7 +10,7 @@
 .pig-ref-banner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
@@ -83,32 +83,41 @@
 .pig-ref-viewport {
   position: relative;
   inline-size: 100%;
-  min-block-size: 24rem;
-  max-block-size: 36rem;
+  block-size: clamp(22rem, 48vw, 31rem);
+  min-block-size: 22rem;
+  max-block-size: 32rem;
   border-radius: var(--radii-large);
   overflow: hidden;
   background: var(--ref-stage-bg);
   border: var(--border-widths-hairline) solid var(--pig-glass-border);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-block: 0.75rem;
+  box-sizing: border-box;
 }
 
 .pig-ref-media {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   max-inline-size: 100%;
-  max-block-size: 34rem;
+  max-block-size: 100%;
   transition: transform var(--durations-medium) var(--easings-spring-spatial-default);
 }
 
 .pig-ref-turnaroundImg {
   display: block;
+  inline-size: auto;
+  block-size: clamp(20rem, 44vw, 29.5rem);
   max-inline-size: 100%;
-  max-block-size: 32rem;
+  max-block-size: 100%;
   object-fit: contain;
+}
+
+.pig-ref-turnaroundImg[data-pose="gargoyle"] {
+  block-size: clamp(18rem, 40vw, 26.5rem);
 }
 
 .pig-ref-darkGrid {
@@ -198,10 +207,12 @@
   border: var(--border-widths-thick) solid var(--ref-dialog-border);
   background: var(--ref-dialog-bg);
   color: var(--md-sys-color-on-surface);
-  max-inline-size: 32rem;
+  max-inline-size: 38rem;
   inline-size: calc(100% - 2rem);
-  max-block-size: 90dvh;
+  max-block-size: 92dvh;
+  overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: thin;
   box-sizing: border-box;
 }
 
@@ -212,25 +223,11 @@
 
 .pig-ref-dialog__img {
   inline-size: 100%;
-  max-block-size: 24rem;
+  max-block-size: 28rem;
   object-fit: contain;
+  image-rendering: auto;
   border-radius: var(--radii-large);
   display: block;
-}
-
-.pig-ref-toast {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radii-full);
-  border: var(--border-widths-hairline) solid var(--badge-toast-border);
-  background: var(--badge-toast-bg);
-  color: var(--badge-toast-ink);
-  box-shadow: var(--badge-toast-shadow);
-  font-family: var(--fonts-heading);
-  font-size: 0.9rem;
-  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {

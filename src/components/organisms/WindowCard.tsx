@@ -38,7 +38,7 @@ export function WindowCard({
           {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
         </div>
       </div>
-      {trailing !== undefined && <div>{trailing}</div>}
+      {trailing !== undefined && <div className="candy-window-card__trailing">{trailing}</div>}
     </header>
   );
 

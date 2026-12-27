@@ -29,7 +29,7 @@ const COPY = {
 
 function renderProfileIcon(profile: GamingProfileItem) {
   if (profile.brandKey !== undefined) {
-    return <BrandIcon brandKey={profile.brandKey} useBrandColor size="md" />;
+    return <BrandIcon brandKey={profile.brandKey} useBrandColor decorative size="md" />;
   }
   return <Icon name={profile.iconName} size="md" filled />;
 }
@@ -56,18 +56,18 @@ function renderProfileRow(args: {
       </div>
       <div className={actionsStyle}>
         <IconButton
+          actionKind="copy"
           ariaLabel={copyLabel}
           tooltip={copyLabel}
-          iconName="content_copy"
-          tone="secondary"
+          tooltipAlign={profile.url === undefined ? "end" : "center"}
           onClick={() => onCopy(profile)}
         />
         {profile.url !== undefined && (
           <IconButton
+            actionKind="open"
             ariaLabel={openLabel}
             tooltip={openLabel}
-            iconName="open_in_new"
-            tone="primary"
+            tooltipAlign="end"
             href={profile.url}
             target="_blank"
             onClick={() => onOpen(profile)}

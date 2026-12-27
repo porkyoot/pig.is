@@ -37,6 +37,6 @@ describe("Contenus site catalog integrity", () => {
       expect(pickLocalized(tab.title, "fr")).not.toBe(pickLocalized(tab.title, "en"));
       expect(pickLocalizedList(tab.items, "fr").length).toBe(pickLocalizedList(tab.items, "en").length);
     }
-    expect(SITE_CONTENT.setupTabs).toHaveLength(2);
+    expect(SITE_CONTENT.setupTabs.map((tab) => tab.id)).toEqual(["pc", "vrStack", "audioWorkflow"]);
   });
 });

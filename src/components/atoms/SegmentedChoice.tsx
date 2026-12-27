@@ -1,15 +1,9 @@
 import { M3eButtonSegment, M3eSegmentedButton } from "@m3e/react/segmented-button";
-import { css } from "../../../styled-system/css";
 
 type SegmentedOption<T extends string> = {
   readonly value: T;
   readonly label: string;
 };
-
-const scrollWrapStyle = css({
-  maxWidth: "full",
-  overflowX: "auto",
-});
 
 export function SegmentedChoice<T extends string>({
   ariaLabel,
@@ -23,7 +17,7 @@ export function SegmentedChoice<T extends string>({
   readonly onChange: (next: T) => void;
 }) {
   return (
-    <div className={scrollWrapStyle}>
+    <div className="pig-segmented-wrap">
       <M3eSegmentedButton aria-label={ariaLabel}>
         {options.map((option) => (
           <M3eButtonSegment

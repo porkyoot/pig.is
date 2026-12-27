@@ -200,7 +200,7 @@ export function SetupShowcase({
   return (
     <section id="setup" aria-label={state.copy.heading}>
       <WindowCard
-        title={windowTitle ?? state.copy.heading}
+        title={windowTitle ?? "desk_view.map"}
         subtitle={windowSubtitle ?? state.copy.subheading}
         iconName="desk"
         tone="tertiary"

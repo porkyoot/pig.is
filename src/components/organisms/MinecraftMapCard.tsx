@@ -4,8 +4,8 @@ import type { GamingMinecraftMapConfig } from "../../domain/gaming";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
-import { Button } from "../atoms/Button";
 import { Chip } from "../atoms/Chip";
+import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
@@ -27,7 +27,7 @@ const COPY = {
     fr: "Carte interactive 3D Minecraft map.fluff.care",
     en: "Interactive 3D Minecraft map.fluff.care viewer",
   },
-  openFull: { fr: "Ouvrir la carte", en: "Open Full Map" },
+  openFull: { fr: "Ouvrir la carte complète", en: "Open full map" },
 } as const satisfies Record<string, LocalizedString>;
 
 export function MinecraftMapCard({
@@ -38,6 +38,7 @@ export function MinecraftMapCard({
   readonly initialLocale?: Locale;
 }) {
   const locale = useHydratedLocale(initialLocale);
+  const openFullLabel = t(COPY.openFull, locale);
 
   return (
     <WindowCard
@@ -46,11 +47,12 @@ export function MinecraftMapCard({
       iconName="public"
       tone="tertiary"
       trailing={
-        <Button
-          label={t(COPY.openFull, locale)}
-          ariaLabel={t(COPY.openFull, locale)}
-          variant="candy"
-          iconName="open_in_new"
+        <IconButton
+          actionKind="open"
+          ariaLabel={openFullLabel}
+          tooltip={openFullLabel}
+          tooltipPlacement="bottom"
+          tooltipAlign="end"
           href={mapConfig.embedUrl}
           target="_blank"
         />

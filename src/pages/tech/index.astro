@@ -4,7 +4,7 @@ import { GithubCodeCard } from "../../components/organisms/GithubCodeCard";
 import { type BannerActionItem, PageHeroBanner } from "../../components/organisms/PageHeroBanner";
 import { TechRssFeedCard } from "../../components/organisms/TechRssFeedCard";
 import type { GithubLatestProject } from "../../domain/githubActivity";
-import type { RssFeedSourceConfig } from "../../domain/rssParser";
+import { isExcludedRssSource, type RssFeedSourceConfig } from "../../domain/rssParser";
 import type { TechEnrichedProject, TechProjectYaml } from "../../domain/tech";
 import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
 import {
@@ -16,7 +16,9 @@ import {
 const rssRaw = await getCollection("techRssFeeds");
 const projectsRaw = await getCollection("techProjects");
 
-const rssSources: readonly RssFeedSourceConfig[] = rssRaw.map((entry) => entry.data);
+const rssSources: readonly RssFeedSourceConfig[] = rssRaw
+  .map((entry) => entry.data)
+  .filter((source) => !isExcludedRssSource(source));
 
 const yamlProjects: readonly TechProjectYaml[] = projectsRaw.map((entry) => entry.data);
 const fallbackLatest: readonly GithubLatestProject[] = yamlProjects.map((p) => ({

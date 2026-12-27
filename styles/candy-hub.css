@@ -112,28 +112,27 @@
 .pig-footer-chip__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   text-decoration: none;
+  font-family: var(--fonts-heading);
   font-weight: 800;
 }
 
 .pig-footer-chip__pink {
   color: var(--footer-chip-pink);
-  font-weight: 800;
-}
-
-.pig-footer-chip__yellow {
-  color: var(--footer-chip-yellow);
+  font-family: var(--fonts-heading);
   font-weight: 800;
 }
 
 .pig-footer-chip__green {
   color: var(--footer-chip-green);
+  font-family: var(--fonts-heading);
   font-weight: 800;
 }
 
 .pig-footer-chip__blue {
   color: var(--footer-chip-blue);
+  font-family: var(--fonts-heading);
   font-weight: 800;
 }
 
@@ -156,6 +155,7 @@
   border: var(--border-widths-hairline) solid var(--gaming-tile-border);
   border-radius: var(--radii-large);
   background: var(--gaming-switch-bezel);
+  overflow: hidden;
   display: block;
 }
 

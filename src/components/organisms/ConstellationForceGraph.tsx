@@ -69,6 +69,8 @@ function renderViewToggle(viewMode: "graph" | "list", locale: Locale, onToggle: 
       label={t(viewMode === "graph" ? LIST_TOGGLE_LABEL : GRAPH_TOGGLE_LABEL, locale)}
       ariaLabel={toggleAria}
       tooltip={toggleAria}
+      tooltipPlacement="bottom"
+      tooltipAlign="end"
       variant="candy"
       className="hub-constellation__viewToggle"
       iconName={viewMode === "graph" ? "view_list" : "hub"}

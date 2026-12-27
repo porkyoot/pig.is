@@ -6,9 +6,12 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
-import { BrandIcon } from "../atoms/BrandIcon";
+import { ActionPill } from "../atoms/ActionPill";
 import { Chip } from "../atoms/Chip";
+import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
+
+const GUMROAD_STORE_URL = "https://porky00t.gumroad.com";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
 const summaryStyle = css({ color: "onSurfaceVariant", margin: "0" });
@@ -16,11 +19,13 @@ const summaryStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const COPY = {
   title: { fr: "gumroad_assets.dat", en: "gumroad_assets.dat" },
   subtitle: {
-    fr: "Shaders HLSL, packs VFX & accessoires 3D · $0+ Free / PWYW",
-    en: "HLSL shaders, VFX packs & 3D accessories · $0+ Free / PWYW",
+    fr: "Animations, shaders optimisés (trou noir & aurores) & accessoires 3D · $0+ Gratuit / PWYW",
+    en: "Animations, optimized shaders (black hole & aurora) & 3D accessories · $0+ Free / PWYW",
   },
+  storeBadge: { fr: "Gumroad", en: "Gumroad" },
+  storeTooltip: { fr: "Ouvrir la boutique Gumroad @porky00t", en: "Open @porky00t Gumroad store" },
   filterAria: { fr: "Filtrer les créations Gumroad", en: "Filter Gumroad assets" },
-  downloadCta: { fr: "Download on Gumroad", en: "Download on Gumroad" },
+  downloadCta: { fr: "Ouvrir sur Gumroad", en: "Open on Gumroad" },
   emptyState: { fr: "Aucun asset dans cette catégorie.", en: "No assets in this category." },
 } as const satisfies Record<string, LocalizedString>;
 
@@ -73,6 +78,7 @@ function AssetCardPreview(args: {
 
 function renderAssetCard(item: GumroadAssetItem, locale: Locale, reducedMotion: boolean) {
   const title = t(item.title, locale);
+  const openLabel = `${t(COPY.downloadCta, locale)} — ${title}`;
   return (
     <li key={item.id} className="pig-creative-assetCard">
       <AssetCardPreview item={item} title={title} reducedMotion={reducedMotion} />
@@ -84,18 +90,35 @@ function renderAssetCard(item: GumroadAssetItem, locale: Locale, reducedMotion: 
             <Chip key={`${item.id}-${tag}`} label={tag} tone="secondary" />
           ))}
         </div>
-        <a
-          href={item.gumroadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pig-creative-gumroadBtn"
-          aria-label={`${t(COPY.downloadCta, locale)} — ${title}`}
-        >
-          <BrandIcon brandKey="gumroad" size="sm" />
-          <span>{t(COPY.downloadCta, locale)}</span>
-        </a>
+        <div className="pig-card-footer-actions">
+          <IconButton
+            actionKind="open"
+            ariaLabel={openLabel}
+            tooltip={t(COPY.downloadCta, locale)}
+            tooltipAlign="end"
+            href={item.gumroadUrl}
+            target="_blank"
+          />
+        </div>
       </div>
     </li>
+  );
+}
+
+function renderFilterChips(filter: GumroadFilter, locale: Locale, onSelect: (next: GumroadFilter) => void) {
+  return (
+    <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, locale)}>
+      {FILTERS.map((entry) => (
+        <Chip
+          key={entry.id}
+          label={t(entry.label, locale)}
+          iconName={entry.iconName}
+          tone="primary"
+          selected={filter === entry.id}
+          onClick={() => onSelect(entry.id)}
+        />
+      ))}
+    </section>
   );
 }
 
@@ -117,20 +140,21 @@ export function GumroadAssetGrid({
       subtitle={t(COPY.subtitle, locale)}
       iconName="auto_fix_high"
       tone="primary"
+      trailing={
+        <ActionPill
+          actionKind="open"
+          label={t(COPY.storeBadge, locale)}
+          ariaLabel={t(COPY.storeTooltip, locale)}
+          tooltipPlacement="bottom"
+          tooltipAlign="end"
+          brandKey="gumroad"
+          href={GUMROAD_STORE_URL}
+          target="_blank"
+        />
+      }
     >
       <div className={stackStyle}>
-        <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, locale)}>
-          {FILTERS.map((entry) => (
-            <Chip
-              key={entry.id}
-              label={t(entry.label, locale)}
-              iconName={entry.iconName}
-              tone="primary"
-              selected={filter === entry.id}
-              onClick={() => setFilter(entry.id)}
-            />
-          ))}
-        </section>
+        {renderFilterChips(filter, locale, setFilter)}
         {visibleAssets.length === 0 ? (
           <p className={typography({ role: "body" })}>{t(COPY.emptyState, locale)}</p>
         ) : (

@@ -148,11 +148,19 @@ function renderSourceChips(args: {
 function renderRssHeaderAction(locale: Locale) {
   const tooltipText = t(COPY.rssTooltip, locale);
   return (
-    <ActionTooltip text={tooltipText} placement="bottom">
-      <a href="#tech-rss" className="pig-banner-action" data-tone="primary" aria-label={tooltipText}>
-        <Icon name="rss_feed" size="sm" filled />
-        <span>{t(COPY.rssBadge, locale)}</span>
-      </a>
+    <ActionTooltip text={tooltipText} placement="bottom" align="end">
+      {(tooltipId) => (
+        <a
+          href="#tech-rss"
+          className="pig-banner-action"
+          data-tone="primary"
+          aria-label={tooltipText}
+          aria-describedby={tooltipId}
+        >
+          <Icon name="rss_feed" size="sm" filled />
+          <span>{t(COPY.rssBadge, locale)}</span>
+        </a>
+      )}
     </ActionTooltip>
   );
 }

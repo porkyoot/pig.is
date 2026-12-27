@@ -43,6 +43,15 @@ const BANNER = {
   initialLocale="fr"
 >
   <div class="pig-setup-shell">
+    <PageHeroBanner
+      title={BANNER.title}
+      subtitle={BANNER.subtitle}
+      badgeLabel={BANNER.badge}
+      badgeTone="tertiary"
+      initialLocale="fr"
+      client:visible
+    />
+
     <div class="pig-setup-topGrid">
       <SystemEnvTerminal
         prompt={vrSystem.terminalPrompt}
@@ -51,28 +60,18 @@ const BANNER = {
         initialLocale="fr"
         client:visible
       />
-      <div class="pig-setup-topMain">
-        <PageHeroBanner
-          title={BANNER.title}
-          subtitle={BANNER.subtitle}
-          badgeLabel={BANNER.badge}
-          badgeTone="tertiary"
-          initialLocale="fr"
-          client:visible
-        />
-        <SoftwareStackCard
-          groups={vrSystem.softwareGroups ?? []}
-          initialLocale="fr"
-          client:visible
-        />
-      </div>
+      <SoftwareStackCard
+        groups={vrSystem.softwareGroups ?? []}
+        initialLocale="fr"
+        client:visible
+      />
     </div>
 
     <SetupShowcase
       catalog={BILINGUAL_SETUP_CATALOG}
       locale="fr"
       defaultViewMode="map"
-      windowTitle="desk_view.exe"
+      windowTitle="desk_view.map"
       client:visible
     />
   </div>

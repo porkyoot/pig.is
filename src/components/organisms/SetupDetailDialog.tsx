@@ -1,12 +1,11 @@
 import { M3eCarousel, M3eCarouselItem } from "@m3e/react/carousel";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { setupDetailDialog } from "../../../styled-system/recipes";
 import { type SetupItem, wrapGalleryIndex } from "../../domain/setup";
 import type { SetupCopy } from "../../i18n/siteCopy";
 import { syncModalOpenState } from "../../runtime/dialogModal";
 import { Badge } from "../atoms/Badge";
 import { BrandIcon } from "../atoms/BrandIcon";
-import { Button } from "../atoms/Button";
 import { Card } from "../atoms/Card";
 import { CloseButton } from "../atoms/CloseButton";
 import { Icon } from "../atoms/Icon";
@@ -14,20 +13,37 @@ import { IconButton } from "../atoms/IconButton";
 
 type DialogStyles = ReturnType<typeof setupDetailDialog>;
 
-function renderDialogHeader(item: SetupItem, closeLabel: string, styles: DialogStyles, onClose: () => void) {
+function renderDialogHeader(args: {
+  readonly item: SetupItem;
+  readonly titleId: string;
+  readonly closeLabel: string;
+  readonly styles: DialogStyles;
+  readonly onClose: () => void;
+}) {
   return (
-    <header className={styles.header}>
-      <div className={styles.titleBlock}>
+    <header className={args.styles.header}>
+      <div className={args.styles.titleBlock}>
         <Badge
-          label={item.brand}
+          label={args.item.brand}
           tone="primary"
           variant="glass"
           size="medium"
-          leading={<BrandIcon brandId={item.brandId} brand={item.brand} fallbackIcon={item.iconName} />}
+          leading={
+            <BrandIcon
+              brandId={args.item.brandId}
+              brand={args.item.brand}
+              fallbackIcon={args.item.iconName}
+              decorative
+            />
+          }
         />
-        <h2 className={styles.title}>{item.name}</h2>
+        <h2 id={args.titleId} className={args.styles.title}>
+          {args.item.name}
+        </h2>
       </div>
-      <CloseButton ariaLabel={closeLabel} onClick={onClose} />
+      <span className="pig-dialog-header__close">
+        <CloseButton ariaLabel={args.closeLabel} onClick={args.onClose} />
+      </span>
     </header>
   );
 }
@@ -93,14 +109,16 @@ function renderSpecsColumn(item: SetupItem, copy: SetupCopy, styles: DialogStyle
           </li>
         ))}
       </ul>
-      <Button
-        label={copy.openProduct}
-        ariaLabel={copy.openProduct}
-        variant="candy"
-        iconName="open_in_new"
-        href={item.productUrl}
-        target="_blank"
-      />
+      <div className="pig-card-footer-actions">
+        <IconButton
+          actionKind="open"
+          ariaLabel={`${copy.openProduct} — ${item.name}`}
+          tooltip={copy.openProduct}
+          tooltipAlign="end"
+          href={item.productUrl}
+          target="_blank"
+        />
+      </div>
     </div>
   );
 }
@@ -115,6 +133,7 @@ export function SetupDetailDialog({
   readonly onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const titleId = useId();
   const [angleIndex, setAngleIndex] = useState(0);
   const styles = setupDetailDialog();
 
@@ -130,7 +149,8 @@ export function SetupDetailDialog({
   return (
     <dialog
       ref={dialogRef}
-      aria-label={item.name}
+      aria-modal="true"
+      aria-labelledby={titleId}
       className={styles.dialog}
       onClose={onClose}
       onCancel={(event) => {
@@ -139,7 +159,7 @@ export function SetupDetailDialog({
       }}
     >
       <Card variant="glass">
-        {renderDialogHeader(item, copy.closeDialog, styles, onClose)}
+        {renderDialogHeader({ item, titleId, closeLabel: copy.closeDialog, styles, onClose })}
         <div className={styles.bodyGrid}>
           {renderGalleryStage({
             item,

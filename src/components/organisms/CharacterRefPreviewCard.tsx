@@ -7,11 +7,11 @@ import { getHubCopy } from "../../i18n/hubCopy";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard, usePreferences } from "../../runtime/browserShell";
 import { showSnackbar } from "../../runtime/snackbar";
-import { Badge } from "../atoms/Badge";
-import { Button } from "../atoms/Button";
+import { ActionPill } from "../atoms/ActionPill";
 import { Card } from "../atoms/Card";
 import { ColorPaletteStars } from "../atoms/ColorPaletteStars";
 import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
 import { SegmentedChoice } from "../atoms/SegmentedChoice";
 
 type RefSlide = {
@@ -22,13 +22,7 @@ type RefSlide = {
   readonly src?: string;
 };
 
-const bodyStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "4",
-  padding: "6",
-});
-
+const bodyStyle = css({ display: "flex", flexDirection: "column", gap: "4", padding: "6" });
 const headerStyle = css({
   display: "flex",
   flexWrap: "wrap",
@@ -36,19 +30,8 @@ const headerStyle = css({
   justifyContent: "space-between",
   gap: "3",
 });
-
-const titleStyle = css({
-  margin: "0",
-  textStyle: "titleEmphasized",
-  color: "onSurface",
-});
-
-const subtitleStyle = css({
-  margin: "0",
-  textStyle: "body",
-  color: "onSurfaceVariant",
-});
-
+const titleStyle = css({ margin: "0", textStyle: "titleEmphasized", color: "onSurface" });
+const subtitleStyle = css({ margin: "0", textStyle: "body", color: "onSurfaceVariant" });
 const slideFrameStyle = css({
   display: "flex",
   flexDirection: "column",
@@ -61,14 +44,12 @@ const slideFrameStyle = css({
   borderRadius: "large",
   backgroundColor: "surfaceContainerLow",
 });
-
 const slideImgStyle = css({
   width: "full",
   maxHeight: "galleryStage",
   objectFit: "contain",
   borderRadius: "medium",
 });
-
 const footerRowStyle = css({
   display: "flex",
   flexWrap: "wrap",
@@ -109,7 +90,14 @@ function buildDefaultSlides(locale: Locale): readonly RefSlide[] {
   }));
 }
 
+const BLUESKY_HASHTAG_URL = "https://bsky.app/hashtag/etoileart";
+
+function normalizeSingleHashtag(raw: string): string {
+  return `#${raw.replace(/^#+/, "").toLowerCase()}`;
+}
+
 function renderPreviewHeader(title: string, species: string, fanartTag: string) {
+  const tag = normalizeSingleHashtag(fanartTag);
   return (
     <div className={headerStyle}>
       <div>
@@ -118,31 +106,51 @@ function renderPreviewHeader(title: string, species: string, fanartTag: string) 
         </h2>
         <p className={subtitleStyle}>{species}</p>
       </div>
-      <Badge tone="accent" variant="glass" label={fanartTag} />
+      <ActionPill
+        actionKind="open"
+        label={tag}
+        ariaLabel={`${tag} — Bluesky`}
+        tooltip={`${tag} · Bluesky`}
+        tooltipPlacement="bottom"
+        tooltipAlign="end"
+        brandKey="bluesky"
+        href={BLUESKY_HASHTAG_URL}
+        target="_blank"
+      />
     </div>
   );
 }
 
+function buildPaletteCaptions(locale: Locale): Readonly<Record<string, string>> {
+  const swatchIds = ["pink", "rose", "sky", "blue", "green", "gold", "cyan"] as const;
+  const entries = SITE_CONTENT.characterRef.palette.map(
+    (item, idx) => [swatchIds[idx] ?? item.id, pickLocalized(item.label, locale)] as const,
+  );
+  return Object.fromEntries(entries);
+}
+
 function renderPreviewFooter(args: {
   readonly paletteAria: string;
+  readonly captionById: Readonly<Record<string, string>>;
   readonly copyPrefix: string;
   readonly openAction: string;
   readonly openAria: string;
-  readonly onCopySwatch: (swatch: { readonly hexLabel: string }) => void;
+  readonly onCopySwatch: (swatch: { readonly id: string; readonly hexLabel: string }) => void;
 }) {
   return (
     <div className={footerRowStyle}>
       <ColorPaletteStars
         ariaLabel={args.paletteAria}
         variant="compact"
+        captionById={args.captionById}
         copyPrefix={args.copyPrefix}
         onSelectSwatch={args.onCopySwatch}
       />
-      <Button
-        label={args.openAction}
+      <IconButton
+        actionKind="open"
         ariaLabel={args.openAria}
-        variant="candy"
-        iconName="palette"
+        tooltip={args.openAction}
+        tooltipAlign="end"
         href="/ref/"
       />
     </div>
@@ -185,6 +193,21 @@ function renderPoseControls(args: {
   );
 }
 
+function copyColorSwatch(args: {
+  readonly swatch: { readonly id: string; readonly hexLabel: string };
+  readonly captions: Readonly<Record<string, string>>;
+  readonly copiedSuffix: string;
+}) {
+  void copyTextToClipboard(args.swatch.hexLabel).then((ok) => {
+    if (!ok) {
+      return;
+    }
+    const colorName = args.captions[args.swatch.id];
+    const summary = colorName !== undefined ? `${colorName} (${args.swatch.hexLabel})` : args.swatch.hexLabel;
+    showSnackbar({ text: `${summary} ${args.copiedSuffix}`, iconName: "content_copy", tone: "success" });
+  });
+}
+
 export function CharacterRefPreviewCard({
   locale = "en",
   slides,
@@ -198,17 +221,7 @@ export function CharacterRefPreviewCard({
   const resolvedSlides = slides ?? buildDefaultSlides(prefs.locale);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const title = pickLocalized(refData.title, prefs.locale);
-
-  const handleCopySwatch = async (swatch: { readonly hexLabel: string }) => {
-    const ok = await copyTextToClipboard(swatch.hexLabel);
-    if (ok) {
-      showSnackbar({
-        text: `${swatch.hexLabel} ${copy.copiedSuffix}`,
-        iconName: "palette",
-        tone: "success",
-      });
-    }
-  };
+  const captions = buildPaletteCaptions(prefs.locale);
 
   return (
     <Card variant="glass" ariaLabelledBy="character-ref-title">
@@ -223,12 +236,11 @@ export function CharacterRefPreviewCard({
         })}
         {renderPreviewFooter({
           paletteAria: copy.refPaletteAria,
+          captionById: captions,
           copyPrefix: copy.refCopySwatchPrefix,
           openAction: copy.refOpenAction,
           openAria: copy.refOpenAria,
-          onCopySwatch: (swatch) => {
-            void handleCopySwatch(swatch);
-          },
+          onCopySwatch: (swatch) => copyColorSwatch({ swatch, captions, copiedSuffix: copy.copiedSuffix }),
         })}
       </div>
     </Card>

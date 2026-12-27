@@ -216,6 +216,59 @@
         }
       ],
       "hasGallerySlot": false
+    },
+    {
+      "id": "audioWorkflow",
+      "title": { "fr": "Audio & Workflow", "en": "Audio & Workflow" },
+      "summary": {
+        "fr": "Chaîne audio de stream (FIFINE AM8 + SC3 + Nothing Headphone), bureau rose à triple écran et environnement créatif Linux / 3D / code.",
+        "en": "Streaming audio chain (FIFINE AM8 + SC3 + Nothing Headphone), pink triple-display desk, and Linux / 3D / coding workflow."
+      },
+      "specs": [
+        {
+          "id": "audio-mic",
+          "left": { "fr": "FIFINE", "en": "FIFINE" },
+          "right": { "fr": "AM8 (Micro XLR/USB)", "en": "AM8 (XLR/USB Mic)" },
+          "icon": "mic",
+          "color": "pink"
+        },
+        {
+          "id": "audio-mixer",
+          "left": { "fr": "FIFINE", "en": "FIFINE" },
+          "right": { "fr": "SC3 (Table de mixage)", "en": "SC3 (Audio Mixer)" },
+          "icon": "tune",
+          "color": "cyan"
+        },
+        {
+          "id": "audio-headphones",
+          "left": { "fr": "Nothing", "en": "Nothing" },
+          "right": { "fr": "Headphone (1)", "en": "Headphone (1)" },
+          "icon": "headphones",
+          "color": "gold"
+        },
+        {
+          "id": "workflow-desk",
+          "left": { "fr": "Triple Écran", "en": "Triple Display" },
+          "right": { "fr": "Bureau rose (Laptop + 2 moniteurs)", "en": "Pink Desk (Laptop + 2 Monitors)" },
+          "icon": "monitor",
+          "color": "lavender"
+        },
+        {
+          "id": "workflow-os",
+          "left": { "fr": "CachyOS", "en": "CachyOS" },
+          "right": { "fr": "Hyprland · Caelestia · Fish", "en": "Hyprland · Caelestia · Fish" },
+          "icon": "terminal",
+          "color": "mint"
+        },
+        {
+          "id": "workflow-tools",
+          "left": { "fr": "3D & Code", "en": "3D & Code" },
+          "right": { "fr": "Blender, Unity Hub, ALCOM & Astro", "en": "Blender, Unity Hub, ALCOM & Astro" },
+          "icon": "deployed_code",
+          "color": "coral"
+        }
+      ],
+      "hasGallerySlot": false
     }
   ]
 }

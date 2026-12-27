@@ -4,7 +4,7 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
-import { Badge } from "../atoms/Badge";
+import { ActionPill } from "../atoms/ActionPill";
 import { Button } from "../atoms/Button";
 import { RefTurnaroundViewer } from "../molecules/RefTurnaroundViewer";
 import { ExpressionsGridCard } from "./ExpressionsGridCard";
@@ -15,7 +15,7 @@ import { RefPaletteCard } from "./RefPaletteCard";
 import { WindowCard } from "./WindowCard";
 
 const COPY = {
-  turnaroundTitle: { fr: "ref_turnaround.exe", en: "ref_turnaround.exe" },
+  turnaroundTitle: { fr: "ref_turnaround.map", en: "ref_turnaround.map" },
   turnaroundSubtitle: {
     fr: "Vues Face, Profil, Dos & Gargoyle · Annotations interactives",
     en: "Front, Side, Back & Gargoyle views · Interactive annotations",
@@ -34,7 +34,14 @@ const COPY = {
     fr: "Téléchargement de la Ref Sheet lancé",
     en: "Ref Sheet download started",
   },
+  openHashtagAria: {
+    fr: "Ouvrir le hashtag #etoileart sur Bluesky",
+    en: "Open #etoileart hashtag on Bluesky",
+  },
 } as const satisfies Record<string, LocalizedString>;
+
+const BLUESKY_HASHTAG_URL = "https://bsky.app/hashtag/etoileart";
+const FANART_HASHTAG = "#etoileart";
 
 function renderSecondaryBentoRows(locale: Locale) {
   return (
@@ -91,7 +98,16 @@ function renderBannerActions(locale: Locale) {
         download={buildRefsheetFilename(locale, "pdf")}
         onClick={() => notifyDownload("PDF")}
       />
-      <Badge label="#EtoileArt" tone="accent" variant="glass" />
+      <ActionPill
+        actionKind="open"
+        label={FANART_HASHTAG}
+        ariaLabel={t(COPY.openHashtagAria, locale)}
+        tooltipPlacement="bottom"
+        tooltipAlign="end"
+        brandKey="bluesky"
+        href={BLUESKY_HASHTAG_URL}
+        target="_blank"
+      />
     </div>
   );
 }

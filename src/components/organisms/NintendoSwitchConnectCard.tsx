@@ -19,7 +19,7 @@ const headerRowStyle = css({
   gap: "2",
 });
 const handleRowStyle = css({ display: "inline-flex", alignItems: "center", gap: "2" });
-const acnhBoxStyle = css({ display: "flex", flexDirection: "column", gap: "1" });
+const acnhBoxStyle = css({ display: "flex", flexDirection: "column", gap: "2" });
 
 const COPY = {
   title: { fr: "switch_connect.dat", en: "switch_connect.dat" },
@@ -29,13 +29,17 @@ const COPY = {
   },
   friendCodeLabel: { fr: "Code Ami Switch", en: "Switch Friend Code" },
   copyFriendAria: { fr: "Copier le Code Ami Nintendo Switch", en: "Copy Nintendo Switch Friend Code" },
-  copyDreamAria: { fr: "Copier le Dream ID ACNH", en: "Copy ACNH Dream ID" },
-  copyCreatorAria: { fr: "Copier le Creator ID ACNH", en: "Copy ACNH Creator ID" },
-  dreamLabel: { fr: "Dream ID", en: "Dream ID" },
-  creatorLabel: { fr: "Creator ID", en: "Creator ID" },
+  copyDreamAria: { fr: "Copier le Code Onirique ACNH", en: "Copy ACNH Dream Address" },
+  copyCreatorAria: { fr: "Copier le Code Créateur ACNH", en: "Copy ACNH Creator ID" },
+  dreamLabel: { fr: "Code Onirique", en: "Dream Address" },
+  creatorLabel: { fr: "Code Créateur", en: "Creator ID" },
   islandPrefix: { fr: "Île ACNH :", en: "ACNH Island:" },
-  copiedToast: { fr: "Copié :", en: "Copied:" },
+  copiedFriend: { fr: "Code Ami Switch copié", en: "Switch Friend Code copied" },
+  copiedDream: { fr: "Code Onirique ACNH copié", en: "ACNH Dream Address copied" },
+  copiedCreator: { fr: "Code Créateur ACNH copié", en: "ACNH Creator ID copied" },
 } as const satisfies Record<string, LocalizedString>;
+
+type CopyCodeKind = "friend" | "dream" | "creator";
 
 function renderJoyCon(side: "left" | "right") {
   const isLeft = side === "left";
@@ -58,39 +62,51 @@ function renderJoyCon(side: "left" | "right") {
   );
 }
 
-function renderAcnhCodes(data: GamingNintendoData, locale: Locale, onCopy: (value: string) => void) {
-  const dreamAria = t(COPY.copyDreamAria, locale);
-  const creatorAria = t(COPY.copyCreatorAria, locale);
+function renderCodeButton(args: {
+  readonly ariaLabel: string;
+  readonly displayText: string;
+  readonly onClick: () => void;
+}) {
+  return (
+    <ActionTooltip text={args.ariaLabel}>
+      {(tooltipId) => (
+        <button
+          type="button"
+          className="pig-switch-codeBtn pig-action-pill--copy"
+          data-action="copy"
+          aria-label={args.ariaLabel}
+          aria-describedby={tooltipId}
+          onClick={args.onClick}
+        >
+          <span>{args.displayText}</span>
+          <Icon name="content_copy" size="sm" filled />
+        </button>
+      )}
+    </ActionTooltip>
+  );
+}
 
+function renderAcnhCodes(
+  data: GamingNintendoData,
+  locale: Locale,
+  onCopy: (kind: CopyCodeKind, value: string) => void,
+) {
   return (
     <div className={acnhBoxStyle}>
       <p className={`${typography({ role: "label" })} pig-switch-screen__muted`}>
         {`${t(COPY.islandPrefix, locale)} ${data.islandName} · ${t(data.nativeFruit, locale)}`}
       </p>
-      <ActionTooltip text={dreamAria}>
-        <button
-          type="button"
-          className="pig-switch-codeBtn"
-          aria-label={dreamAria}
-          onClick={() => onCopy(data.dreamAddress)}
-        >
-          <span>{`${t(COPY.dreamLabel, locale)}: ${data.dreamAddress}`}</span>
-          <Icon name="bedtime" size="sm" />
-        </button>
-      </ActionTooltip>
-      {data.creatorId !== undefined && (
-        <ActionTooltip text={creatorAria}>
-          <button
-            type="button"
-            className="pig-switch-codeBtn"
-            aria-label={creatorAria}
-            onClick={() => onCopy(data.creatorId ?? "")}
-          >
-            <span>{`${t(COPY.creatorLabel, locale)}: ${data.creatorId}`}</span>
-            <Icon name="brush" size="sm" />
-          </button>
-        </ActionTooltip>
-      )}
+      {renderCodeButton({
+        ariaLabel: t(COPY.copyDreamAria, locale),
+        displayText: `${t(COPY.dreamLabel, locale)}: ${data.dreamAddress}`,
+        onClick: () => onCopy("dream", data.dreamAddress),
+      })}
+      {data.creatorId !== undefined &&
+        renderCodeButton({
+          ariaLabel: t(COPY.copyCreatorAria, locale),
+          displayText: `${t(COPY.creatorLabel, locale)}: ${data.creatorId}`,
+          onClick: () => onCopy("creator", data.creatorId ?? ""),
+        })}
     </div>
   );
 }
@@ -98,17 +114,16 @@ function renderAcnhCodes(data: GamingNintendoData, locale: Locale, onCopy: (valu
 function renderSwitchScreen(args: {
   readonly data: GamingNintendoData;
   readonly locale: Locale;
-  readonly onCopy: (value: string) => void;
+  readonly onCopy: (kind: CopyCodeKind, value: string) => void;
 }) {
   const { data, locale, onCopy } = args;
-  const friendAria = t(COPY.copyFriendAria, locale);
 
   return (
     <div className="pig-switch-bezel">
       <div className="pig-switch-screen">
         <div className={headerRowStyle}>
           <span className={handleRowStyle}>
-            <BrandIcon brandKey="nintendoSwitch" size="sm" />
+            <BrandIcon brandKey="nintendoSwitch" decorative size="sm" />
             <strong className={typography({ role: "title" })}>{data.handle}</strong>
           </span>
           <span className={`${typography({ role: "label" })} pig-switch-screen__muted`}>
@@ -116,23 +131,23 @@ function renderSwitchScreen(args: {
           </span>
         </div>
 
-        <ActionTooltip text={friendAria}>
-          <button
-            type="button"
-            className="pig-switch-codeBtn"
-            aria-label={friendAria}
-            onClick={() => onCopy(data.friendCode)}
-          >
-            <span>{data.friendCode}</span>
-            <Icon name="content_copy" size="sm" />
-          </button>
-        </ActionTooltip>
+        {renderCodeButton({
+          ariaLabel: t(COPY.copyFriendAria, locale),
+          displayText: data.friendCode,
+          onClick: () => onCopy("friend", data.friendCode),
+        })}
 
         {renderAcnhCodes(data, locale, onCopy)}
       </div>
     </div>
   );
 }
+
+const COPIED_BY_KIND: Readonly<Record<CopyCodeKind, LocalizedString>> = {
+  friend: COPY.copiedFriend,
+  dream: COPY.copiedDream,
+  creator: COPY.copiedCreator,
+};
 
 export function NintendoSwitchConnectCard({
   data,
@@ -143,11 +158,11 @@ export function NintendoSwitchConnectCard({
 }) {
   const locale = useHydratedLocale(initialLocale);
 
-  const handleCopy = (value: string) => {
+  const handleCopy = (kind: CopyCodeKind, value: string) => {
     void copyTextToClipboard(value).then((ok) => {
       if (ok) {
         showSnackbar({
-          text: `${t(COPY.copiedToast, locale)} ${value}`,
+          text: `${t(COPIED_BY_KIND[kind], locale)} (${value})`,
           iconName: "content_copy",
           tone: "success",
         });

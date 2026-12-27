@@ -74,6 +74,21 @@
     inset 0 2px 1px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(125, 32, 69, 0.28),
     0 5px 14px -4px rgba(201, 42, 106, 0.42);
 
+  /* Unified Action Models: Copy (Mint Squircle) vs Open (Cosmic Blue Circle) */
+  --pig-action-copy-bg: linear-gradient(180deg, #dcf8d5 0%, #b5eba8 55%, #8fdc7e 100%);
+  --pig-action-copy-bg-hover: linear-gradient(180deg, #eafce5 0%, #c6f3bb 55%, #a1e691 100%);
+  --pig-action-copy-border: #246e1f;
+  --pig-action-copy-ink: #0b2e09;
+  --pig-action-copy-shadow: inset 0 1px 0 rgba(253, 249, 252, 0.75), 0 4px 12px -4px rgba(36, 110, 31, 0.28);
+
+  --pig-action-open-bg: linear-gradient(180deg, #74c9f8 0%, #2a8fde 50%, #0a61ae 100%);
+  --pig-action-open-bg-hover: linear-gradient(180deg, #91d7fb 0%, #3ca0eb 50%, #1572c4 100%);
+  --pig-action-open-border: rgba(253, 249, 252, 0.88);
+  --pig-action-open-ink: #fdf9fc;
+  --pig-action-open-shadow:
+    inset 0 2px 1px rgba(253, 249, 252, 0.65), inset 0 -2px 4px rgba(7, 41, 71, 0.3),
+    0 5px 14px -4px rgba(10, 97, 174, 0.42);
+
   /* Action Tooltip & Unified Snackbar Tokens */
   --pig-tooltip-bg: linear-gradient(180deg, #2a2144 0%, #1d1633 100%);
   --pig-tooltip-border: #f49ec3;
@@ -146,6 +161,20 @@
   --pig-close-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(59, 9, 30, 0.45),
     0 6px 16px -4px rgba(0, 0, 0, 0.52);
+
+  --pig-action-copy-bg: linear-gradient(180deg, #2b7a24 0%, #1f5c1a 56%, #174713 100%);
+  --pig-action-copy-bg-hover: linear-gradient(180deg, #358f2d 0%, #277021 56%, #1d5718 100%);
+  --pig-action-copy-border: #75c968;
+  --pig-action-copy-ink: #e7fce3;
+  --pig-action-copy-shadow: inset 0 1px 0 rgba(194, 242, 184, 0.28), 0 6px 16px -4px rgba(13, 10, 23, 0.56);
+
+  --pig-action-open-bg: linear-gradient(180deg, #54b8f2 0%, #227cc9 52%, #104e8f 100%);
+  --pig-action-open-bg-hover: linear-gradient(180deg, #70c7f7 0%, #318ddb 52%, #1760ab 100%);
+  --pig-action-open-border: rgba(168, 244, 255, 0.72);
+  --pig-action-open-ink: #fdf9fc;
+  --pig-action-open-shadow:
+    inset 0 1px 1px rgba(253, 249, 252, 0.35), inset 0 -2px 4px rgba(6, 32, 56, 0.45),
+    0 6px 16px -4px rgba(13, 10, 23, 0.54);
 
   --pig-tooltip-bg: linear-gradient(180deg, #322854 0%, #211a3a 100%);
   --pig-tooltip-border: #f49ec3;

@@ -78,7 +78,7 @@ function renderRailEntry(
             }
           }}
         >
-          <M3eIcon slot="icon" name={iconName} filled={isSelected} />
+          <M3eIcon slot="icon" name={iconName} filled={isSelected} aria-hidden="true" />
           {renderItemLabel(item, state)}
         </M3eNavItem>
         {showVerticalPill ? renderVerticalPill(item, state.styles.pill) : null}
