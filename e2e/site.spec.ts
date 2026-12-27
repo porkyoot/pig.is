@@ -123,6 +123,9 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
     for (const swatchId of ["pink", "rose", "sky", "blue", "green", "gold", "cyan"]) {
       await expect(page.locator(`[data-swatch="${swatchId}"]`).first()).toBeVisible();
     }
+    const v1Button = page.getByRole("button", { name: "v1" });
+    await v1Button.scrollIntoViewIfNeeded();
+    await expect(v1Button).toBeVisible();
     await context.close();
   });
 
@@ -161,8 +164,9 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
 
     await page.goto("/creative/");
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.getByRole("button", { name: "v1" })).toBeVisible();
-    await expect(page.locator('a[href="https://soundcloud.com/porkyoot/likes"]')).toBeVisible();
+    await expect(page.locator('a[href="https://porky00t.gumroad.com"]').first()).toBeVisible();
+    await expect(page.locator(".pig-creative-assetCard")).toHaveCount(5);
+    await expect(page.locator('a[href*="soundcloud"]')).toHaveCount(0);
 
     await page.goto("/gaming/");
     await expect(page.locator("h1")).toBeVisible();
