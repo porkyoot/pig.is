@@ -6,8 +6,8 @@ import { ConstellationForceGraph } from "../src/components/organisms/Constellati
 import { ProfileHeroCard } from "../src/components/organisms/ProfileHeroCard";
 import { SiteTaskbar } from "../src/components/organisms/SiteTaskbar";
 import rawLinks from "../src/content/constellation/links.json";
-import { FALLBACK_BLUESKY_POSTS } from "../src/domain/blueskyFeed";
 import type { ConstellationEntry } from "../src/domain/constellationGraph";
+import type { MicroblogFeedItem } from "../src/domain/microblog";
 import { $auroraFx, $locale, initUiStore, setAuroraFx, setLocale } from "../src/stores/uiStore";
 
 const ENTRIES = rawLinks as readonly ConstellationEntry[];
@@ -96,36 +96,38 @@ describe("Étoile's Hub Bento components and SiteTaskbar", () => {
     });
   });
 
-  it("renders BlueskyMicroblogFeed initial posts and refreshes from public API", async () => {
+  it("renders BlueskyMicroblogFeed purely from POSSE items without client Bluesky API fetch", () => {
     $locale.set("en");
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(
-        JSON.stringify({
-          feed: [
-            {
-              post: {
-                uri: "at://did:plc:123/app.bsky.feed.post/fresh1",
-                author: { handle: "porkyoot.bsky.social", displayName: "Étoile" },
-                record: { text: "Fresh post from Bluesky API!", createdAt: new Date().toISOString() },
-                likeCount: 42,
-                repostCount: 9,
-                replyCount: 2,
-              },
-            },
-          ],
-        }),
-        { status: 200, headers: { "Content-Type": "application/json" } },
-      ),
-    );
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const items: readonly MicroblogFeedItem[] = [
+      {
+        id: "posse-1",
+        slug: "2026-12-27t16-30-00-posse-launch",
+        source: "posse",
+        permalink: "/posts/2026-12-27t16-30-00-posse-launch/",
+        canonicalUrl: "https://pig.is/posts/2026-12-27t16-30-00-posse-launch/",
+        authorName: "Étoile",
+        textEn: "Pure POSSE post on pig.is!",
+        createdAt: "2026-12-27T16:30:00.000Z",
+        tags: ["etoileart"],
+        images: [],
+        syndication: {
+          bluesky: {
+            url: "https://bsky.app/profile/porkyoot.bsky.social/post/3n5oefp7vcw2a",
+            postedAt: "2026-12-27T19:30:35.000Z",
+          },
+        },
+      },
+    ];
 
-    render(<BlueskyMicroblogFeed initialPosts={FALLBACK_BLUESKY_POSTS} initialLocale="en" />);
+    render(<BlueskyMicroblogFeed initialFeedItems={items} initialLocale="en" />);
     expect(screen.getByText("microblog.md").textContent).toBe("microblog.md");
+    expect(screen.getByText("Pure POSSE post on pig.is!").textContent).toBe("Pure POSSE post on pig.is!");
+    expect(fetchSpy).not.toHaveBeenCalled();
 
-    await waitFor(() => {
-      const freshPost = screen.getByText("Fresh post from Bluesky API!");
-      expect(freshPost.textContent).toBe("Fresh post from Bluesky API!");
-      const bskyLink = screen.getByRole("link", { name: "View this post on Bluesky" });
-      expect(bskyLink.getAttribute("href")).toBe("https://bsky.app/profile/porkyoot.bsky.social/post/fresh1");
-    });
+    const bskyLink = screen.getByRole("link", { name: "View this post on Bluesky" });
+    expect(bskyLink.getAttribute("href")).toBe(
+      "https://bsky.app/profile/porkyoot.bsky.social/post/3n5oefp7vcw2a",
+    );
   });
 });

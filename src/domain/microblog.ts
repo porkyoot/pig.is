@@ -1,5 +1,5 @@
 import type { Locale } from "../i18n/translator";
-import type { BlueskyImage, BlueskyPost } from "./blueskyFeed";
+import type { BlueskyImage } from "./blueskyFeed";
 
 export const SITE_ORIGIN = "https://pig.is";
 export const POSSE_PLATFORMS = ["bluesky", "discord", "telegram"] as const;
@@ -107,17 +107,6 @@ function toFeedImages(images: readonly MicroblogImage[]): readonly BlueskyImage[
   }));
 }
 
-function collectSyndicatedBlueskyUrls(ledger: SyndicationLedger): ReadonlySet<string> {
-  const urls = new Set<string>();
-  for (const entry of Object.values(ledger)) {
-    const bskyUrl = entry.bluesky?.url?.trim();
-    if (bskyUrl !== undefined && bskyUrl.length > 0) {
-      urls.add(bskyUrl);
-    }
-  }
-  return urls;
-}
-
 export function toPosseFeedItem(post: PossePost, ledger: SyndicationLedger): MicroblogFeedItem {
   const permalink = buildPostPermalink(post.slug, post.canonicalPath);
   const receipt = ledger[post.slug];
@@ -136,36 +125,6 @@ export function toPosseFeedItem(post: PossePost, ledger: SyndicationLedger): Mic
     images: toFeedImages(post.images),
     ...(receipt !== undefined ? { syndication: receipt } : {}),
   };
-}
-
-export function toBlueskyFeedItem(post: BlueskyPost): MicroblogFeedItem {
-  return {
-    id: post.id,
-    source: "bluesky",
-    permalink: post.url,
-    canonicalUrl: post.url,
-    authorName: post.authorName,
-    textEn: post.text,
-    createdAt: post.createdAt,
-    tags: [],
-    images: post.images ?? [],
-    syndication: { bluesky: { url: post.url, postedAt: post.createdAt } },
-    stats: { likes: post.likeCount, reposts: post.repostCount, replies: post.replyCount },
-  };
-}
-
-export function mergePosseAndBluesky(
-  possePosts: readonly PossePost[],
-  blueskyPosts: readonly BlueskyPost[],
-  ledger: SyndicationLedger,
-  limit = 6,
-): readonly MicroblogFeedItem[] {
-  const syndicatedUrls = collectSyndicatedBlueskyUrls(ledger);
-  const posseItems = sortMicroblogPosts(possePosts).map((post) => toPosseFeedItem(post, ledger));
-  const externalItems = blueskyPosts.filter((post) => !syndicatedUrls.has(post.url)).map(toBlueskyFeedItem);
-  return [...posseItems, ...externalItems]
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-    .slice(0, limit);
 }
 
 export function buildAbsoluteAssetUrl(src: string): string {

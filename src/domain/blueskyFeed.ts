@@ -12,7 +12,7 @@ export type BlueskyImage = {
   readonly height?: number | undefined;
 };
 
-export type BlueskyPost = {
+type BlueskyPost = {
   readonly id: string;
   readonly url: string;
   readonly authorHandle: string;

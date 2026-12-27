@@ -5,9 +5,8 @@ import { ConstellationForceGraph } from "../components/organisms/ConstellationFo
 import { ProfileHeroCard } from "../components/organisms/ProfileHeroCard";
 import { HUB_PROFILE_DATA } from "../config/hubProfile";
 import type { ConstellationEntry } from "../domain/constellationGraph";
-import { mergePosseAndBluesky } from "../domain/microblog";
+import { toPosseFeedItem } from "../domain/microblog";
 import type { Locale } from "../i18n/translator";
-import { fetchInitialBlueskyPosts } from "../runtime/blueskyClient";
 import { loadPublishedMicroblogPosts, readSyndicationLedger } from "../runtime/microblogLoader";
 import BaseDesktopLayout from "./BaseDesktopLayout.astro";
 
@@ -20,8 +19,8 @@ const { locale, canonicalPath } = Astro.props;
 const rawCollection = await getCollection("constellation");
 const constellationEntries: readonly ConstellationEntry[] = rawCollection.map((entry) => entry.data);
 const possePosts = await loadPublishedMicroblogPosts();
-const blueskyPosts = await fetchInitialBlueskyPosts();
-const initialFeedItems = mergePosseAndBluesky(possePosts, blueskyPosts, readSyndicationLedger());
+const ledger = readSyndicationLedger();
+const initialFeedItems = possePosts.map((post) => toPosseFeedItem(post, ledger));
 
 const pageTitle = "ÉTOILE'S HUB — pig.is (@porkyoot)";
 const pageDescription = HUB_PROFILE_DATA.bio[locale];

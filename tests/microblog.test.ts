@@ -1,24 +1,21 @@
 import { describe, expect, it } from "vitest";
-import type { BlueskyPost } from "../src/domain/blueskyFeed";
 import {
   buildAbsoluteAssetUrl,
   buildCanonicalPostUrl,
   buildHashtagUrl,
   buildJsonFeedDocument,
   buildPostPermalink,
-  mergePosseAndBluesky,
   normalizeTag,
   type PossePost,
   resolveImageMimeType,
   resolvePostBody,
   type SyndicationLedger,
   sortMicroblogPosts,
-  toBlueskyFeedItem,
   toPosseFeedItem,
 } from "../src/domain/microblog";
 
 const SAMPLE_POST: PossePost = {
-  slug: "2026-12-27T16-30-00-posse-launch",
+  slug: "2026-12-27t16-30-00-posse-launch",
   publishedAt: "2026-12-27T16:30:00.000Z",
   title: "POSSE launch",
   lang: "bilingual",
@@ -31,7 +28,7 @@ const SAMPLE_POST: PossePost = {
 };
 
 const OLDER_POST: PossePost = {
-  slug: "2026-12-20T10-00-00-older",
+  slug: "2026-12-20t10-00-00-older",
   publishedAt: "2026-12-20T10:00:00.000Z",
   lang: "en",
   body: "Older post body",
@@ -40,7 +37,7 @@ const OLDER_POST: PossePost = {
 };
 
 const DRAFT_POST: PossePost = {
-  slug: "2026-12-28T00-00-00-draft",
+  slug: "2026-12-28t00-00-00-draft",
   publishedAt: "2026-12-28T00:00:00.000Z",
   lang: "en",
   body: "Draft text",
@@ -59,7 +56,7 @@ describe("POSSE microblog domain", () => {
     expect(normalizeTag("  pigis  ")).toBe("pigis");
     expect(buildHashtagUrl("##etoileart")).toBe("https://bsky.app/hashtag/etoileart");
 
-    expect(buildPostPermalink("2026-12-27T16-30-00-hi")).toBe("/posts/2026-12-27T16-30-00-hi/");
+    expect(buildPostPermalink("2026-12-27t16-30-00-hi")).toBe("/posts/2026-12-27t16-30-00-hi/");
     expect(buildPostPermalink("x", "/custom/path")).toBe("/custom/path");
     expect(buildPostPermalink("x", "custom/no-slash")).toBe("/custom/no-slash");
     expect(buildPostPermalink("x", "   ")).toBe("/posts/x/");
@@ -87,7 +84,7 @@ describe("POSSE microblog domain", () => {
     expect(resolveImageMimeType(extPath("/media", "png"))).toBe("image/png");
   });
 
-  it("filters drafts, sorts newest first, merges and deduplicates against syndication ledger", () => {
+  it("filters drafts, sorts newest first, and maps POSSE posts with syndication receipts", () => {
     const sorted = sortMicroblogPosts([OLDER_POST, DRAFT_POST, SAMPLE_POST]);
     expect(sorted.map((p) => p.slug)).toEqual([SAMPLE_POST.slug, OLDER_POST.slug]);
 
@@ -100,48 +97,19 @@ describe("POSSE microblog domain", () => {
         discord: { postedAt: "2026-12-27T16:31:01Z" },
       },
     };
-    const bskyPosts: readonly BlueskyPost[] = [
-      {
-        id: "at://dup",
-        url: "https://bsky.app/profile/porkyoot.bsky.social/post/dup1",
-        authorHandle: "porkyoot.bsky.social",
-        authorName: "Étoile",
-        text: "Duplicate syndicated Bluesky copy",
-        createdAt: "2026-12-27T16:31:00.000Z",
-        likeCount: 5,
-        repostCount: 1,
-        replyCount: 0,
-      },
-      {
-        id: "at://unique",
-        url: "https://bsky.app/profile/porkyoot.bsky.social/post/uniq2",
-        authorHandle: "porkyoot.bsky.social",
-        authorName: "Étoile",
-        text: "External Bluesky-only post",
-        createdAt: "2026-12-25T12:00:00.000Z",
-        likeCount: 10,
-        repostCount: 2,
-        replyCount: 1,
-      },
-    ];
 
     const posseItem = toPosseFeedItem(SAMPLE_POST, ledger);
+    expect(posseItem.id).toBe(`posse-${SAMPLE_POST.slug}`);
+    expect(posseItem.source).toBe("posse");
     expect(posseItem.tags).toEqual(["etoileart", "pigis"]);
     expect(posseItem.images[0]?.width).toBe(1024);
+    expect(posseItem.images[0]?.height).toBe(1024);
     expect(posseItem.syndication?.discord?.postedAt).toBe("2026-12-27T16:31:01Z");
 
-    const secondBsky = bskyPosts[1];
-    expect(secondBsky).toBeDefined();
-    if (secondBsky !== undefined) {
-      const bskyItem = toBlueskyFeedItem(secondBsky);
-      expect(bskyItem.source).toBe("bluesky");
-      expect(bskyItem.stats?.likes).toBe(10);
-    }
-
-    const merged = mergePosseAndBluesky([OLDER_POST, DRAFT_POST, SAMPLE_POST], bskyPosts, ledger, 2);
-    expect(merged).toHaveLength(2);
-    expect(merged[0]?.id).toBe(`posse-${SAMPLE_POST.slug}`);
-    expect(merged[1]?.id).toBe("at://unique");
+    const plainItem = toPosseFeedItem(OLDER_POST, ledger);
+    expect(plainItem.title).toBeUndefined();
+    expect(plainItem.textFr).toBeUndefined();
+    expect(plainItem.syndication).toBeUndefined();
   });
 
   it("builds a valid JSON Feed 1.1 document with attachments, tags, and syndication receipts", () => {
