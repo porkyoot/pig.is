@@ -14,7 +14,7 @@ const textColStyle = css({ display: "flex", flexDirection: "column", gap: "1", m
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "storefront_hubs.exe", en: "storefront_hubs.exe" },
+  title: { fr: "storefront_hubs.md", en: "storefront_hubs.md" },
   subtitle: { fr: "Boutiques, commissions & galeries", en: "Stores, commissions & galleries" },
   portalsAria: { fr: "Portails créatifs de @porkyoot", en: "@porkyoot creative portals" },
   aboutTechHeading: { fr: "À propos des créations", en: "About the Creations" },

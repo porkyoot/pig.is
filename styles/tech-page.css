@@ -175,7 +175,7 @@
   justify-content: center;
   gap: 0.55rem;
   inline-size: 100%;
-  min-block-size: 2.85rem;
+  min-block-size: 3rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radii-full);
   background: var(--tech-github-btn-bg);
@@ -183,8 +183,13 @@
   font-family: var(--fonts-heading);
   font-size: 0.95rem;
   font-weight: 800;
+  line-height: 1.25;
+  overflow: visible;
+  box-sizing: border-box;
   text-decoration: none;
 }
+
+/* Top-right Banner Action Badges & Language Color Tags live in styles/tech-badges.css */
 
 @media (prefers-reduced-motion: reduce) {
   .pig-tech-espBox,

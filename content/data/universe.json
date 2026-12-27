@@ -95,99 +95,122 @@
   ],
   "setupTabs": [
     {
-      "id": "pcAndDisplays",
-      "title": { "fr": "PC & 3 Écrans", "en": "PC & 3 Displays" },
+      "id": "pc",
+      "title": { "fr": "PC", "en": "PC" },
       "summary": {
-        "fr": "Station de travail portable musclée sur bureau rose à triple écran (écran laptop + 2 moniteurs externes).",
-        "en": "High-powered laptop workstation on a pink triple-display desk (laptop screen + 2 external monitors)."
+        "fr": "Station de travail portable HP Omen 17 sous CachyOS : processeur Intel Core i9 13e gén., GPU RTX 4090, 32 Go DDR5 Samsung et SSD NVMe 2 To.",
+        "en": "HP Omen 17 mobile workstation running CachyOS: 13th Gen Intel Core i9, RTX 4090 GPU, 32 GB Samsung DDR5, and 2 TB NVMe SSD."
       },
       "specs": [
         {
           "id": "machine",
-          "label": { "fr": "Machine", "en": "Laptop" },
-          "value": { "fr": "HP Omen 17", "en": "HP Omen 17" }
+          "left": { "fr": "HP", "en": "HP" },
+          "right": { "fr": "Omen 17", "en": "Omen 17" },
+          "icon": "laptop_windows",
+          "color": "pink"
         },
         {
           "id": "cpu",
-          "label": { "fr": "Processeur", "en": "CPU" },
-          "value": { "fr": "Intel Core i9 (13e gén.)", "en": "Intel Core i9 (13th Gen)" }
+          "left": { "fr": "Intel", "en": "Intel" },
+          "right": { "fr": "Core i9 (13e gén.)", "en": "Core i9 (13th Gen)" },
+          "icon": "developer_board",
+          "color": "cyan"
         },
         {
           "id": "gpu",
-          "label": { "fr": "Carte graphique", "en": "GPU" },
-          "value": { "fr": "NVIDIA GeForce RTX 4090 Laptop GPU", "en": "NVIDIA GeForce RTX 4090 Laptop GPU" }
+          "left": { "fr": "NVIDIA", "en": "NVIDIA" },
+          "right": { "fr": "GeForce RTX 4090", "en": "GeForce RTX 4090" },
+          "icon": "memory",
+          "color": "gold"
         },
         {
           "id": "ram",
-          "label": { "fr": "Mémoire vive", "en": "Memory" },
-          "value": { "fr": "32 Go DDR5", "en": "32 GB DDR5" }
+          "left": { "fr": "Samsung", "en": "Samsung" },
+          "right": { "fr": "32 Go DDR5", "en": "32 GB DDR5" },
+          "icon": "sd_storage",
+          "color": "mint"
         },
         {
           "id": "storage",
-          "label": { "fr": "Stockage", "en": "Storage" },
-          "value": { "fr": "SSD 2 To Samsung 990", "en": "2 TB Samsung 990 SSD" }
-        },
-        {
-          "id": "desk",
-          "label": { "fr": "Poste & Écrans", "en": "Desk & Displays" },
-          "value": {
-            "fr": "Bureau rose à triple écran (écran laptop + 2 moniteurs externes)",
-            "en": "Pink triple-screen desk (laptop screen + 2 external monitors)"
-          }
+          "left": { "fr": "Samsung", "en": "Samsung" },
+          "right": { "fr": "SSD 2 To 990 PRO", "en": "2 TB 990 PRO SSD" },
+          "icon": "hard_drive",
+          "color": "lavender"
         }
       ],
-      "hasGallerySlot": true,
-      "galleryPlaceholder": {
-        "fr": "Galerie photo du bureau rose triple écran",
-        "en": "Pink triple-screen desk photo gallery"
-      }
+      "hasGallerySlot": false
     },
     {
-      "id": "vrAudioWorkflow",
-      "title": { "fr": "VR, Audio & Workflow", "en": "VR, Audio & Workflow" },
+      "id": "vrStack",
+      "title": { "fr": "Stack VR", "en": "VR Stack" },
       "summary": {
-        "fr": "Périphériques immersifs, chaîne audio de stream et environnement Linux / 3D / code.",
-        "en": "Immersive VR gear, streaming audio chain, and Linux / 3D / coding workflow."
+        "fr": "Pile technique VR Linux ordonnée : du matériel Lighthouse & suivi buccal jusqu'aux couches logicielles, au runtime OpenXR Monado et au compositeur WayVR.",
+        "en": "Ordered Linux VR stack from Lighthouse hardware & mouth tracking up through software bridges, Monado OpenXR runtime, and WayVR compositor."
       },
       "specs": [
         {
-          "id": "vrHeadset",
-          "label": { "fr": "Casque VR & contrôleurs", "en": "VR Headset & Controllers" },
-          "value": {
-            "fr": "Bigscreen Beyond · 2× Valve Base Stations 2.0 · 2× Valve Index Controllers",
-            "en": "Bigscreen Beyond · 2× Valve Base Stations 2.0 · 2× Valve Index Controllers"
-          },
-          "editable": true
+          "id": "vr-headset",
+          "left": { "fr": "Bigscreen", "en": "Bigscreen" },
+          "right": { "fr": "Beyond (Micro-OLED)", "en": "Beyond (Micro-OLED)" },
+          "icon": "visibility",
+          "color": "pink",
+          "layer": "hardware"
         },
         {
-          "id": "vtuberTracking",
-          "label": { "fr": "Suivi facial / logiciel VR", "en": "Facial Tracking / VR Software" },
-          "value": {
-            "fr": "Project Babble (Bleu) · Baballonia · VRCFaceTracking · WayVR / Envision",
-            "en": "Project Babble (Blue) · Baballonia · VRCFaceTracking · WayVR / Envision"
-          },
-          "editable": true
+          "id": "vr-controllers",
+          "left": { "fr": "Valve", "en": "Valve" },
+          "right": { "fr": "2× Index Controllers (Knuckles)", "en": "2× Index Controllers (Knuckles)" },
+          "icon": "sports_esports",
+          "color": "coral",
+          "layer": "hardware"
         },
         {
-          "id": "audioChain",
-          "label": { "fr": "Micro & audio", "en": "Microphone & Audio" },
-          "value": {
-            "fr": "FIFINE AM8 + SC3 + Nothing Headphone (1)",
-            "en": "FIFINE AM8 + SC3 + Nothing Headphone (1)"
-          },
-          "editable": true
+          "id": "vr-base-stations",
+          "left": { "fr": "Valve", "en": "Valve" },
+          "right": { "fr": "2× Base Station 2.0 (Lighthouse)", "en": "2× Base Station 2.0 (Lighthouse)" },
+          "icon": "sensors",
+          "color": "gold",
+          "layer": "hardware"
         },
         {
-          "id": "linuxWorkflow",
-          "label": {
-            "fr": "Environnement Linux & outils 3D/code",
-            "en": "Linux Environment & 3D/Code Tools"
-          },
-          "value": {
-            "fr": "Arch Linux / Hyprland • Blender, Unity & Astro",
-            "en": "Arch Linux / Hyprland • Blender, Unity & Astro"
-          },
-          "editable": true
+          "id": "vr-face-tracker",
+          "left": { "fr": "Project Babble", "en": "Project Babble" },
+          "right": { "fr": "Mouth Tracker (Bleu)", "en": "Mouth Tracker (Blue)" },
+          "icon": "mood",
+          "color": "mint",
+          "layer": "hardware"
+        },
+        {
+          "id": "vr-baballonia",
+          "left": { "fr": "Baballonia", "en": "Baballonia" },
+          "right": { "fr": "Capture IR & suivi buccal", "en": "IR Capture & Mouth Tracking" },
+          "icon": "face_retouching_natural",
+          "color": "cyan",
+          "layer": "software"
+        },
+        {
+          "id": "vr-vrcft",
+          "left": { "fr": "VRCFaceTracking", "en": "VRCFaceTracking" },
+          "right": { "fr": "Pont OSC expressions VRChat", "en": "VRChat OSC Face Bridge" },
+          "icon": "hub",
+          "color": "lavender",
+          "layer": "software"
+        },
+        {
+          "id": "vr-monado",
+          "left": { "fr": "Envision XR", "en": "Envision XR" },
+          "right": { "fr": "Runtime OpenXR Monado", "en": "Monado OpenXR Runtime" },
+          "icon": "memory",
+          "color": "secondary",
+          "layer": "runtime"
+        },
+        {
+          "id": "vr-wayvr",
+          "left": { "fr": "WayVR", "en": "WayVR" },
+          "right": { "fr": "Compositeur & overlay Wayland XR", "en": "Wayland XR Compositor & Overlay" },
+          "icon": "layers",
+          "color": "primary",
+          "layer": "runtime"
         }
       ],
       "hasGallerySlot": false

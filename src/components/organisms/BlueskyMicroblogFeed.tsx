@@ -3,20 +3,27 @@ import { useEffect, useState } from "react";
 import {
   BLUESKY_ACTOR,
   BLUESKY_PROFILE_URL,
+  type BlueskyImage,
   type BlueskyPost,
   FALLBACK_BLUESKY_POSTS,
   formatRelativeTime,
 } from "../../domain/blueskyFeed";
 import type { Locale } from "../../i18n/translator";
-import { fetchBlueskyPosts } from "../../runtime/blueskyClient";
+import {
+  areFallbackBlueskyPosts,
+  fetchBlueskyPosts,
+  readCachedBlueskyPosts,
+  writeCachedBlueskyPosts,
+} from "../../runtime/blueskyClient";
 import { $locale, initUiStore, type LocalizedString, t } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
 
 const WINDOW_TITLE: LocalizedString = {
-  fr: "microblog.exe",
-  en: "microblog.exe",
+  fr: "microblog.txt",
+  en: "microblog.txt",
 };
 
 const SUBTITLE_COPY: LocalizedString = {
@@ -34,6 +41,38 @@ const LIST_ARIA: LocalizedString = {
   en: "Étoile's latest Bluesky posts",
 };
 
+const IMAGE_FALLBACK_ALT: LocalizedString = {
+  fr: "Photo publiée par Étoile sur Bluesky",
+  en: "Photo posted by Étoile on Bluesky",
+};
+
+function renderPostImages(images: readonly BlueskyImage[] | undefined, locale: Locale) {
+  if (images === undefined || images.length === 0) {
+    return null;
+  }
+  const capped = images.slice(0, 4);
+  const fallbackAlt = t(IMAGE_FALLBACK_ALT, locale);
+
+  return (
+    <span className="hub-feed__mediaGrid" data-count={String(capped.length)}>
+      {capped.map((img) => (
+        <span key={img.fullsize} className="hub-feed__mediaFrame">
+          <img
+            src={img.thumb}
+            alt={img.alt.length > 0 ? img.alt : fallbackAlt}
+            width={img.width ?? 640}
+            height={img.height ?? 400}
+            className="hub-feed__mediaImg"
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function renderPostCard(post: BlueskyPost, now: Date | null, locale: Locale) {
   const relativeDate = now !== null ? formatRelativeTime(post.createdAt, now, locale) : "";
 
@@ -47,7 +86,8 @@ function renderPostCard(post: BlueskyPost, now: Date | null, locale: Locale) {
           </span>
           {relativeDate.length > 0 && <time dateTime={post.createdAt}>{relativeDate}</time>}
         </div>
-        <p className="hub-feed__text">{post.text}</p>
+        {post.text.length > 0 && <p className="hub-feed__text">{post.text}</p>}
+        {renderPostImages(post.images, locale)}
         <div className="hub-feed__stats" aria-hidden="true">
           <span className="hub-feed__stat">
             <Icon name="favorite" size="xs" />
@@ -68,17 +108,20 @@ function renderPostCard(post: BlueskyPost, now: Date | null, locale: Locale) {
 }
 
 function renderProfileBadge(locale: Locale) {
+  const openAria = t(OPEN_PROFILE_ARIA, locale);
   return (
-    <a
-      href={BLUESKY_PROFILE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hub-feed__profileLink"
-      aria-label={t(OPEN_PROFILE_ARIA, locale)}
-    >
-      <BrandIcon brandKey="bluesky" useBrandColor size="xs" />
-      <span>{`@${BLUESKY_ACTOR}`}</span>
-    </a>
+    <ActionTooltip text={openAria} placement="bottom">
+      <a
+        href={BLUESKY_PROFILE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hub-feed__profileLink"
+        aria-label={openAria}
+      >
+        <BrandIcon brandKey="bluesky" useBrandColor size="xs" />
+        <span>{`@${BLUESKY_ACTOR}`}</span>
+      </a>
+    </ActionTooltip>
   );
 }
 
@@ -99,6 +142,17 @@ export function BlueskyMicroblogFeed({
     setHydrated(true);
     setNow(new Date());
 
+    if (!areFallbackBlueskyPosts(initialPosts)) {
+      writeCachedBlueskyPosts(initialPosts);
+      return undefined;
+    }
+
+    const cached = readCachedBlueskyPosts();
+    if (cached !== null) {
+      setPosts(cached);
+      return undefined;
+    }
+
     const controller = new AbortController();
     void fetchBlueskyPosts(controller.signal).then((fresh) => {
       if (fresh !== null && fresh.length > 0) {
@@ -107,7 +161,7 @@ export function BlueskyMicroblogFeed({
       }
     });
     return () => controller.abort();
-  }, []);
+  }, [initialPosts]);
 
   const locale: Locale = hydrated ? storeLocale : (initialLocale ?? storeLocale);
 

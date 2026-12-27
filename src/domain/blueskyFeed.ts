@@ -4,6 +4,14 @@ export const BLUESKY_ACTOR = "porkyoot.bsky.social";
 export const BLUESKY_PROFILE_URL = `https://bsky.app/profile/${BLUESKY_ACTOR}`;
 export const BLUESKY_FEED_ENDPOINT = `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${BLUESKY_ACTOR}&filter=posts_no_replies&limit=12`;
 
+export type BlueskyImage = {
+  readonly thumb: string;
+  readonly fullsize: string;
+  readonly alt: string;
+  readonly width?: number | undefined;
+  readonly height?: number | undefined;
+};
+
 export type BlueskyPost = {
   readonly id: string;
   readonly url: string;
@@ -14,6 +22,7 @@ export type BlueskyPost = {
   readonly likeCount: number;
   readonly repostCount: number;
   readonly replyCount: number;
+  readonly images?: readonly BlueskyImage[] | undefined;
 };
 
 export const FALLBACK_BLUESKY_POSTS: readonly BlueskyPost[] = [
@@ -77,13 +86,78 @@ function readCount(record: Record<string, unknown> | null, key: string): number 
   return typeof val === "number" && Number.isFinite(val) && val >= 0 ? Math.trunc(val) : 0;
 }
 
-export function buildBlueskyPostUrl(handle: string, atUri: string): string {
-  const parts = atUri.split("/");
-  const rkey = parts[parts.length - 1];
-  if (rkey === undefined || rkey.length === 0) {
-    return `https://bsky.app/profile/${handle}`;
+function readPositiveInt(record: Record<string, unknown> | null, key: string): number | undefined {
+  const val = record?.[key];
+  return typeof val === "number" && Number.isFinite(val) && val > 0 ? Math.trunc(val) : undefined;
+}
+
+function isSafeImageUrl(url: string | null): url is string {
+  return url !== null && (url.startsWith("https://") || url.startsWith("/"));
+}
+
+function normalizeBlueskyText(raw: string): string {
+  return raw.replace(/#{2,}/g, "#");
+}
+
+function parseSingleImage(raw: unknown): BlueskyImage | null {
+  const rec = asRecord(raw);
+  const thumb = readString(rec, "thumb");
+  const fullsize = readString(rec, "fullsize") ?? thumb;
+  if (!isSafeImageUrl(thumb) || !isSafeImageUrl(fullsize)) {
+    return null;
   }
-  return `https://bsky.app/profile/${handle}/post/${rkey}`;
+  const aspect = asRecord(rec?.aspectRatio);
+  const width = readPositiveInt(aspect, "width");
+  const height = readPositiveInt(aspect, "height");
+  const altRaw = rec?.alt;
+  const alt = typeof altRaw === "string" ? altRaw.trim() : "";
+  return {
+    thumb,
+    fullsize,
+    alt,
+    ...(width !== undefined ? { width } : {}),
+    ...(height !== undefined ? { height } : {}),
+  };
+}
+
+function parseEmbedImages(embed: unknown): readonly BlueskyImage[] {
+  const rec = asRecord(embed);
+  if (rec === null) {
+    return [];
+  }
+  const mediaRec = asRecord(rec.media);
+  let rawList: readonly unknown[] | null = null;
+  if (Array.isArray(rec.images)) {
+    rawList = rec.images;
+  } else if (Array.isArray(mediaRec?.images)) {
+    rawList = mediaRec.images;
+  }
+
+  if (rawList !== null) {
+    return rawList
+      .map(parseSingleImage)
+      .filter((img): img is BlueskyImage => img !== null)
+      .slice(0, 4);
+  }
+
+  const videoThumb = readString(rec, "thumbnail") ?? readString(mediaRec, "thumbnail");
+  if (isSafeImageUrl(videoThumb)) {
+    const alt = readString(rec, "alt") ?? readString(mediaRec, "alt") ?? "";
+    return [{ thumb: videoThumb, fullsize: videoThumb, alt }];
+  }
+  return [];
+}
+
+export function buildBlueskyPostUrl(handle: string, atUri: string): string {
+  const cleanHandle = handle.trim().replace(/^@+/, "").split("#")[0] ?? BLUESKY_ACTOR;
+  const safeHandle = cleanHandle.length > 0 ? cleanHandle : BLUESKY_ACTOR;
+  const parts = atUri.split("/");
+  const rawRkey = parts[parts.length - 1];
+  const rkey = rawRkey !== undefined ? (rawRkey.split("#")[0]?.trim() ?? "") : "";
+  if (rkey.length === 0) {
+    return `https://bsky.app/profile/${safeHandle}`;
+  }
+  return `https://bsky.app/profile/${safeHandle}/post/${rkey}`;
 }
 
 function parseFeedItem(item: unknown): BlueskyPost | null {
@@ -95,9 +169,10 @@ function parseFeedItem(item: unknown): BlueskyPost | null {
   const uri = readString(post, "uri");
   const author = asRecord(post.author);
   const record = asRecord(post.record);
-  const text = readString(record, "text");
+  const rawText = readString(record, "text");
   const createdAt = readString(record, "createdAt");
-  if (uri === null || text === null || createdAt === null) {
+  const images = parseEmbedImages(post.embed);
+  if (uri === null || createdAt === null || (rawText === null && images.length === 0)) {
     return null;
   }
   const authorHandle = readString(author, "handle") ?? BLUESKY_ACTOR;
@@ -107,11 +182,12 @@ function parseFeedItem(item: unknown): BlueskyPost | null {
     url: buildBlueskyPostUrl(authorHandle, uri),
     authorHandle,
     authorName,
-    text,
+    text: rawText !== null ? normalizeBlueskyText(rawText) : "",
     createdAt,
     likeCount: readCount(post, "likeCount"),
     repostCount: readCount(post, "repostCount"),
     replyCount: readCount(post, "replyCount"),
+    ...(images.length > 0 ? { images } : {}),
   };
 }
 

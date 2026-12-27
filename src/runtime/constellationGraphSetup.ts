@@ -78,3 +78,29 @@ export function renderConstellationOverlay(args: {
   args.sparklePool.renderAndStep(args.ctx);
   drawHoveredNodeToast({ ctx: args.ctx, node: args.hoveredNode, theme: args.palette, locale: args.locale });
 }
+
+function stripCanvasTouchAction(container: HTMLElement): void {
+  const canvas = container.querySelector("canvas");
+  if (canvas === null) {
+    return;
+  }
+  const rawStyle = canvas.getAttribute("style");
+  if (rawStyle?.includes("touch-action")) {
+    canvas.setAttribute("style", rawStyle.replace(/touch-action\s*:[^;]+;?/gi, ""));
+  }
+}
+
+export function observeCanvasTouchScrollUnlock(container: HTMLElement): () => void {
+  stripCanvasTouchAction(container);
+  const observer =
+    typeof MutationObserver !== "undefined"
+      ? new MutationObserver(() => stripCanvasTouchAction(container))
+      : null;
+  observer?.observe(container, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style"],
+  });
+  return () => observer?.disconnect();
+}

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 64" preserveAspectRatio="xMidYMid meet">
   <title>English Channel Flight Route</title>
-  <path d="M35 43 Q65 11 95 21" fill="none" stroke="#fdf8ff" stroke-width="1.7" stroke-dasharray="4 4" stroke-linecap="round" />
+  <path d="M31.5 43.5 Q53 15 74.5 23.8" fill="none" stroke="#fdf8ff" stroke-width="1.7" stroke-dasharray="4 4" stroke-linecap="round" />
   <g fill="#fff7fc" fill-opacity="0.82">
-    <circle cx="56" cy="11" r="4.2" />
-    <circle cx="61" cy="12" r="3.4" />
+    <circle cx="51" cy="14" r="3.8" />
+    <circle cx="55.5" cy="15" r="3.1" />
   </g>
 </svg>

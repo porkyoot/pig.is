@@ -1,7 +1,9 @@
 import { type ButtonShape, type ButtonSize, type ButtonVariant, M3eButton } from "@m3e/react/button";
+import { M3eIcon } from "@m3e/react/icon";
 import type { ReactNode } from "react";
 import { css } from "../../../styled-system/css";
 import { button } from "../../../styled-system/recipes";
+import { ActionTooltip, type TooltipPlacement } from "./ActionTooltip";
 import { Icon } from "./Icon";
 
 export type PigButtonVariant = ButtonVariant | "candy";
@@ -9,6 +11,8 @@ export type PigButtonVariant = ButtonVariant | "candy";
 type ButtonProps = {
   readonly label?: ReactNode;
   readonly ariaLabel: string;
+  readonly tooltip?: string;
+  readonly tooltipPlacement?: TooltipPlacement;
   readonly variant?: PigButtonVariant;
   readonly size?: ButtonSize;
   readonly shape?: ButtonShape;
@@ -73,46 +77,72 @@ function renderExternalAnchor(args: {
   );
 }
 
-export function Button({
-  label,
-  ariaLabel,
-  variant = "tonal",
-  size = "small",
-  shape = "rounded",
-  iconName,
-  leading,
-  href,
-  target,
-  disabled = false,
-  className,
-  onClick,
-  children,
-}: ButtonProps) {
-  const candyClass = variant === "candy" ? " candy-xp-button" : "";
-  const composedClass = `${button({ variant })}${candyClass}${className ? ` ${className}` : ""}`;
-  const content = renderButtonInner(leading, iconName, label, children);
+function renderM3eButtonInner(
+  leading: ReactNode,
+  iconName: string | undefined,
+  label: ReactNode,
+  children: ReactNode,
+) {
+  return (
+    <>
+      {leading !== undefined ? <span slot="icon">{leading}</span> : null}
+      {iconName !== undefined ? <M3eIcon slot="icon" name={iconName} filled /> : null}
+      {label}
+      {children}
+    </>
+  );
+}
 
-  if (href !== undefined && target === "_blank") {
-    return renderExternalAnchor({ href, ariaLabel, className: composedClass, onClick, content });
+function renderM3eButton(args: { readonly props: ButtonProps; readonly className: string }) {
+  const { props, className } = args;
+  const variant = props.variant ?? "tonal";
+  const optionalAttrs: Record<string, unknown> = {};
+  if (props.href !== undefined) {
+    optionalAttrs.href = props.href;
   }
-
-  const optionalProps = {
-    ...(href !== undefined ? { href } : {}),
-    ...(target !== undefined ? { target } : {}),
-    ...(onClick !== undefined ? { onClick } : {}),
-  };
-
+  if (props.target !== undefined) {
+    optionalAttrs.target = props.target;
+  }
+  if (props.onClick !== undefined) {
+    optionalAttrs.onClick = props.onClick;
+  }
   return (
     <M3eButton
       variant={resolveNativeVariant(variant)}
-      size={size}
-      shape={shape}
-      disabled={disabled}
-      aria-label={ariaLabel}
-      className={composedClass}
-      {...optionalProps}
+      size={props.size ?? "small"}
+      shape={props.shape ?? "rounded"}
+      disabled={props.disabled ?? false}
+      aria-label={props.ariaLabel}
+      className={className}
+      {...optionalAttrs}
     >
-      {content}
+      {renderM3eButtonInner(props.leading, props.iconName, props.label, props.children)}
     </M3eButton>
   );
+}
+
+export function Button(props: ButtonProps) {
+  const variant = props.variant ?? "tonal";
+  const candyClass = variant === "candy" ? " candy-xp-button" : "";
+  const composedClass = `${button({ variant })}${candyClass}${props.className ? ` ${props.className}` : ""}`;
+
+  const rendered =
+    props.href !== undefined && props.target === "_blank"
+      ? renderExternalAnchor({
+          href: props.href,
+          ariaLabel: props.ariaLabel,
+          className: composedClass,
+          onClick: props.onClick,
+          content: renderButtonInner(props.leading, props.iconName, props.label, props.children),
+        })
+      : renderM3eButton({ props, className: composedClass });
+
+  if (props.tooltip !== undefined) {
+    return (
+      <ActionTooltip text={props.tooltip} placement={props.tooltipPlacement ?? "top"}>
+        {rendered}
+      </ActionTooltip>
+    );
+  }
+  return rendered;
 }

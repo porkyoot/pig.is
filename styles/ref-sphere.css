@@ -15,7 +15,7 @@
   inline-size: 100%;
   block-size: 100%;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .pig-ref-skySphereCanvas:active {
@@ -50,6 +50,9 @@
   font-family: var(--fonts-heading);
   font-size: 0.92rem;
   font-weight: 800;
+  line-height: 1.25;
+  overflow: visible;
+  box-sizing: border-box;
   text-decoration: none;
 }
 
@@ -87,6 +90,23 @@
   gap: 0.35rem;
 }
 
+.pig-ref-splitTile--interactive {
+  padding: 0.45rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-expr-card-border);
+  background: var(--ref-expr-card-bg);
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
+}
+
+.pig-ref-splitTile--interactive:hover {
+  background: var(--ref-expr-card-bg-hover);
+  border-color: var(--md-sys-color-primary);
+  transform: translateY(-0.15rem);
+}
+
 .pig-ref-splitThumb {
   inline-size: 100%;
   aspect-ratio: 1 / 1;
@@ -108,4 +128,95 @@
   max-block-size: 100%;
   object-fit: contain;
   display: block;
+}
+
+.pig-ref-splitImg[data-item="earring-ribbon"] {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(1.16);
+}
+
+/* Vibrant Fanart Rules & 3D Credits Styling */
+.pig-ref-fanartHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.pig-ref-fanartRule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-fanart-rule-pink-border);
+  background: var(--ref-fanart-rule-pink-bg);
+}
+
+.pig-ref-fanartRule[data-tone="gold"] {
+  border-color: var(--ref-fanart-rule-gold-border);
+  background: var(--ref-fanart-rule-gold-bg);
+}
+
+.pig-ref-fanartRule[data-tone="cyan"] {
+  border-color: var(--ref-fanart-rule-cyan-border);
+  background: var(--ref-fanart-rule-cyan-bg);
+}
+
+.pig-ref-fanartRule__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radii-full);
+  background: var(--ref-fanart-rule-pink-badge);
+  color: var(--ref-fanart-rule-pink-ink);
+  flex-shrink: 0;
+}
+
+.pig-ref-fanartRule[data-tone="gold"] .pig-ref-fanartRule__icon {
+  background: var(--ref-fanart-rule-gold-badge);
+  color: var(--ref-fanart-rule-gold-ink);
+}
+
+.pig-ref-fanartRule[data-tone="cyan"] .pig-ref-fanartRule__icon {
+  background: var(--ref-fanart-rule-cyan-badge);
+  color: var(--ref-fanart-rule-cyan-ink);
+}
+
+.pig-ref-creditCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--ref-fanart-credit-base-border);
+  border-inline-start-width: 0.25rem;
+  border-inline-start-color: var(--ref-fanart-credit-base-accent);
+  background: var(--ref-fanart-credit-base-bg);
+}
+
+.pig-ref-creditCard--diy {
+  border-color: var(--ref-fanart-credit-diy-border);
+  border-inline-start-color: var(--ref-fanart-credit-diy-accent);
+  background: var(--ref-fanart-credit-diy-bg);
+}
+
+.pig-ref-creditCard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-ref-splitTile--interactive {
+    transition: none;
+  }
 }

@@ -54,7 +54,7 @@ describe("bilingual setup catalog and domain logic", () => {
     ).toEqual(["wobkey-zen-65"]);
     expect(filterSetupItems(enItems, { category: "all", color: "all", query: "power4" })).toHaveLength(0);
     expect(
-      filterSetupItems(enItems, { category: "compute", color: "black", query: "Odyssey" }).map((i) => i.id),
+      filterSetupItems(enItems, { category: "displays", color: "black", query: "Odyssey" }).map((i) => i.id),
     ).toEqual(["samsung-odyssey-g55t-34"]);
   });
 
@@ -65,7 +65,8 @@ describe("bilingual setup catalog and domain logic", () => {
       vr: 4,
       audio: 4,
       peripherals: 5,
-      compute: 3,
+      compute: 1,
+      displays: 2,
       mounts_desk: 4,
       decor: 3,
     });

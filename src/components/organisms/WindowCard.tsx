@@ -33,9 +33,9 @@ export function WindowCard({
             <Icon name={iconName} size="md" filled />
           </span>
         )}
-        <div>
-          {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
+        <div className="candy-window-card__titleStack">
           <h2 className={styles.titleText}>{title}</h2>
+          {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
         </div>
       </div>
       {trailing !== undefined && <div>{trailing}</div>}

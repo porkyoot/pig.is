@@ -1,6 +1,7 @@
 import { css } from "../../../styled-system/css";
 import { colorStars } from "../../../styled-system/recipes";
 import { CANDY_XP_STAR_SWATCHES, type CandyStarSwatch } from "../../tokens/candyShapes";
+import { ActionTooltip } from "./ActionTooltip";
 
 type ColorPaletteStarsVariant = "compact" | "labeled";
 
@@ -73,17 +74,20 @@ function renderSwatchItem(args: {
   return (
     <li key={swatch.id} className={styles.item}>
       {onSelectSwatch !== undefined ? (
-        <button
-          type="button"
-          title={itemLabel}
-          aria-label={itemLabel}
-          className={swatchButtonStyle}
-          onClick={() => onSelectSwatch(swatch)}
-        >
-          {inner}
-        </button>
+        <ActionTooltip text={itemLabel}>
+          <button
+            type="button"
+            aria-label={itemLabel}
+            className={swatchButtonStyle}
+            onClick={() => onSelectSwatch(swatch)}
+          >
+            {inner}
+          </button>
+        </ActionTooltip>
       ) : (
-        <span title={itemLabel}>{inner}</span>
+        <ActionTooltip text={itemLabel}>
+          <span>{inner}</span>
+        </ActionTooltip>
       )}
     </li>
   );

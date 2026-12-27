@@ -9,7 +9,7 @@ export const nightSkyRecipe = defineSlotRecipe({
       width: "full",
       minHeight: "viewportFull",
       isolation: "isolate",
-      overflow: "hidden",
+      overflowX: "clip",
       backgroundColor: "surfaceDim",
       color: "onSurface",
     },

@@ -6,8 +6,9 @@ import type { Locale } from "../../i18n/translator";
 import { syncModalOpenState } from "../../runtime/dialogModal";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { BrandIcon } from "../atoms/BrandIcon";
-import { Button } from "../atoms/Button";
+import { CloseButton } from "../atoms/CloseButton";
 import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
 
 const metaRowStyle = css({
   display: "flex",
@@ -26,7 +27,7 @@ const modalFooterStyle = css({
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  fallbackTitle: { fr: "art_gallery.exe", en: "art_gallery.exe" },
+  fallbackTitle: { fr: "art_gallery.dat", en: "art_gallery.dat" },
   close: { fr: "Fermer", en: "Close" },
   prev: { fr: "Précédente", en: "Previous" },
   next: { fr: "Suivante", en: "Next" },
@@ -58,10 +59,9 @@ function renderLightboxFooter(args: {
   const cta = PLATFORM_CTA[args.item.platform];
   return (
     <div className={modalFooterStyle}>
-      <Button
-        label={t(COPY.prev, args.locale)}
+      <IconButton
         ariaLabel={t(COPY.prev, args.locale)}
-        variant="tonal"
+        tone="secondary"
         iconName="chevron_left"
         onClick={() => args.onStep(-1)}
       />
@@ -76,10 +76,9 @@ function renderLightboxFooter(args: {
           <span>{t(cta, args.locale)}</span>
         </a>
       )}
-      <Button
-        label={t(COPY.next, args.locale)}
+      <IconButton
         ariaLabel={t(COPY.next, args.locale)}
-        variant="tonal"
+        tone="secondary"
         iconName="chevron_right"
         onClick={() => args.onStep(1)}
       />
@@ -100,13 +99,7 @@ function renderLightboxBody(args: {
     <div className={modalBodyStyle}>
       <div className={metaRowStyle}>
         <h3 className={typography({ role: "headline" })}>{args.label}</h3>
-        <Button
-          label={t(COPY.close, args.locale)}
-          ariaLabel={t(COPY.close, args.locale)}
-          variant="tonal"
-          iconName="close"
-          onClick={args.onClose}
-        />
+        <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
       </div>
       <img src={args.item.imageSrc} alt={args.label} className="pig-ref-dialog__img" />
       <p className={typography({ role: "body" })}>{t(args.item.caption, args.locale)}</p>

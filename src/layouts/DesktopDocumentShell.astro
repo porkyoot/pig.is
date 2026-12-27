@@ -1,6 +1,12 @@
 ---
+import boogalooLatin400Url from "@fontsource/boogaloo/files/boogaloo-latin-400-normal.woff2?url";
+import pacificoLatin400Url from "@fontsource/pacifico/files/pacifico-latin-400-normal.woff2?url";
+import snigletLatin400Url from "@fontsource/sniglet/files/sniglet-latin-400-normal.woff2?url";
+import snigletLatin800Url from "@fontsource/sniglet/files/sniglet-latin-800-normal.woff2?url";
+import recursiveLatinFullUrl from "@fontsource-variable/recursive/files/recursive-latin-full-normal.woff2?url";
 import "../../styles/theme-entry";
 import { SharePageFab } from "../components/molecules/SharePageFab";
+import { SnackbarHost } from "../components/molecules/SnackbarHost";
 import { SiteFooter } from "../components/organisms/SiteFooter";
 import { type ActiveRouteId, SiteTaskbar } from "../components/organisms/SiteTaskbar";
 import { ALL_NIGHT_SKY_FEATURES } from "../domain/nightSky";
@@ -20,6 +26,14 @@ type Props = {
 const { locale, title, description, canonicalUrl, activeRoute, fitViewport } = Astro.props;
 const siteCopy = getSiteCopy(locale);
 const desktopClass = fitViewport ? "candy-desktop candy-desktop--fit" : "candy-desktop";
+const PRELOADED_FONTS = [
+  "/fonts/DSEG7Classic-Bold.woff2",
+  pacificoLatin400Url,
+  snigletLatin400Url,
+  snigletLatin800Url,
+  boogalooLatin400Url,
+  recursiveLatinFullUrl,
+] as const;
 ---
 
 <head>
@@ -29,20 +43,22 @@ const desktopClass = fitViewport ? "candy-desktop candy-desktop--fit" : "candy-d
   <meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalUrl} />
+  {PRELOADED_FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{siteCopy.skipToContent}</a>
   <NightSkyBackground backdrop="fixed" syncTheme features={ALL_NIGHT_SKY_FEATURES}>
     <div class={desktopClass}>
       <header class="candy-desktop__topbar">
-        <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:idle />
+        <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:visible />
       </header>
       <main id="main-content" class="candy-desktop__content">
         <slot />
       </main>
       <SiteFooter initialLocale={locale} client:visible />
     </div>
-    <SharePageFab initialLocale={locale} client:idle />
+    <SharePageFab initialLocale={locale} client:visible />
+    <SnackbarHost initialLocale={locale} client:visible />
   </NightSkyBackground>
   <script>
     import { initUiStore } from "../stores/uiStore";

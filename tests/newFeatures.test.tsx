@@ -162,10 +162,10 @@ describe("RSS, GitHub activity, celestial sphere, and emoji pack domain modules"
       </>,
     );
 
-    expect(screen.getByRole("button", { name: "Share this page" }).getAttribute("aria-label")).toBe(
-      "Share this page",
+    expect(screen.getByRole("button", { name: "Share or copy page link" }).getAttribute("aria-label")).toBe(
+      "Share or copy page link",
     );
-    expect(screen.getByText("Pawpads & Accessories").textContent).toBe("Pawpads & Accessories");
+    expect(screen.getByText("pawpads_items.txt").textContent).toBe("pawpads_items.txt");
     expect(screen.getByText("NASA Fallback").textContent).toBe("NASA Fallback");
     expect(screen.getByText("WayVR").textContent).toBe("WayVR");
     const nasaBtn = screen.getAllByText("NASA")[0];

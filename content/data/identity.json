@@ -1,7 +1,7 @@
 {
   "identity": {
     "name": "Étoile",
-    "handle": "@porkyute",
+    "handle": "@porkyoot",
     "domain": "pig.is",
     "timeZone": "Europe/Paris",
     "streamSchedule": {
@@ -83,21 +83,21 @@
           "id": "twitch",
           "name": { "fr": "Twitch", "en": "Twitch" },
           "slug": "/twitch",
-          "targetUrl": "https://twitch.tv/porkyute",
+          "targetUrl": "https://twitch.tv/porkyoot",
           "iconId": "twitch"
         },
         {
           "id": "youtube",
           "name": { "fr": "YouTube", "en": "YouTube" },
           "slug": "/youtube",
-          "targetUrl": "https://youtube.com/@porkyute",
+          "targetUrl": "https://youtube.com/@porkyoot",
           "iconId": "youtube"
         },
         {
           "id": "tiktok",
           "name": { "fr": "TikTok", "en": "TikTok" },
           "slug": "/tiktok",
-          "targetUrl": "https://tiktok.com/@porkyute",
+          "targetUrl": "https://tiktok.com/@porkyoot",
           "iconId": "tiktok"
         }
       ]
@@ -109,14 +109,14 @@
           "id": "discord",
           "name": { "fr": "Discord", "en": "Discord" },
           "slug": "/discord",
-          "targetUrl": "https://discord.gg/porkyute",
+          "targetUrl": "https://discord.gg/porkyoot",
           "iconId": "discord"
         },
         {
           "id": "telegram",
           "name": { "fr": "Telegram", "en": "Telegram" },
           "slug": "/telegram",
-          "targetUrl": "https://t.me/porkyute",
+          "targetUrl": "https://t.me/porkyoot",
           "iconId": "telegram"
         }
       ],
@@ -124,7 +124,7 @@
         "id": "stickers",
         "name": { "fr": "Pack de Stickers Telegram", "en": "Telegram Sticker Pack" },
         "slug": "/stickers",
-        "targetUrl": "https://t.me/addstickers/porkyute",
+        "targetUrl": "https://t.me/addstickers/porkyoot",
         "iconId": "telegram"
       }
     },
@@ -135,28 +135,28 @@
           "id": "bsky",
           "name": { "fr": "Bluesky", "en": "Bluesky" },
           "slug": "/bsky",
-          "targetUrl": "https://bsky.app/profile/porkyute.bsky.social",
+          "targetUrl": "https://bsky.app/profile/porkyoot.bsky.social",
           "iconId": "bluesky"
         },
         {
           "id": "twitter",
           "name": { "fr": "Twitter / X", "en": "Twitter / X" },
           "slug": "/twitter",
-          "targetUrl": "https://x.com/porkyute",
+          "targetUrl": "https://x.com/porkyoot",
           "iconId": "x"
         },
         {
           "id": "fa",
           "name": { "fr": "Fur Affinity", "en": "Fur Affinity" },
           "slug": "/fa",
-          "targetUrl": "https://furaffinity.net/user/porkyute",
+          "targetUrl": "https://www.furaffinity.net/user/porkyoot",
           "iconId": "furaffinity"
         },
         {
           "id": "vrchat",
           "name": { "fr": "Profil VRChat", "en": "VRChat Profile" },
           "slug": "/vrchat",
-          "targetUrl": "https://vrchat.com/home/user/porkyute",
+          "targetUrl": "https://vrchat.com/home/user/porkyoot",
           "iconId": "vrchat"
         }
       ]

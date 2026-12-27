@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { SnackbarHost } from "../src/components/molecules/SnackbarHost";
 import { BlueskyMicroblogFeed } from "../src/components/organisms/BlueskyMicroblogFeed";
 import { ConstellationForceGraph } from "../src/components/organisms/ConstellationForceGraph";
 import { ProfileHeroCard } from "../src/components/organisms/ProfileHeroCard";
@@ -37,7 +38,9 @@ describe("Étoile's Hub Bento components and SiteTaskbar", () => {
     render(<ProfileHeroCard locale="fr" />);
 
     const heading = screen.getByRole("heading", { level: 1, name: "Étoile" });
-    expect(heading.className).toContain("hub-profile__etoileTitle");
+    expect(heading.className).toContain("hub-profile__etoileHeading");
+    expect(heading.querySelector(".hub-profile__etoileTitle")).not.toBeNull();
+    expect(heading.textContent).toContain("\u{1F31F}");
     expect(screen.getByText(/BOOP MA TRUFFE !/)).toBeTruthy();
     expect(screen.getByText(/Rondouillet, chaotique/)).toBeTruthy();
     expect(screen.queryByText(/Lance un sujet/)).toBeNull();
@@ -73,7 +76,12 @@ describe("Étoile's Hub Bento components and SiteTaskbar", () => {
       configurable: true,
     });
 
-    render(<ConstellationForceGraph entries={ENTRIES} initialLocale="fr" initialView="list" />);
+    render(
+      <>
+        <ConstellationForceGraph entries={ENTRIES} initialLocale="fr" initialView="list" />
+        <SnackbarHost initialLocale="fr" />
+      </>,
+    );
 
     expect(screen.getByText("constellation.exe")).toBeTruthy();
     expect(screen.getByText("STREAMING")).toBeTruthy();
@@ -111,7 +119,7 @@ describe("Étoile's Hub Bento components and SiteTaskbar", () => {
     );
 
     render(<BlueskyMicroblogFeed initialPosts={FALLBACK_BLUESKY_POSTS} initialLocale="en" />);
-    expect(screen.getByText("microblog.exe").textContent).toBe("microblog.exe");
+    expect(screen.getByText("microblog.txt").textContent).toBe("microblog.txt");
 
     await waitFor(() => {
       const freshPost = screen.getByText("Fresh post from Bluesky API!");

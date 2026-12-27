@@ -38,7 +38,7 @@
     },
     "brand": "Samsung",
     "brandId": "samsung",
-    "category": "compute",
+    "category": "displays",
     "color": "black",
     "iconName": "desktop_windows",
     "hotspotSlot": "flatMonitor",
@@ -71,7 +71,7 @@
     },
     "brand": "Samsung",
     "brandId": "samsung",
-    "category": "compute",
+    "category": "displays",
     "color": "black",
     "iconName": "panorama_horizontal",
     "hotspotSlot": "curvedMonitor",
@@ -163,13 +163,13 @@
   {
     "id": "logitech-mx-master-4",
     "name": {
-      "fr": "Souris Sans Fil MX Master 4 (Gris Clair)",
-      "en": "MX Master 4 Wireless Mouse (Pale Grey)"
+      "fr": "Souris Sans Fil MX Master 4 (Blanc)",
+      "en": "MX Master 4 Wireless Mouse (White)"
     },
     "brand": "Logitech",
     "brandId": "logitech",
     "category": "peripherals",
-    "color": "grey",
+    "color": "white",
     "iconName": "mouse",
     "hotspotSlot": "mouse",
     "features": {

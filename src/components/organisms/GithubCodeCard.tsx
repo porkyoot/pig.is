@@ -5,8 +5,9 @@ import type { TechEnrichedProject } from "../../domain/tech";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { resolveLanguageIconId } from "../../tokens/languageIcons";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { BrandIcon } from "../atoms/BrandIcon";
-import { Chip } from "../atoms/Chip";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
 
@@ -23,12 +24,14 @@ const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const GITHUB_PROFILE_URL = "https://github.com/porkyoot";
 
 const COPY = {
-  title: { fr: "github_activity.exe", en: "github_activity.exe" },
+  title: { fr: "github_activity.md", en: "github_activity.md" },
   subtitle: {
     fr: "Graphe d'activité & derniers projets (@porkyoot)",
     en: "Activity graph & latest projects (@porkyoot)",
   },
   ctaLabel: { fr: "Explorer @porkyoot sur GitHub", en: "Explore @porkyoot on GitHub" },
+  githubBadge: { fr: "GitHub", en: "GitHub" },
+  githubTooltip: { fr: "Ouvrir le profil GitHub @porkyoot", en: "Open @porkyoot GitHub profile" },
   updatedPrefix: { fr: "Màj", en: "Updated" },
   contribSuffix: { fr: "contributions sur l'année", en: "contributions in the last year" },
   graphAria: { fr: "Graphe de contributions GitHub de @porkyoot", en: "@porkyoot GitHub contribution graph" },
@@ -44,9 +47,23 @@ function RepoLanguageList({
 }) {
   return (
     <div className="hub-profile__chipsRow">
-      {languages.map((lang) => (
-        <Chip key={`${repoId}-${lang}`} label={lang} iconName="code" tone="secondary" />
-      ))}
+      {languages.map((lang) => {
+        const iconId = resolveLanguageIconId(lang);
+        return (
+          <span
+            key={`${repoId}-${lang}`}
+            className="pig-lang-badge"
+            {...(iconId !== undefined ? { "data-lang": iconId } : {})}
+          >
+            {iconId !== undefined ? (
+              <span className="pig-lang-badge__icon" data-lang={iconId} aria-hidden="true" />
+            ) : (
+              <Icon name="code" size="xs" />
+            )}
+            <span>{lang}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -112,6 +129,25 @@ function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonl
   );
 }
 
+function renderGithubHeaderAction(locale: Locale) {
+  const tip = t(COPY.githubTooltip, locale);
+  return (
+    <ActionTooltip text={tip} placement="bottom">
+      <a
+        href={GITHUB_PROFILE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pig-banner-action"
+        data-tone="secondary"
+        aria-label={tip}
+      >
+        <BrandIcon brandKey="github" size="sm" />
+        <span>{t(COPY.githubBadge, locale)}</span>
+      </a>
+    </ActionTooltip>
+  );
+}
+
 export function GithubCodeCard({
   projects,
   activity,
@@ -129,6 +165,7 @@ export function GithubCodeCard({
       subtitle={t(COPY.subtitle, locale)}
       iconName="code"
       tone="secondary"
+      trailing={renderGithubHeaderAction(locale)}
     >
       <div className={stackStyle}>
         {activity !== undefined && <ContributionHeatmap activity={activity} locale={locale} />}

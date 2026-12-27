@@ -79,12 +79,12 @@
   font-weight: 800;
 }
 
-/* Tech RSS Feed & GitHub Activity Graph Styles */
+/* Tech RSS Feed & GitHub Activity Graph Styles — Natural Document Scroll */
 
 .pig-tech-rssStage {
   position: relative;
   flex: 1 1 auto;
-  min-block-size: 30rem;
+  min-block-size: 0;
 }
 
 .pig-tech-rssList {
@@ -94,17 +94,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  max-block-size: 36rem;
-  overflow-y: auto;
-  padding-inline-end: 0.25rem;
-}
-
-@media (min-width: 68rem) {
-  .pig-tech-rssList {
-    position: absolute;
-    inset: 0;
-    max-block-size: none;
-  }
 }
 
 .pig-tech-rssItem {

@@ -17,66 +17,67 @@
   min-inline-size: 0;
 }
 
+.hub-bento__col--constellation {
+  min-block-size: var(--hub-constellation-mobile-h);
+}
+
 @media (min-width: 75rem) {
   .hub-bento {
     grid-template-columns: var(--hub-col-left) var(--hub-col-center) var(--hub-col-right);
-    align-items: stretch;
+    align-items: start;
   }
 
-  .candy-desktop--fit .hub-bento {
-    block-size: 100%;
-    min-block-size: 0;
-  }
-
-  .candy-desktop--fit .hub-bento__col {
-    block-size: 100%;
-    min-block-size: 0;
+  .hub-bento__col--constellation {
+    min-block-size: var(--hub-constellation-min-h);
   }
 
   .candy-desktop--fit .hub-bento__col > astro-island {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
-    min-block-size: 0;
   }
 
   .candy-desktop--fit .hub-bento__col .pig-card {
-    flex: 1 1 0;
-    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
   }
 
   .candy-desktop--fit .hub-bento__col .candy-window-card__body {
-    flex: 1 1 0;
-    min-block-size: 0;
     display: flex;
     flex-direction: column;
     padding: 1rem;
-    overflow-y: auto;
-  }
-
-  .candy-desktop--fit .hub-constellation__stage {
-    flex: 1 1 0;
-    block-size: auto;
-    min-block-size: 0;
-  }
-
-  .candy-desktop--fit .hub-feed__list {
-    flex: 1 1 0;
-    min-block-size: 0;
-    overflow-y: auto;
   }
 }
 
+.hub-profile__heroBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: visible;
+}
+
+.hub-profile__etoileHeading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding-block: 0.25rem 0.1rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow: visible;
+}
+
 .hub-profile__etoileTitle {
+  display: inline-block;
   margin: 0;
   font-family: var(--fonts-display);
-  font-size: clamp(2.15rem, 3vw, 2.75rem);
+  font-size: clamp(2.85rem, 4.2vw, 3.6rem);
   font-weight: 400;
-  line-height: 1.25;
-  padding-inline: 0.25rem;
+  line-height: 1.5;
+  padding-block: 0.45rem 0.2rem;
+  padding-inline: 0.4rem 0.55rem;
+  overflow: visible;
   background-image: var(--etoile-rainbow-gradient);
   background-size: 240% 100%;
   background-position: 0% 50%;
@@ -85,6 +86,19 @@
   color: transparent;
   filter: drop-shadow(var(--etoile-rainbow-shadow));
   animation: etoileRainbowShift 10s ease-in-out infinite;
+}
+
+.hub-profile__etoileStar {
+  display: inline-block;
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(var(--etoile-rainbow-shadow));
+}
+
+.hub-profile__handleRow {
+  display: flex;
+  justify-content: center;
 }
 
 @keyframes etoileRainbowShift {

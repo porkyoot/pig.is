@@ -18,9 +18,9 @@ const headerRowStyle = css({
 });
 
 const COPY = {
-  title: { fr: "iot_homelab.exe", en: "iot_homelab.exe" },
+  title: { fr: "iot_homelab.cfg", en: "iot_homelab.cfg" },
   subtitle: { fr: "IoT Bricolage & Homelab Server", en: "IoT Bricolage & Homelab Server" },
-  homelabTitle: { fr: "Homelab Server", en: "Homelab Server" },
+  homelabTitle: { fr: "docker_stack.sh", en: "docker_stack.sh" },
   homelabSubtitle: { fr: "Conteneurs Docker auto-hébergés", en: "Self-hosted Docker stack" },
   neonOn: { fr: "ON", en: "ON" },
   neonOff: { fr: "OFF", en: "OFF" },

@@ -6,7 +6,7 @@ import { pickLocalized } from "../../domain/siteContent";
 import { getHubCopy } from "../../i18n/hubCopy";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard, usePreferences } from "../../runtime/browserShell";
-import type { CandyStarSwatch } from "../../tokens/candyShapes";
+import { showSnackbar } from "../../runtime/snackbar";
 import { Badge } from "../atoms/Badge";
 import { Button } from "../atoms/Button";
 import { Card } from "../atoms/Card";
@@ -126,10 +126,9 @@ function renderPreviewHeader(title: string, species: string, fanartTag: string) 
 function renderPreviewFooter(args: {
   readonly paletteAria: string;
   readonly copyPrefix: string;
-  readonly copiedHex: string | null;
   readonly openAction: string;
   readonly openAria: string;
-  readonly onCopySwatch: (swatch: CandyStarSwatch) => void;
+  readonly onCopySwatch: (swatch: { readonly hexLabel: string }) => void;
 }) {
   return (
     <div className={footerRowStyle}>
@@ -137,7 +136,6 @@ function renderPreviewFooter(args: {
         ariaLabel={args.paletteAria}
         variant="compact"
         copyPrefix={args.copyPrefix}
-        copiedHex={args.copiedHex}
         onSelectSwatch={args.onCopySwatch}
       />
       <Button
@@ -199,13 +197,16 @@ export function CharacterRefPreviewCard({
   const copy = getHubCopy(prefs.locale);
   const resolvedSlides = slides ?? buildDefaultSlides(prefs.locale);
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const title = pickLocalized(refData.title, prefs.locale);
 
-  const handleCopySwatch = async (swatch: CandyStarSwatch) => {
+  const handleCopySwatch = async (swatch: { readonly hexLabel: string }) => {
     const ok = await copyTextToClipboard(swatch.hexLabel);
     if (ok) {
-      setCopiedHex(swatch.hexLabel);
+      showSnackbar({
+        text: `${swatch.hexLabel} ${copy.copiedSuffix}`,
+        iconName: "palette",
+        tone: "success",
+      });
     }
   };
 
@@ -223,7 +224,6 @@ export function CharacterRefPreviewCard({
         {renderPreviewFooter({
           paletteAria: copy.refPaletteAria,
           copyPrefix: copy.refCopySwatchPrefix,
-          copiedHex,
           openAction: copy.refOpenAction,
           openAria: copy.refOpenAria,
           onCopySwatch: (swatch) => {

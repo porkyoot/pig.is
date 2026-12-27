@@ -224,7 +224,7 @@ export const REF_CREDITS = {
   baseAvatarName: "AmaamaDaifukuDragons v1.0.3",
   defaultBoothUrl: "https://booth.pm/en/items/7793252",
   diyCredit: {
-    fr: "Fait maison (DIY) par Étoile (@porkyoot) avec outillage assisté / vibecode.",
-    en: "DIY by Étoile (@porkyoot) using custom assisted tooling & vibecode.",
+    fr: "Modèles et modifications 3D faits maison (DIY) par Étoile (@porkyoot), basés sur des avatars japonais (Booth), avec assistance technique / vibecode (rigging, hybridation, textures & shaders).",
+    en: "Homemade (DIY) 3D models and modifications by Étoile (@porkyoot), based on Japanese avatars (Booth), crafted with technical assistance / vibecode (rigging, hybridization, textures & shaders).",
   } satisfies LocalizedString,
 } as const;

@@ -1,8 +1,11 @@
 import type { GamingTone } from "./gaming";
 
+export type RssFeedLang = "fr" | "en";
+
 export type RssFeedSourceConfig = {
   readonly id: string;
   readonly name: string;
+  readonly lang?: RssFeedLang | undefined;
   readonly feedUrl: string;
   readonly siteUrl: string;
   readonly category: string;
@@ -16,6 +19,7 @@ export type RssFeedEntry = {
   readonly id: string;
   readonly sourceId: string;
   readonly sourceName: string;
+  readonly lang?: RssFeedLang | undefined;
   readonly category: string;
   readonly iconName: string;
   readonly tone: GamingTone;
@@ -123,6 +127,7 @@ function buildEntryFromBlock(block: string, index: number, source: RssFeedSource
       .replace(/[^a-z0-9]+/g, "-")}`,
     sourceId: source.id,
     sourceName: source.name,
+    lang: source.lang ?? "en",
     category: source.category,
     iconName: source.iconName,
     tone: source.tone,
@@ -153,6 +158,7 @@ export function buildFallbackFeedEntry(source: RssFeedSourceConfig): RssFeedEntr
     id: `${source.id}-fallback`,
     sourceId: source.id,
     sourceName: source.name,
+    lang: source.lang ?? "en",
     category: source.category,
     iconName: source.iconName,
     tone: source.tone,

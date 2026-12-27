@@ -9,10 +9,10 @@ const SKY_ITEMS = MARKINGS_AND_ACCESSORIES.filter(
 );
 
 const COPY = {
-  title: { fr: "Voûte Céleste & Constellations", en: "Celestial Sky Sphere & Constellations" },
+  title: { fr: "constellations.dat", en: "constellations.dat" },
   subtitle: {
-    fr: "6 constellations corporelles + étoile ventrale au cœur de la galaxie · Cliquer pour copier/enregistrer",
-    en: "6 body constellations + belly star in the spiral galaxy · Click to copy or save",
+    fr: "Voûte céleste · 6 constellations & étoile ventrale — cliquer pour copier/enregistrer",
+    en: "Celestial sky sphere · 6 constellations & belly star — click to copy or save",
   },
 } as const satisfies Record<string, LocalizedString>;
 

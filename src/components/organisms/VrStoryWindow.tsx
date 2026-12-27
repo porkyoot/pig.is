@@ -12,7 +12,7 @@ const textMutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const categoryStyle = css({ color: "primary", margin: "0" });
 
 const COPY = {
-  title: { fr: "vr_story.exe", en: "vr_story.exe" },
+  title: { fr: "vr_story.md", en: "vr_story.md" },
   subtitle: {
     fr: "Incarnation VR & Streaming natif sous Linux",
     en: "VR Embodiment & Native Linux Streaming",

@@ -1,6 +1,12 @@
 ---
+import boogalooLatin400Url from "@fontsource/boogaloo/files/boogaloo-latin-400-normal.woff2?url";
+import pacificoLatin400Url from "@fontsource/pacifico/files/pacifico-latin-400-normal.woff2?url";
+import snigletLatin400Url from "@fontsource/sniglet/files/sniglet-latin-400-normal.woff2?url";
+import snigletLatin800Url from "@fontsource/sniglet/files/sniglet-latin-800-normal.woff2?url";
+import recursiveLatinFullUrl from "@fontsource-variable/recursive/files/recursive-latin-full-normal.woff2?url";
 import "../../styles/theme-entry";
 import { css } from "../../styled-system/css";
+import { SnackbarHost } from "../components/molecules/SnackbarHost";
 import { SiteFooter } from "../components/organisms/SiteFooter";
 import { SiteTaskbar, type ActiveRouteId } from "../components/organisms/SiteTaskbar";
 import { getSiteCopy } from "../i18n/siteCopy";
@@ -25,6 +31,15 @@ const cardStyle = css({
   marginInline: "auto",
   padding: "8",
 });
+
+const PRELOADED_FONTS = [
+  "/fonts/DSEG7Classic-Bold.woff2",
+  pacificoLatin400Url,
+  snigletLatin400Url,
+  snigletLatin800Url,
+  boogalooLatin400Url,
+  recursiveLatinFullUrl,
+] as const;
 ---
 
 <head>
@@ -35,12 +50,13 @@ const cardStyle = css({
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalUrl} />
   <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+  {PRELOADED_FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
   <div class="pig-home-shell">
     <header class="pig-home-topbar">
-      <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:idle />
+      <SiteTaskbar activeRoute={activeRoute} initialLocale={locale} client:visible />
     </header>
     <main id="main-content">
       <article class={`${cardStyle} pig-glass-card editorial-prose`}>
@@ -49,4 +65,5 @@ const cardStyle = css({
     </main>
     <SiteFooter initialLocale={locale} client:visible />
   </div>
+  <SnackbarHost initialLocale={locale} client:visible />
 </body>

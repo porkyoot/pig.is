@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import * as THREE from "three";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { SnackbarHost } from "../src/components/molecules/SnackbarHost";
 import { CharacterRefSheet } from "../src/components/organisms/CharacterRefSheet";
 import { getModelPreset } from "../src/config/models";
 import { EXPRESSION_SHEET_ITEMS, MARKINGS_AND_ACCESSORIES } from "../src/config/refExpressionsCatalog";
@@ -100,12 +101,17 @@ describe("CharacterRefSheet interactive behavior", () => {
       configurable: true,
     });
 
-    render(<CharacterRefSheet initialLocale="fr" />);
+    render(
+      <>
+        <CharacterRefSheet initialLocale="fr" />
+        <SnackbarHost initialLocale="fr" />
+      </>,
+    );
 
     expect(screen.getByRole("heading", { level: 1, name: REF_BANNER_COPY.title })).toBeTruthy();
-    expect(screen.getByText(/RefTurnaroundViewer\.exe/)).toBeTruthy();
-    expect(screen.getByText(/ColorPaletteStars\.exe/)).toBeTruthy();
-    expect(screen.getByText(/Expressions\.exe/)).toBeTruthy();
+    expect(screen.getByText(/ref_turnaround\.exe/)).toBeTruthy();
+    expect(screen.getByText(/color_palette\.gpl/)).toBeTruthy();
+    expect(screen.getByText(/expressions\.dat/)).toBeTruthy();
     expect(screen.getByText(/AmaamaDaifukuDragons v1\.0\.3/)).toBeTruthy();
 
     // Toggle anatomical annotation pin (element-colored)

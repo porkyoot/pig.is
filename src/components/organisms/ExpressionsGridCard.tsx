@@ -5,7 +5,8 @@ import { EXPRESSION_SHEET_ITEMS, type ExpressionItem } from "../../config/refExp
 import type { Locale } from "../../i18n/translator";
 import { syncModalOpenState } from "../../runtime/dialogModal";
 import { type LocalizedString, t } from "../../stores/uiStore";
-import { Button } from "../atoms/Button";
+import { CloseButton } from "../atoms/CloseButton";
+import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
 const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3", padding: "5" });
@@ -23,7 +24,7 @@ const modalNavStyle = css({
 });
 
 const COPY = {
-  title: { fr: "Expressions.exe", en: "Expressions.exe" },
+  title: { fr: "expressions.dat", en: "expressions.dat" },
   subtitle: {
     fr: "12 expressions faciales — cliquer pour agrandir",
     en: "12 facial expressions — click to zoom",
@@ -37,20 +38,18 @@ const COPY = {
 function renderModalNav(index: number, locale: Locale, onStep: (delta: number) => void) {
   return (
     <div className={modalNavStyle}>
-      <Button
-        label={t(COPY.prev, locale)}
+      <IconButton
         ariaLabel={t(COPY.prev, locale)}
-        variant="tonal"
+        tone="secondary"
         iconName="chevron_left"
         onClick={() => onStep(-1)}
       />
       <span className={typography({ role: "mono" })}>
         {`${index + 1} / ${EXPRESSION_SHEET_ITEMS.length}`}
       </span>
-      <Button
-        label={t(COPY.next, locale)}
+      <IconButton
         ariaLabel={t(COPY.next, locale)}
-        variant="tonal"
+        tone="secondary"
         iconName="chevron_right"
         onClick={() => onStep(1)}
       />
@@ -78,13 +77,7 @@ function renderExpressionModal(args: {
         <div className={modalBodyStyle}>
           <div className={modalHeaderStyle}>
             <h3 className={typography({ role: "headline" })}>{t(item.label, locale)}</h3>
-            <Button
-              label={t(COPY.close, locale)}
-              ariaLabel={t(COPY.close, locale)}
-              variant="tonal"
-              iconName="close"
-              onClick={onClose}
-            />
+            <CloseButton ariaLabel={t(COPY.close, locale)} onClick={onClose} />
           </div>
           <img src={item.imageSrc} alt={t(item.label, locale)} className="pig-ref-dialog__img" />
           <p className={typography({ role: "body" })}>{t(item.note, locale)}</p>
@@ -110,7 +103,15 @@ function renderExpressionTile(
       aria-label={`${t(COPY.openPrefix, locale)}: ${label}`}
       onClick={() => onSelect(idx)}
     >
-      <img src={item.imageSrc} alt={label} className="pig-ref-exprCard__img" loading="lazy" />
+      <img
+        src={item.imageSrc}
+        alt={label}
+        width={256}
+        height={256}
+        className="pig-ref-exprCard__img"
+        loading="lazy"
+        decoding="async"
+      />
       <span>{label}</span>
     </button>
   );

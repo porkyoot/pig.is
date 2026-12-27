@@ -18,7 +18,7 @@ const titleGroupStyle = css({ display: "inline-flex", alignItems: "center", gap:
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "Arcade & Streams", en: "Arcade & Stream Archive" },
+  title: { fr: "arcade_archive.txt", en: "arcade_archive.txt" },
   subtitle: { fr: "Jeux en live & soirées multi", en: "Streamed & multiplayer nights" },
   listAria: { fr: "Jeux pratiqués en stream et soirées multi", en: "Streamed and multiplayer games" },
 } as const satisfies Record<string, LocalizedString>;

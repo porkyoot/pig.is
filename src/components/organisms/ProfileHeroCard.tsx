@@ -1,13 +1,14 @@
 import { M3eShape } from "@m3e/react/shape";
-import { useStore } from "@nanostores/react";
-import { useEffect, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import { HUB_PROFILE_DATA, type ProfileChipItem } from "../../config/hubProfile";
+import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
-import { $locale, initUiStore, t } from "../../stores/uiStore";
+import { showSnackbar } from "../../runtime/snackbar";
+import { t } from "../../stores/uiStore";
 import { parseCuteEmojiText } from "../../tokens/emojiPack";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Card } from "../atoms/Card";
 import { Chip } from "../atoms/Chip";
 import { EmojiGlyph } from "../atoms/EmojiGlyph";
@@ -16,21 +17,11 @@ import { SnoutButton } from "../molecules/SnoutButton";
 const cardBodyStyle = css({
   display: "flex",
   flexDirection: "column",
-  gap: "4",
+  gap: "3",
   padding: "5",
 });
 
-const headerRowStyle = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "2",
-});
-
 const bioStyle = typography({ role: "body" });
-
-const COPY_RESET_MS = 2200;
 
 function renderChipLeading(item: ProfileChipItem) {
   return (
@@ -72,83 +63,62 @@ function renderCuteBio(text: string) {
   );
 }
 
-function renderProfileHeader(args: {
-  readonly locale: Locale;
-  readonly copiedHandle: boolean;
-  readonly onCopyHandle: () => void;
-}) {
-  const { locale, copiedHandle, onCopyHandle } = args;
-  const suffix = t(HUB_PROFILE_DATA.copiedLabel, locale);
-  const handleLabel = copiedHandle ? `${HUB_PROFILE_DATA.handle} ${suffix}` : HUB_PROFILE_DATA.handle;
+function renderProfileHero(args: { readonly locale: Locale; readonly onCopyHandle: () => void }) {
+  const { locale, onCopyHandle } = args;
+  const copyAria = t(HUB_PROFILE_DATA.copyHandleAria, locale);
 
   return (
-    <div className={headerRowStyle}>
-      <h1
-        id="profile-hero-title"
-        className={`${typography({ role: "displayRainbow" })} hub-profile__etoileTitle`}
-      >
-        {HUB_PROFILE_DATA.name}
+    <div className="hub-profile__heroBlock">
+      <h1 id="profile-hero-title" className="hub-profile__etoileHeading">
+        <span className="hub-profile__etoileTitle">{HUB_PROFILE_DATA.name}</span>
+        <span className="hub-profile__etoileStar" aria-hidden="true">
+          {"\u{1F31F}"}
+        </span>
       </h1>
-      <div className="hub-profile__chipsRow">
-        <Chip
-          label={handleLabel}
-          tone="primary"
-          iconName="content_copy"
-          ariaLabel={t(HUB_PROFILE_DATA.copyHandleAria, locale)}
-          onClick={onCopyHandle}
+      <div className="hub-profile__visualRow">
+        <div className="hub-profile__cookieWrap">
+          <M3eShape name="9-sided-cookie" className="hub-profile__cookieShape">
+            <img
+              src={HUB_PROFILE_DATA.portraitSrc}
+              alt={t(HUB_PROFILE_DATA.portraitAlt, locale)}
+              className="hub-profile__cookieImg"
+              width={160}
+              height={160}
+            />
+          </M3eShape>
+        </div>
+        <SnoutButton
+          boopAriaLabel={t(HUB_PROFILE_DATA.snoutAria, locale)}
+          boopLabel={t(HUB_PROFILE_DATA.snoutCountUnit, locale)}
+          ctaLabel={t(HUB_PROFILE_DATA.snoutCta, locale)}
         />
       </div>
-    </div>
-  );
-}
-
-function renderProfileVisual(locale: Locale) {
-  return (
-    <div className="hub-profile__visualRow">
-      <div className="hub-profile__cookieWrap">
-        <M3eShape name="9-sided-cookie" className="hub-profile__cookieShape">
-          <img
-            src={HUB_PROFILE_DATA.portraitSrc}
-            alt={t(HUB_PROFILE_DATA.portraitAlt, locale)}
-            className="hub-profile__cookieImg"
-            width={160}
-            height={160}
+      <div className="hub-profile__handleRow">
+        <ActionTooltip text={copyAria}>
+          <Chip
+            label={HUB_PROFILE_DATA.handle}
+            tone="primary"
+            iconName="content_copy"
+            ariaLabel={copyAria}
+            onClick={onCopyHandle}
           />
-        </M3eShape>
+        </ActionTooltip>
       </div>
-      <SnoutButton
-        boopAriaLabel={t(HUB_PROFILE_DATA.snoutAria, locale)}
-        boopLabel={t(HUB_PROFILE_DATA.snoutCountUnit, locale)}
-        ctaLabel={t(HUB_PROFILE_DATA.snoutCta, locale)}
-      />
     </div>
   );
 }
 
-export function ProfileHeroCard({ locale }: { readonly locale?: Locale }) {
-  const storeLocale = useStore($locale);
-  const [hydrated, setHydrated] = useState(false);
-  const [copiedHandle, setCopiedHandle] = useState(false);
-
-  useEffect(() => {
-    initUiStore();
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!copiedHandle) {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setCopiedHandle(false), COPY_RESET_MS);
-    return () => window.clearTimeout(timer);
-  }, [copiedHandle]);
-
-  const activeLocale: Locale = hydrated ? storeLocale : (locale ?? storeLocale);
+export function ProfileHeroCard({ locale = "fr" }: { readonly locale?: Locale }) {
+  const activeLocale = useHydratedLocale(locale);
 
   const handleCopy = () => {
     void copyTextToClipboard(HUB_PROFILE_DATA.handle).then((ok) => {
       if (ok) {
-        setCopiedHandle(true);
+        showSnackbar({
+          text: `${HUB_PROFILE_DATA.handle} ${t(HUB_PROFILE_DATA.copiedLabel, activeLocale)}`,
+          iconName: "content_copy",
+          tone: "success",
+        });
       }
     });
   };
@@ -156,8 +126,7 @@ export function ProfileHeroCard({ locale }: { readonly locale?: Locale }) {
   return (
     <Card variant="glass" ariaLabelledBy="profile-hero-title">
       <div className={cardBodyStyle}>
-        {renderProfileHeader({ locale: activeLocale, copiedHandle, onCopyHandle: handleCopy })}
-        {renderProfileVisual(activeLocale)}
+        {renderProfileHero({ locale: activeLocale, onCopyHandle: handleCopy })}
         {renderChipGroup(HUB_PROFILE_DATA.pronounBadges, activeLocale)}
         {renderChipGroup(HUB_PROFILE_DATA.identityBadges, activeLocale)}
         {renderCuteBio(t(HUB_PROFILE_DATA.bio, activeLocale))}

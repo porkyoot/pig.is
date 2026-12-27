@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import type { ModelId } from "../../config/models";
 import type { GamingShowcaseChip, GamingTone } from "../../domain/gaming";
@@ -6,7 +5,9 @@ import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import { getHubCopy } from "../../i18n/hubCopy";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
+import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Chip } from "../atoms/Chip";
 import { type SceneControlsCopy, Showcase3DStage } from "../molecules/Showcase3DStage";
 import { WindowCard } from "./WindowCard";
@@ -15,12 +16,13 @@ const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
 
 const COPY = {
   tposeSubtitle: {
-    fr: "Modèle 3D T-Pose interactif sur socle étoile néon",
-    en: "Interactive T-Pose 3D model on neon star pedestal",
+    fr: "Modèle 3D fait maison basé sur un avatar japonais (assistance technique / vibecode)",
+    en: "Homemade 3D model based on a Japanese avatar (technical assistance / vibecode)",
   },
   resetCameraAria: { fr: "Réinitialiser la caméra 3D", en: "Reset 3D camera" },
   toggleRotateAria: { fr: "Activer ou mettre en pause la rotation auto", en: "Toggle auto-rotation" },
   fullscreenAria: { fr: "Basculer le mode plein écran", en: "Toggle fullscreen mode" },
+  copyPrefix: { fr: "Copier", en: "Copy" },
   copiedSuffix: { fr: "copié !", en: "copied!" },
   comingSoon: { fr: "BIENTÔT DISPONIBLE", en: "COMING SOON" },
 } as const satisfies Record<string, LocalizedString>;
@@ -54,10 +56,9 @@ function renderShowcaseChips(args: {
   readonly chips: readonly GamingShowcaseChip[] | undefined;
   readonly tone: GamingTone;
   readonly locale: Locale;
-  readonly copiedId: string | null;
-  readonly onCopy: (id: string, text: string) => void;
+  readonly onCopy: (label: string, text: string) => void;
 }) {
-  const { chips, tone, locale, copiedId, onCopy } = args;
+  const { chips, tone, locale, onCopy } = args;
   if (chips === undefined || chips.length === 0) {
     return null;
   }
@@ -65,18 +66,24 @@ function renderShowcaseChips(args: {
     <div className="hub-profile__chipsRow">
       {chips.map((chip) => {
         const text = t(chip.label, locale);
-        const label = copiedId === chip.id ? `${text} · ${t(COPY.copiedSuffix, locale)}` : text;
         const copyVal = chip.copyValue;
-        return (
+        const rendered = (
           <Chip
             key={chip.id}
-            label={label}
+            label={text}
             iconName={chip.iconName}
             tone={tone}
-            selected={copiedId === chip.id}
-            {...(copyVal !== undefined ? { onClick: () => onCopy(chip.id, copyVal) } : {})}
+            {...(copyVal !== undefined ? { onClick: () => onCopy(text, copyVal) } : {})}
           />
         );
+        if (copyVal !== undefined) {
+          return (
+            <ActionTooltip key={chip.id} text={`${t(COPY.copyPrefix, locale)} ${copyVal}`}>
+              {rendered}
+            </ActionTooltip>
+          );
+        }
+        return rendered;
       })}
     </div>
   );
@@ -108,17 +115,20 @@ function buildStageProps(props: Hub3DShowcaseProps, locale: Locale) {
 
 export function Hub3DShowcase(props: Hub3DShowcaseProps) {
   const locale = useHydratedLocale(props.initialLocale ?? "en");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const stage = <Showcase3DStage {...buildStageProps(props, locale)} />;
 
   if (props.windowTitle === undefined) {
     return stage;
   }
 
-  const handleCopyChip = (id: string, value: string) => {
+  const handleCopyChip = (label: string, value: string) => {
     void copyTextToClipboard(value).then((ok) => {
       if (ok) {
-        setCopiedId(id);
+        showSnackbar({
+          text: `${label} ${t(COPY.copiedSuffix, locale)}`,
+          iconName: "content_copy",
+          tone: "success",
+        });
       }
     });
   };
@@ -139,7 +149,6 @@ export function Hub3DShowcase(props: Hub3DShowcaseProps) {
           chips: props.chips,
           tone: windowTone,
           locale,
-          copiedId,
           onCopy: handleCopyChip,
         })}
       </div>

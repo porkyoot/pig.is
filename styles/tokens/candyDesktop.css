@@ -64,6 +64,47 @@
   --footer-chip-green: #1d7536;
   --footer-chip-blue: #1560a8;
   --footer-chip-divider: rgba(120, 92, 168, 0.28);
+
+  /* Unified Pink Close Button Tokens */
+  --pig-close-bg: linear-gradient(180deg, #ff99c8 0%, #ea4c89 55%, #c92a6a 100%);
+  --pig-close-bg-hover: linear-gradient(180deg, #ffb3d6 0%, #f5629a 55%, #d63878 100%);
+  --pig-close-border: rgba(255, 255, 255, 0.86);
+  --pig-close-ink: #fdf7fa;
+  --pig-close-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(125, 32, 69, 0.28),
+    0 5px 14px -4px rgba(201, 42, 106, 0.42);
+
+  /* Action Tooltip & Unified Snackbar Tokens */
+  --pig-tooltip-bg: linear-gradient(180deg, #2a2144 0%, #1d1633 100%);
+  --pig-tooltip-border: #f49ec3;
+  --pig-tooltip-ink: #faf4f9;
+  --pig-tooltip-shadow: 0 10px 24px -6px rgba(13, 10, 23, 0.42);
+
+  --pig-snackbar-bg: linear-gradient(135deg, rgba(255, 240, 248, 0.96) 0%, rgba(232, 247, 255, 0.96) 100%);
+  --pig-snackbar-border: #f49ec3;
+  --pig-snackbar-ink: #241b35;
+  --pig-snackbar-icon-success: #1d7536;
+  --pig-snackbar-icon-info: #0a61ae;
+  --pig-snackbar-icon-accent: #885501;
+  --pig-snackbar-shadow: 0 14px 32px -6px rgba(36, 27, 53, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Reusable SegmentedChip Palette Tokens */
+  --seg-chip-border: rgba(116, 101, 136, 0.34);
+  --seg-chip-shadow: 0 4px 12px -4px rgba(36, 27, 53, 0.16);
+  --seg-chip-right-bg: rgba(253, 249, 252, 0.88);
+  --seg-chip-right-ink: #241b35;
+  --seg-chip-pink-bg: #fad4e5;
+  --seg-chip-pink-ink: #3b091e;
+  --seg-chip-cyan-bg: #a8f4ff;
+  --seg-chip-cyan-ink: #072947;
+  --seg-chip-mint-bg: #c2f2b8;
+  --seg-chip-mint-ink: #0b2e09;
+  --seg-chip-gold-bg: #ffe29e;
+  --seg-chip-gold-ink: #332004;
+  --seg-chip-lavender-bg: #e4d8ff;
+  --seg-chip-lavender-ink: #2a1852;
+  --seg-chip-coral-bg: #ffd6cc;
+  --seg-chip-coral-ink: #4d170b;
 }
 
 [data-theme="dark"],
@@ -97,4 +138,42 @@
   --footer-chip-green: #8ef29e;
   --footer-chip-blue: #8ae5ff;
   --footer-chip-divider: rgba(196, 184, 240, 0.28);
+
+  --pig-close-bg: linear-gradient(180deg, #ff85bc 0%, #e04182 55%, #a8225a 100%);
+  --pig-close-bg-hover: linear-gradient(180deg, #ff9ec9 0%, #f05996 55%, #c2306c 100%);
+  --pig-close-border: rgba(255, 224, 240, 0.72);
+  --pig-close-ink: #fdf7fa;
+  --pig-close-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(59, 9, 30, 0.45),
+    0 6px 16px -4px rgba(0, 0, 0, 0.52);
+
+  --pig-tooltip-bg: linear-gradient(180deg, #322854 0%, #211a3a 100%);
+  --pig-tooltip-border: #f49ec3;
+  --pig-tooltip-ink: #faf4f9;
+  --pig-tooltip-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.62);
+
+  --pig-snackbar-bg: linear-gradient(135deg, rgba(46, 35, 74, 0.96) 0%, rgba(28, 36, 68, 0.96) 100%);
+  --pig-snackbar-border: #f49ec3;
+  --pig-snackbar-ink: #faf4f9;
+  --pig-snackbar-icon-success: #75c968;
+  --pig-snackbar-icon-info: #58d5e8;
+  --pig-snackbar-icon-accent: #ffc438;
+  --pig-snackbar-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --seg-chip-border: rgba(196, 184, 240, 0.32);
+  --seg-chip-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.45);
+  --seg-chip-right-bg: rgba(31, 27, 51, 0.88);
+  --seg-chip-right-ink: #faf4f9;
+  --seg-chip-pink-bg: #7d2045;
+  --seg-chip-pink-ink: #fad4e5;
+  --seg-chip-cyan-bg: #124b82;
+  --seg-chip-cyan-ink: #a8f4ff;
+  --seg-chip-mint-bg: #1c5418;
+  --seg-chip-mint-ink: #c2f2b8;
+  --seg-chip-gold-bg: #6e4403;
+  --seg-chip-gold-ink: #ffe29e;
+  --seg-chip-lavender-bg: #45317a;
+  --seg-chip-lavender-ink: #e9dfff;
+  --seg-chip-coral-bg: #7a2c1e;
+  --seg-chip-coral-ink: #ffd6cc;
 }

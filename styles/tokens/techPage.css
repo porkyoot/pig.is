@@ -1,4 +1,4 @@
-/* Tech Lab & Science Radar Tokens — ESP32 Neon Glow, Solarized Terminal & YouTube Play Overlay */
+/* Tech Lab & Science Radar Tokens — ESP32 Neon Glow, Solarized Terminal, Language Badges & YouTube Play Overlay */
 
 :root {
   --tech-card-bg: rgba(255, 255, 255, 0.78);
@@ -30,6 +30,46 @@
   --gh-level-2: rgba(117, 201, 104, 0.65);
   --gh-level-3: rgba(59, 181, 232, 0.82);
   --gh-level-4: #f49ec5;
+
+  /* Language Badge Specific Colors (Light) */
+  --lang-default-color: #4f4672;
+  --lang-default-bg: rgba(79, 70, 114, 0.12);
+  --lang-typescript-color: #1f65b3;
+  --lang-typescript-bg: rgba(49, 120, 198, 0.14);
+  --lang-javascript-color: #8c6a00;
+  --lang-javascript-bg: rgba(247, 223, 30, 0.24);
+  --lang-astro-color: #8f2ec4;
+  --lang-astro-bg: rgba(188, 82, 238, 0.15);
+  --lang-rust-color: #a83c17;
+  --lang-rust-bg: rgba(206, 66, 43, 0.14);
+  --lang-python-color: #265f8f;
+  --lang-python-bg: rgba(55, 118, 171, 0.15);
+  --lang-cplusplus-color: #004c87;
+  --lang-cplusplus-bg: rgba(0, 89, 156, 0.14);
+  --lang-csharp-color: #68217a;
+  --lang-csharp-bg: rgba(155, 79, 150, 0.16);
+  --lang-kotlin-color: #5e31db;
+  --lang-kotlin-bg: rgba(127, 82, 255, 0.15);
+  --lang-linux-color: #8a5a00;
+  --lang-linux-bg: rgba(252, 198, 36, 0.24);
+  --lang-webgl-color: #8f1111;
+  --lang-webgl-bg: rgba(153, 0, 0, 0.14);
+  --lang-hlsl-color: #563ec9;
+  --lang-hlsl-bg: rgba(108, 92, 231, 0.15);
+  --lang-go-color: #007799;
+  --lang-go-bg: rgba(0, 173, 216, 0.15);
+  --lang-shell-color: #2f7014;
+  --lang-shell-bg: rgba(78, 170, 37, 0.16);
+  --lang-html-color: #b83a16;
+  --lang-html-bg: rgba(227, 79, 38, 0.15);
+  --lang-css-color: #552882;
+  --lang-css-bg: rgba(102, 51, 153, 0.15);
+  --lang-docker-color: #0f6ab8;
+  --lang-docker-bg: rgba(36, 150, 237, 0.15);
+  --lang-react-color: #0b6f8f;
+  --lang-react-bg: rgba(97, 218, 251, 0.2);
+  --lang-svelte-color: #c22e00;
+  --lang-svelte-bg: rgba(255, 62, 0, 0.14);
 }
 
 [data-theme="dark"],
@@ -38,4 +78,118 @@
   --tech-card-bg-hover: rgba(38, 42, 82, 0.94);
   --tech-card-border: rgba(168, 244, 255, 0.22);
   --gh-level-0: rgba(168, 244, 255, 0.1);
+
+  /* Language Badge Specific Colors (Dark) */
+  --lang-default-color: #d6cff5;
+  --lang-default-bg: rgba(214, 207, 245, 0.14);
+  --lang-typescript-color: #7ab8ff;
+  --lang-typescript-bg: rgba(49, 120, 198, 0.24);
+  --lang-javascript-color: #ffe866;
+  --lang-javascript-bg: rgba(247, 223, 30, 0.18);
+  --lang-astro-color: #df9cff;
+  --lang-astro-bg: rgba(188, 82, 238, 0.24);
+  --lang-rust-color: #ff9c7a;
+  --lang-rust-bg: rgba(222, 165, 132, 0.2);
+  --lang-python-color: #82c4ff;
+  --lang-python-bg: rgba(55, 118, 171, 0.26);
+  --lang-cplusplus-color: #7cc4ff;
+  --lang-cplusplus-bg: rgba(0, 89, 156, 0.26);
+  --lang-csharp-color: #d69eff;
+  --lang-csharp-bg: rgba(155, 79, 150, 0.28);
+  --lang-kotlin-color: #bca6ff;
+  --lang-kotlin-bg: rgba(127, 82, 255, 0.24);
+  --lang-linux-color: #ffd966;
+  --lang-linux-bg: rgba(252, 198, 36, 0.2);
+  --lang-webgl-color: #ff8a8a;
+  --lang-webgl-bg: rgba(153, 0, 0, 0.28);
+  --lang-hlsl-color: #b7adff;
+  --lang-hlsl-bg: rgba(108, 92, 231, 0.26);
+  --lang-go-color: #70e2ff;
+  --lang-go-bg: rgba(0, 173, 216, 0.22);
+  --lang-shell-color: #8ee86b;
+  --lang-shell-bg: rgba(78, 170, 37, 0.22);
+  --lang-html-color: #ff9b7d;
+  --lang-html-bg: rgba(227, 79, 38, 0.24);
+  --lang-css-color: #cfa6ff;
+  --lang-css-bg: rgba(102, 51, 153, 0.26);
+  --lang-docker-color: #7cc8ff;
+  --lang-docker-bg: rgba(36, 150, 237, 0.24);
+  --lang-react-color: #80e5ff;
+  --lang-react-bg: rgba(97, 218, 251, 0.2);
+  --lang-svelte-color: #ff9575;
+  --lang-svelte-bg: rgba(255, 62, 0, 0.22);
+}
+
+/* Language SVG Mask Bindings */
+.pig-lang-badge__icon[data-lang="typescript"] {
+  -webkit-mask-image: url("/icons/languages/typescript.svg");
+  mask-image: url("/icons/languages/typescript.svg");
+}
+.pig-lang-badge__icon[data-lang="javascript"] {
+  -webkit-mask-image: url("/icons/languages/javascript.svg");
+  mask-image: url("/icons/languages/javascript.svg");
+}
+.pig-lang-badge__icon[data-lang="astro"] {
+  -webkit-mask-image: url("/icons/languages/astro.svg");
+  mask-image: url("/icons/languages/astro.svg");
+}
+.pig-lang-badge__icon[data-lang="rust"] {
+  -webkit-mask-image: url("/icons/languages/rust.svg");
+  mask-image: url("/icons/languages/rust.svg");
+}
+.pig-lang-badge__icon[data-lang="python"] {
+  -webkit-mask-image: url("/icons/languages/python.svg");
+  mask-image: url("/icons/languages/python.svg");
+}
+.pig-lang-badge__icon[data-lang="cplusplus"] {
+  -webkit-mask-image: url("/icons/languages/cplusplus.svg");
+  mask-image: url("/icons/languages/cplusplus.svg");
+}
+.pig-lang-badge__icon[data-lang="csharp"] {
+  -webkit-mask-image: url("/icons/languages/csharp.svg");
+  mask-image: url("/icons/languages/csharp.svg");
+}
+.pig-lang-badge__icon[data-lang="kotlin"] {
+  -webkit-mask-image: url("/icons/languages/kotlin.svg");
+  mask-image: url("/icons/languages/kotlin.svg");
+}
+.pig-lang-badge__icon[data-lang="linux"] {
+  -webkit-mask-image: url("/icons/languages/linux.svg");
+  mask-image: url("/icons/languages/linux.svg");
+}
+.pig-lang-badge__icon[data-lang="webgl"] {
+  -webkit-mask-image: url("/icons/languages/webgl.svg");
+  mask-image: url("/icons/languages/webgl.svg");
+}
+.pig-lang-badge__icon[data-lang="hlsl"] {
+  -webkit-mask-image: url("/icons/languages/hlsl.svg");
+  mask-image: url("/icons/languages/hlsl.svg");
+}
+.pig-lang-badge__icon[data-lang="go"] {
+  -webkit-mask-image: url("/icons/languages/go.svg");
+  mask-image: url("/icons/languages/go.svg");
+}
+.pig-lang-badge__icon[data-lang="shell"] {
+  -webkit-mask-image: url("/icons/languages/shell.svg");
+  mask-image: url("/icons/languages/shell.svg");
+}
+.pig-lang-badge__icon[data-lang="html"] {
+  -webkit-mask-image: url("/icons/languages/html.svg");
+  mask-image: url("/icons/languages/html.svg");
+}
+.pig-lang-badge__icon[data-lang="css"] {
+  -webkit-mask-image: url("/icons/languages/css.svg");
+  mask-image: url("/icons/languages/css.svg");
+}
+.pig-lang-badge__icon[data-lang="docker"] {
+  -webkit-mask-image: url("/icons/languages/docker.svg");
+  mask-image: url("/icons/languages/docker.svg");
+}
+.pig-lang-badge__icon[data-lang="react"] {
+  -webkit-mask-image: url("/icons/languages/react.svg");
+  mask-image: url("/icons/languages/react.svg");
+}
+.pig-lang-badge__icon[data-lang="svelte"] {
+  -webkit-mask-image: url("/icons/languages/svelte.svg");
+  mask-image: url("/icons/languages/svelte.svg");
 }

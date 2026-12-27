@@ -208,7 +208,10 @@ export function RefTurnaroundViewer({ locale }: { readonly locale: Locale }) {
             <img
               src={activePose.imageSrc}
               alt={t(activePose.label, locale)}
+              width={640}
+              height={768}
               className="pig-ref-turnaroundImg"
+              decoding="async"
             />
           )}
           {showAnnotations &&

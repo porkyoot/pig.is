@@ -92,7 +92,7 @@ afterEach(() => {
 });
 
 describe("Setup & VR Command Center components", () => {
-  test("renders desk_view.exe in SSR with local Day/Night map and supports grey color filter", () => {
+  test("renders desk_view.exe in SSR with local Day/Night map and supports displays and white filters", () => {
     const html = renderToStaticMarkup(
       <SetupShowcase
         catalog={BILINGUAL_SETUP_CATALOG}
@@ -106,16 +106,27 @@ describe("Setup & VR Command Center components", () => {
     expect(html).toContain(SETUP_MAP_NIGHT_SRC);
     expect(html).toContain("Tous (23)");
     expect(html).toContain("Rose &amp; Or");
-    expect(html).toContain("Gris");
+    expect(html).toContain("Écrans");
     expect(html).not.toContain("m.media-amazon.com");
     expect(html).not.toContain("aliexpress-media.com");
 
-    const greyItems = filterSetupItems(getLocalizedSetupCatalog("fr"), {
+    const catalog = getLocalizedSetupCatalog("fr");
+    const whiteItems = filterSetupItems(catalog, {
       category: "all",
-      color: "grey",
+      color: "white",
       query: "",
     });
-    expect(greyItems.map((item) => item.id)).toEqual(["logitech-mx-master-4"]);
+    expect(whiteItems.map((item) => item.id)).toContain("logitech-mx-master-4");
+
+    const displayItems = filterSetupItems(catalog, {
+      category: "displays",
+      color: "all",
+      query: "",
+    });
+    expect(displayItems.map((item) => item.id)).toEqual([
+      "samsung-4k-flat-monitor",
+      "samsung-odyssey-g55t-34",
+    ]);
   });
 
   test("renders VR Story 4 cards and Solarized Dark system_env.sh terminal with live locale switch", () => {
@@ -144,8 +155,8 @@ describe("Setup & VR Command Center components", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Bigscreen Beyond 1" }).textContent).toBe(
       "Bigscreen Beyond 1",
     );
-    expect(screen.getByText("vr_story.exe").textContent).toBe("vr_story.exe");
-    expect(screen.getByText("fastfetch · fish").textContent).toBe("fastfetch · fish");
+    expect(screen.getByText("vr_story.md").textContent).toBe("vr_story.md");
+    expect(screen.getByText("fastfetch.sh").textContent).toBe("fastfetch.sh");
     expect(screen.getByText("systeminfo").textContent).toBe("systeminfo");
     expect(screen.getByText("CachyOS (Arch Linux)").textContent).toBe("CachyOS (Arch Linux)");
     expect(screen.getByText("Google Pixel 10 Pro XL (GrapheneOS)").textContent).toBe(

@@ -45,6 +45,46 @@
   --ref-dialog-backdrop: rgba(11, 14, 35, 0.72);
   --ref-dialog-bg: rgba(250, 244, 249, 0.96);
   --ref-dialog-border: rgba(244, 158, 195, 0.65);
+
+  /* Colorful Fanart & 3D Credits Accents (Light) */
+  --ref-fanart-rule-pink-bg: linear-gradient(
+    135deg,
+    rgba(244, 158, 197, 0.24) 0%,
+    rgba(255, 240, 248, 0.78) 100%
+  );
+  --ref-fanart-rule-pink-border: rgba(198, 73, 118, 0.34);
+  --ref-fanart-rule-pink-badge: #f49ec5;
+  --ref-fanart-rule-pink-ink: #3b091e;
+  --ref-fanart-rule-gold-bg: linear-gradient(
+    135deg,
+    rgba(255, 196, 56, 0.24) 0%,
+    rgba(255, 250, 232, 0.82) 100%
+  );
+  --ref-fanart-rule-gold-border: rgba(168, 108, 0, 0.34);
+  --ref-fanart-rule-gold-badge: #ffc438;
+  --ref-fanart-rule-gold-ink: #332004;
+  --ref-fanart-rule-cyan-bg: linear-gradient(
+    135deg,
+    rgba(88, 213, 232, 0.22) 0%,
+    rgba(232, 248, 255, 0.82) 100%
+  );
+  --ref-fanart-rule-cyan-border: rgba(38, 127, 212, 0.34);
+  --ref-fanart-rule-cyan-badge: #a8f4ff;
+  --ref-fanart-rule-cyan-ink: #072947;
+  --ref-fanart-credit-base-bg: linear-gradient(
+    135deg,
+    rgba(244, 158, 197, 0.18) 0%,
+    rgba(168, 244, 255, 0.2) 100%
+  );
+  --ref-fanart-credit-base-border: rgba(198, 73, 118, 0.38);
+  --ref-fanart-credit-base-accent: #c64976;
+  --ref-fanart-credit-diy-bg: linear-gradient(
+    135deg,
+    rgba(117, 201, 96, 0.18) 0%,
+    rgba(255, 224, 138, 0.22) 100%
+  );
+  --ref-fanart-credit-diy-border: rgba(61, 136, 53, 0.38);
+  --ref-fanart-credit-diy-accent: #257a1f;
 }
 
 [data-theme="dark"],
@@ -62,4 +102,36 @@
   --ref-expr-card-border: rgba(168, 244, 255, 0.24);
   --ref-dialog-bg: rgba(26, 25, 52, 0.96);
   --ref-dialog-border: rgba(168, 244, 255, 0.42);
+
+  /* Colorful Fanart & 3D Credits Accents (Dark) */
+  --ref-fanart-rule-pink-bg: linear-gradient(
+    135deg,
+    rgba(198, 73, 118, 0.24) 0%,
+    rgba(44, 28, 58, 0.74) 100%
+  );
+  --ref-fanart-rule-pink-border: rgba(244, 158, 197, 0.42);
+  --ref-fanart-rule-pink-badge: #7d2045;
+  --ref-fanart-rule-pink-ink: #fad4e5;
+  --ref-fanart-rule-gold-bg: linear-gradient(135deg, rgba(255, 196, 56, 0.2) 0%, rgba(46, 38, 52, 0.74) 100%);
+  --ref-fanart-rule-gold-border: rgba(255, 196, 56, 0.42);
+  --ref-fanart-rule-gold-badge: #6e4403;
+  --ref-fanart-rule-gold-ink: #ffe29e;
+  --ref-fanart-rule-cyan-bg: linear-gradient(135deg, rgba(88, 213, 232, 0.2) 0%, rgba(24, 38, 66, 0.74) 100%);
+  --ref-fanart-rule-cyan-border: rgba(168, 244, 255, 0.42);
+  --ref-fanart-rule-cyan-badge: #124b82;
+  --ref-fanart-rule-cyan-ink: #a8f4ff;
+  --ref-fanart-credit-base-bg: linear-gradient(
+    135deg,
+    rgba(198, 73, 118, 0.22) 0%,
+    rgba(38, 127, 212, 0.2) 100%
+  );
+  --ref-fanart-credit-base-border: rgba(244, 158, 197, 0.45);
+  --ref-fanart-credit-base-accent: #f49ec5;
+  --ref-fanart-credit-diy-bg: linear-gradient(
+    135deg,
+    rgba(117, 201, 96, 0.2) 0%,
+    rgba(255, 196, 56, 0.18) 100%
+  );
+  --ref-fanart-credit-diy-border: rgba(117, 201, 96, 0.45);
+  --ref-fanart-credit-diy-accent: #8ef297;
 }

@@ -185,6 +185,7 @@
 }
 
 .pig-ref-dialog {
+  margin: auto;
   padding: 0;
   border-radius: var(--radii-extra-large);
   border: var(--border-widths-thick) solid var(--ref-dialog-border);
@@ -192,6 +193,9 @@
   color: var(--md-sys-color-on-surface);
   max-inline-size: 32rem;
   inline-size: calc(100% - 2rem);
+  max-block-size: 90dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .pig-ref-dialog::backdrop {

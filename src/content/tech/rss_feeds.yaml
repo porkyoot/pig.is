@@ -1,65 +1,405 @@
 # ==============================================================================
 # Tech & Science RSS Feeds — Easy to edit!
-# Add, remove, or reorder feeds below. Each entry supports standard RSS 2.0
-# and Atom feeds (including YouTube channel feeds and GitHub releases.atom).
+# Each entry supports RSS 2.0 / Atom feeds (including YouTube channel feeds).
+# Note: Linus Tech Tips is intentionally excluded from this radar.
 # ==============================================================================
+
+# --- English / International Sources (lang: en) ---
 
 - id: anton-petrov
   name: "Anton Petrov"
+  lang: "en"
   feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCciQ8wFcVoIIMi-lfu8-cjQ"
   siteUrl: "https://www.youtube.com/@whatdamath"
   category: "Space & Science"
   iconName: "rocket_launch"
   tone: "primary"
-  maxItems: 4
+  maxItems: 3
   fallbackTitle: "Daily Space & Science Discoveries with Anton Petrov"
 
-- id: two-minute-papers
-  name: "Two Minute Papers"
-  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
-  siteUrl: "https://www.youtube.com/@TwoMinutePapers"
-  category: "AI & Graphics"
-  iconName: "psychology"
+- id: astrum
+  name: "Astrum"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UC-9b7aDP6ZN0coj9-xFnrtw"
+  siteUrl: "https://www.youtube.com/@astrumspace"
+  category: "Space & Science"
+  iconName: "rocket_launch"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Deep-Dive Space & Astronomy Documentaries by Astrum"
+
+- id: kurzgesagt
+  name: "Kurzgesagt – In a Nutshell"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q"
+  siteUrl: "https://www.youtube.com/@kurzgesagt"
+  category: "Science & Big Ideas"
+  iconName: "science"
   tone: "accent"
-  maxItems: 4
-  fallbackTitle: "Latest AI & Graphics Research Papers Explained"
+  maxItems: 3
+  fallbackTitle: "Optimistic Nihilism, Science & Universe Explainers"
 
 - id: pbs-space-time
   name: "PBS Space Time"
+  lang: "en"
   feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UC7_gcs09iThXybpVgjHZ_7g"
   siteUrl: "https://www.youtube.com/@pbsspacetime"
   category: "Astrophysics"
   iconName: "public"
   tone: "secondary"
-  maxItems: 4
+  maxItems: 3
   fallbackTitle: "Deep-Dive Astrophysics & Cosmology"
+
+- id: cosmos-elementary
+  name: "cosmos:elementary"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCBTUsDJaEqU-1rWBW1F0oog"
+  siteUrl: "https://www.youtube.com/@Cosmos_elementary"
+  category: "Astrophysics"
+  iconName: "public"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Cosmology, Physics & Space Visualizations"
+
+- id: dr-becky
+  name: "Dr. Becky"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYNbYGl89UUowy8oXkipC-Q"
+  siteUrl: "https://www.youtube.com/@DrBecky"
+  category: "Astrophysics"
+  iconName: "auto_awesome"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Astrophysics News, Black Holes & Night Sky Updates"
+
+- id: minute-earth
+  name: "MinuteEarth"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCeiYXex_fwgYDonaTcSIk6w"
+  siteUrl: "https://www.youtube.com/@MinuteEarth"
+  category: "Earth & Biology"
+  iconName: "eco"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "Science & Stories About Our Awesome Planet"
+
+- id: the-thought-emporium
+  name: "The Thought Emporium"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCV5vCi3jPJdURZwAOO_FNfQ"
+  siteUrl: "https://www.youtube.com/@thethoughtemporium"
+  category: "Bio & DIY Science"
+  iconName: "biotech"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "DIY Biology, Engineering & Experimental Lab Projects"
+
+- id: the-action-lab
+  name: "The Action Lab"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UC1VLQPn9cYSqx8plbk9RxxQ"
+  siteUrl: "https://www.youtube.com/@TheActionLab"
+  category: "Physics & Experiments"
+  iconName: "science"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Hands-On Physics & Extreme Science Experiments"
+
+- id: two-minute-papers
+  name: "Two Minute Papers"
+  lang: "en"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+  siteUrl: "https://www.youtube.com/@TwoMinutePapers"
+  category: "AI & Graphics"
+  iconName: "psychology"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Latest AI & Graphics Research Papers Explained"
 
 - id: nasa-news
   name: "NASA"
+  lang: "en"
   feedUrl: "https://www.nasa.gov/rss/dyn/breaking_news.rss"
   siteUrl: "https://www.nasa.gov/news/"
   category: "NASA"
   iconName: "satellite_alt"
   tone: "secondary"
-  maxItems: 4
+  maxItems: 3
   fallbackTitle: "NASA Missions, JWST & Space Exploration Updates"
+
+- id: github-blog
+  name: "GitHub"
+  lang: "en"
+  feedUrl: "https://github.blog/feed/"
+  siteUrl: "https://github.blog/"
+  category: "Dev & Open Source"
+  iconName: "code"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "The GitHub Blog — Engineering, AI & Open Source"
+
+- id: tldr
+  name: "TLDR"
+  lang: "en"
+  feedUrl: "https://tldr.tech/api/rss/tech"
+  siteUrl: "https://tldr.tech/"
+  category: "Tech Digest"
+  iconName: "bolt"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "TLDR Daily Tech, Dev & Startup Briefing"
+
+- id: import-ai
+  name: "Import AI"
+  lang: "en"
+  feedUrl: "https://importai.substack.com/feed"
+  siteUrl: "https://importai.substack.com/"
+  category: "AI Research"
+  iconName: "psychology"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Import AI — Weekly AI Policy & Research Newsletter"
+
+- id: console-dev
+  name: "Console.dev"
+  lang: "en"
+  feedUrl: "https://console.dev/rss.xml"
+  siteUrl: "https://console.dev/"
+  category: "DevTools"
+  iconName: "terminal"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Console.dev — Curated Developer Tools & Betas"
 
 - id: home-assistant
   name: "Home Assistant"
+  lang: "en"
   feedUrl: "https://www.home-assistant.io/atom.xml"
   siteUrl: "https://www.home-assistant.io/blog/"
   category: "Smart Home"
   iconName: "home_iot_device"
   tone: "tertiary"
-  maxItems: 4
+  maxItems: 3
   fallbackTitle: "Open Home & Home Assistant Releases"
 
 - id: esphome
   name: "ESPHome"
+  lang: "en"
   feedUrl: "https://github.com/esphome/esphome/releases.atom"
   siteUrl: "https://esphome.io/"
   category: "IoT & ESP32"
   iconName: "memory"
   tone: "tertiary"
-  maxItems: 4
+  maxItems: 3
   fallbackTitle: "ESPHome Firmware Releases & Microcontroller Updates"
+
+# --- Sources Francophones (lang: fr) ---
+
+- id: astronogeek
+  name: "AstronoGeek"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UC5X4e8ScZI2AFd_vkjSoyoQ"
+  siteUrl: "https://www.youtube.com/@AstronoGeek"
+  category: "Spatial & Astrophysique"
+  iconName: "rocket_launch"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Astronomie, astrophysique et esprit critique avec AstronoGeek"
+
+- id: hugo-lisoir
+  name: "Hugo Lisoir"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCDC6DBi0kRp6Jk21xqfvFLA"
+  siteUrl: "https://www.youtube.com/@HugoLisoir"
+  category: "Spatial & Astrophysique"
+  iconName: "rocket_launch"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Dernières Nouvelles des Étoiles et actualité spatiale"
+
+- id: le-sense-of-wonder
+  name: "Le Sense of Wonder"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCjsHDXUU3BjBCG7OaCbNDyQ"
+  siteUrl: "https://www.youtube.com/@LeSenseOfWonder"
+  category: "Spatial & Astrophysique"
+  iconName: "auto_awesome"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Astrophysique et cosmologie — Le Sense of Wonder"
+
+- id: ca-se-passe-la-haut
+  name: "Ça Se Passe Là-Haut"
+  lang: "fr"
+  feedUrl: "https://www.ca-se-passe-la-haut.fr/feeds/posts/default?alt=rss"
+  siteUrl: "https://www.ca-se-passe-la-haut.fr/"
+  category: "Spatial & Astrophysique"
+  iconName: "public"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Actualités quotidiennes d'astrophysique et d'astronomie"
+
+- id: esa-france
+  name: "ESA France"
+  lang: "fr"
+  feedUrl: "https://www.esa.int/fr/rss/france.rss"
+  siteUrl: "https://www.esa.int/Space_in_Member_States/France"
+  category: "Spatial & Astrophysique"
+  iconName: "satellite_alt"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Agence Spatiale Européenne — Actualités en français"
+
+- id: cnes
+  name: "CNES"
+  lang: "fr"
+  feedUrl: "https://cnes.fr/rss.xml"
+  siteUrl: "https://cnes.fr/"
+  category: "Spatial & Astrophysique"
+  iconName: "satellite_alt"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Centre National d'Études Spatiales — Missions & lancements"
+
+- id: ciel-et-espace
+  name: "Ciel & Espace"
+  lang: "fr"
+  feedUrl: "https://www.cieletespace.fr/rss.xml"
+  siteUrl: "https://www.cieletespace.fr/"
+  category: "Spatial & Astrophysique"
+  iconName: "auto_awesome"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Ciel & Espace — Astronomie, exploration spatiale & observations"
+
+- id: hacf
+  name: "HACF"
+  lang: "fr"
+  feedUrl: "https://www.hacf.fr/rss/"
+  siteUrl: "https://www.hacf.fr/"
+  category: "Domotique & Libre"
+  iconName: "home_iot_device"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "Home Assistant Communauté Francophone — Guides & actus"
+
+- id: journal-du-hacker-blog
+  name: "Journal du hacker (Blog)"
+  lang: "fr"
+  feedUrl: "https://blog.journalduhacker.net/feed.php?rss/categorie7"
+  siteUrl: "https://blog.journalduhacker.net/index.php?categorie7/liens-hebdomadaires"
+  category: "Domotique & Libre"
+  iconName: "rss_feed"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "Liens intéressants de la semaine — Le Blog du Journal du hacker"
+
+- id: linuxfr-depeches
+  name: "LinuxFr.org"
+  lang: "fr"
+  feedUrl: "https://linuxfr.org/news.atom"
+  siteUrl: "https://linuxfr.org/news"
+  category: "Domotique & Libre"
+  iconName: "terminal"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "LinuxFr.org — Dépêches modérées Linux & Logiciel Libre"
+
+- id: balade-mentale
+  name: "Balade Mentale"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCS_7tplUgzJG4DhA16re5Yg"
+  siteUrl: "https://www.youtube.com/@BaladeMentale"
+  category: "Sciences & Esprit Critique"
+  iconName: "science"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Voyages scientifiques, cosmologie & curiosités — Balade Mentale"
+
+- id: hygiene-mentale
+  name: "Hygiène Mentale"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCMFcMhePnH4onVHt2-ItPZw"
+  siteUrl: "https://www.youtube.com/@HygieneMentale"
+  category: "Sciences & Esprit Critique"
+  iconName: "psychology"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Zététique, méthode scientifique & esprit critique"
+
+- id: scienceclic
+  name: "ScienceClic"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCV6uM3y-8TeO7JlCtcEN-Bg"
+  siteUrl: "https://www.youtube.com/@ScienceClic"
+  category: "Sciences & Esprit Critique"
+  iconName: "public"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Physique théorique, relativité & animations scientifiques"
+
+- id: science-etonnante
+  name: "ScienceÉtonnante"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCaNlbnghtwlsGF-KzAFThqA"
+  siteUrl: "https://www.youtube.com/@ScienceEtonnante"
+  category: "Sciences & Esprit Critique"
+  iconName: "science"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Physique, maths, informatique & biologie par David Louapre"
+
+- id: passe-science
+  name: "Passe-Science"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCsz9DiwPtgDvxJ-njWnieZw"
+  siteUrl: "https://www.youtube.com/@PasseScience"
+  category: "Sciences & Esprit Critique"
+  iconName: "science"
+  tone: "secondary"
+  maxItems: 3
+  fallbackTitle: "Physique fondamentale, mécanique quantique & mathématiques"
+
+- id: scilabus
+  name: "Scilabus"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCeR8BYZS7IHYjk_9Mh5JgkA"
+  siteUrl: "https://www.youtube.com/@scilabus"
+  category: "Sciences & Esprit Critique"
+  iconName: "biotech"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "Curiosités scientifiques, biomécanique & expériences par Viviane Lalande"
+
+- id: deus-ex-silicium
+  name: "Deus Ex Silicium"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCH6ppHEvV3_WIXEwmhv9HEg"
+  siteUrl: "https://www.youtube.com/@DeusExSilicium"
+  category: "Électronique, Ingénierie & IA"
+  iconName: "memory"
+  tone: "primary"
+  maxItems: 3
+  fallbackTitle: "Électronique, microélectronique & rétro-ingénierie matérielle"
+
+- id: monsieur-bidouille
+  name: "Monsieur Bidouille"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCSULDz1yaHLVQWHpm4g_GHA"
+  siteUrl: "https://www.youtube.com/@monsieurbidouille"
+  category: "Électronique, Ingénierie & IA"
+  iconName: "build"
+  tone: "tertiary"
+  maxItems: 3
+  fallbackTitle: "Ingénierie, énergie, infrastructures & culture maker"
+
+- id: monsieur-phi
+  name: "Monsieur Phi"
+  lang: "fr"
+  feedUrl: "https://www.youtube.com/feeds/videos.xml?channel_id=UCqA8H22FwgBVcF3GJpp0MQw"
+  siteUrl: "https://www.youtube.com/@MonsieurPhi"
+  category: "Électronique, Ingénierie & IA"
+  iconName: "psychology"
+  tone: "accent"
+  maxItems: 3
+  fallbackTitle: "Philosophie des sciences, épistémologie & réflexions sur l'IA"

@@ -16,7 +16,7 @@ const channelStyle = css({ display: "inline-flex", alignItems: "center", gap: "1
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "youtube_radar.exe", en: "youtube_radar.exe" },
+  title: { fr: "youtube_radar.txt", en: "youtube_radar.txt" },
   subtitle: { fr: "Chaînes Science & IA favorites", en: "Favorite Science & AI Channels" },
   playLabel: { fr: "Lire (sans cookies)", en: "Play (no-cookie)" },
   playAriaPrefix: {

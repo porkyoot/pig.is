@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { SnackbarHost } from "../src/components/molecules/SnackbarHost";
 import { ArcadeStreamArchiveCard } from "../src/components/organisms/ArcadeStreamArchiveCard";
 import { GamingBanner } from "../src/components/organisms/GamingBanner";
 import { GamingHandlesCard } from "../src/components/organisms/GamingHandlesCard";
@@ -127,14 +128,15 @@ describe("Gaming Corner interactive components", () => {
         <NintendoSwitchConnectCard data={SAMPLE_NINTENDO} initialLocale="fr" />
         <GamingHandlesCard profiles={SAMPLE_PROFILES} playstyleTags={SAMPLE_TAGS} initialLocale="fr" />
         <ArcadeStreamArchiveCard games={SAMPLE_GAMES} initialLocale="fr" />
+        <SnackbarHost initialLocale="fr" />
       </>,
     );
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("ÉTOILE'S ARCADE & GAMING CORNER");
     expect(screen.getByText("Modèle ACNH en attente").textContent).toBe("Modèle ACNH en attente");
     expect(screen.getByText(pendingAcnhPath).textContent).toBe(pendingAcnhPath);
-    expect(screen.getByText("gaming_profiles.exe").textContent).toBe("gaming_profiles.exe");
-    expect(screen.getByText("Arcade & Streams").textContent).toBe("Arcade & Streams");
+    expect(screen.getByText("gaming_profiles.dat").textContent).toBe("gaming_profiles.dat");
+    expect(screen.getByText("arcade_archive.txt").textContent).toBe("arcade_archive.txt");
     expect(screen.getByText("Explorations cosy").textContent).toBe("Explorations cosy");
 
     fireEvent.click(screen.getByRole("button", { name: "Copier le Code Ami Nintendo Switch" }));

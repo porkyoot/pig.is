@@ -141,6 +141,7 @@ describe("buildFallbackFeedEntry & sortRssEntriesNewestFirst", () => {
       id: "nasa-fallback",
       sourceId: "nasa",
       sourceName: "NASA",
+      lang: "en",
       category: "Space",
       iconName: "rocket_launch",
       tone: "tertiary",

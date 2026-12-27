@@ -7,6 +7,8 @@ import "./animation-utility-presets.css";
 import "./candy-glass.css";
 import "./candy-hub.css";
 import "./candy-xp.css";
+import "./candy-controls.css";
+import "./segmented-chip.css";
 import "./candy-stars.css";
 import "./m3e-overrides.css";
 import "./candy-taskbar.css";

@@ -16,6 +16,7 @@ import {
   setTheme,
   t,
 } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { AnimationDecorator } from "../atoms/AnimationDecorator";
 import { Switch } from "../atoms/Switch";
 import { TwitchLiveIndicator } from "../atoms/TwitchLiveIndicator";
@@ -59,6 +60,21 @@ function useParisClock(timeZone: string, locale: Locale): string {
   return clock;
 }
 
+function renderLocaleSwitch(isFrench: boolean, ariaLabel: string, onChange: (fr: boolean) => void) {
+  return (
+    <ActionTooltip text={ariaLabel} placement="bottom">
+      <Switch
+        checked={isFrench}
+        ariaLabel={ariaLabel}
+        background={<AnimationDecorator preset="channel-map" active={isFrench} />}
+        handleContent={<AnimationDecorator preset="locale-flag-orb" active={isFrench} speed="fast" />}
+        transitionHandleContent={<AnimationDecorator preset="channel-plane" active={isFrench} speed="fast" />}
+        onChange={onChange}
+      />
+    </ActionTooltip>
+  );
+}
+
 function TaskbarTraySwitches({
   locale,
   isDark,
@@ -70,6 +86,8 @@ function TaskbarTraySwitches({
 }) {
   const siteCopy = getSiteCopy(locale);
   const isFrench = locale === "fr";
+  const themeLabel = isDark ? siteCopy.toggleToLight : siteCopy.toggleToDark;
+  const auroraLabel = t(AURORA_FX_ARIA, locale);
 
   const handleThemeChange = (dark: boolean) => {
     const next = dark ? "dark" : "light";
@@ -86,28 +104,25 @@ function TaskbarTraySwitches({
   return (
     <div className={trayControlsStyle}>
       <TwitchLiveIndicator />
-      <Switch
-        checked={isDark}
-        ariaLabel={isDark ? siteCopy.toggleToLight : siteCopy.toggleToDark}
-        background={<AnimationDecorator preset="celestial-sky" active={isDark} />}
-        handleContent={<AnimationDecorator preset="celestial-orb" active={isDark} />}
-        onChange={handleThemeChange}
-      />
-      <Switch
-        checked={auroraFx}
-        ariaLabel={t(AURORA_FX_ARIA, locale)}
-        background={<AnimationDecorator preset="aurora-waves" active={auroraFx} />}
-        handleContent={<AnimationDecorator preset="sparkle-burst" active={auroraFx} />}
-        onChange={(enabled) => setAuroraFx(enabled)}
-      />
-      <Switch
-        checked={isFrench}
-        ariaLabel={siteCopy.switchLocaleAria}
-        background={<AnimationDecorator preset="channel-map" active={isFrench} />}
-        handleContent={<AnimationDecorator preset="locale-flag-orb" active={isFrench} speed="fast" />}
-        transitionHandleContent={<AnimationDecorator preset="channel-plane" active={isFrench} speed="fast" />}
-        onChange={handleLocaleChange}
-      />
+      <ActionTooltip text={themeLabel} placement="bottom">
+        <Switch
+          checked={isDark}
+          ariaLabel={themeLabel}
+          background={<AnimationDecorator preset="celestial-sky" active={isDark} />}
+          handleContent={<AnimationDecorator preset="celestial-orb" active={isDark} />}
+          onChange={handleThemeChange}
+        />
+      </ActionTooltip>
+      <ActionTooltip text={auroraLabel} placement="bottom">
+        <Switch
+          checked={auroraFx}
+          ariaLabel={auroraLabel}
+          background={<AnimationDecorator preset="aurora-waves" active={auroraFx} />}
+          handleContent={<AnimationDecorator preset="sparkle-burst" active={auroraFx} />}
+          onChange={(enabled) => setAuroraFx(enabled)}
+        />
+      </ActionTooltip>
+      {renderLocaleSwitch(isFrench, siteCopy.switchLocaleAria, handleLocaleChange)}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import {
 } from "../../domain/constellationGraph";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
+import { showSnackbar } from "../../runtime/snackbar";
 import { $locale, $theme, initUiStore, type LocalizedString, t } from "../../stores/uiStore";
 import { Button } from "../atoms/Button";
 import { ConstellationCanvasStage } from "../molecules/ConstellationCanvasStage";
@@ -34,22 +35,7 @@ const HINT_COPY: LocalizedString = {
   en: "Hover any bubble to freeze it, then click to open or copy.",
 };
 const COPIED_PREFIX: LocalizedString = { fr: "Copié :", en: "Copied:" };
-
-const TOAST_MS = 2600;
-
-function useAutoDismissToast() {
-  const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (toast === null) {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setToast(null), TOAST_MS);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
-  return { toast, showToast: setToast };
-}
+const OPENING_PREFIX: LocalizedString = { fr: "Ouverture :", en: "Opening:" };
 
 function executeSatelliteAction(
   node: ConstellationGraphNode,
@@ -57,11 +43,17 @@ function executeSatelliteAction(
   onCopy: (text: string, label: string) => void,
 ) {
   const action = resolveSatelliteAction(node);
+  const label = t(node.label, locale);
   if (action.kind === "copy") {
-    onCopy(action.text, t(node.label, locale));
+    onCopy(action.text, label);
     return;
   }
   if (action.kind === "external") {
+    showSnackbar({
+      text: `${t(OPENING_PREFIX, locale)} ${label}`,
+      iconName: "open_in_new",
+      tone: "info",
+    });
     window.open(action.url, "_blank", "noopener,noreferrer");
     return;
   }
@@ -71,10 +63,12 @@ function executeSatelliteAction(
 }
 
 function renderViewToggle(viewMode: "graph" | "list", locale: Locale, onToggle: () => void) {
+  const toggleAria = t(TOGGLE_ARIA, locale);
   return (
     <Button
       label={t(viewMode === "graph" ? LIST_TOGGLE_LABEL : GRAPH_TOGGLE_LABEL, locale)}
-      ariaLabel={t(TOGGLE_ARIA, locale)}
+      ariaLabel={toggleAria}
+      tooltip={toggleAria}
       variant="candy"
       className="hub-constellation__viewToggle"
       iconName={viewMode === "graph" ? "view_list" : "hub"}
@@ -119,7 +113,6 @@ export function ConstellationForceGraph({
   const theme = useStore($theme);
   const [hydrated, setHydrated] = useState(false);
   const [viewMode, setViewMode] = useState<"graph" | "list">(initialView);
-  const { toast, showToast } = useAutoDismissToast();
 
   useEffect(() => {
     initUiStore();
@@ -131,11 +124,15 @@ export function ConstellationForceGraph({
     (text: string, label: string) => {
       void copyTextToClipboard(text).then((ok) => {
         if (ok) {
-          showToast(`${t(COPIED_PREFIX, locale)} ${label} (${text})`);
+          showSnackbar({
+            text: `${t(COPIED_PREFIX, locale)} ${label} (${text})`,
+            iconName: "content_copy",
+            tone: "success",
+          });
         }
       });
     },
-    [locale, showToast],
+    [locale],
   );
 
   return (
@@ -149,11 +146,6 @@ export function ConstellationForceGraph({
       )}
     >
       {renderConstellationBody({ viewMode, entries, locale, theme, onCopyText: handleCopyText })}
-      {toast !== null && (
-        <output className="hub-constellation__toast" aria-live="polite">
-          {toast}
-        </output>
-      )}
     </WindowCard>
   );
 }

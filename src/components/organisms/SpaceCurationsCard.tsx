@@ -9,6 +9,7 @@ import { type LocalizedString, t } from "../../stores/uiStore";
 import { Badge } from "../atoms/Badge";
 import { Button } from "../atoms/Button";
 import { Chip } from "../atoms/Chip";
+import { CloseButton } from "../atoms/CloseButton";
 import { WindowCard } from "./WindowCard";
 
 const headerRowStyle = css({
@@ -21,7 +22,7 @@ const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3",
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "space_finds.exe", en: "space_finds.exe" },
+  title: { fr: "space_finds.md", en: "space_finds.md" },
   subtitle: { fr: "Télescopes spatiaux & découvertes", en: "Space Telescopes & Web Curations" },
   openPrefix: { fr: "Inspecter la découverte", en: "Inspect space find" },
   sourceCta: { fr: "Source officielle NASA / ESA", en: "Official NASA / ESA Source" },
@@ -72,13 +73,7 @@ function renderSpaceModal(args: {
         <div className={modalBodyStyle}>
           <div className={headerRowStyle}>
             <h3 className={typography({ role: "headline" })}>{label}</h3>
-            <Button
-              label={t(COPY.close, locale)}
-              ariaLabel={t(COPY.close, locale)}
-              variant="tonal"
-              iconName="close"
-              onClick={onClose}
-            />
+            <CloseButton ariaLabel={t(COPY.close, locale)} onClick={onClose} />
           </div>
           <img src={item.image} alt={label} className="pig-ref-dialog__img" />
           <Badge label={item.observatory} tone="primary" variant="glass" />

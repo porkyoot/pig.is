@@ -7,8 +7,6 @@ import { Badge } from "../atoms/Badge";
 import { Card } from "../atoms/Card";
 import { SetupLegendItem } from "../molecules/SetupLegendItem";
 
-const mapColStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
-
 const canvasStyle = css({
   position: "relative",
   width: "full",
@@ -51,7 +49,12 @@ function scrollLegendItemIntoContainer(
   container: HTMLDivElement | null,
   target: HTMLDivElement | null,
 ): void {
-  if (container === null || target === null || typeof container.scrollTo !== "function") {
+  if (
+    container === null ||
+    target === null ||
+    typeof container.scrollTo !== "function" ||
+    container.scrollHeight <= container.clientHeight + 2
+  ) {
     return;
   }
   const topOffset = target.offsetTop - container.offsetTop;
@@ -118,7 +121,7 @@ function renderMapStage(args: {
   readonly onSelect: (item: SetupItem) => void;
 }) {
   return (
-    <div className={mapColStyle}>
+    <div className="pig-setup-mapCol">
       <div className={canvasStyle}>
         <img
           src={args.mapSrc}

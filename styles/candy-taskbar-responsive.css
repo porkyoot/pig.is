@@ -1,5 +1,11 @@
 /* Candy XP Taskbar — Responsive Breakpoints & Reduced Motion */
 
+.candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__rail {
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+  max-block-size: 2.75rem;
+}
+
 @media (max-width: 74rem) {
   .candy-xp-taskbar__root[data-orientation="horizontal"] {
     flex-wrap: wrap;
@@ -12,7 +18,7 @@
     inline-size: 3.9rem;
     block-size: 3.9rem;
     --m3e-button-small-container-height: 3.9rem;
-    --m3e-button-small-label-text-line-height: 3.9rem;
+    --m3e-button-small-label-text-line-height: 1;
     margin-block: -0.55rem;
     margin-inline-start: -0.25rem;
   }
@@ -25,6 +31,8 @@
   .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__rail {
     flex-wrap: wrap;
     flex: 1 1 auto;
+    block-size: auto;
+    max-block-size: none;
   }
 
   .candy-xp-taskbar__root[data-orientation="horizontal"] .candy-xp-taskbar__tray {
@@ -45,7 +53,7 @@
     inline-size: 3.4rem;
     block-size: 3.4rem;
     --m3e-button-small-container-height: 3.4rem;
-    --m3e-button-small-label-text-line-height: 3.4rem;
+    --m3e-button-small-label-text-line-height: 1;
     margin-block: -0.25rem;
   }
 
@@ -58,7 +66,7 @@
     inline-size: 3.9rem;
     block-size: 3.9rem;
     --m3e-button-small-container-height: 3.9rem;
-    --m3e-button-small-label-text-line-height: 3.9rem;
+    --m3e-button-small-label-text-line-height: 1;
     margin-block: -0.55rem;
     margin-inline-start: -0.25rem;
   }
@@ -150,6 +158,12 @@
   --m3e-nav-item-active-container-color: var(--xp-nav-setup-active-bg);
   --m3e-nav-item-active-icon-color: var(--xp-nav-setup-active-ink);
   --m3e-nav-item-active-label-text-color: var(--xp-nav-setup-active-ink);
+}
+
+/* Reserve stable width for 7-segment clock to prevent horizontal shift on hydration */
+.candy-xp-taskbar__clock {
+  min-inline-size: 3.6rem;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

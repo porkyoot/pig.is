@@ -127,6 +127,14 @@
   box-shadow: var(--night-sky-panel-shadow-morning);
 }
 
+.night-sky-controls__toggleButton {
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: visible;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
 .night-sky-controls__modeButton[data-active="true"] {
   border-color: var(--night-sky-panel-accent-night);
   background-color: var(--night-sky-panel-border-night);

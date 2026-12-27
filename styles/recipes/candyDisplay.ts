@@ -107,11 +107,12 @@ export const windowCardRecipe = defineSlotRecipe({
     },
     titleText: {
       margin: "0",
+      fontFamily: "mono",
       textStyle: "titleEmphasized",
     },
     subtitle: {
       margin: "0",
-      fontFamily: "mono",
+      fontFamily: "body",
       textStyle: "label",
     },
     body: {

@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import type { GamingNintendoData } from "../../domain/gaming";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
+import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
@@ -21,8 +22,11 @@ const handleRowStyle = css({ display: "inline-flex", alignItems: "center", gap: 
 const acnhBoxStyle = css({ display: "flex", flexDirection: "column", gap: "1" });
 
 const COPY = {
-  title: { fr: "Nintendo Switch Connect", en: "Nintendo Switch Connect" },
-  subtitle: { fr: "Code Ami & Île Animal Crossing", en: "Friend Code & Animal Crossing Island" },
+  title: { fr: "switch_connect.dat", en: "switch_connect.dat" },
+  subtitle: {
+    fr: "Nintendo Switch · Code Ami & Île ACNH",
+    en: "Nintendo Switch · Friend Code & ACNH Island",
+  },
   friendCodeLabel: { fr: "Code Ami Switch", en: "Switch Friend Code" },
   copyFriendAria: { fr: "Copier le Code Ami Nintendo Switch", en: "Copy Nintendo Switch Friend Code" },
   copyDreamAria: { fr: "Copier le Dream ID ACNH", en: "Copy ACNH Dream ID" },
@@ -32,8 +36,6 @@ const COPY = {
   islandPrefix: { fr: "Île ACNH :", en: "ACNH Island:" },
   copiedToast: { fr: "Copié :", en: "Copied:" },
 } as const satisfies Record<string, LocalizedString>;
-
-const TOAST_MS = 2400;
 
 function renderJoyCon(side: "left" | "right") {
   const isLeft = side === "left";
@@ -57,30 +59,37 @@ function renderJoyCon(side: "left" | "right") {
 }
 
 function renderAcnhCodes(data: GamingNintendoData, locale: Locale, onCopy: (value: string) => void) {
+  const dreamAria = t(COPY.copyDreamAria, locale);
+  const creatorAria = t(COPY.copyCreatorAria, locale);
+
   return (
     <div className={acnhBoxStyle}>
       <p className={`${typography({ role: "label" })} pig-switch-screen__muted`}>
         {`${t(COPY.islandPrefix, locale)} ${data.islandName} · ${t(data.nativeFruit, locale)}`}
       </p>
-      <button
-        type="button"
-        className="pig-switch-codeBtn"
-        aria-label={t(COPY.copyDreamAria, locale)}
-        onClick={() => onCopy(data.dreamAddress)}
-      >
-        <span>{`${t(COPY.dreamLabel, locale)}: ${data.dreamAddress}`}</span>
-        <Icon name="bedtime" size="sm" />
-      </button>
-      {data.creatorId !== undefined && (
+      <ActionTooltip text={dreamAria}>
         <button
           type="button"
           className="pig-switch-codeBtn"
-          aria-label={t(COPY.copyCreatorAria, locale)}
-          onClick={() => onCopy(data.creatorId ?? "")}
+          aria-label={dreamAria}
+          onClick={() => onCopy(data.dreamAddress)}
         >
-          <span>{`${t(COPY.creatorLabel, locale)}: ${data.creatorId}`}</span>
-          <Icon name="brush" size="sm" />
+          <span>{`${t(COPY.dreamLabel, locale)}: ${data.dreamAddress}`}</span>
+          <Icon name="bedtime" size="sm" />
         </button>
+      </ActionTooltip>
+      {data.creatorId !== undefined && (
+        <ActionTooltip text={creatorAria}>
+          <button
+            type="button"
+            className="pig-switch-codeBtn"
+            aria-label={creatorAria}
+            onClick={() => onCopy(data.creatorId ?? "")}
+          >
+            <span>{`${t(COPY.creatorLabel, locale)}: ${data.creatorId}`}</span>
+            <Icon name="brush" size="sm" />
+          </button>
+        </ActionTooltip>
       )}
     </div>
   );
@@ -92,6 +101,8 @@ function renderSwitchScreen(args: {
   readonly onCopy: (value: string) => void;
 }) {
   const { data, locale, onCopy } = args;
+  const friendAria = t(COPY.copyFriendAria, locale);
+
   return (
     <div className="pig-switch-bezel">
       <div className="pig-switch-screen">
@@ -105,15 +116,17 @@ function renderSwitchScreen(args: {
           </span>
         </div>
 
-        <button
-          type="button"
-          className="pig-switch-codeBtn"
-          aria-label={t(COPY.copyFriendAria, locale)}
-          onClick={() => onCopy(data.friendCode)}
-        >
-          <span>{data.friendCode}</span>
-          <Icon name="content_copy" size="sm" />
-        </button>
+        <ActionTooltip text={friendAria}>
+          <button
+            type="button"
+            className="pig-switch-codeBtn"
+            aria-label={friendAria}
+            onClick={() => onCopy(data.friendCode)}
+          >
+            <span>{data.friendCode}</span>
+            <Icon name="content_copy" size="sm" />
+          </button>
+        </ActionTooltip>
 
         {renderAcnhCodes(data, locale, onCopy)}
       </div>
@@ -129,20 +142,15 @@ export function NintendoSwitchConnectCard({
   readonly initialLocale?: Locale;
 }) {
   const locale = useHydratedLocale(initialLocale);
-  const [copiedValue, setCopiedValue] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (copiedValue === null) {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setCopiedValue(null), TOAST_MS);
-    return () => window.clearTimeout(timer);
-  }, [copiedValue]);
 
   const handleCopy = (value: string) => {
     void copyTextToClipboard(value).then((ok) => {
       if (ok) {
-        setCopiedValue(value);
+        showSnackbar({
+          text: `${t(COPY.copiedToast, locale)} ${value}`,
+          iconName: "content_copy",
+          tone: "success",
+        });
       }
     });
   };
@@ -161,12 +169,6 @@ export function NintendoSwitchConnectCard({
           {renderJoyCon("right")}
         </div>
         <p className={typography({ role: "body" })}>{t(data.statusNote, locale)}</p>
-        {copiedValue !== null && (
-          <output className="pig-ref-toast" aria-live="polite">
-            <Icon name="check_circle" size="sm" filled />
-            <span>{`${t(COPY.copiedToast, locale)} ${copiedValue}`}</span>
-          </output>
-        )}
       </div>
     </WindowCard>
   );

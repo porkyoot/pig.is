@@ -33,7 +33,7 @@ const metaRowStyle = css({
 const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "art_gallery.exe", en: "art_gallery.exe" },
+  title: { fr: "art_gallery.dat", en: "art_gallery.dat" },
   subtitle: {
     fr: "Galerie 2D · Commissions, VRChat, FurAffinity & deviantArt",
     en: "2D Art Gallery · Commissions, VRChat, FurAffinity & deviantArt",

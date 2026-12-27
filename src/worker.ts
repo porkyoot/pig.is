@@ -16,6 +16,10 @@ const NEGOTIATED_PATHS: Readonly<Record<string, string>> = {
   "/about/": "/about/",
 };
 
+const HTML_CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=86400";
+const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
+const MEDIA_CACHE_CONTROL = "public, max-age=2592000, stale-while-revalidate=86400";
+
 function hasLegacyLocalePrefix(pathname: string): boolean {
   const first = pathname.split("/").filter((part) => part.length > 0)[0];
   return isLocale(first);
@@ -25,10 +29,36 @@ function buildVariantPath(locale: Locale, canonicalRoute: string): string {
   return `/i18n-variants/${locale}${canonicalRoute}`;
 }
 
+function resolveAssetCacheControl(pathname: string): string | null {
+  if (pathname.startsWith("/_astro/") || pathname.startsWith("/fonts/")) {
+    return IMMUTABLE_CACHE_CONTROL;
+  }
+  if (
+    pathname.startsWith("/icons/") ||
+    pathname.startsWith("/images/") ||
+    pathname.startsWith("/models/") ||
+    pathname.startsWith("/textures/")
+  ) {
+    return MEDIA_CACHE_CONTROL;
+  }
+  return null;
+}
+
 async function serveNotFound(url: URL, env: Env): Promise<Response> {
   const assetRes = await env.ASSETS.fetch(new URL("/404.html", url));
   const headers = new Headers(assetRes.headers);
   return new Response(assetRes.body, { status: 404, headers });
+}
+
+async function serveStaticAsset(request: Request, pathname: string, env: Env): Promise<Response> {
+  const upstream = await env.ASSETS.fetch(request);
+  const cacheControl = resolveAssetCacheControl(pathname);
+  if (cacheControl === null || upstream.headers.has("Cache-Control")) {
+    return upstream;
+  }
+  const headers = new Headers(upstream.headers);
+  headers.set("Cache-Control", cacheControl);
+  return new Response(upstream.body, { status: upstream.status, headers });
 }
 
 export default {
@@ -49,7 +79,7 @@ export default {
     const canonicalRoute = Object.hasOwn(NEGOTIATED_PATHS, pathname) ? NEGOTIATED_PATHS[pathname] : undefined;
 
     if (canonicalRoute === undefined) {
-      return env.ASSETS.fetch(request);
+      return serveStaticAsset(request, pathname, env);
     }
 
     const preferredLocale = negotiateLocale({
@@ -62,6 +92,7 @@ export default {
     const headers = new Headers(upstream.headers);
     headers.set("Content-Language", preferredLocale);
     headers.set("Vary", "Accept-Language, Cookie");
+    headers.set("Cache-Control", HTML_CACHE_CONTROL);
 
     return new Response(upstream.body, {
       status: upstream.status,

@@ -86,6 +86,14 @@ function resolveAuroraValue(stored: string | null, domAurora: string | undefined
 export function setLocale(locale: Locale): void {
   $locale.set(locale);
   writeStorage(PREFERENCE_KEYS.locale, locale);
+  if (typeof window !== "undefined" && "cookieStore" in window) {
+    void window.cookieStore.set({
+      name: PREFERENCE_KEYS.locale,
+      value: locale,
+      path: "/",
+      sameSite: "lax",
+    });
+  }
   applyLocaleToDom(locale);
   emitPreferencesChange();
 }

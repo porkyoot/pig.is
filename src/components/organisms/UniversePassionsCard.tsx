@@ -37,7 +37,7 @@ export function UniversePassionsCard({ locale = "en" }: { readonly locale?: Loca
   }));
 
   return (
-    <WindowCard title={copy.loreTitle} subtitle={copy.loreSubtitle} iconName="auto_awesome" tone="secondary">
+    <WindowCard title={copy.loreSubtitle} subtitle={copy.loreTitle} iconName="auto_awesome" tone="secondary">
       <div className={stackStyle}>
         <SegmentedChoice
           ariaLabel={copy.loreTabsAria}

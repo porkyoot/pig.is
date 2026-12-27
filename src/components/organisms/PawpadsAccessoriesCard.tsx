@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import { MARKINGS_AND_ACCESSORIES, type MarkingDetailItem } from "../../config/refExpressionsCatalog";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { Icon } from "../atoms/Icon";
+import { FlatConstellationDialog } from "../molecules/FlatConstellationDialog";
 import { WindowCard } from "./WindowCard";
 
 const PAWPAD_ITEMS = MARKINGS_AND_ACCESSORIES.filter(
@@ -25,13 +27,14 @@ const descStyle = css({
 });
 
 const COPY = {
-  title: { fr: "Coussinets & Accessoires", en: "Pawpads & Accessories" },
+  title: { fr: "pawpads_items.txt", en: "pawpads_items.txt" },
   subtitle: {
-    fr: "Carte scindée · Coussinets lumineux & accessoires signature",
-    en: "Split card · Glowing pawpads & signature accessories",
+    fr: "Coussinets lumineux & accessoires signature — cliquer pour inspecter / enregistrer",
+    en: "Glowing pawpads & signature accessories — click to inspect or save",
   },
   pawpadsHeading: { fr: "Coussinets (Pawpads)", en: "Pawpads" },
   accessoriesHeading: { fr: "Accessoires", en: "Accessories" },
+  inspectPrefix: { fr: "Inspecter en grand", en: "Inspect closeup" },
 } as const satisfies Record<string, LocalizedString>;
 
 function renderSplitColumn(args: {
@@ -39,6 +42,7 @@ function renderSplitColumn(args: {
   readonly heading: string;
   readonly items: readonly MarkingDetailItem[];
   readonly locale: Locale;
+  readonly onSelect: (item: MarkingDetailItem) => void;
 }) {
   return (
     <section className="pig-ref-splitCol" aria-label={args.heading}>
@@ -47,28 +51,43 @@ function renderSplitColumn(args: {
         <span>{args.heading}</span>
       </h3>
       <div className="pig-ref-splitList">
-        {args.items.map((item) => (
-          <article key={item.id} className="pig-ref-splitTile">
-            <div className="pig-ref-splitThumb">
-              <img
-                src={item.imageSrc}
-                alt={t(item.label, args.locale)}
-                className="pig-ref-splitImg"
-                loading="lazy"
-              />
-            </div>
-            <strong className={typography({ role: "label" })}>{t(item.label, args.locale)}</strong>
-            <p className={`${typography({ role: "label" })} ${descStyle}`}>
-              {t(item.description, args.locale)}
-            </p>
-          </article>
-        ))}
+        {args.items.map((item) => {
+          const label = t(item.label, args.locale);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className="pig-ref-splitTile pig-ref-splitTile--interactive"
+              aria-label={`${t(COPY.inspectPrefix, args.locale)} : ${label}`}
+              onClick={() => args.onSelect(item)}
+            >
+              <span className="pig-ref-splitThumb">
+                <img
+                  src={item.imageSrc}
+                  alt={label}
+                  width={240}
+                  height={240}
+                  className="pig-ref-splitImg"
+                  data-item={item.id}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <strong className={typography({ role: "label" })}>{label}</strong>
+              <span className={`${typography({ role: "label" })} ${descStyle}`}>
+                {t(item.description, args.locale)}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
 }
 
 export function PawpadsAccessoriesCard({ locale }: { readonly locale: Locale }) {
+  const [selectedItem, setSelectedItem] = useState<MarkingDetailItem | null>(null);
+
   return (
     <WindowCard
       title={t(COPY.title, locale)}
@@ -82,14 +101,17 @@ export function PawpadsAccessoriesCard({ locale }: { readonly locale: Locale }) 
           heading: t(COPY.pawpadsHeading, locale),
           items: PAWPAD_ITEMS,
           locale,
+          onSelect: setSelectedItem,
         })}
         {renderSplitColumn({
           iconName: "checkroom",
           heading: t(COPY.accessoriesHeading, locale),
           items: ACCESSORY_ITEMS,
           locale,
+          onSelect: setSelectedItem,
         })}
       </div>
+      <FlatConstellationDialog item={selectedItem} locale={locale} onClose={() => setSelectedItem(null)} />
     </WindowCard>
   );
 }

@@ -25,7 +25,7 @@ const appTitleStyle = css({ display: "inline-flex", alignItems: "center", gap: "
 const noteStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "installed_software.exe", en: "installed_software.exe" },
+  title: { fr: "packages.txt", en: "packages.txt" },
   subtitle: {
     fr: "Flatpaks & paquets CachyOS scannés sur crowley",
     en: "Flatpaks & CachyOS packages scanned on crowley",

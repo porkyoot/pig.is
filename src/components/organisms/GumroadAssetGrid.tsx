@@ -14,7 +14,7 @@ const stackStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
 const summaryStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "gumroad_assets.exe", en: "gumroad_assets.exe" },
+  title: { fr: "gumroad_assets.dat", en: "gumroad_assets.dat" },
   subtitle: {
     fr: "Shaders HLSL, packs VFX & accessoires 3D · $0+ Free / PWYW",
     en: "HLSL shaders, VFX packs & 3D accessories · $0+ Free / PWYW",

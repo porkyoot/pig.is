@@ -45,9 +45,9 @@
   {
     "id": "logitech-mx-master-4",
     "index": 3,
-    "productName": "MX Master 4 Wireless Mouse (Pale Grey)",
+    "productName": "MX Master 4 Wireless Mouse (White)",
     "brand": "Logitech",
-    "colorCategory": "grey",
+    "colorCategory": "white",
     "functionalCategory": "input-deco",
     "featuresList": [
       "Ergonomic sculpted wireless mouse",
@@ -330,7 +330,7 @@
       "17.3-inch QHD 240Hz IPS anti-glare display",
       "Intel Core i9-13900HX (24-core)",
       "NVIDIA GeForce RTX 4090 Laptop GPU 16GB",
-      "32GB DDR5 RAM",
+      "32GB Samsung DDR5 RAM",
       "Samsung 990 PRO 2TB NVMe PCIe 4.0 SSD",
       "Thunderbolt 4 HDMI 2.1 Mini-DP RJ-45 Wi-Fi 6E",
       "330W AC adapter"

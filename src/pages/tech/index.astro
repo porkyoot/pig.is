@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { GithubCodeCard } from "../../components/organisms/GithubCodeCard";
-import { PageHeroBanner } from "../../components/organisms/PageHeroBanner";
+import { type BannerActionItem, PageHeroBanner } from "../../components/organisms/PageHeroBanner";
 import { TechRssFeedCard } from "../../components/organisms/TechRssFeedCard";
 import type { GithubLatestProject } from "../../domain/githubActivity";
 import type { RssFeedSourceConfig } from "../../domain/rssParser";
@@ -16,18 +16,7 @@ import {
 const rssRaw = await getCollection("techRssFeeds");
 const projectsRaw = await getCollection("techProjects");
 
-const RSS_ORDER: Readonly<Record<string, number>> = {
-  "anton-petrov": 0,
-  "two-minute-papers": 1,
-  "pbs-space-time": 2,
-  "nasa-news": 3,
-  "home-assistant": 4,
-  esphome: 5,
-};
-
-const rssSources: readonly RssFeedSourceConfig[] = rssRaw
-  .map((entry) => entry.data)
-  .sort((a, b) => (RSS_ORDER[a.id] ?? 99) - (RSS_ORDER[b.id] ?? 99));
+const rssSources: readonly RssFeedSourceConfig[] = rssRaw.map((entry) => entry.data);
 
 const yamlProjects: readonly TechProjectYaml[] = projectsRaw.map((entry) => entry.data);
 const fallbackLatest: readonly GithubLatestProject[] = yamlProjects.map((p) => ({
@@ -78,11 +67,37 @@ const BANNER = {
     en: "RSS · GITHUB",
   },
 } as const;
+
+const BANNER_ACTIONS: readonly BannerActionItem[] = [
+  {
+    id: "tech-rss",
+    label: { fr: "Flux RSS", en: "RSS Feed" },
+    tooltip: {
+      fr: "Accéder aux flux RSS Science, Espace & IA",
+      en: "Jump to Science, Space & AI RSS feeds",
+    },
+    href: "#tech-rss",
+    iconName: "rss_feed",
+    tone: "primary",
+  },
+  {
+    id: "tech-github",
+    label: { fr: "GitHub", en: "GitHub" },
+    tooltip: {
+      fr: "Ouvrir les dépôts GitHub @porkyoot",
+      en: "Open @porkyoot GitHub repositories",
+    },
+    href: "https://github.com/porkyoot",
+    target: "_blank",
+    brandKey: "github",
+    tone: "secondary",
+  },
+];
 ---
 
 <BaseDesktopLayout
   title="ÉTOILE'S TECH LAB & SCIENCE RADAR — pig.is"
-  description="Flux RSS (Anton Petrov, Two Minute Papers, PBS Space Time, NASA, Home Assistant, ESPHome) et activité GitHub @porkyoot."
+  description="Flux RSS francophones et anglophones (Spatial, Sciences, IA, Domotique, Libre) et activité GitHub @porkyoot."
   activePath="/tech/"
   initialLocale="fr"
 >
@@ -90,20 +105,23 @@ const BANNER = {
     <PageHeroBanner
       title={BANNER.title}
       subtitle={BANNER.subtitle}
-      badgeLabel={BANNER.badge}
-      badgeTone="tertiary"
+      actions={BANNER_ACTIONS}
       initialLocale="fr"
       client:visible
     />
 
     <div class="pig-tech-bento2x2">
-      <TechRssFeedCard sources={rssSources} entries={rssEntries} initialLocale="fr" client:visible />
-      <GithubCodeCard
-        projects={latestProjects}
-        activity={githubActivity}
-        initialLocale="fr"
-        client:visible
-      />
+      <div id="tech-rss" class="pig-ref-bentoCell">
+        <TechRssFeedCard sources={rssSources} entries={rssEntries} initialLocale="fr" client:visible />
+      </div>
+      <div id="tech-github" class="pig-ref-bentoCell">
+        <GithubCodeCard
+          projects={latestProjects}
+          activity={githubActivity}
+          initialLocale="fr"
+          client:visible
+        />
+      </div>
     </div>
   </div>
 </BaseDesktopLayout>

@@ -5,9 +5,9 @@ import type { SetupCopy } from "../../i18n/siteCopy";
 import { Badge } from "../atoms/Badge";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Card } from "../atoms/Card";
+import { CloseButton } from "../atoms/CloseButton";
 import { FancyBorder } from "../atoms/FancyBorder";
 import { Icon } from "../atoms/Icon";
-import { IconButton } from "../atoms/IconButton";
 
 type SetupLegendMode = "legend" | "card" | "toast";
 
@@ -171,7 +171,7 @@ function renderToastDismiss(mode: SetupLegendMode, closeLabel: string, onDismiss
   }
   return (
     <span className={toastDismissWrapStyle}>
-      <IconButton iconName="close" ariaLabel={closeLabel} variant="text" onClick={onDismiss} />
+      <CloseButton ariaLabel={closeLabel} onClick={onDismiss} />
     </span>
   );
 }

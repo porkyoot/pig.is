@@ -6,6 +6,7 @@ import {
 import type { Locale } from "../../i18n/translator";
 import { resolveBrandCssId } from "../../lib/brandIcons";
 import { getHubMdiIcon } from "../../lib/hubMdiIcons";
+import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import type { HubTone } from "../../tokens/constellationPalette";
 import { Icon } from "../atoms/Icon";
@@ -22,6 +23,7 @@ const TECH_BRIDGE_LABEL: LocalizedString = {
   fr: "Voir Tech & Labo (/tech/)",
   en: "Explore Tech & Lab (/tech/)",
 };
+const OPENING_PREFIX: LocalizedString = { fr: "Ouverture :", en: "Opening:" };
 
 function renderSatelliteButton(args: {
   readonly entry: ConstellationEntry;
@@ -55,6 +57,16 @@ function renderSatelliteButton(args: {
       gradient={gradient}
       {...(brandId !== undefined ? { brandId } : {})}
       {...(action.kind === "external" || action.kind === "internal" ? { href: action.url } : {})}
+      {...(action.kind === "external"
+        ? {
+            onClick: () =>
+              showSnackbar({
+                text: `${t(OPENING_PREFIX, locale)} ${label}`,
+                iconName: "open_in_new",
+                tone: "info",
+              }),
+          }
+        : {})}
     />
   );
 }

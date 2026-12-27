@@ -18,7 +18,7 @@ const metaRowStyle = css({
 });
 
 const COPY = {
-  title: { fr: "fluff_care_map.exe", en: "fluff_care_map.exe" },
+  title: { fr: "fluff_care.map", en: "fluff_care.map" },
   subtitle: {
     fr: "Carte 3D Minecraft BlueMap en direct · map.fluff.care",
     en: "Live 3D Minecraft BlueMap · map.fluff.care",

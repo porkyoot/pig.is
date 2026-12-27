@@ -121,7 +121,8 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.m3e-icon {
+.m3e-icon,
+.pig-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -129,12 +130,18 @@
   width: var(--md-icon-size);
   height: var(--md-icon-size);
   line-height: 1;
-  overflow: hidden;
+  overflow: visible;
+  vertical-align: middle;
+  flex-shrink: 0;
   font-variation-settings:
     "FILL" var(--md-icon-fill),
     "wght" var(--md-icon-wght),
     "GRAD" var(--md-icon-grad),
     "opsz" var(--md-icon-opsz);
+}
+
+.pig-icon {
+  --m3e-icon-size: 1em;
 }
 
 .m3e-icon > svg {

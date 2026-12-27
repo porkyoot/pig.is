@@ -182,6 +182,7 @@ export const techYoutubeSchema = z.object({
 export const techRssFeedSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  lang: z.enum(["fr", "en"]),
   feedUrl: z.url(),
   siteUrl: z.url(),
   category: z.string().min(1),

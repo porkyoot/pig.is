@@ -13,7 +13,7 @@ import { RefPaletteCard } from "./RefPaletteCard";
 import { WindowCard } from "./WindowCard";
 
 const COPY = {
-  turnaroundTitle: { fr: "RefTurnaroundViewer.exe", en: "RefTurnaroundViewer.exe" },
+  turnaroundTitle: { fr: "ref_turnaround.exe", en: "ref_turnaround.exe" },
   turnaroundSubtitle: {
     fr: "Vues Face, Profil, Dos & Gargoyle · Annotations interactives",
     en: "Front, Side, Back & Gargoyle views · Interactive annotations",

@@ -3,6 +3,7 @@ import { M3eNavBar, M3eNavItem } from "@m3e/react/nav-bar";
 import { M3eNavRail } from "@m3e/react/nav-rail";
 import { Fragment, type ReactNode } from "react";
 import { candyXpTaskbar } from "../../../styled-system/recipes";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Badge } from "../atoms/Badge";
 import { Button } from "../atoms/Button";
 import { Icon } from "../atoms/Icon";
@@ -156,11 +157,7 @@ type CandyXpTaskbarProps = {
   readonly clockAriaLabel?: string;
 };
 
-function renderStartControl(props: CandyXpTaskbarProps, styles: TaskbarStyles) {
-  const orbClass = props.startFrameless ? `${styles.vistaOrb} candy-xp-taskbar__starOrb` : styles.vistaOrb;
-  const startInner = props.startContent ?? (
-    <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
-  );
+function renderStartInnerControl(props: CandyXpTaskbarProps, orbClass: string, startInner: ReactNode) {
   if (props.startFrameless && props.startHref !== undefined) {
     return (
       <a
@@ -185,14 +182,28 @@ function renderStartControl(props: CandyXpTaskbarProps, styles: TaskbarStyles) {
       </button>
     );
   }
-  const optionalStartProps = {
-    ...(props.startHref !== undefined ? { href: props.startHref } : {}),
-    ...(props.onStartClick !== undefined ? { onClick: props.onStartClick } : {}),
-  };
   return (
-    <Button ariaLabel={props.startAriaLabel} variant="text" className={orbClass} {...optionalStartProps}>
+    <Button
+      ariaLabel={props.startAriaLabel}
+      variant="text"
+      className={orbClass}
+      href={props.startHref}
+      onClick={props.onStartClick}
+    >
       {startInner}
     </Button>
+  );
+}
+
+function renderStartControl(props: CandyXpTaskbarProps, styles: TaskbarStyles) {
+  const orbClass = props.startFrameless ? `${styles.vistaOrb} candy-xp-taskbar__starOrb` : styles.vistaOrb;
+  const startInner = props.startContent ?? (
+    <Icon name={props.startIconName ?? "widgets"} size="lg" filled={props.startOpen ?? false} />
+  );
+  return (
+    <ActionTooltip text={props.startAriaLabel} placement="bottom">
+      {renderStartInnerControl(props, orbClass, startInner)}
+    </ActionTooltip>
   );
 }
 

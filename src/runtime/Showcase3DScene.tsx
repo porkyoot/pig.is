@@ -153,6 +153,7 @@ function DynamicCameraRig({
       ref={controlsRef}
       target={[target.x, target.y, target.z]}
       enablePan={false}
+      enableZoom={false}
       minDistance={fitted !== null ? fitted.minDistance : preset.minDistance}
       maxDistance={fitted !== null ? fitted.maxDistance : preset.maxDistance}
       minPolarAngle={Math.PI * 0.15}

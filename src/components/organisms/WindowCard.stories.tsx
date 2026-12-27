@@ -12,8 +12,8 @@ type Story = StoryObj<typeof WindowCard>;
 
 export const Default: Story = {
   args: {
-    title: "pig.is",
-    subtitle: "etoile.exe",
+    title: "color_palette.gpl",
+    subtitle: "Palette officielle 7 couleurs · WindowCard M3E",
     iconName: "star",
     tone: "primary",
     trailing: <Badge label="ONLINE" tone="tertiary" variant="glass" pulsing />,

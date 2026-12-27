@@ -17,13 +17,35 @@ function findHitTarget(hits: readonly HitTarget[], x: number, y: number): HitTar
   return undefined;
 }
 
+type DragState = { active: boolean; moved: boolean; x: number; y: number };
+
+function applySphereDrag(
+  drag: DragState,
+  clientX: number,
+  clientY: number,
+  setCamera: React.Dispatch<React.SetStateAction<SkySphereCamera>>,
+) {
+  const dx = clientX - drag.x;
+  const dy = clientY - drag.y;
+  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+    drag.moved = true;
+  }
+  drag.x = clientX;
+  drag.y = clientY;
+  setCamera((prev) => ({
+    ...prev,
+    yaw: prev.yaw - dx * 0.0055,
+    pitch: clampSpherePitch(prev.pitch + dy * 0.0045),
+  }));
+}
+
 export function useSkySphereControls(args: {
   readonly hitsRef: { readonly current: readonly HitTarget[] };
   readonly setCamera: React.Dispatch<React.SetStateAction<SkySphereCamera>>;
   readonly setHoveredId: (id: string | null) => void;
   readonly setSelectedId: (id: string) => void;
 }) {
-  const dragRef = useRef({ active: false, moved: false, x: 0, y: 0 });
+  const dragRef = useRef<DragState>({ active: false, moved: false, x: 0, y: 0 });
 
   const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -31,22 +53,11 @@ export function useSkySphereControls(args: {
   };
 
   const onPointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
     if (dragRef.current.active) {
-      const dx = event.clientX - dragRef.current.x;
-      const dy = event.clientY - dragRef.current.y;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-        dragRef.current.moved = true;
-      }
-      dragRef.current.x = event.clientX;
-      dragRef.current.y = event.clientY;
-      args.setCamera((prev) => ({
-        ...prev,
-        yaw: prev.yaw - dx * 0.0055,
-        pitch: clampSpherePitch(prev.pitch + dy * 0.0045),
-      }));
+      applySphereDrag(dragRef.current, event.clientX, event.clientY, args.setCamera);
       return;
     }
+    const rect = event.currentTarget.getBoundingClientRect();
     const hit = findHitTarget(args.hitsRef.current, event.clientX - rect.left, event.clientY - rect.top);
     args.setHoveredId(hit?.id ?? null);
   };
@@ -65,6 +76,9 @@ export function useSkySphereControls(args: {
   };
 
   const onWheel = (event: WheelEvent<HTMLCanvasElement>) => {
+    if (!event.ctrlKey && !event.metaKey) {
+      return;
+    }
     event.preventDefault();
     args.setCamera((prev) => ({ ...prev, fovDeg: clampSphereFov(prev.fovDeg + event.deltaY * 0.04) }));
   };

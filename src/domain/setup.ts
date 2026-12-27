@@ -1,9 +1,9 @@
 import type { Locale } from "../i18n/translator";
 import type { LocalizedList, LocalizedText } from "./siteContent";
 
-export type SetupCategory = "audio" | "peripherals" | "compute" | "mounts_desk" | "decor" | "vr";
+export type SetupCategory = "audio" | "peripherals" | "compute" | "displays" | "mounts_desk" | "decor" | "vr";
 export type SetupCategoryFilter = "all" | SetupCategory;
-export type SetupColor = "white" | "pink" | "black" | "grey";
+export type SetupColor = "white" | "pink" | "black";
 export type SetupColorFilter = "all" | SetupColor;
 
 type SetupHotspotSlot =
@@ -90,11 +90,12 @@ export const SETUP_CATEGORIES: readonly SetupCategoryFilter[] = [
   "audio",
   "peripherals",
   "compute",
+  "displays",
   "mounts_desk",
   "decor",
 ];
 
-export const SETUP_COLORS: readonly SetupColorFilter[] = ["all", "white", "pink", "black", "grey"];
+export const SETUP_COLORS: readonly SetupColorFilter[] = ["all", "white", "pink", "black"];
 
 export const DEFAULT_SETUP_FILTER: SetupFilterState = {
   category: "all",
@@ -141,6 +142,7 @@ export function countItemsByCategory(items: readonly SetupItem[]): Record<SetupC
     audio: 0,
     peripherals: 0,
     compute: 0,
+    displays: 0,
     mounts_desk: 0,
     decor: 0,
   };

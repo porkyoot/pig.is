@@ -1,7 +1,8 @@
 import { useStore } from "@nanostores/react";
-import { useEffect, useState } from "react";
 import { copyTextToClipboard } from "../../runtime/browserShell";
+import { showSnackbar } from "../../runtime/snackbar";
 import { $locale, t } from "../../stores/uiStore";
+import { ActionTooltip } from "./ActionTooltip";
 
 const BADGE_HTML_SNIPPET =
   '<a href="https://pig.is"><img src="https://pig.is/badge-88x31.png" width="88" height="31" alt="pig.is — Étoile" /></a>';
@@ -16,49 +17,39 @@ const BADGE_ALT = {
   en: "pig.is — Étoile",
 } as const;
 
-const TOAST_COPIED = {
+const SNACKBAR_COPIED = {
   fr: "Code du badge 88x31 copié !",
   en: "88x31 badge HTML copied!",
 } as const;
 
-const TOAST_RESET_MS = 2600;
-
 export function Badge88x31() {
   const locale = useStore($locale);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setCopied(false), TOAST_RESET_MS);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
 
   const handleCopy = async () => {
     const ok = await copyTextToClipboard(BADGE_HTML_SNIPPET);
     if (ok) {
-      setCopied(true);
+      showSnackbar({
+        text: t(SNACKBAR_COPIED, locale),
+        iconName: "content_copy",
+        tone: "success",
+      });
     }
   };
 
   return (
     <span className="pig-badge-wrap">
-      <button
-        type="button"
-        className="pig-badge-button"
-        aria-label={t(COPY_ARIA, locale)}
-        onClick={() => {
-          void handleCopy();
-        }}
-      >
-        <img src="/badge-88x31.svg" width={88} height={31} alt={t(BADGE_ALT, locale)} />
-      </button>
-      {copied && (
-        <output className="pig-badge-toast" aria-live="polite">
-          {t(TOAST_COPIED, locale)}
-        </output>
-      )}
+      <ActionTooltip text={t(COPY_ARIA, locale)}>
+        <button
+          type="button"
+          className="pig-badge-button"
+          aria-label={t(COPY_ARIA, locale)}
+          onClick={() => {
+            void handleCopy();
+          }}
+        >
+          <img src="/badge-88x31.svg" width={88} height={31} alt={t(BADGE_ALT, locale)} />
+        </button>
+      </ActionTooltip>
     </span>
   );
 }

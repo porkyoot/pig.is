@@ -98,7 +98,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-block-size: 2.75rem;
+  min-block-size: 3rem;
   padding: 0.5rem 1rem;
   border-radius: var(--radii-full);
   background: var(--creative-gumroad-cta-bg);
@@ -107,6 +107,9 @@
   font-family: var(--fonts-heading);
   font-size: 0.92rem;
   font-weight: 800;
+  line-height: 1.25;
+  overflow: visible;
+  box-sizing: border-box;
   text-decoration: none;
   transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }

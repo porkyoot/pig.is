@@ -122,9 +122,9 @@ describe("Creative Workshop interactive components", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("ÉTOILE'S CREATIVE WORKSHOP & ASSETS");
-    expect(screen.getByText("gumroad_assets.exe").textContent).toBe("gumroad_assets.exe");
-    expect(screen.getByText("storefront_hubs.exe").textContent).toBe("storefront_hubs.exe");
-    expect(screen.getByText("art_gallery.exe").textContent).toBe("art_gallery.exe");
+    expect(screen.getByText("gumroad_assets.dat").textContent).toBe("gumroad_assets.dat");
+    expect(screen.getByText("storefront_hubs.md").textContent).toBe("storefront_hubs.md");
+    expect(screen.getByText("art_gallery.dat").textContent).toBe("art_gallery.dat");
     expect(screen.getByText("Gumroad Store").textContent).toBe("Gumroad Store");
 
     // Filter Gumroad assets to Free / $0+

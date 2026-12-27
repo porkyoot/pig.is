@@ -29,7 +29,7 @@
 }
 
 .anim_decorator[data-preset="channel-map"] .anim_layer {
-  background-size: cover;
+  background-size: contain;
 }
 
 .anim_decorator[data-preset="celestial-orb"] .anim_layer_a {

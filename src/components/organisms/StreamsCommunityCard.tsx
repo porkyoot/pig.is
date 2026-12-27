@@ -99,8 +99,8 @@ export function StreamsCommunityCard({ locale = "en" }: { readonly locale?: Loca
 
   return (
     <WindowCard
-      title={onAirTitle}
-      subtitle={copy.onAirSubtitle}
+      title={copy.onAirSubtitle}
+      subtitle={onAirTitle}
       iconName="podcasts"
       tone="primary"
       trailing={<Badge label={copy.vibeCozy} tone="tertiary" variant="glass" />}

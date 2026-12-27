@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import type { MarkingDetailItem } from "../../config/refExpressionsCatalog";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
 import { syncModalOpenState } from "../../runtime/dialogModal";
+import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Button } from "../atoms/Button";
+import { CloseButton } from "../atoms/CloseButton";
 import { Icon } from "../atoms/Icon";
+import { SnackbarHost } from "./SnackbarHost";
 
 const modalBodyStyle = css({ display: "flex", flexDirection: "column", gap: "3", padding: "5" });
 const rowBetweenStyle = css({
@@ -52,29 +56,28 @@ function renderDialogActions(args: {
   readonly item: MarkingDetailItem;
   readonly title: string;
   readonly locale: Locale;
-  readonly copyToast: string | null;
   readonly onCopy: () => void;
 }) {
   const downloadName = args.item.imageSrc.split("/").pop() ?? args.item.id;
+  const copyLabel = t(COPY.copyImage, args.locale);
+  const saveLabel = t(COPY.saveImage, args.locale);
+
   return (
     <div className={actionRowStyle}>
       <Button
-        label={t(COPY.copyImage, args.locale)}
-        ariaLabel={`${t(COPY.copyImage, args.locale)} — ${args.title}`}
+        label={copyLabel}
+        ariaLabel={`${copyLabel} — ${args.title}`}
+        tooltip={copyLabel}
         variant="candy"
         iconName="content_copy"
         onClick={args.onCopy}
       />
-      <a href={args.item.imageSrc} download={downloadName} className="pig-ref-downloadBtn">
-        <Icon name="download" size="sm" filled />
-        <span>{t(COPY.saveImage, args.locale)}</span>
-      </a>
-      {args.copyToast !== null && (
-        <output className="pig-ref-toast" aria-live="polite">
-          <Icon name="check_circle" size="sm" filled />
-          <span>{args.copyToast}</span>
-        </output>
-      )}
+      <ActionTooltip text={saveLabel}>
+        <a href={args.item.imageSrc} download={downloadName} className="pig-ref-downloadBtn">
+          <Icon name="download" size="sm" filled />
+          <span>{saveLabel}</span>
+        </a>
+      </ActionTooltip>
     </div>
   );
 }
@@ -83,7 +86,6 @@ function renderDialogBody(args: {
   readonly item: MarkingDetailItem;
   readonly title: string;
   readonly locale: Locale;
-  readonly copyToast: string | null;
   readonly onCopy: () => void;
   readonly onClose: () => void;
 }) {
@@ -91,13 +93,7 @@ function renderDialogBody(args: {
     <div className={modalBodyStyle}>
       <div className={rowBetweenStyle}>
         <h3 className={typography({ role: "headline" })}>{args.title}</h3>
-        <Button
-          label={t(COPY.close, args.locale)}
-          ariaLabel={t(COPY.close, args.locale)}
-          variant="tonal"
-          iconName="close"
-          onClick={args.onClose}
-        />
+        <CloseButton ariaLabel={t(COPY.close, args.locale)} onClick={args.onClose} />
       </div>
       <div className="pig-ref-darkGrid">
         <img src={args.item.imageSrc} alt={args.title} className="pig-ref-dialog__img" />
@@ -107,9 +103,9 @@ function renderDialogBody(args: {
         item: args.item,
         title: args.title,
         locale: args.locale,
-        copyToast: args.copyToast,
         onCopy: args.onCopy,
       })}
+      <SnackbarHost initialLocale={args.locale} inDialog />
     </div>
   );
 }
@@ -124,10 +120,8 @@ export function FlatConstellationDialog({
   readonly onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [copyToast, setCopyToast] = useState<string | null>(null);
 
   useEffect(() => {
-    setCopyToast(null);
     syncModalOpenState(dialogRef.current, item !== null);
   }, [item]);
 
@@ -138,18 +132,18 @@ export function FlatConstellationDialog({
     }
     void copyImageToClipboard(item.imageSrc).then((res) => {
       if (res === "image") {
-        setCopyToast(t(COPY.copiedImage, locale));
+        showSnackbar({ text: t(COPY.copiedImage, locale), iconName: "content_copy", tone: "success" });
         return;
       }
       if (res === "link") {
-        setCopyToast(t(COPY.copiedLink, locale));
+        showSnackbar({ text: t(COPY.copiedLink, locale), iconName: "link", tone: "success" });
       }
     });
   };
 
   return (
     <dialog ref={dialogRef} className="pig-ref-dialog" aria-label={title} onClose={onClose}>
-      {item !== null && renderDialogBody({ item, title, locale, copyToast, onCopy: handleCopy, onClose })}
+      {item !== null && renderDialogBody({ item, title, locale, onCopy: handleCopy, onClose })}
     </dialog>
   );
 }

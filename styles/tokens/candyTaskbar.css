@@ -1,5 +1,17 @@
 /* Candy XP Expressive Taskbar Tokens — Soft Pastel Luna Gloss (Light & Dark) */
+@font-face {
+  font-family: "DSEG7Classic";
+  src: url("/fonts/DSEG7Classic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
+  --font-clock-7seg:
+    "DSEG7Classic", "Recursive Variable", "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+
   /* Main Taskbar Rail: pillowy cotton-candy sky gradient with XP top specular lip */
   --xp-bar-bg: linear-gradient(
     180deg,

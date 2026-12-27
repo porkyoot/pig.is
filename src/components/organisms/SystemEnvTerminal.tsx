@@ -25,10 +25,10 @@ const FASTFETCH_KEY_ICONS: Readonly<Record<string, string>> = {
 };
 
 const COPY = {
-  title: { fr: "fastfetch · fish", en: "fastfetch · fish" },
+  title: { fr: "fastfetch.sh", en: "fastfetch.sh" },
   subtitle: {
-    fr: "etoile@crowley · CachyOS · Caelestia",
-    en: "etoile@crowley · CachyOS · Caelestia",
+    fr: "etoile@crowley · CachyOS · Caelestia · fish",
+    en: "etoile@crowley · CachyOS · Caelestia · fish",
   },
   specListAria: {
     fr: "Sortie fastfetch du poste Linux CachyOS",

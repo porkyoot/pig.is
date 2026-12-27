@@ -106,14 +106,31 @@ export type CharacterRefContent = {
   readonly artistCredits: readonly ArtistCreditSlot[];
 };
 
-type SetupSpecField = {
+type SetupSpecTone =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "accent"
+  | "surface"
+  | "pink"
+  | "cyan"
+  | "mint"
+  | "gold"
+  | "lavender"
+  | "coral";
+export type SetupSpecLayer = "hardware" | "software" | "runtime";
+
+export type SetupSpecField = {
   readonly id: string;
-  readonly label: LocalizedText;
-  readonly value: LocalizedText;
-  readonly editable?: boolean;
+  readonly left: LocalizedText;
+  readonly right: LocalizedText;
+  readonly icon: string;
+  readonly color: SetupSpecTone;
+  readonly layer?: SetupSpecLayer | undefined;
+  readonly editable?: boolean | undefined;
 };
 
-export type SetupSubTabId = "pcAndDisplays" | "vrAudioWorkflow";
+export type SetupSubTabId = "pc" | "vrStack";
 
 export type SetupSubTab = {
   readonly id: SetupSubTabId;

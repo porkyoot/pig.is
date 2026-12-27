@@ -1,0 +1,159 @@
+/* Tech Banner Action Badges (RSS & GitHub) & Language Color Tags */
+
+.pig-banner-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.pig-banner-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--pig-glass-border);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: var(--candy-badge-gloss);
+  font-family: var(--fonts-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
+}
+
+.pig-banner-action[data-tone="secondary"] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.pig-banner-action[data-tone="tertiary"] {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.pig-banner-action[data-tone="accent"] {
+  background: var(--md-sys-color-accent-container);
+  color: var(--md-sys-color-on-accent-container);
+}
+
+.pig-banner-action:hover {
+  transform: translateY(-0.125rem);
+}
+
+/* Language Badges with Left Logo & Specific Language Color */
+.pig-lang-badge {
+  --lang-accent: var(--lang-default-color);
+  --lang-surface: var(--lang-default-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem 0.25rem 0.55rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--lang-accent);
+  background: var(--lang-surface);
+  color: var(--lang-accent);
+  font-family: var(--fonts-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.pig-lang-badge__icon {
+  display: inline-block;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.pig-lang-badge[data-lang="typescript"] {
+  --lang-accent: var(--lang-typescript-color);
+  --lang-surface: var(--lang-typescript-bg);
+}
+.pig-lang-badge[data-lang="javascript"] {
+  --lang-accent: var(--lang-javascript-color);
+  --lang-surface: var(--lang-javascript-bg);
+}
+.pig-lang-badge[data-lang="astro"] {
+  --lang-accent: var(--lang-astro-color);
+  --lang-surface: var(--lang-astro-bg);
+}
+.pig-lang-badge[data-lang="rust"] {
+  --lang-accent: var(--lang-rust-color);
+  --lang-surface: var(--lang-rust-bg);
+}
+.pig-lang-badge[data-lang="python"] {
+  --lang-accent: var(--lang-python-color);
+  --lang-surface: var(--lang-python-bg);
+}
+.pig-lang-badge[data-lang="cplusplus"] {
+  --lang-accent: var(--lang-cplusplus-color);
+  --lang-surface: var(--lang-cplusplus-bg);
+}
+.pig-lang-badge[data-lang="csharp"] {
+  --lang-accent: var(--lang-csharp-color);
+  --lang-surface: var(--lang-csharp-bg);
+}
+.pig-lang-badge[data-lang="kotlin"] {
+  --lang-accent: var(--lang-kotlin-color);
+  --lang-surface: var(--lang-kotlin-bg);
+}
+.pig-lang-badge[data-lang="linux"] {
+  --lang-accent: var(--lang-linux-color);
+  --lang-surface: var(--lang-linux-bg);
+}
+.pig-lang-badge[data-lang="webgl"] {
+  --lang-accent: var(--lang-webgl-color);
+  --lang-surface: var(--lang-webgl-bg);
+}
+.pig-lang-badge[data-lang="hlsl"] {
+  --lang-accent: var(--lang-hlsl-color);
+  --lang-surface: var(--lang-hlsl-bg);
+}
+.pig-lang-badge[data-lang="go"] {
+  --lang-accent: var(--lang-go-color);
+  --lang-surface: var(--lang-go-bg);
+}
+.pig-lang-badge[data-lang="shell"] {
+  --lang-accent: var(--lang-shell-color);
+  --lang-surface: var(--lang-shell-bg);
+}
+.pig-lang-badge[data-lang="html"] {
+  --lang-accent: var(--lang-html-color);
+  --lang-surface: var(--lang-html-bg);
+}
+.pig-lang-badge[data-lang="css"] {
+  --lang-accent: var(--lang-css-color);
+  --lang-surface: var(--lang-css-bg);
+}
+.pig-lang-badge[data-lang="docker"] {
+  --lang-accent: var(--lang-docker-color);
+  --lang-surface: var(--lang-docker-bg);
+}
+.pig-lang-badge[data-lang="react"] {
+  --lang-accent: var(--lang-react-color);
+  --lang-surface: var(--lang-react-bg);
+}
+.pig-lang-badge[data-lang="svelte"] {
+  --lang-accent: var(--lang-svelte-color);
+  --lang-surface: var(--lang-svelte-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-banner-action {
+    transition: none;
+  }
+}

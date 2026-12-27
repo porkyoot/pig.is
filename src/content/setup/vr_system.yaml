@@ -73,6 +73,46 @@ systemEntries:
       en: "CachyOS"
 
 softwareGroups:
+  - id: sw-desktop
+    iconName: "desktop_windows"
+    tone: "primary"
+    title:
+      fr: "Système & Environnement"
+      en: "System & Environment"
+    apps:
+      - name: "CachyOS (Arch)"
+        icon: "arch"
+        source: "pacman"
+        note: { fr: "Distribution Linux optimisée v3/v4", en: "Performance-tuned Arch Linux" }
+      - name: "Hyprland"
+        icon: "hyprland"
+        source: "pacman"
+        note: { fr: "Compositeur Wayland dynamique", en: "Dynamic Wayland tiling compositor" }
+      - name: "Caelestia Shell"
+        icon: "caelestia"
+        source: "pacman"
+        note: { fr: "Shell Quickshell personnalisé", en: "Custom Quickshell desktop environment" }
+      - name: "FastFetch & Fish"
+        icon: "fish"
+        source: "pacman"
+        note:
+          {
+            fr: "Infos système FastFetch, shell Fish & prompt Starship",
+            en: "FastFetch system info, Fish shell & Starship prompt",
+          }
+      - name: "Alacritty / Kitty"
+        icon: "alacritty"
+        source: "pacman"
+        note: { fr: "Terminaux GPU accélérés", en: "GPU-accelerated terminals" }
+      - name: "LibreOffice"
+        icon: "libreoffice"
+        source: "flatpak"
+        note: { fr: "Suite bureautique libre", en: "Open-source office suite" }
+      - name: "Zotero"
+        icon: "zotero"
+        source: "flatpak"
+        note: { fr: "Bibliothèque d'articles & citations", en: "Research papers & citations" }
+
   - id: sw-vr
     iconName: "vrpano"
     tone: "secondary"
@@ -96,10 +136,6 @@ softwareGroups:
         icon: "vrcft"
         source: "pacman"
         note: { fr: "Pont OSC expressions VRChat", en: "VRChat OSC face tracking bridge" }
-      - name: "ALCOM"
-        icon: "alcom"
-        source: "pacman"
-        note: { fr: "VRChat Creator Companion natif Linux", en: "Native Linux VRChat Creator Companion" }
       - name: "OpenDeck"
         icon: "opendeck"
         source: "pacman"
@@ -109,73 +145,57 @@ softwareGroups:
     iconName: "brush"
     tone: "accent"
     title:
-      fr: "3D, Art & Game Dev"
-      en: "3D, Art & Game Dev"
+      fr: "Pipeline 3D, VRChat & Art"
+      en: "3D, VRChat & Art Pipeline"
     apps:
-      - name: "Blender"
-        icon: "blender"
-        source: "flatpak"
-        note: { fr: "Modélisation 3D, avatars & rigging", en: "3D modeling, avatars & rigging" }
-      - name: "Krita"
-        icon: "krita"
-        source: "flatpak"
-        note: { fr: "Peinture numérique & textures", en: "Digital painting & textures" }
       - name: "Unity Hub"
         icon: "unity"
         source: "flatpak"
         note: { fr: "Avatars VRChat & shaders HLSL", en: "VRChat avatars & HLSL shaders" }
+      - name: "ALCOM"
+        icon: "alcom"
+        source: "pacman"
+        note: { fr: "VRChat Creator Companion natif Linux", en: "Native Linux VRChat Creator Companion" }
+      - name: "Blender"
+        icon: "blender"
+        source: "flatpak"
+        note: { fr: "Modélisation 3D, avatars & rigging", en: "3D modeling, avatars & rigging" }
       - name: "Blockbench"
         icon: "blockbench"
         source: "flatpak"
         note: { fr: "Modèles voxel Minecraft CPM", en: "Minecraft CPM voxel modeling" }
+      - name: "Krita"
+        icon: "krita"
+        source: "flatpak"
+        note: { fr: "Peinture numérique & textures", en: "Digital painting & textures" }
       - name: "Inkscape"
         icon: "inkscape"
         source: "flatpak"
         note: { fr: "Illustration vectorielle & SVG", en: "Vector graphics & SVG" }
 
-  - id: sw-desktop
-    iconName: "desktop_windows"
-    tone: "primary"
-    title:
-      fr: "Système, Shell & Bureautique"
-      en: "Desktop, Shell & System"
-    apps:
-      - name: "CachyOS (Arch)"
-        icon: "arch"
-        source: "pacman"
-        note: { fr: "Distribution Linux optimisée v3/v4", en: "Performance-tuned Arch Linux" }
-      - name: "Hyprland"
-        icon: "hyprland"
-        source: "pacman"
-        note: { fr: "Compositeur Wayland dynamique", en: "Dynamic Wayland tiling compositor" }
-      - name: "Caelestia Shell"
-        icon: "caelestia"
-        source: "pacman"
-        note: { fr: "Shell Quickshell personnalisé", en: "Custom Quickshell desktop environment" }
-      - name: "Fish + Fastfetch"
-        icon: "fish"
-        source: "pacman"
-        note: { fr: "Shell interactif & prompt Starship", en: "Interactive shell & Starship prompt" }
-      - name: "Alacritty / Kitty"
-        icon: "alacritty"
-        source: "pacman"
-        note: { fr: "Terminaux GPU accélérés", en: "GPU-accelerated terminals" }
-      - name: "LibreOffice & Zotero"
-        icon: "libreoffice"
-        source: "flatpak"
-        note: { fr: "Bureautique & recherche scientifique", en: "Office suite & research citations" }
-      - name: "Zotero"
-        icon: "zotero"
-        source: "flatpak"
-        note: { fr: "Bibliothèque d'articles & citations", en: "Research papers & citations" }
-
   - id: sw-apps
     iconName: "public"
     tone: "tertiary"
     title:
-      fr: "Web, Comms, Gaming & Dev"
-      en: "Web, Comms, Gaming & Dev"
+      fr: "Conteneurs, Réseau, Web & Dev"
+      en: "Containers, Network, Web & Dev"
     apps:
+      - name: "Docker & Tailscale"
+        icon: "docker"
+        source: "pacman"
+        note:
+          {
+            fr: "Conteneurs locaux & réseau mesh WireGuard privé",
+            en: "Local containers & private WireGuard mesh VPN",
+          }
+      - name: "Lazygit & Mise"
+        icon: "git"
+        source: "pacman"
+        note: { fr: "Git TUI & gestionnaire toolchains", en: "Git TUI & toolchain manager" }
+      - name: "Flatpak"
+        icon: "flatpak"
+        source: "flatpak"
+        note: { fr: "Sandbox applicative Flathub", en: "Flathub application sandboxing" }
       - name: "Zen Browser"
         icon: "zen"
         source: "flatpak"
@@ -204,19 +224,3 @@ softwareGroups:
         icon: "stremio"
         source: "flatpak"
         note: { fr: "Lecteur média & séries", en: "Media & streaming hub" }
-      - name: "Docker & Tailscale"
-        icon: "docker"
-        source: "pacman"
-        note: { fr: "Conteneurs & réseau mesh", en: "Containers & mesh VPN" }
-      - name: "Tailscale"
-        icon: "tailscale"
-        source: "pacman"
-        note: { fr: "Tunnel WireGuard privé", en: "Private WireGuard mesh" }
-      - name: "Lazygit & Mise"
-        icon: "git"
-        source: "pacman"
-        note: { fr: "Git TUI & gestionnaire toolchains", en: "Git TUI & toolchain manager" }
-      - name: "Flatpak"
-        icon: "flatpak"
-        source: "flatpak"
-        note: { fr: "Sandbox applicative Flathub", en: "Flathub application sandboxing" }

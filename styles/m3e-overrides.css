@@ -10,8 +10,23 @@
   box-sizing: border-box;
 }
 
-a.pig-button {
+.pig-button {
+  --m3e-button-small-container-height: 3rem;
+  --m3e-button-small-label-text-line-height: 2.25rem;
+  --m3e-button-small-icon-size: 1.25rem;
+  --m3e-button-small-leading-space: 1.125rem;
+  --m3e-button-small-trailing-space: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  line-height: 1.25;
+  overflow: visible;
   box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+a.pig-button {
   padding-inline: 1.125rem;
   padding-block: 0.5rem;
   text-decoration: none;
@@ -176,6 +191,9 @@ a.pig-button.pig-button--variant_elevated {
 
 .reapti-split-chip__segment {
   border-radius: var(--md-sys-shape-corner-full);
+  line-height: 1.25;
+  overflow: visible;
+  box-sizing: border-box;
   transition:
     transform var(--anim-fast) var(--anim-spatial-ease),
     background-color var(--anim-fast) var(--anim-effects-ease),

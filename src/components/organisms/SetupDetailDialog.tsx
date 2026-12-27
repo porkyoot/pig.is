@@ -8,6 +8,7 @@ import { Badge } from "../atoms/Badge";
 import { BrandIcon } from "../atoms/BrandIcon";
 import { Button } from "../atoms/Button";
 import { Card } from "../atoms/Card";
+import { CloseButton } from "../atoms/CloseButton";
 import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 
@@ -26,7 +27,7 @@ function renderDialogHeader(item: SetupItem, closeLabel: string, styles: DialogS
         />
         <h2 className={styles.title}>{item.name}</h2>
       </div>
-      <IconButton iconName="close" ariaLabel={closeLabel} filled onClick={onClose} />
+      <CloseButton ariaLabel={closeLabel} onClick={onClose} />
     </header>
   );
 }

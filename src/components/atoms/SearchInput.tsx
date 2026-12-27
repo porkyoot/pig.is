@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { css } from "../../../styled-system/css";
+import { CloseButton } from "./CloseButton";
 import { Icon } from "./Icon";
 
 const wrapStyle = css({
@@ -43,19 +44,6 @@ const inputStyle = css({
   },
 });
 
-const clearBtnStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minWidth: "targetMin",
-  minHeight: "targetMin",
-  border: "none",
-  borderRadius: "full",
-  backgroundColor: "transparent",
-  color: "onSurfaceVariant",
-  cursor: "pointer",
-});
-
 export function SearchInput({
   value,
   placeholder,
@@ -88,9 +76,7 @@ export function SearchInput({
         />
       </label>
       {value.length > 0 ? (
-        <button type="button" className={clearBtnStyle} aria-label={clearLabel} onClick={() => onChange("")}>
-          <Icon name="close" size="xs" />
-        </button>
+        <CloseButton size="compact" ariaLabel={clearLabel} onClick={() => onChange("")} />
       ) : null}
     </div>
   );

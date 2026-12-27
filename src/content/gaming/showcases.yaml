@@ -4,11 +4,11 @@
   tone: primary
   iconName: vrpano
   title:
-    fr: "VRChat 3D Showcase (porkyoot)"
-    en: "VRChat 3D Showcase (porkyoot)"
+    fr: "etoile_vrchat.glb"
+    en: "etoile_vrchat.glb"
   subtitle:
-    fr: "Avatar Snorklin VRChat · MToon 1.0"
-    en: "VRChat Snorklin Avatar · MToon 1.0"
+    fr: "VRChat 3D · Modifs 3D fait maison sur base avatar japonais (assistance technique / vibecode)"
+    en: "VRChat 3D · Homemade 3D mods on a Japanese base avatar (tech assistance / vibecode)"
   modelPath: /models/etoile-vrchat.glb
   fallbackModelPath: /models/Etoile5_Cutepose.glb
   placeholderNote:
@@ -18,8 +18,8 @@
     - id: vrchat-base
       iconName: deployed_code
       label:
-        fr: "Base: AmaamaDaifukuDragons v1.0.3"
-        en: "Base: AmaamaDaifukuDragons v1.0.3"
+        fr: "Fait maison · Base japonaise (AmaamaDaifukuDragons)"
+        en: "Homemade · Japanese Base (AmaamaDaifukuDragons)"
     - id: vrchat-ft
       iconName: face
       label:
@@ -37,11 +37,11 @@
   tone: tertiary
   iconName: grid_view
   title:
-    fr: "Minecraft 3D Showcase"
-    en: "Minecraft 3D Showcase"
+    fr: "etoile_minecraft.glb"
+    en: "etoile_minecraft.glb"
   subtitle:
-    fr: "Skin & modèle CPM 2.1 · Lanterne des âmes"
-    en: "CPM 2.1 Voxel Model · Soul Lantern"
+    fr: "Minecraft 3D · Modèle CPM 2.1 & Lanterne des âmes"
+    en: "Minecraft 3D · CPM 2.1 Voxel Model & Soul Lantern"
   modelPath: /models/etoile-minecraft.glb
   fallbackModelPath: /models/Etoile_Minecraft_Lantern.glb
   placeholderNote:
@@ -70,11 +70,11 @@
   tone: accent
   iconName: park
   title:
-    fr: "Animal Crossing: New Horizons 3D"
-    en: "Animal Crossing: New Horizons 3D"
+    fr: "etoile_acnh.glb"
+    en: "etoile_acnh.glb"
   subtitle:
-    fr: "Habitant 3D extrait · Île cosy"
-    en: "Extracted 3D Villager · Cozy Island"
+    fr: "Animal Crossing: New Horizons · Habitant 3D & île cosy"
+    en: "Animal Crossing: New Horizons · 3D Villager & Cozy Island"
   modelPath: /models/etoile-acnh.glb
   dreamAddress: "DA-6650-7402-4172"
   comingSoon: true

@@ -38,7 +38,7 @@
   --m3e-text-button-hover-container-color: transparent;
   --m3e-text-button-focus-container-color: transparent;
   --m3e-button-small-container-height: 4.5rem;
-  --m3e-button-small-label-text-line-height: 4.5rem;
+  --m3e-button-small-label-text-line-height: 1;
   --m3e-button-small-leading-space: 0;
   --m3e-button-small-trailing-space: 0;
   --m3e-button-small-shape-round: var(--md-sys-shape-corner-full);
@@ -234,11 +234,16 @@
 }
 
 .candy-xp-taskbar__clock {
-  font-style: oblique 15deg;
-  font-variation-settings: var(--md-sys-font-spec-variation);
+  font-family: var(--font-clock-7seg);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
 
 .candy-xp-taskbar__root[data-orientation="vertical"] .candy-xp-taskbar__clock {
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   padding-inline: 0;
 }

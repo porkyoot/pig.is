@@ -42,6 +42,7 @@ const CATEGORY_ICON: Record<SetupCategoryFilter, string> = {
   audio: "headphones",
   peripherals: "keyboard",
   compute: "laptop_windows",
+  displays: "monitor",
   mounts_desk: "desk",
   decor: "auto_awesome",
 };
@@ -53,6 +54,7 @@ function getCategoryLabel(category: SetupCategoryFilter, copy: SetupCopy): strin
     audio: copy.categoryAudio,
     peripherals: copy.categoryPeripherals,
     compute: copy.categoryCompute,
+    displays: copy.categoryDisplays,
     mounts_desk: copy.categoryMountsDesk,
     decor: copy.categoryDecor,
   };
@@ -65,7 +67,6 @@ function getColorLabel(color: SetupColorFilter, copy: SetupCopy): string {
     white: copy.colorWhite,
     pink: copy.colorPink,
     black: copy.colorBlack,
-    grey: copy.colorGrey,
   };
   return labels[color];
 }

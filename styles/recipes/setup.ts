@@ -49,7 +49,7 @@ export const setupMapLayoutRecipe = defineRecipe({
     display: "grid",
     gridTemplateColumns: "1fr",
     gap: "6",
-    alignItems: "stretch",
+    alignItems: "start",
     "@media (min-width: 64rem)": {
       gridTemplateColumns: "1.8fr 1fr",
     },
