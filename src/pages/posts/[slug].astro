@@ -1,0 +1,33 @@
+---
+import { MicroblogPermalinkView } from "../../components/organisms/MicroblogPermalinkView";
+import { type PossePost, toPosseFeedItem } from "../../domain/microblog";
+import { DEFAULT_LOCALE } from "../../i18n/translator";
+import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
+import { loadPublishedMicroblogPosts, readSyndicationLedger } from "../../runtime/microblogLoader";
+
+export async function getStaticPaths() {
+  const posts = await loadPublishedMicroblogPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+type Props = {
+  readonly post: PossePost;
+};
+
+const { post } = Astro.props;
+const item = toPosseFeedItem(post, readSyndicationLedger());
+const pageTitle = `${post.title ?? "Microblog"} — pig.is`;
+const pageDescription = post.body.slice(0, 160);
+---
+
+<BaseDesktopLayout
+  title={pageTitle}
+  description={pageDescription}
+  activePath={item.permalink}
+  initialLocale={DEFAULT_LOCALE}
+>
+  <MicroblogPermalinkView item={item} initialLocale={DEFAULT_LOCALE} client:visible />
+</BaseDesktopLayout>

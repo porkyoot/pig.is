@@ -119,15 +119,13 @@ describe("Étoile's Hub Bento components and SiteTaskbar", () => {
     );
 
     render(<BlueskyMicroblogFeed initialPosts={FALLBACK_BLUESKY_POSTS} initialLocale="en" />);
-    expect(screen.getByText("microblog.txt").textContent).toBe("microblog.txt");
+    expect(screen.getByText("microblog.md").textContent).toBe("microblog.md");
 
     await waitFor(() => {
       const freshPost = screen.getByText("Fresh post from Bluesky API!");
-      const postLink = freshPost.closest("a");
       expect(freshPost.textContent).toBe("Fresh post from Bluesky API!");
-      expect(postLink?.getAttribute("href")).toBe(
-        "https://bsky.app/profile/porkyoot.bsky.social/post/fresh1",
-      );
+      const bskyLink = screen.getByRole("link", { name: "View this post on Bluesky" });
+      expect(bskyLink.getAttribute("href")).toBe("https://bsky.app/profile/porkyoot.bsky.social/post/fresh1");
     });
   });
 });

@@ -1,0 +1,72 @@
+---
+name: POSSE Crosspost
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - "src/content/microblog/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview crosspost output without posting"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: posse-crosspost-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  crosspost:
+    name: Syndicate POSSE posts (Bluesky, Discord, Telegram)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        # actions/checkout v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Install locked toolchains via mise
+        # jdx/mise-action v5.6.2
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+
+      - name: Install dependencies from frozen lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Run POSSE syndication
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BLUESKY_HOST: ${{ vars.BLUESKY_HOST }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then
+            pnpm run crosspost:dry
+          else
+            pnpm run crosspost
+          fi
+
+      - name: Commit updated syndication ledger
+        run: |
+          if git diff --quiet src/data/syndication.json; then
+            echo "No syndication ledger updates."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/syndication.json
+          git commit -m "chore(posse): update syndication ledger [skip ci]"
+          git push origin HEAD:main

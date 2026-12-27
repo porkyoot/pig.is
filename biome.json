@@ -5,6 +5,7 @@
       "**",
       "!AGENTS.md",
       "!**/*.astro",
+      "!src/content/microblog/**/*.md",
       "!**/.agents/refs",
       "!**/.agents/skills",
       "!**/node_modules",

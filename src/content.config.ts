@@ -18,6 +18,7 @@ import {
   techSpaceSchema,
   techYoutubeSchema,
 } from "./config/contentSchemas";
+import { microblogSchema } from "./config/microblogSchema";
 import { setupGearSchema, setupVrSystemSchema } from "./config/setupSchemas";
 
 const linkHrefSchema = z
@@ -126,6 +127,11 @@ const setupVrSystem = defineCollection({
   schema: setupVrSystemSchema,
 });
 
+const microblog = defineCollection({
+  loader: glob({ pattern: ["**/*.md", "!**/_*.md"], base: "./src/content/microblog" }),
+  schema: microblogSchema,
+});
+
 export const collections = {
   pages,
   constellation,
@@ -143,4 +149,5 @@ export const collections = {
   techRssFeeds,
   setupGear,
   setupVrSystem,
+  microblog,
 };
