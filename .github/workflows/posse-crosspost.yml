@@ -60,13 +60,15 @@ jobs:
           fi
 
       - name: Commit updated syndication ledger
+        env:
+          BOT_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
         run: |
           if git diff --quiet src/data/syndication.json; then
             echo "No syndication ledger updates."
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "${BOT_EMAIL}"
           git add src/data/syndication.json
           git commit -m "chore(posse): update syndication ledger [skip ci]"
           git push origin HEAD:main
