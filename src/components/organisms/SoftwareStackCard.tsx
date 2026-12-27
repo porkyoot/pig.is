@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import type { SoftwareGroup } from "../../domain/setupVr";
+import type { SoftwareAppEntry, SoftwareGroup } from "../../domain/setupVr";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { resolveSoftwareIconAsset } from "../../tokens/softwareIcons";
-import { Badge } from "../atoms/Badge";
+import { ActionTooltip } from "../atoms/ActionTooltip";
 import { Chip } from "../atoms/Chip";
 import { Icon } from "../atoms/Icon";
 import { WindowCard } from "./WindowCard";
@@ -14,21 +14,13 @@ import { WindowCard } from "./WindowCard";
 type PackageSourceFilter = "all" | "flatpak" | "pacman";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
-const headerRowStyle = css({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "2",
-});
 const headingInnerStyle = css({ display: "flex", alignItems: "center", gap: "2" });
-const appTitleStyle = css({ display: "inline-flex", alignItems: "center", gap: "2" });
-const noteStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
   title: { fr: "packages.txt", en: "packages.txt" },
   subtitle: {
-    fr: "Flatpaks & paquets CachyOS scannés sur crowley",
-    en: "Flatpaks & CachyOS packages scanned on crowley",
+    fr: "Flatpaks & paquets CachyOS installés sur crowley · Liens officiels",
+    en: "Flatpaks & CachyOS packages installed on crowley · Official links",
   },
   filterAria: { fr: "Filtrer par gestionnaire de paquets", en: "Filter by package source" },
   allLabel: { fr: "Tous", en: "All" },
@@ -36,23 +28,53 @@ const COPY = {
     fr: "Logiciels et Flatpaks installés sur le poste",
     en: "Installed software and Flatpaks on the workstation",
   },
+  openPrefix: { fr: "Site officiel :", en: "Official site:" },
 } as const satisfies Record<string, LocalizedString>;
 
-function renderAppIcon(iconId: string | undefined, appName: string) {
+function renderAppIcon(iconId: string | undefined) {
   const src = resolveSoftwareIconAsset(iconId);
   if (src === undefined) {
-    return <Icon name="deployed_code" size="sm" filled />;
+    return <Icon name="deployed_code" size="xs" filled />;
   }
+  return <img src={src} alt="" aria-hidden="true" width={16} height={16} className="pig-setup-swIcon" />;
+}
+
+function renderSoftwareChip(groupId: string, app: SoftwareAppEntry, locale: Locale) {
+  const note = t(app.note, locale);
+  const tooltip = `${note} (${app.source})`;
+  const label = `${app.name} — ${t(COPY.openPrefix, locale)} ${note}`;
+  const inner = (
+    <>
+      {renderAppIcon(app.icon)}
+      <span>{app.name}</span>
+      {app.url !== undefined ? <Icon name="open_in_new" size="xs" /> : null}
+    </>
+  );
+
   return (
-    <img
-      src={src}
-      alt=""
-      aria-hidden="true"
-      width={20}
-      height={20}
-      className="pig-setup-swIcon"
-      title={appName}
-    />
+    <li key={`${groupId}-${app.name}`} className="pig-setup-swChipItem">
+      <ActionTooltip text={tooltip}>
+        {(tooltipId) =>
+          app.url !== undefined ? (
+            <a
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pig-setup-swChip"
+              data-source={app.source}
+              aria-label={label}
+              aria-describedby={tooltipId}
+            >
+              {inner}
+            </a>
+          ) : (
+            <span className="pig-setup-swChip" data-source={app.source} aria-describedby={tooltipId}>
+              {inner}
+            </span>
+          )
+        }
+      </ActionTooltip>
+    </li>
   );
 }
 
@@ -69,20 +91,7 @@ function renderSoftwareGroup(group: SoftwareGroup, sourceFilter: PackageSourceFi
         </span>
         <h3 className={typography({ role: "title" })}>{t(group.title, locale)}</h3>
       </div>
-      <ul className="pig-setup-swList">
-        {apps.map((app) => (
-          <li key={`${group.id}-${app.name}`} className="pig-setup-swRow">
-            <div className={headerRowStyle}>
-              <span className={appTitleStyle}>
-                {renderAppIcon(app.icon, app.name)}
-                <strong className={typography({ role: "label" })}>{app.name}</strong>
-              </span>
-              <Badge label={app.source} tone={app.source === "flatpak" ? "secondary" : "primary"} />
-            </div>
-            <p className={`${typography({ role: "label" })} ${noteStyle}`}>{t(app.note, locale)}</p>
-          </li>
-        ))}
-      </ul>
+      <ul className="pig-setup-swChipGrid">{apps.map((app) => renderSoftwareChip(group.id, app, locale))}</ul>
     </section>
   );
 }

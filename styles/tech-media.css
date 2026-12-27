@@ -74,17 +74,38 @@
   border: var(--border-widths-thick) solid var(--tech-yt-play-border);
   background: var(--tech-yt-play-bg);
   color: var(--tech-yt-play-ink);
-  font-family: var(--fonts-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.96rem;
+  font-weight: 400;
 }
 
-/* Tech RSS Feed & GitHub Activity Graph Styles — Natural Document Scroll */
+/* Tech RSS Feed & GitHub Activity Graph Styles — Bounded Internal Scroll Aligned to Neighbor Card */
 
 .pig-tech-rssStage {
   position: relative;
   flex: 1 1 auto;
   min-block-size: 0;
+}
+
+.pig-tech-rssViewport {
+  max-block-size: 36rem;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  padding-inline-end: 0.3rem;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 68rem) {
+  .pig-tech-rssStage {
+    flex: 1 1 0;
+    min-block-size: 24rem;
+  }
+
+  .pig-tech-rssViewport {
+    position: absolute;
+    inset: 0;
+    max-block-size: none;
+  }
 }
 
 .pig-tech-rssList {
@@ -96,10 +117,16 @@
   gap: 0.65rem;
 }
 
+.pig-tech-rssSentinel {
+  block-size: 0.125rem;
+  inline-size: 100%;
+}
+
 .pig-tech-rssItem {
   border-radius: var(--radii-large);
   border: var(--border-widths-hairline) solid var(--tech-card-border);
   background: var(--tech-card-bg);
+  overflow: hidden;
   transition: transform var(--durations-short) var(--easings-spring-spatial-fast);
 }
 
@@ -111,8 +138,8 @@
 .pig-tech-rssLink {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.7rem;
-  align-items: center;
+  gap: 0.75rem;
+  align-items: stretch;
   padding: 0.75rem 0.9rem;
   color: var(--md-sys-color-on-surface);
   text-decoration: none;
@@ -120,14 +147,16 @@
 
 @media (min-width: 34rem) {
   .pig-tech-rssLink:has(.pig-tech-rssThumbWrap) {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-columns: 11.5rem minmax(0, 1fr);
   }
 }
 
 .pig-tech-rssThumbWrap {
   display: block;
   inline-size: 100%;
-  aspect-ratio: 16 / 9;
+  block-size: 100%;
+  min-block-size: 6.75rem;
+  aspect-ratio: 16 / 10;
   border-radius: var(--radii-medium);
   overflow: hidden;
   background: var(--tech-solarized-bg);
@@ -143,6 +172,7 @@
 .pig-tech-rssBody {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.35rem;
   min-inline-size: 0;
 }

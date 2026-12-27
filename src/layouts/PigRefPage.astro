@@ -1,7 +1,10 @@
 ---
+import { getCollection } from "astro:content";
+import { ArtGalleryShowcase } from "../components/organisms/ArtGalleryShowcase";
 import { CharacterRefSheet } from "../components/organisms/CharacterRefSheet";
 import { Hub3DShowcase } from "../components/organisms/Hub3DShowcase";
 import { REF_BANNER_COPY } from "../config/refSheetCatalog";
+import { sortArtworks } from "../domain/creative";
 import type { Locale } from "../i18n/translator";
 import BaseDesktopLayout from "./BaseDesktopLayout.astro";
 
@@ -13,6 +16,8 @@ type Props = {
 const { locale, canonicalPath } = Astro.props;
 const title = `${REF_BANNER_COPY.title} — pig.is`;
 const description = REF_BANNER_COPY.subtitle[locale];
+const artworkRaw = await getCollection("creativeArtwork");
+const artworks = sortArtworks(artworkRaw.map((entry) => entry.data));
 ---
 
 <BaseDesktopLayout title={title} description={description} activePath={canonicalPath} initialLocale={locale}>
@@ -26,5 +31,6 @@ const description = REF_BANNER_COPY.subtitle[locale];
         client:visible
       />
     </CharacterRefSheet>
+    <ArtGalleryShowcase artworks={artworks} initialLocale={locale} client:visible />
   </div>
 </BaseDesktopLayout>

@@ -20,6 +20,14 @@
   .pig-creative-assetGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .pig-creative-assetCard:first-child:nth-last-child(5) {
+    grid-column: span 2;
+  }
+
+  .pig-creative-assetCard:first-child:nth-last-child(5) .pig-creative-mediaWrap {
+    max-block-size: 15.5rem;
+  }
 }
 
 @media (min-width: 68rem) {
@@ -73,9 +81,9 @@
   inset-inline-end: 0.65rem;
   padding: 0.25rem 0.65rem;
   border-radius: var(--radii-full);
-  font-family: var(--fonts-heading);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.9rem;
+  font-weight: 400;
   background: var(--creative-price-paid-bg);
   color: var(--creative-price-paid-ink);
 }
@@ -105,9 +113,9 @@
   background: var(--creative-gumroad-cta-bg);
   color: var(--creative-gumroad-cta-ink);
   box-shadow: var(--creative-gumroad-cta-shadow);
-  font-family: var(--fonts-heading);
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.25;
   overflow: visible;
   box-sizing: border-box;

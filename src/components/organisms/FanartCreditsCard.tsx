@@ -24,6 +24,7 @@ const BLUESKY_PROFILE_URL = "https://bsky.app/profile/porkyoot.bsky.social";
 const BLUESKY_HASHTAG_URL = "https://bsky.app/hashtag/etoileart";
 const HANDLE_LABEL = "@porkyoot";
 const HASHTAG_LABEL = "#etoileart";
+const BASE_AVATAR_IMAGE = "/images/etoile/portrait-cutepose.png";
 
 const COPY = {
   title: { fr: "fanart_rules.md", en: "fanart_rules.md" },
@@ -33,6 +34,10 @@ const COPY = {
   creditsHeading: { fr: "Crédits 3D & Hybridation", en: "3D & Hybridization Credits" },
   baseLabel: { fr: "Base Avatar Japonais (Booth)", en: "Japanese Base Avatar (Booth)" },
   baseBadge: { fr: "Avatar Japonais", en: "Japanese Avatar" },
+  baseAvatarAlt: {
+    fr: "Rendu principal de l'avatar 3D Étoile basé sur AmaamaDaifukuDragons v1.0.3",
+    en: "Main 3D render of Étoile's avatar based on AmaamaDaifukuDragons v1.0.3",
+  },
   boothCta: { fr: "Voir sur Booth", en: "View on Booth" },
   diyHeading: { fr: "Modèles & Modifs 3D Fait Maison (DIY)", en: "Homemade (DIY) 3D Models & Mods" },
   diyBadge: { fr: "Fait Maison · Vibecode", en: "Homemade · Vibecode" },
@@ -46,31 +51,52 @@ const COPY = {
   },
 } as const satisfies Record<string, LocalizedString>;
 
-function renderCreditsSection(locale: Locale, resolvedBoothUrl: string) {
+function renderBaseAvatarCard(locale: Locale, resolvedBoothUrl: string) {
   const boothLabel = t(COPY.boothCta, locale);
+  return (
+    <div className="pig-ref-creditCard">
+      <div className="pig-ref-creditCard__body">
+        <div className="pig-ref-creditCard__thumb">
+          <img
+            src={BASE_AVATAR_IMAGE}
+            alt={t(COPY.baseAvatarAlt, locale)}
+            width={96}
+            height={96}
+            loading="lazy"
+            decoding="async"
+            className="pig-ref-creditCard__img"
+          />
+        </div>
+        <div className="pig-ref-creditCard__info">
+          <div className="pig-ref-creditCard__meta">
+            <span className={typography({ role: "label" })}>{t(COPY.baseLabel, locale)}</span>
+            <Badge label={t(COPY.baseBadge, locale)} tone="primary" variant="glass" />
+          </div>
+          <strong className={typography({ role: "title" })}>{REF_CREDITS.baseAvatarName}</strong>
+        </div>
+      </div>
+      <div className="pig-card-footer-actions">
+        <IconButton
+          actionKind="open"
+          ariaLabel={`${boothLabel} — ${REF_CREDITS.baseAvatarName}`}
+          tooltip={boothLabel}
+          tooltipAlign="end"
+          href={resolvedBoothUrl}
+          target="_blank"
+        />
+      </div>
+    </div>
+  );
+}
+
+function renderCreditsSection(locale: Locale, resolvedBoothUrl: string) {
   return (
     <>
       <h3 className={`${typography({ role: "title" })} pig-ref-fanartHeading`}>
         <Icon name="deployed_code" size="sm" filled />
         <span>{t(COPY.creditsHeading, locale)}</span>
       </h3>
-      <div className="pig-ref-creditCard">
-        <div className="pig-ref-creditCard__meta">
-          <span className={typography({ role: "label" })}>{t(COPY.baseLabel, locale)}</span>
-          <Badge label={t(COPY.baseBadge, locale)} tone="primary" variant="glass" />
-        </div>
-        <strong className={typography({ role: "title" })}>{REF_CREDITS.baseAvatarName}</strong>
-        <div className="pig-card-footer-actions">
-          <IconButton
-            actionKind="open"
-            ariaLabel={`${boothLabel} — ${REF_CREDITS.baseAvatarName}`}
-            tooltip={boothLabel}
-            tooltipAlign="end"
-            href={resolvedBoothUrl}
-            target="_blank"
-          />
-        </div>
-      </div>
+      {renderBaseAvatarCard(locale, resolvedBoothUrl)}
       <div className="pig-ref-creditCard pig-ref-creditCard--diy">
         <div className="pig-ref-creditCard__meta">
           <span className={typography({ role: "label" })}>{t(COPY.diyHeading, locale)}</span>

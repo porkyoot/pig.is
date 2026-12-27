@@ -16,10 +16,13 @@
   --m3e-button-small-icon-size: 1.25rem;
   --m3e-button-small-leading-space: 1.125rem;
   --m3e-button-small-trailing-space: 1.125rem;
+  --m3e-button-label-text-font-weight: 400;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-block-size: 3rem;
+  font-family: var(--fonts-body);
+  font-weight: 400;
   line-height: 1.25;
   overflow: visible;
   box-sizing: border-box;
@@ -179,14 +182,6 @@ a.pig-button.pig-button--variant_elevated {
 .pig-badge-pulsing {
   border-radius: var(--md-sys-shape-corner-full);
   animation: candy-live-badge-pulse var(--candy-motion-pulse) ease-in-out infinite;
-}
-
-.pig-detail-carousel {
-  --m3e-carousel-height: 22rem;
-  --m3e-carousel-item-shape: var(--radii-extra-large);
-  --m3e-carousel-item-outline-color: var(--md-sys-color-outline-variant);
-  --m3e-carousel-item-hover-outline-color: var(--md-sys-color-primary);
-  inline-size: 100%;
 }
 
 .reapti-split-chip__segment {

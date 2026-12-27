@@ -15,9 +15,10 @@ export type SystemEnvEntry = {
   readonly value: LocalizedString;
 };
 
-type SoftwareAppEntry = {
+export type SoftwareAppEntry = {
   readonly name: string;
   readonly icon?: string | undefined;
+  readonly url?: string | undefined;
   readonly source: "flatpak" | "pacman";
   readonly note: LocalizedString;
 };

@@ -206,9 +206,9 @@
   background: var(--badge-toast-bg);
   color: var(--badge-toast-ink);
   box-shadow: var(--badge-toast-shadow);
-  font-family: var(--fonts-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.96rem;
+  font-weight: 400;
   white-space: nowrap;
 }
 

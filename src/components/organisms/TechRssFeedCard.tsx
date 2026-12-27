@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { type RefObject, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
 import type { RssFeedEntry, RssFeedLang, RssFeedSourceConfig } from "../../domain/rssParser";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
+import { useProgressiveCount } from "../../hooks/useProgressiveCount";
 import type { Locale } from "../../i18n/translator";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { ActionTooltip } from "../atoms/ActionTooltip";
@@ -14,7 +15,9 @@ import { WindowCard } from "./WindowCard";
 
 type RssLangFilter = RssFeedLang | "all";
 
-const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3", flex: "1" });
+const RSS_BATCH_SIZE = 12;
+
+const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3", flex: "1", minHeight: "0" });
 const rowTopStyle = css({
   display: "flex",
   flexWrap: "wrap",
@@ -89,29 +92,30 @@ function renderLangChips(args: {
   readonly locale: Locale;
   readonly onSelectLang: (lang: RssLangFilter) => void;
 }) {
+  const options: readonly {
+    readonly id: RssLangFilter;
+    readonly label: string;
+    readonly tone: "primary" | "secondary" | "tertiary";
+    readonly emoji?: "flagFr" | "flagGb";
+  }[] = [
+    { id: "fr", label: "FR", tone: "primary", emoji: "flagFr" },
+    { id: "en", label: "EN", tone: "secondary", emoji: "flagGb" },
+    { id: "all", label: t(COPY.allLangsLabel, args.locale), tone: "tertiary" },
+  ];
   return (
-    <section className="hub-profile__chipsRow" aria-label={t(COPY.langFilterAria, args.locale)}>
-      <Chip
-        label="FR"
-        leading={<EmojiGlyph emoji="flagFr" />}
-        tone="primary"
-        selected={args.activeLang === "fr"}
-        onClick={() => args.onSelectLang("fr")}
-      />
-      <Chip
-        label="EN"
-        leading={<EmojiGlyph emoji="flagGb" />}
-        tone="secondary"
-        selected={args.activeLang === "en"}
-        onClick={() => args.onSelectLang("en")}
-      />
-      <Chip
-        label={t(COPY.allLangsLabel, args.locale)}
-        iconName="translate"
-        tone="tertiary"
-        selected={args.activeLang === "all"}
-        onClick={() => args.onSelectLang("all")}
-      />
+    <section className="pig-tech-chipRow" aria-label={t(COPY.langFilterAria, args.locale)}>
+      {options.map((opt) => (
+        <Chip
+          key={opt.id}
+          label={opt.label}
+          {...(opt.emoji !== undefined
+            ? { leading: <EmojiGlyph emoji={opt.emoji} /> }
+            : { iconName: "translate" })}
+          tone={opt.tone}
+          selected={args.activeLang === opt.id}
+          onClick={() => args.onSelectLang(opt.id)}
+        />
+      ))}
     </section>
   );
 }
@@ -123,7 +127,7 @@ function renderSourceChips(args: {
   readonly onSelect: (id: string) => void;
 }) {
   return (
-    <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, args.locale)}>
+    <section className="pig-tech-chipRow" aria-label={t(COPY.filterAria, args.locale)}>
       <Chip
         label={t(COPY.allLabel, args.locale)}
         iconName="apps"
@@ -165,15 +169,38 @@ function renderRssHeaderAction(locale: Locale) {
   );
 }
 
-export function TechRssFeedCard({
-  sources,
-  entries,
-  initialLocale = "fr",
-}: {
+function renderRssStage(args: {
+  readonly visible: readonly RssFeedEntry[];
+  readonly limit: number;
+  readonly locale: Locale;
+  readonly viewportRef: RefObject<HTMLDivElement | null>;
+  readonly sentinelRef: RefObject<HTMLDivElement | null>;
+}) {
+  if (args.visible.length === 0) {
+    return <p className={typography({ role: "body" })}>{t(COPY.empty, args.locale)}</p>;
+  }
+  const renderedEntries = args.visible.slice(0, args.limit);
+  return (
+    <div className="pig-tech-rssStage">
+      <div ref={args.viewportRef} className="pig-tech-rssViewport">
+        <ul className="pig-tech-rssList" aria-label={t(COPY.listAria, args.locale)}>
+          {renderedEntries.map((entry) => renderFeedItem(entry))}
+        </ul>
+        {args.limit < args.visible.length ? (
+          <div ref={args.sentinelRef} className="pig-tech-rssSentinel" aria-hidden="true" />
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+type TechRssFeedCardProps = {
   readonly sources: readonly RssFeedSourceConfig[];
   readonly entries: readonly RssFeedEntry[];
   readonly initialLocale?: Locale;
-}) {
+};
+
+export function TechRssFeedCard({ sources, entries, initialLocale = "fr" }: TechRssFeedCardProps) {
   const locale = useHydratedLocale(initialLocale);
   const [langOverride, setLangOverride] = useState<RssLangFilter | null>(null);
   const [selectedSource, setSelectedSource] = useState<string>("all");
@@ -185,6 +212,11 @@ export function TechRssFeedCard({
     activeLang === "all" ? entries : entries.filter((entry) => (entry.lang ?? "en") === activeLang);
   const visible =
     selectedSource === "all" ? langEntries : langEntries.filter((entry) => entry.sourceId === selectedSource);
+  const { limit, viewportRef, sentinelRef } = useProgressiveCount({
+    total: visible.length,
+    batchSize: RSS_BATCH_SIZE,
+    resetKey: `${activeLang}:${selectedSource}`,
+  });
 
   const handleSelectLang = (lang: RssLangFilter) => {
     setLangOverride(lang);
@@ -202,15 +234,7 @@ export function TechRssFeedCard({
       <div className={stackStyle}>
         {renderLangChips({ activeLang, locale, onSelectLang: handleSelectLang })}
         {renderSourceChips({ sources: langSources, selectedSource, locale, onSelect: setSelectedSource })}
-        {visible.length === 0 ? (
-          <p className={typography({ role: "body" })}>{t(COPY.empty, locale)}</p>
-        ) : (
-          <div className="pig-tech-rssStage">
-            <ul className="pig-tech-rssList" aria-label={t(COPY.listAria, locale)}>
-              {visible.map((entry) => renderFeedItem(entry))}
-            </ul>
-          </div>
-        )}
+        {renderRssStage({ visible, limit, locale, viewportRef, sentinelRef })}
       </div>
     </WindowCard>
   );

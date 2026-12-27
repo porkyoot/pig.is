@@ -1,6 +1,7 @@
-/* Setup & VR Command Center — Top Fastfetch Layout, Scrollable Legend & Software Stack */
+/* Setup & VR Command Center — Top FastFetch Layout, Software Chip Cloud & 3-Col VR Stack */
 
-.pig-setup-shell {
+.pig-setup-shell,
+.pig-setup-showcaseStack {
   display: flex;
   flex-direction: column;
   gap: var(--hub-bento-gap);
@@ -12,12 +13,12 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hub-bento-gap);
   inline-size: 100%;
-  align-items: stretch;
+  align-items: start;
 }
 
 @media (min-width: 68rem) {
   .pig-setup-topGrid {
-    grid-template-columns: minmax(20rem, 0.88fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.4fr);
   }
 }
 
@@ -28,56 +29,11 @@
   min-inline-size: 0;
 }
 
-/* Sticky Desk Map & Natural Document-Flow Legend List (No Nested Scroll Trap) */
-.pig-setup-mapCol {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-@media (min-width: 64rem) {
-  .pig-setup-mapCol {
-    position: sticky;
-    inset-block-start: 1rem;
-    align-self: start;
-  }
-}
-
-.pig-setup-legendCol {
-  position: relative;
-  min-inline-size: 0;
-}
-
-.pig-setup-legendStickyCard {
-  display: flex;
-  flex-direction: column;
-  inline-size: 100%;
-}
-
-.pig-setup-legendCard {
-  display: flex;
-  flex-direction: column;
-}
-
-.pig-setup-legendBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: 1rem;
-  box-sizing: border-box;
-}
-
-.pig-setup-legendScroll {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-/* Installed Flatpaks & Linux Software Grid */
+/* Installed Flatpaks & Linux Software Compact Clickable Chip Grid */
 .pig-setup-swGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 @media (min-width: 44rem) {
@@ -90,37 +46,65 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  padding: 0.85rem;
+  padding: 0.75rem 0.85rem;
   border-radius: var(--radii-large);
   border: var(--border-widths-hairline) solid var(--setup-vr-card-border);
   background: var(--setup-vr-card-bg);
 }
 
-.pig-setup-swList {
+.pig-setup-swChipGrid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.pig-setup-swRow {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding-block-end: 0.38rem;
-  border-block-end: var(--border-widths-hairline) solid var(--setup-vr-card-border);
+.pig-setup-swChipItem {
+  display: inline-flex;
 }
 
-.pig-setup-swRow:last-child {
-  padding-block-end: 0;
-  border-block-end: 0;
+.pig-setup-swChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radii-full);
+  border: var(--border-widths-hairline) solid var(--setup-vr-card-border);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--fonts-body);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform var(--durations-short) var(--easings-spring-spatial-fast),
+    background-color var(--durations-short) var(--easings-spring-effects-fast),
+    border-color var(--durations-short) var(--easings-spring-effects-fast);
+}
+
+.pig-setup-swChip[data-source="pacman"] {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.pig-setup-swChip[data-source="flatpak"] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+a.pig-setup-swChip:hover {
+  transform: translateY(-0.1rem);
+  border-color: var(--md-sys-color-primary);
 }
 
 .pig-setup-swIcon {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  inline-size: 1rem;
+  block-size: 1rem;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
@@ -130,51 +114,48 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
   border-radius: var(--radii-medium);
   background: var(--setup-vr-icon-bg);
   flex-shrink: 0;
 }
 
-/* Ordered Vertical VR Stack (Hardware -> Software -> Runtime & Compositor) */
+/* Compact 3-Column VR Stack (Hardware | Tracking & Bridges | OpenXR Runtime) */
 .pig-setup-vrStack {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+@media (min-width: 60rem) {
+  .pig-setup-vrStack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .pig-setup-vrStackLayer {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem 0.85rem;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
   border-radius: var(--radii-large);
   border: var(--border-widths-hairline) solid var(--setup-vr-card-border);
   background: var(--setup-vr-card-bg);
-}
-
-.pig-setup-vrStackLayer + .pig-setup-vrStackLayer::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -0.75rem;
-  inset-inline-start: 1.5rem;
-  inline-size: var(--border-widths-thick);
-  block-size: 0.75rem;
-  background: var(--seg-chip-border);
+  min-inline-size: 0;
 }
 
 .pig-setup-vrStackHeader {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--fonts-heading);
-  font-size: 0.84rem;
-  font-weight: 800;
+  gap: 0.4rem;
+  font-family: var(--fonts-body);
+  font-size: 0.92rem;
+  font-weight: 400;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -182,15 +163,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 1.6rem;
-  block-size: 1.4rem;
-  padding-inline: 0.35rem;
+  min-inline-size: 1.5rem;
+  block-size: 1.3rem;
+  padding-inline: 0.3rem;
   border-radius: var(--radii-full);
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   font-family: var(--fonts-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .pig-setup-vrStackList {
@@ -199,11 +181,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .pig-setup-vrStackItem {
   display: flex;
+  min-inline-size: 0;
 }
 
 .pig-setup-vrStackItem .pig-seg-chip {
@@ -213,11 +196,23 @@
 
 .pig-setup-vrStackItem .pig-seg-chip__left {
   flex: 0 0 auto;
-  min-inline-size: 10.5rem;
+  min-block-size: 2.15rem;
+  padding-inline: 0.6rem;
+  font-size: 0.85rem;
   justify-content: flex-start;
 }
 
 .pig-setup-vrStackItem .pig-seg-chip__right {
   flex: 1 1 auto;
+  min-block-size: 2.15rem;
+  min-inline-size: 0;
+  padding-inline: 0.6rem;
+  font-size: 0.84rem;
   justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig-setup-swChip {
+    transition: none;
+  }
 }

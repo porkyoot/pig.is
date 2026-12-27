@@ -15,11 +15,8 @@ const itemLiftStyle = css({
   transitionProperty: "transform",
   transitionDuration: "short",
   transitionTimingFunction: "springSpatialFast",
-  _hover: {
-    transform: "translateY(-0.1875rem)",
-  },
+  _hover: { transform: "translateY(-0.1875rem)" },
 });
-
 const triggerButtonStyle = css({
   display: "flex",
   flexDirection: "column",
@@ -34,7 +31,6 @@ const triggerButtonStyle = css({
   cursor: "pointer",
   textAlign: "left",
 });
-
 const headerRowStyle = css({
   display: "grid",
   gridTemplateColumns: "auto 1fr auto",
@@ -42,7 +38,6 @@ const headerRowStyle = css({
   gap: "3",
   width: "full",
 });
-
 const nameStyle = css({
   textStyle: "labelEmphasized",
   color: "onSurface",
@@ -50,14 +45,12 @@ const nameStyle = css({
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 });
-
 const previewRowStyle = css({
   display: "grid",
   gridTemplateColumns: "auto 1fr",
   gap: "3",
   alignItems: "center",
 });
-
 const thumbFrameStyle = css({
   display: "flex",
   alignItems: "center",
@@ -72,32 +65,10 @@ const thumbFrameStyle = css({
   borderColor: "outlineVariant",
   overflow: "hidden",
 });
-
-const thumbImgStyle = css({
-  maxWidth: "full",
-  maxHeight: "full",
-  objectFit: "contain",
-});
-
-const metaStackStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "1",
-  minWidth: "0",
-});
-
-const featureStyle = css({
-  textStyle: "label",
-  color: "onSurfaceVariant",
-  margin: "0",
-});
-
-const toastBarStyle = css({
-  display: "flex",
-  alignItems: "flex-start",
-  gap: "2",
-  width: "full",
-});
+const thumbImgStyle = css({ maxWidth: "full", maxHeight: "full", objectFit: "contain" });
+const metaStackStyle = css({ display: "flex", flexDirection: "column", gap: "1", minWidth: "0" });
+const featureStyle = css({ textStyle: "label", color: "onSurfaceVariant", margin: "0" });
+const toastBarStyle = css({ display: "flex", alignItems: "flex-start", gap: "2", width: "full" });
 
 function renderLeadingIndicator(index: number | undefined, active: boolean, iconName: string) {
   if (index === undefined) {
@@ -130,6 +101,13 @@ function renderPreviewBody(item: SetupItem, copy: SetupCopy) {
   );
 }
 
+function resolveWrapperClass(mode: SetupLegendMode): string | undefined {
+  if (mode === "legend") {
+    return "pig-setup-legendCardItem";
+  }
+  return mode === "card" ? itemLiftStyle : undefined;
+}
+
 function renderTriggerButton(args: {
   readonly item: SetupItem;
   readonly copy: SetupCopy;
@@ -144,10 +122,10 @@ function renderTriggerButton(args: {
   return (
     <button
       type="button"
-      className={triggerButtonStyle}
+      className={`${triggerButtonStyle} pig-setup-legendTrigger`}
       aria-expanded={args.mode === "legend" ? args.active : undefined}
-      onPointerEnter={() => args.onHoverState(true)}
-      onPointerLeave={() => args.onHoverState(false)}
+      onMouseEnter={() => args.onHoverState(true)}
+      onMouseLeave={() => args.onHoverState(false)}
       onFocus={() => args.onHoverState(true)}
       onBlur={() => args.onHoverState(false)}
       onClick={() => args.onSelect(args.item)}
@@ -196,17 +174,26 @@ function renderLegendSurface(
   );
 }
 
-export function SetupLegendItem({
-  item,
-  copy,
-  mode = "legend",
-  index,
-  active = false,
-  fxEnabled = true,
-  onHover,
-  onSelect,
-  onDismiss,
-}: {
+function renderLegendItemFrame(args: {
+  readonly mode: SetupLegendMode;
+  readonly highlighted: boolean;
+  readonly fxEnabled: boolean;
+  readonly trigger: ReactNode;
+  readonly dismiss: ReactNode;
+}) {
+  const wrapperClass = resolveWrapperClass(args.mode);
+  const borderMode = args.highlighted && args.fxEnabled ? "active" : "inactive";
+  return (
+    <div
+      {...(wrapperClass !== undefined ? { className: wrapperClass } : {})}
+      data-active={String(args.highlighted)}
+    >
+      {renderLegendSurface(borderMode, args.mode, args.trigger, args.dismiss)}
+    </div>
+  );
+}
+
+export function SetupLegendItem(props: {
   readonly item: SetupItem;
   readonly copy: SetupCopy;
   readonly mode?: SetupLegendMode;
@@ -217,8 +204,19 @@ export function SetupLegendItem({
   readonly onSelect: (item: SetupItem) => void;
   readonly onDismiss?: () => void;
 }) {
+  const {
+    item,
+    copy,
+    mode = "legend",
+    index,
+    active = false,
+    fxEnabled = true,
+    onHover,
+    onSelect,
+    onDismiss,
+  } = props;
   const [hovered, setHovered] = useState(false);
-  const highlighted = active || hovered;
+  const highlighted = mode === "legend" ? active : active || hovered;
   const trigger = renderTriggerButton({
     item,
     copy,
@@ -226,20 +224,19 @@ export function SetupLegendItem({
     index,
     active: highlighted,
     onHoverState: (next) => {
-      setHovered(next);
+      if (mode !== "legend") {
+        setHovered(next);
+      }
       onHover?.(next);
     },
     onSelect,
   });
 
-  return (
-    <div className={mode !== "toast" ? itemLiftStyle : undefined}>
-      {renderLegendSurface(
-        highlighted && fxEnabled ? "active" : "inactive",
-        mode,
-        trigger,
-        renderToastDismiss(mode, copy.closeToast, onDismiss),
-      )}
-    </div>
-  );
+  return renderLegendItemFrame({
+    mode,
+    highlighted,
+    fxEnabled,
+    trigger,
+    dismiss: renderToastDismiss(mode, copy.closeToast, onDismiss),
+  });
 }

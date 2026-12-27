@@ -39,9 +39,9 @@
   color: var(--candy-gradient-ink);
   border: var(--border-widths-thick) solid var(--star-start-border);
   box-shadow: var(--candy-chip-gloss);
-  font-family: var(--fonts-heading);
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.95rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -155,9 +155,9 @@
 }
 
 .pig-switch-symbol {
-  font-family: var(--fonts-heading);
+  font-family: var(--fonts-body);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1;
 }
 

@@ -145,6 +145,13 @@ describe("CharacterRefSheet interactive behavior", () => {
     expect(screen.getByText(/color_palette\.gpl/)).toBeTruthy();
     expect(screen.getByText(/expressions\.dat/)).toBeTruthy();
     expect(screen.getByText(/AmaamaDaifukuDragons v1\.0\.3/)).toBeTruthy();
+    const avatarCreditImg = screen.getByRole("img", {
+      name: /Rendu principal de l'avatar 3D Étoile basé sur AmaamaDaifukuDragons/i,
+    });
+    expect(avatarCreditImg.getAttribute("src")).toBe("/images/etoile/portrait-cutepose.png");
+    expect(avatarCreditImg.getAttribute("loading")).toBe("lazy");
+    expect(avatarCreditImg.getAttribute("width")).toBe("96");
+    expect(avatarCreditImg.getAttribute("height")).toBe("96");
 
     // Toggle anatomical annotation pin (element-colored)
     fireEvent.click(screen.getByRole("button", { name: "4. Étoile ventrale lumineuse" }));

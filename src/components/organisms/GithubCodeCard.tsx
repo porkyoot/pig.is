@@ -11,7 +11,7 @@ import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
-const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3" });
+const stackStyle = css({ display: "flex", flexDirection: "column", gap: "3", flex: "1" });
 const topRowStyle = css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "2" });
 const metaRowStyle = css({
   display: "inline-flex",
@@ -47,7 +47,7 @@ function RepoLanguageList({
   readonly languages: readonly string[];
 }) {
   return (
-    <div className="hub-profile__chipsRow">
+    <div className="pig-tech-chipRow">
       {languages.map((lang) => {
         const iconId = resolveLanguageIconId(lang);
         return (
@@ -126,7 +126,7 @@ function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonl
         <RepoMetaStats stars={repo.stars} updatedAt={repo.updatedAt} prefix={t(COPY.updatedPrefix, locale)} />
       </header>
       <p className={`${typography({ role: "body" })} ${mutedStyle}`}>{t(repo.summary, locale)}</p>
-      <div className={topRowStyle}>
+      <div className="pig-tech-repoFooter">
         <RepoLanguageList repoId={repo.id} languages={repo.languages} />
         <IconButton
           actionKind="open"

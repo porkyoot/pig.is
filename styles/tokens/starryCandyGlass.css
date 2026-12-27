@@ -80,6 +80,14 @@
   --pig-portrait-size: 11rem;
   --pig-snout-size: 3.25rem;
   --pig-snout-hover-bg: color-mix(in srgb, var(--md-sys-color-primary-container) 28%, transparent);
+  --pig-snout-nostril-bg: radial-gradient(ellipse at 50% 62%, #5e1332 0%, #3b091e 78%);
+  --pig-snout-nostril-shadow: inset 0 2px 3px rgba(36, 9, 24, 0.55), 0 1px 0 rgba(253, 247, 250, 0.42);
+  --pig-boop-particle-pink: #e85aa0;
+  --pig-boop-particle-cyan: #2aa8d8;
+  --pig-boop-particle-mint: #4db352;
+  --pig-boop-particle-gold: #f2a91d;
+  --pig-boop-particle-glow: drop-shadow(0 1px 2px rgba(59, 9, 30, 0.28));
+  --pig-boop-sparkle-clip: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
 
   /* Bento Home Grid & Indie Web 88x31 Badge Tokens */
   --pig-bento-max-width: 1440px;
@@ -142,6 +150,11 @@
     );
   --pig-starfield-opacity-min: 0.48;
   --pig-starfield-opacity-max: 0.85;
+  --pig-boop-particle-pink: #f49ec5;
+  --pig-boop-particle-cyan: #58d5e8;
+  --pig-boop-particle-mint: #75c968;
+  --pig-boop-particle-gold: #ffc438;
+  --pig-boop-particle-glow: drop-shadow(0 0 5px rgba(255, 224, 158, 0.52));
 }
 
 /* Vibe Duality: Cozy (default) */

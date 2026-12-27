@@ -35,8 +35,8 @@ const mutedStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const COPY = {
   title: { fr: "art_gallery.dat", en: "art_gallery.dat" },
   subtitle: {
-    fr: "Galerie 2D · Commissions, VRChat, FurAffinity & deviantArt",
-    en: "2D Art Gallery · Commissions, VRChat, FurAffinity & deviantArt",
+    fr: "Galerie de Références & Commissions · VRChat, FurAffinity & deviantArt",
+    en: "Reference & Commission Gallery · VRChat, FurAffinity & deviantArt",
   },
   filterAria: { fr: "Filtrer la galerie 2D", en: "Filter 2D art gallery" },
   versionAria: { fr: "Filtrer par version d'Étoile", en: "Filter by Étoile version" },

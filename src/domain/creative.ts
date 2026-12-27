@@ -44,6 +44,29 @@ export type StorefrontPortalItem = {
   readonly note: LocalizedString;
 };
 
+const GUMROAD_SPECIFIC_FILTERS: readonly Exclude<GumroadFilter, "all">[] = [
+  "shader",
+  "animation-vfx",
+  "props-3d",
+  "free",
+];
+
+const ARTWORK_DISPLAY_ORDER: Readonly<Record<string, number>> = {
+  "gallery-v3-porkyoot": 0,
+  "gallery-v2-porkyoot": 1,
+  "gallery-v1-etoile-fruit": 2,
+  "gallery-v1-ref-chubby": 3,
+  "gallery-v2-chibi-apose": 4,
+  "gallery-v1-vrc-beach": 5,
+  "gallery-v1-vrc-snout": 6,
+  "gallery-v2-emote-fire": 7,
+  "gallery-v2-emote-nerd": 8,
+  "gallery-v2-emote-grin": 9,
+  "gallery-v2-emote-stare": 10,
+  "art-etoile-cutepose": 11,
+  "art-pig-badge-88x31": 12,
+};
+
 export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
   {
     id: "portal-gumroad",
@@ -52,8 +75,8 @@ export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
     url: "https://porky00t.gumroad.com",
     title: { fr: "Gumroad Store", en: "Gumroad Store" },
     note: {
-      fr: "Galaxy Gadget Emotes, shaders & packs VFX",
-      en: "Galaxy Gadget Emotes, shaders & VFX packs",
+      fr: "Galaxy Gadget Emotes & packs VFX VRChat",
+      en: "Galaxy Gadget Emotes & VRChat VFX packs",
     },
   },
   {
@@ -83,17 +106,6 @@ export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
       en: "HLSL sources, Unity tools & open-source projects",
     },
   },
-  {
-    id: "portal-soundcloud",
-    brandKey: "soundcloud",
-    handle: "porkyoot/likes",
-    url: "https://soundcloud.com/porkyoot/likes",
-    title: { fr: "SoundCloud · J'aime", en: "SoundCloud · Likes" },
-    note: {
-      fr: "Coups de cœur audio : chiptune kawaii, happy hardcore, psytrance & breakcore",
-      en: "Liked tracks: sparkling chiptune, happy hardcore, psytrance & breakcore",
-    },
-  },
 ];
 
 export function filterGumroadAssets(
@@ -109,6 +121,14 @@ export function filterGumroadAssets(
   return items.filter((item) => item.category === filter);
 }
 
+export function getAvailableGumroadFilters(items: readonly GumroadAssetItem[]): readonly GumroadFilter[] {
+  const nonEmpty = GUMROAD_SPECIFIC_FILTERS.filter((id) => filterGumroadAssets(items, id).length > 0);
+  if (nonEmpty.length <= 1) {
+    return [];
+  }
+  return ["all", ...nonEmpty];
+}
+
 export function filterArtworks(
   items: readonly ArtworkItem[],
   filter: ArtworkFilter,
@@ -119,6 +139,10 @@ export function filterArtworks(
     const matchesVersion = versionFilter === "all" || item.version === versionFilter;
     return matchesCategory && matchesVersion;
   });
+}
+
+export function sortArtworks(items: readonly ArtworkItem[]): readonly ArtworkItem[] {
+  return [...items].sort((a, b) => (ARTWORK_DISPLAY_ORDER[a.id] ?? 99) - (ARTWORK_DISPLAY_ORDER[b.id] ?? 99));
 }
 
 export function extractArtworkVersions(items: readonly ArtworkItem[]): readonly ArtworkVersion[] {

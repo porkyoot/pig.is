@@ -20,6 +20,8 @@ export function EmojiGlyph({
       className={`pig-emoji pig-emoji--${size}`}
       width={px}
       height={px}
+      loading="lazy"
+      decoding="async"
     />
   );
 }

@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import { filterGumroadAssets, type GumroadAssetItem, type GumroadFilter } from "../../domain/creative";
+import {
+  filterGumroadAssets,
+  type GumroadAssetItem,
+  type GumroadFilter,
+  getAvailableGumroadFilters,
+} from "../../domain/creative";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { Locale } from "../../i18n/translator";
@@ -19,8 +24,8 @@ const summaryStyle = css({ color: "onSurfaceVariant", margin: "0" });
 const COPY = {
   title: { fr: "gumroad_assets.dat", en: "gumroad_assets.dat" },
   subtitle: {
-    fr: "Animations, shaders optimisés (trou noir & aurores) & accessoires 3D · $0+ Gratuit / PWYW",
-    en: "Animations, optimized shaders (black hole & aurora) & 3D accessories · $0+ Free / PWYW",
+    fr: "Packs d'animations & emotes cartoon Galaxy Gadget pour VRChat",
+    en: "Galaxy Gadget VRChat cartoon animation & emote packs",
   },
   storeBadge: { fr: "Gumroad", en: "Gumroad" },
   storeTooltip: { fr: "Ouvrir la boutique Gumroad @porky00t", en: "Open @porky00t Gumroad store" },
@@ -105,17 +110,26 @@ function renderAssetCard(item: GumroadAssetItem, locale: Locale, reducedMotion: 
   );
 }
 
-function renderFilterChips(filter: GumroadFilter, locale: Locale, onSelect: (next: GumroadFilter) => void) {
+function renderFilterChips(args: {
+  readonly available: readonly GumroadFilter[];
+  readonly filter: GumroadFilter;
+  readonly locale: Locale;
+  readonly onSelect: (next: GumroadFilter) => void;
+}) {
+  if (args.available.length === 0) {
+    return null;
+  }
+  const visibleFilters = FILTERS.filter((entry) => args.available.includes(entry.id));
   return (
-    <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, locale)}>
-      {FILTERS.map((entry) => (
+    <section className="hub-profile__chipsRow" aria-label={t(COPY.filterAria, args.locale)}>
+      {visibleFilters.map((entry) => (
         <Chip
           key={entry.id}
-          label={t(entry.label, locale)}
+          label={t(entry.label, args.locale)}
           iconName={entry.iconName}
           tone="primary"
-          selected={filter === entry.id}
-          onClick={() => onSelect(entry.id)}
+          selected={args.filter === entry.id}
+          onClick={() => args.onSelect(entry.id)}
         />
       ))}
     </section>
@@ -132,7 +146,9 @@ export function GumroadAssetGrid({
   const locale = useHydratedLocale(initialLocale);
   const reducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<GumroadFilter>("all");
-  const visibleAssets = filterGumroadAssets(assets, filter);
+  const availableFilters = getAvailableGumroadFilters(assets);
+  const activeFilter = availableFilters.includes(filter) ? filter : "all";
+  const visibleAssets = filterGumroadAssets(assets, activeFilter);
 
   return (
     <WindowCard
@@ -154,7 +170,12 @@ export function GumroadAssetGrid({
       }
     >
       <div className={stackStyle}>
-        {renderFilterChips(filter, locale, setFilter)}
+        {renderFilterChips({
+          available: availableFilters,
+          filter: activeFilter,
+          locale,
+          onSelect: setFilter,
+        })}
         {visibleAssets.length === 0 ? (
           <p className={typography({ role: "body" })}>{t(COPY.emptyState, locale)}</p>
         ) : (

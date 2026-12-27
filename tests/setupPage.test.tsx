@@ -102,11 +102,13 @@ describe("Setup & VR Command Center components", () => {
       />,
     );
 
+    expect(html).toContain("hardware_specs.cfg");
     expect(html).toContain("desk_view.exe");
     expect(html).toContain(SETUP_MAP_NIGHT_SRC);
     expect(html).toContain("Tous (23)");
     expect(html).toContain("Rose &amp; Or");
     expect(html).toContain("Écrans");
+    expect(html).not.toContain("Audio &amp; Workflow");
     expect(html).not.toContain("m.media-amazon.com");
     expect(html).not.toContain("aliexpress-media.com");
 

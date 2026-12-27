@@ -19,9 +19,6 @@ const summaryBoxStyle = css({
   display: "flex",
   flexDirection: "column",
   gap: "3",
-  padding: "4",
-  borderRadius: "large",
-  backgroundColor: "surfaceContainerLow",
 });
 
 const summaryTextStyle = css({

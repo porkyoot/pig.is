@@ -114,26 +114,20 @@
   align-items: center;
   gap: 0.45rem;
   text-decoration: none;
-  font-family: var(--fonts-heading);
-  font-weight: 800;
-}
-
-.pig-footer-chip__pink {
-  color: var(--footer-chip-pink);
-  font-family: var(--fonts-heading);
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-weight: 400;
 }
 
 .pig-footer-chip__green {
   color: var(--footer-chip-green);
-  font-family: var(--fonts-heading);
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-weight: 400;
 }
 
 .pig-footer-chip__blue {
   color: var(--footer-chip-blue);
-  font-family: var(--fonts-heading);
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-weight: 400;
 }
 
 .candy-window-card__titlebar {
@@ -179,9 +173,9 @@
   border: 0;
   background: transparent;
   color: var(--md-sys-color-on-surface);
-  font-family: var(--fonts-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.96rem;
+  font-weight: 400;
   cursor: pointer;
   transition: background-color var(--durations-short) var(--easings-spring-effects-fast);
 }
@@ -233,9 +227,9 @@
   align-items: center;
   padding: 0.1rem 0.5rem;
   border-radius: var(--radii-full);
-  font-family: var(--fonts-heading);
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.82rem;
+  font-weight: 400;
   line-height: 1.3;
   flex-shrink: 0;
 }

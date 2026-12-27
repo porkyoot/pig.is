@@ -110,9 +110,9 @@ a.pig-seg-chip:hover {
   padding-inline: 0.85rem 0.75rem;
   background: var(--seg-left-bg);
   color: var(--seg-left-ink);
-  font-family: var(--fonts-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-family: var(--fonts-body);
+  font-size: 0.96rem;
+  font-weight: 400;
 }
 
 .pig-seg-chip__right {

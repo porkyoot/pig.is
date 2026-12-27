@@ -39,12 +39,12 @@ function renderSpaceTile(
       onClick={() => onSelect(item)}
     >
       <div className="pig-tech-thumbWrap">
-        <img src={item.image} alt={title} className="pig-tech-thumbImg" loading="lazy" />
+        <img src={item.image} alt={title} className="pig-tech-thumbImg" loading="lazy" decoding="async" />
       </div>
       <Badge label={item.observatory} tone="primary" variant="glass" />
       <strong className={typography({ role: "title" })}>{title}</strong>
       <p className={`${typography({ role: "body" })} ${mutedStyle}`}>{t(item.commentary, locale)}</p>
-      <div className="hub-profile__chipsRow">
+      <div className="pig-tech-chipFooter">
         {item.tags.map((tag) => (
           <Chip key={`${item.id}-${tag}`} label={tag} iconName="auto_awesome" tone="accent" />
         ))}

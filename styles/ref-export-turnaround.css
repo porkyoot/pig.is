@@ -86,6 +86,11 @@
   display: block;
 }
 
+.ref-export-poseImg[data-pose="front"] {
+  block-size: 17.75rem;
+  max-block-size: 17.75rem;
+}
+
 .ref-export-poseImg[data-pose="gargoyle"] {
   block-size: 17.5rem;
   max-block-size: 17.5rem;

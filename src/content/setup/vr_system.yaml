@@ -2,9 +2,8 @@
 # ==============================================================================
 # Setup, Fastfetch & Installed Software — Easy to edit!
 # Edit fastfetch rows under `systemEntries` or add/remove apps in
-# `softwareGroups`.
-# Icons live in `public/icons/software/<icon>.svg` (from simple-icons + custom
-# VR SVGs).
+# `softwareGroups`. Each app links to its official website or download page.
+# Icons live in `public/icons/software/<icon>.svg`.
 # ==============================================================================
 
 vrItems:
@@ -87,42 +86,69 @@ softwareGroups:
       fr: "Système & Environnement"
       en: "System & Environment"
     apps:
-      - name: "CachyOS (Arch)"
+      - name: "CachyOS"
         icon: "arch"
+        url: "https://cachyos.org/"
         source: "pacman"
         note:
-          fr: "Distribution Linux optimisée v3/v4"
-          en: "Performance-tuned Arch Linux"
+          fr: "Distribution Arch Linux optimisée v3/v4"
+          en: "Performance-tuned Arch Linux distribution"
       - name: "Hyprland"
         icon: "hyprland"
+        url: "https://hypr.land/"
         source: "pacman"
         note:
           fr: "Compositeur Wayland dynamique"
           en: "Dynamic Wayland tiling compositor"
       - name: "Caelestia Shell"
         icon: "caelestia"
+        url: "https://github.com/caelestia-dots/shell"
         source: "pacman"
         note:
           fr: "Shell Quickshell personnalisé"
           en: "Custom Quickshell desktop environment"
-      - name: "FastFetch & Fish"
+      - name: "FastFetch"
+        icon: "arch"
+        url: "https://github.com/fastfetch-cli/fastfetch"
+        source: "pacman"
+        note:
+          fr: "Outil rapide d'informations système"
+          en: "Fast system information fetcher"
+      - name: "Fish"
         icon: "fish"
+        url: "https://fishshell.com/"
         source: "pacman"
         note:
-          fr: "Infos système FastFetch, shell Fish & prompt Starship"
-          en: "FastFetch system info, Fish shell & Starship prompt"
-      - name: "Alacritty / Kitty"
+          fr: "Shell interactif convivial avec autocomplétion"
+          en: "Friendly interactive shell with autosuggestions"
+      - name: "Alacritty"
         icon: "alacritty"
+        url: "https://alacritty.org/"
         source: "pacman"
         note:
-          fr: "Terminaux GPU accélérés"
-          en: "GPU-accelerated terminals"
-      - name: "LibreOffice & Zotero"
+          fr: "Émulateur de terminal accéléré GPU"
+          en: "GPU-accelerated terminal emulator"
+      - name: "Kitty"
+        icon: "alacritty"
+        url: "https://sw.kovidgoyal.net/kitty/"
+        source: "pacman"
+        note:
+          fr: "Terminal GPU rapide avec protocole graphique"
+          en: "Fast GPU terminal with graphics protocol"
+      - name: "LibreOffice"
         icon: "libreoffice"
+        url: "https://www.libreoffice.org/"
         source: "flatpak"
         note:
-          fr: "Suite bureautique libre & bibliothèque d'articles / citations"
-          en: "Open-source office suite & research papers / citations"
+          fr: "Suite bureautique libre et open-source"
+          en: "Free and open-source office suite"
+      - name: "Zotero"
+        icon: "zotero"
+        url: "https://www.zotero.org/"
+        source: "flatpak"
+        note:
+          fr: "Gestionnaire de références et publications"
+          en: "Research paper and citation manager"
 
   - id: sw-vr
     iconName: "vrpano"
@@ -133,33 +159,45 @@ softwareGroups:
     apps:
       - name: "WayVR"
         icon: "wayvr"
+        url: "https://github.com/wlx-team/wayvr"
         source: "pacman"
         note:
-          fr: "Overlay Wayland natif dans le casque"
+          fr: "Overlay Wayland natif dans le casque VR"
           en: "Native Wayland VR desktop overlay"
       - name: "Envision XR"
         icon: "envision"
+        url: "https://gitlab.com/gabmus/envision"
         source: "pacman"
         note:
-          fr: "Orchestrateur OpenXR / Monado"
-          en: "OpenXR / Monado orchestrator"
+          fr: "Orchestrateur OpenXR / Monado sous Linux"
+          en: "Linux OpenXR / Monado orchestrator"
+      - name: "Monado"
+        icon: "envision"
+        url: "https://monado.freedesktop.org/"
+        source: "pacman"
+        note:
+          fr: "Runtime OpenXR libre (freedesktop.org)"
+          en: "Open-source OpenXR runtime (freedesktop.org)"
       - name: "Baballonia"
         icon: "babble"
+        url: "https://github.com/Project-Babble/Baballonia"
         source: "pacman"
         note:
-          fr: "Suivi buccal Project Babble"
-          en: "Project Babble mouth tracking"
+          fr: "Suivi buccal IR Project Babble"
+          en: "Project Babble IR mouth tracking"
       - name: "VRCFaceTracking"
         icon: "vrcft"
+        url: "https://docs.vrcft.io/"
         source: "pacman"
         note:
-          fr: "Pont OSC expressions VRChat"
+          fr: "Pont OSC expressions faciales VRChat"
           en: "VRChat OSC face tracking bridge"
       - name: "OpenDeck"
         icon: "opendeck"
+        url: "https://github.com/nekename/OpenDeck"
         source: "pacman"
         note:
-          fr: "Contrôleur macros Stream Deck"
+          fr: "Contrôleur macros Stream Deck sous Linux"
           en: "Linux Stream Deck macro host"
 
   - id: sw-creative
@@ -171,40 +209,52 @@ softwareGroups:
     apps:
       - name: "Unity Hub"
         icon: "unity"
+        url: "https://unity.com/download"
         source: "flatpak"
         note:
           fr: "Avatars VRChat & shaders HLSL"
           en: "VRChat avatars & HLSL shaders"
       - name: "ALCOM"
         icon: "alcom"
+        url: "https://vrc-get.anatawa12.com/alcom/"
         source: "pacman"
         note:
           fr: "VRChat Creator Companion natif Linux"
           en: "Native Linux VRChat Creator Companion"
       - name: "Blender"
         icon: "blender"
+        url: "https://www.blender.org/"
         source: "flatpak"
         note:
           fr: "Modélisation 3D, avatars & rigging"
           en: "3D modeling, avatars & rigging"
       - name: "Blockbench"
         icon: "blockbench"
+        url: "https://www.blockbench.net/"
         source: "flatpak"
         note:
           fr: "Modèles voxel Minecraft CPM"
           en: "Minecraft CPM voxel modeling"
       - name: "Krita"
         icon: "krita"
+        url: "https://krita.org/"
         source: "flatpak"
         note:
           fr: "Peinture numérique & textures"
           en: "Digital painting & textures"
       - name: "Inkscape"
         icon: "inkscape"
+        url: "https://inkscape.org/"
         source: "flatpak"
         note:
           fr: "Illustration vectorielle & SVG"
           en: "Vector graphics & SVG"
+      - name: "OBS Studio"
+        url: "https://obsproject.com/"
+        source: "flatpak"
+        note:
+          fr: "Capture vidéo & diffusion live VTuber"
+          en: "Video recording & live VTuber streaming"
 
   - id: sw-apps
     iconName: "public"
@@ -213,62 +263,79 @@ softwareGroups:
       fr: "Conteneurs, Réseau, Web & Dev"
       en: "Containers, Network, Web & Dev"
     apps:
-      - name: "Docker & Tailscale"
+      - name: "Docker"
         icon: "docker"
+        url: "https://www.docker.com/"
         source: "pacman"
         note:
-          fr: "Conteneurs locaux & réseau mesh WireGuard privé"
-          en: "Local containers & private WireGuard mesh VPN"
-      - name: "Lazygit & Mise"
+          fr: "Conteneurs locaux & services isolés"
+          en: "Local containers & isolated services"
+      - name: "Tailscale"
+        icon: "tailscale"
+        url: "https://tailscale.com/"
+        source: "pacman"
+        note:
+          fr: "Réseau mesh WireGuard privé"
+          en: "Private WireGuard mesh VPN"
+      - name: "Lazygit"
         icon: "git"
+        url: "https://github.com/jesseduffield/lazygit"
         source: "pacman"
         note:
-          fr: "Git TUI & gestionnaire toolchains"
-          en: "Git TUI & toolchain manager"
+          fr: "Interface terminal rapide pour Git"
+          en: "Fast terminal UI for Git"
+      - name: "Mise"
+        icon: "git"
+        url: "https://mise.jdx.dev/"
+        source: "pacman"
+        note:
+          fr: "Gestionnaire polyglotte de toolchains & tâches"
+          en: "Polyglot dev toolchains & task runner"
       - name: "Flatpak"
         icon: "flatpak"
+        url: "https://flatpak.org/"
         source: "flatpak"
         note:
           fr: "Sandbox applicative Flathub"
           en: "Flathub application sandboxing"
       - name: "Zen Browser"
         icon: "zen"
+        url: "https://zen-browser.app/"
         source: "flatpak"
         note:
           fr: "Navigateur Firefox quotidien"
           en: "Firefox-based daily browser"
-      - name: "Equibop (Discord)"
+      - name: "Equibop"
         icon: "discord"
+        url: "https://github.com/Equicord/Equibop"
         source: "flatpak"
         note:
-          fr: "Client Discord custom"
-          en: "Custom Discord client"
+          fr: "Client Discord custom léger"
+          en: "Custom lightweight Discord client"
       - name: "materialgram"
         icon: "telegram"
+        url: "https://github.com/kukuruzka165/materialgram"
         source: "flatpak"
         note:
-          fr: "Client Telegram Material"
-          en: "Material Telegram client"
-      - name: "Proton VPN"
+          fr: "Client Telegram Material Design"
+          en: "Material Design Telegram client"
+      - name: "Proton (VPN · Mail · Pass)"
         icon: "protonvpn"
+        url: "https://proton.me/"
         source: "flatpak"
         note:
-          fr: "VPN chiffré vie privée"
-          en: "Encrypted privacy VPN"
-      - name: "Proton Mail & Pass"
-        icon: "protonmail"
-        source: "flatpak"
-        note:
-          fr: "Messagerie & coffre-fort chiffrés"
-          en: "Encrypted mail & password vault"
+          fr: "Écosystème chiffré Proton : VPN, messagerie & coffre-fort"
+          en: "Encrypted Proton suite: VPN, mail & password vault"
       - name: "Prism Launcher"
         icon: "prism"
+        url: "https://prismlauncher.org/"
         source: "flatpak"
         note:
           fr: "Instances Minecraft moddées"
           en: "Modded Minecraft launcher"
       - name: "Stremio"
         icon: "stremio"
+        url: "https://www.stremio.com/"
         source: "flatpak"
         note:
           fr: "Lecteur média & séries"

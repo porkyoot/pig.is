@@ -7,7 +7,6 @@ import { FancyBorder } from "../atoms/FancyBorder";
 import { SplitChip, type SplitChipSegment } from "../molecules/SplitChip";
 
 const FOOTER_META = {
-  domain: "pig.is",
   name: "Étoile",
   handle: "@porkyoot",
   copyright: "© 2026",
@@ -36,14 +35,6 @@ export function SiteFooter({ initialLocale = "en" }: { readonly initialLocale?: 
   const footerCopy = getFooterCopy(prefs.locale);
 
   const segments: readonly SplitChipSegment[] = [
-    {
-      id: "domain",
-      content: (
-        <a href="/" className="pig-footer-chip__link pig-footer-chip__pink">
-          {FOOTER_META.domain}
-        </a>
-      ),
-    },
     { id: "author", content: renderAuthorLink() },
     {
       id: "copyright",

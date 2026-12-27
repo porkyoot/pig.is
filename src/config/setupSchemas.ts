@@ -55,6 +55,7 @@ export const setupVrSystemSchema = z.object({
           z.object({
             name: z.string().min(1),
             icon: z.string().min(1).optional(),
+            url: z.url().optional(),
             source: z.enum(["flatpak", "pacman"]),
             note: localizedTextSchema,
           }),

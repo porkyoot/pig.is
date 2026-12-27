@@ -5,6 +5,7 @@ import "./creative-page.css";
 import "./tech-entry";
 import "./setup-page.css";
 import "./setup-terminal.css";
+import "./setup-desk.css";
 import "./night-sky.css";
 import "./candy-desktop.css";
 import "./hub-bento.css";

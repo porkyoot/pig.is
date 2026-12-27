@@ -98,7 +98,6 @@ describe("Creative domain filters & portals", () => {
       "portal-furaffinity",
       "portal-deviantart",
       "portal-github",
-      "portal-soundcloud",
     ]);
   });
 });
@@ -127,6 +126,8 @@ describe("Creative Workshop interactive components", () => {
     expect(screen.getByText("storefront_hubs.md").textContent).toBe("storefront_hubs.md");
     expect(screen.getByText("art_gallery.dat").textContent).toBe("art_gallery.dat");
     expect(screen.getByText("Gumroad Store").textContent).toBe("Gumroad Store");
+    expect(screen.queryByText(/SoundCloud/i)).toBeNull();
+    expect(screen.queryByText("Animations & VFX")).toBeNull();
 
     // Filter Gumroad assets to Free / $0+
     fireEvent.click(screen.getByText("Free / $0+"));

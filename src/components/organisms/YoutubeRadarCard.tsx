@@ -49,7 +49,13 @@ function renderVideoSurface(args: {
   }
   return (
     <div className="pig-tech-thumbWrap">
-      <img src={video.thumbnailUrl} alt={video.title} className="pig-tech-thumbImg" loading="lazy" />
+      <img
+        src={video.thumbnailUrl}
+        alt={video.title}
+        className="pig-tech-thumbImg"
+        loading="lazy"
+        decoding="async"
+      />
       <button
         type="button"
         className="pig-tech-ytPlayBtn"

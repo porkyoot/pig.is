@@ -5,7 +5,9 @@ import {
   filterArtworks,
   filterGumroadAssets,
   type GumroadAssetItem,
+  getAvailableGumroadFilters,
   STOREFRONT_PORTALS,
+  sortArtworks,
 } from "../src/domain/creative";
 import {
   buildYoutubeNoCookieEmbedUrl,
@@ -94,13 +96,12 @@ const ARTWORK_FIXTURES: readonly ArtworkItem[] = [
 ];
 
 describe("creative domain portals, filters & version extraction", () => {
-  it("exposes all five storefront portals with exact handles, brandKeys, URLs, and localized copy", () => {
+  it("exposes all four storefront portals without SoundCloud and with localized copy", () => {
     expect(STOREFRONT_PORTALS.map((p) => [p.id, p.brandKey, p.handle, p.url])).toEqual([
       ["portal-gumroad", "gumroad", "@porky00t", "https://porky00t.gumroad.com"],
       ["portal-furaffinity", "furaffinity", "@porkyoot", "https://www.furaffinity.net/user/porkyoot"],
       ["portal-deviantart", "deviantart", "@porkyoot", "https://www.deviantart.com/porkyoot"],
       ["portal-github", "github", "@porkyoot", "https://github.com/porkyoot"],
-      ["portal-soundcloud", "soundcloud", "porkyoot/likes", "https://soundcloud.com/porkyoot/likes"],
     ]);
     for (const portal of STOREFRONT_PORTALS) {
       expect(portal.title.fr.length).toBeGreaterThan(3);
@@ -110,7 +111,7 @@ describe("creative domain portals, filters & version extraction", () => {
     }
   });
 
-  it("filters Gumroad assets by all, free, and each category", () => {
+  it("filters Gumroad assets and hides empty or single-category filter chips", () => {
     expect(filterGumroadAssets(GUMROAD_FIXTURES, "all").map((i) => i.id)).toEqual([
       "g-shader",
       "g-vfx",
@@ -120,15 +121,24 @@ describe("creative domain portals, filters & version extraction", () => {
     expect(filterGumroadAssets(GUMROAD_FIXTURES, "shader").map((i) => i.id)).toEqual(["g-shader"]);
     expect(filterGumroadAssets(GUMROAD_FIXTURES, "animation-vfx").map((i) => i.id)).toEqual(["g-vfx"]);
     expect(filterGumroadAssets(GUMROAD_FIXTURES, "props-3d").map((i) => i.id)).toEqual(["g-prop"]);
+    expect(getAvailableGumroadFilters(GUMROAD_FIXTURES)).toEqual([
+      "all",
+      "shader",
+      "animation-vfx",
+      "props-3d",
+      "free",
+    ]);
+    expect(getAvailableGumroadFilters(GUMROAD_FIXTURES.slice(1, 2))).toEqual([]);
   });
 
-  it("filters artworks by category, version, and combined criteria, and extracts sorted versions", () => {
+  it("filters artworks by category, version, and combined criteria, sorts, and extracts versions", () => {
     expect(filterArtworks(ARTWORK_FIXTURES, "all").map((a) => a.id)).toEqual(["a1", "a2", "a3", "a4"]);
     expect(filterArtworks(ARTWORK_FIXTURES, "character-art").map((a) => a.id)).toEqual(["a1", "a2"]);
     expect(filterArtworks(ARTWORK_FIXTURES, "all", "v3").map((a) => a.id)).toEqual(["a1", "a3"]);
     expect(filterArtworks(ARTWORK_FIXTURES, "character-art", "v1").map((a) => a.id)).toEqual(["a2"]);
     expect(filterArtworks(ARTWORK_FIXTURES, "logos-badges", "v2")).toEqual([]);
     expect(extractArtworkVersions(ARTWORK_FIXTURES)).toEqual(["v1", "v3"]);
+    expect(sortArtworks(ARTWORK_FIXTURES).map((a) => a.id)).toEqual(["a1", "a2", "a3", "a4"]);
   });
 });
 

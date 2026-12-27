@@ -71,15 +71,17 @@ function renderTerminalBody(args: {
           {args.entries.map((entry) => renderFastfetchRow(entry, args.locale))}
         </ul>
       </div>
-      <div className="pig-setup-termSwatches" aria-hidden="true">
-        {PALETTE_SWATCH_IDS.map((swatchId) => (
-          <span key={swatchId} className="pig-setup-termSwatch" data-swatch={swatchId} />
-        ))}
+      <div className="pig-setup-termFooter">
+        <div className="pig-setup-termSwatches" aria-hidden="true">
+          {PALETTE_SWATCH_IDS.map((swatchId) => (
+            <span key={swatchId} className="pig-setup-termSwatch" data-swatch={swatchId} />
+          ))}
+        </div>
+        <p className="pig-setup-termPrompt">
+          <span>{args.prompt}</span>
+          <span className="pig-setup-termCmd">{args.command}</span>
+        </p>
       </div>
-      <p className="pig-setup-termPrompt">
-        <span>{args.prompt}</span>
-        <span className="pig-setup-termCmd">{args.command}</span>
-      </p>
     </div>
   );
 }

@@ -104,8 +104,15 @@ function renderCatalogStage(args: {
   );
 }
 
+const SUMMARY_WINDOW_COPY = {
+  title: "hardware_specs.cfg",
+  subtitle: {
+    fr: "Synthèse matérielle PC & Stack VR Linux",
+    en: "PC hardware & Linux VR Stack summary",
+  },
+} as const;
+
 function SetupWindowBody({
-  activeLocale,
   copy,
   filter,
   categoryCounts,
@@ -116,7 +123,6 @@ function SetupWindowBody({
   onFxChange,
   onFilterChange,
 }: {
-  readonly activeLocale: Locale;
   readonly copy: SetupCopy;
   readonly filter: SetupFilterState;
   readonly categoryCounts: ReturnType<typeof countItemsByCategory>;
@@ -129,7 +135,6 @@ function SetupWindowBody({
 }) {
   return (
     <div className={rootStyle}>
-      <SetupSummaryTabs locale={activeLocale} copy={copy} />
       <SetupFilterBar
         filter={filter}
         categoryCounts={categoryCounts}
@@ -179,6 +184,19 @@ function useSetupShowcaseState(
   };
 }
 
+function renderSummaryWindow(locale: Locale, copy: SetupCopy) {
+  return (
+    <WindowCard
+      title={SUMMARY_WINDOW_COPY.title}
+      subtitle={SUMMARY_WINDOW_COPY.subtitle[locale]}
+      iconName="memory"
+      tone="accent"
+    >
+      <SetupSummaryTabs locale={locale} copy={copy} />
+    </WindowCard>
+  );
+}
+
 export function SetupShowcase({
   catalog = BILINGUAL_SETUP_CATALOG,
   locale = "en",
@@ -198,7 +216,8 @@ export function SetupShowcase({
   });
 
   return (
-    <section id="setup" aria-label={state.copy.heading}>
+    <section id="setup" className="pig-setup-showcaseStack" aria-label={state.copy.heading}>
+      {renderSummaryWindow(state.activeLocale, state.copy)}
       <WindowCard
         title={windowTitle ?? "desk_view.map"}
         subtitle={windowSubtitle ?? state.copy.subheading}
@@ -206,7 +225,6 @@ export function SetupShowcase({
         tone="tertiary"
       >
         <SetupWindowBody
-          activeLocale={state.activeLocale}
           copy={state.copy}
           filter={state.filter}
           categoryCounts={state.categoryCounts}

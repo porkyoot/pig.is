@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import { css } from "../../../styled-system/css";
 import { setupHotspotSlot, setupMapLayout } from "../../../styled-system/recipes";
 import type { SetupItem } from "../../domain/setup";
+import { useSmoothedHover } from "../../hooks/useSmoothedHover";
 import type { SetupCopy } from "../../i18n/siteCopy";
 import { Badge } from "../atoms/Badge";
 import { Card } from "../atoms/Card";
@@ -24,20 +25,25 @@ function renderMapHotspots(args: {
   readonly items: readonly SetupItem[];
   readonly activeId: string | null;
   readonly copy: SetupCopy;
-  readonly onHoverId: (id: string | null) => void;
+  readonly onHoverEnter: (id: string) => void;
+  readonly onHoverLeave: (id: string) => void;
   readonly onSelect: (item: SetupItem) => void;
 }) {
   return args.items.map((item, idx) => {
     const isActive = args.activeId === item.id;
     return (
-      <span key={item.id} className={setupHotspotSlot({ slot: item.hotspotSlot, active: isActive })}>
+      <span
+        key={item.id}
+        className={`${setupHotspotSlot({ slot: item.hotspotSlot, active: isActive })} pig-setup-hotspotPin`}
+        data-active={String(isActive)}
+      >
         <Badge
           label={idx + 1}
           tone={isActive ? "primary" : "accent"}
           variant="glass"
           pulsing={isActive}
           ariaLabel={`${String(idx + 1)}. ${args.copy.hotspotPrefix}: ${item.name}`}
-          onHover={(hovered) => args.onHoverId(hovered ? item.id : null)}
+          onHover={(isHover) => (isHover ? args.onHoverEnter(item.id) : args.onHoverLeave(item.id))}
           onClick={() => args.onSelect(item)}
         />
       </span>
@@ -75,7 +81,8 @@ function renderLegendColumn(args: {
   readonly copy: SetupCopy;
   readonly scrollRef: RefObject<HTMLDivElement | null>;
   readonly itemRefs: RefObject<Record<string, HTMLDivElement | null>>;
-  readonly onHoverId: (id: string | null) => void;
+  readonly onHoverEnter: (id: string) => void;
+  readonly onHoverLeave: (id: string) => void;
   readonly onSelect: (item: SetupItem) => void;
 }) {
   return (
@@ -89,6 +96,7 @@ function renderLegendColumn(args: {
               {args.items.map((item, idx) => (
                 <div
                   key={item.id}
+                  className="pig-setup-legendSlot"
                   ref={(el) => {
                     args.itemRefs.current[item.id] = el;
                   }}
@@ -99,7 +107,7 @@ function renderLegendColumn(args: {
                     active={args.activeId === item.id}
                     fxEnabled={args.fxEnabled}
                     copy={args.copy}
-                    onHover={(hovered) => args.onHoverId(hovered ? item.id : null)}
+                    onHover={(isHover) => (isHover ? args.onHoverEnter(item.id) : args.onHoverLeave(item.id))}
                     onSelect={args.onSelect}
                   />
                 </div>
@@ -117,7 +125,8 @@ function renderMapStage(args: {
   readonly items: readonly SetupItem[];
   readonly activeId: string | null;
   readonly copy: SetupCopy;
-  readonly onHoverId: (id: string | null) => void;
+  readonly onHoverEnter: (id: string) => void;
+  readonly onHoverLeave: (id: string) => void;
   readonly onSelect: (item: SetupItem) => void;
 }) {
   return (
@@ -135,7 +144,8 @@ function renderMapStage(args: {
           items: args.items,
           activeId: args.activeId,
           copy: args.copy,
-          onHoverId: args.onHoverId,
+          onHoverEnter: args.onHoverEnter,
+          onHoverLeave: args.onHoverLeave,
           onSelect: args.onSelect,
         })}
       </div>
@@ -143,30 +153,25 @@ function renderMapStage(args: {
   );
 }
 
-export function SetupPhotoMap({
-  mapSrc,
-  items,
-  copy,
-  fxEnabled = true,
-  onInspect,
-}: {
+export function SetupPhotoMap(props: {
   readonly mapSrc: string;
   readonly items: readonly SetupItem[];
   readonly copy: SetupCopy;
   readonly fxEnabled?: boolean;
   readonly onInspect: (item: SetupItem) => void;
 }) {
+  const { mapSrc, items, copy, fxEnabled = true, onInspect } = props;
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { hovered, enter, leave } = useSmoothedHover();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const activeId = hoveredId ?? selectedId;
+  const activeId = hovered?.id ?? selectedId;
 
   useEffect(() => {
-    if (activeId !== null) {
-      scrollLegendItemIntoContainer(scrollRef.current, itemRefs.current[activeId] ?? null);
+    if (hovered?.source === "map") {
+      scrollLegendItemIntoContainer(scrollRef.current, itemRefs.current[hovered.id] ?? null);
     }
-  }, [activeId]);
+  }, [hovered]);
 
   const handleSelect = (item: SetupItem) => {
     setSelectedId(item.id);
@@ -175,7 +180,15 @@ export function SetupPhotoMap({
 
   return (
     <div className={setupMapLayout()}>
-      {renderMapStage({ mapSrc, items, activeId, copy, onHoverId: setHoveredId, onSelect: handleSelect })}
+      {renderMapStage({
+        mapSrc,
+        items,
+        activeId,
+        copy,
+        onHoverEnter: (id) => enter(id, "map"),
+        onHoverLeave: leave,
+        onSelect: handleSelect,
+      })}
       {renderLegendColumn({
         items,
         activeId,
@@ -183,7 +196,8 @@ export function SetupPhotoMap({
         copy,
         scrollRef,
         itemRefs,
-        onHoverId: setHoveredId,
+        onHoverEnter: (id) => enter(id, "legend"),
+        onHoverLeave: leave,
         onSelect: handleSelect,
       })}
     </div>
