@@ -1,3 +1,4 @@
+---
 - id: vrchat-etoile
   anchorId: vrchat
   presetId: etoile5-cutepose
@@ -7,8 +8,12 @@
     fr: "etoile_vrchat.glb"
     en: "etoile_vrchat.glb"
   subtitle:
-    fr: "VRChat 3D · Modifs 3D fait maison sur base avatar japonais (assistance technique / vibecode)"
-    en: "VRChat 3D · Homemade 3D mods on a Japanese base avatar (tech assistance / vibecode)"
+    fr: >-
+      VRChat 3D · Modifs 3D fait maison sur base avatar japonais (assistance
+      technique / vibecode)
+    en: >-
+      VRChat 3D · Homemade 3D mods on a Japanese base avatar (tech assistance /
+      vibecode)
   modelPath: /models/etoile-vrchat.glb
   fallbackModelPath: /models/Etoile5_Cutepose.glb
   placeholderNote:
@@ -45,7 +50,9 @@
   modelPath: /models/etoile-minecraft.glb
   fallbackModelPath: /models/Etoile_Minecraft_Lantern.glb
   placeholderNote:
-    fr: "Déposer /public/models/etoile-minecraft.glb pour afficher cet avatar voxel."
+    fr: >-
+      Déposer /public/models/etoile-minecraft.glb pour afficher cet avatar
+      voxel.
     en: "Drop /public/models/etoile-minecraft.glb to display this voxel avatar."
   chips:
     - id: mc-voxel

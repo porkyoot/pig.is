@@ -60,11 +60,7 @@ declare module "*export-refsheet.mjs" {
   export type RefsheetAssetEntry = {
     readonly locale: string;
     readonly png: string;
-    readonly pngWidth: number;
-    readonly pngHeight: number;
-    readonly pngBytes: number;
     readonly pdf: string;
-    readonly pdfBytes: number;
   };
 
   export function buildExportFileName(locale: string, ext: "png" | "pdf"): string;

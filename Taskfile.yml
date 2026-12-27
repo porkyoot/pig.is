@@ -31,23 +31,23 @@ tasks:
       - dev
       - storybook
   build:
-    desc: Generate Panda CSS tokens and build Astro static site
+    desc: Build Astro static site and export 16:9 PNG/PDF artist refsheets
     cmds:
       - pnpm run build
   build:refsheet:
-    desc: Render downloadable 16:9 PNG (4K) and vector PDF artist refsheets into dist/downloads/
+    desc: Render 16:9 PNG (4K) and vector PDF refsheets into dist/downloads/
     cmds:
       - pnpm run build:refsheet
   build:full:
-    desc: Build Astro static site and export downloadable Playwright PNG/PDF refsheets
+    desc: Full production build including dynamic Playwright PNG/PDF refsheets
     cmds:
       - pnpm run build:full
   test:
-    desc: Run unit, component, and property-based test suite with Vitest and LCOV
+    desc: Run unit, component, and property-based test suite with Vitest LCOV
     cmds:
       - pnpm run test
   e2e:
-    desc: Run Playwright end-to-end browser tests against Cloudflare Workers runtime
+    desc: Run Playwright end-to-end browser tests on Cloudflare Workers runtime
     cmds:
       - pnpm run test:e2e
   typecheck:
@@ -55,7 +55,7 @@ tasks:
     cmds:
       - pnpm run typecheck
   check:
-    desc: Run full uncached Garde-fou static analysis, external linters, and security gates
+    desc: Run full uncached Garde-fou static analysis and security gates
     cmds:
       - garde check --no-cache --lcov coverage/lcov.info
   check:staged:
@@ -63,7 +63,7 @@ tasks:
     cmds:
       - garde check --staged --format agent
   verify:
-    desc: Run full verification pipeline (typecheck, test, build, storybook, garde)
+    desc: Run full pipeline (typecheck, test, build, storybook, garde)
     cmds:
       - task: typecheck
       - task: test

@@ -1,7 +1,10 @@
+---
 # ==============================================================================
 # Art Gallery & Commissions — Easy to edit!
-# Add or edit artworks below. Each image lives under `public/images/creative/gallery/`.
-# Set `version: v1 | v2 | v3 | v4` to tag an artwork with its colored badge & filter.
+# Add or edit artworks below. Each image lives under
+# `public/images/creative/gallery/`.
+# Set `version: v1 | v2 | v3 | v4` to tag an artwork with its colored badge &
+# filter.
 # ==============================================================================
 
 - id: gallery-v3-porkyoot
@@ -14,8 +17,12 @@
     fr: "Ailes Constellées"
     en: "Starry Wings Lounge"
   caption:
-    fr: "Illustration d'Étoile avec ailes lumineuses et constellations par @FairyRolls."
-    en: "Illustration of Étoile featuring glowing starry wings and constellations by @FairyRolls."
+    fr: >-
+      Illustration d'Étoile avec ailes lumineuses et constellations par
+      @FairyRolls.
+    en: >-
+      Illustration of Étoile featuring glowing starry wings and constellations
+      by @FairyRolls.
 
 - id: gallery-v2-porkyoot
   category: character-art
@@ -53,7 +60,8 @@
     fr: "Planche Ref Étoile"
     en: "Étoile Reference Sheet"
   caption:
-    fr: "Première planche de référence rondouillette d'Étoile par @GhostBellies."
+    fr: >-
+      Première planche de référence rondouillette d'Étoile par @GhostBellies.
     en: "Original chubby reference sheet of Étoile by @GhostBellies."
 
 - id: gallery-v2-chibi-apose
@@ -66,8 +74,11 @@
     fr: "Étoile Chibi A-Pose"
     en: "Étoile Chibi A-Pose"
   caption:
-    fr: "Croquis couleur chibi d'Étoile en A-pose avec bandana vert par @porkyoot."
-    en: "Colored chibi A-pose illustration of Étoile with green bandana by @porkyoot."
+    fr: >-
+      Croquis couleur chibi d'Étoile en A-pose avec bandana vert par @porkyoot.
+    en: >-
+      Colored chibi A-pose illustration of Étoile with green bandana by
+      @porkyoot.
 
 - id: gallery-v1-vrc-beach
   category: vrchat-screenshots

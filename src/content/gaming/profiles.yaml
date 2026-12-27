@@ -1,3 +1,4 @@
+---
 profiles:
   - id: profile-vrchat
     platform: "VRChat"
@@ -68,9 +69,13 @@ playstyleTags:
       fr: "Co-op Nights"
       en: "Co-op Nights"
 minecraftMap:
-  embedUrl: "https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective"
+  embedUrl: https://map.fluff.care/#world:381:80:110:136:0.51:0.95:0:0:perspective
   coordsLabel: "world · X:381 Y:80 Z:110"
   serverLabel: "map.fluff.care"
   note:
-    fr: "Explorer mon coin en 3D sur la carte BlueMap en direct (glisser, zoomer, tourner)."
-    en: "Explore my base in 3D on the live BlueMap world viewer (drag, zoom, orbit)."
+    fr: >-
+      Explorer mon coin en 3D sur la carte BlueMap en direct (glisser, zoomer,
+      tourner).
+    en: >-
+      Explore my base in 3D on the live BlueMap world viewer (drag, zoom,
+      orbit).

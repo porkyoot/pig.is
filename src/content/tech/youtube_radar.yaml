@@ -1,3 +1,4 @@
+---
 - id: yt-anton-petrov
   url: "https://www.youtube.com/watch?v=Qheuft0vntg"
   videoId: "Qheuft0vntg"
@@ -6,8 +7,12 @@
   fallbackTitle: "Major Discoveries From James Webb Space Telescope In 2025"
   fallbackThumbnail: /images/tech/youtube-science-thumb.svg
   note:
-    fr: "Ma dose quotidienne d'astrophysique rigoureuse et bienveillante sur les découvertes JWST, exoplanètes et cosmologie."
-    en: "My daily dose of rigorous, friendly astrophysics breakdowns covering JWST finds, exoplanets, and cosmology."
+    fr: >-
+      Ma dose quotidienne d'astrophysique rigoureuse et bienveillante sur les
+      découvertes JWST, exoplanètes et cosmologie.
+    en: >-
+      My daily dose of rigorous, friendly astrophysics breakdowns covering JWST
+      finds, exoplanets, and cosmology.
 - id: yt-two-minute-papers
   url: "https://www.youtube.com/watch?v=BsfkD3cw1fU"
   videoId: "BsfkD3cw1fU"
@@ -16,5 +21,9 @@
   fallbackTitle: "NVIDIA's AI Just Made Game Physics Insanely Fast"
   fallbackThumbnail: /images/tech/youtube-science-thumb.svg
   note:
-    fr: "Veille passionnante sur les papiers de recherche en rendu graphique, simulation physique temps réel et IA générative."
-    en: "Exciting visual breakdowns of cutting-edge papers in graphics, real-time physics simulation, and AI research."
+    fr: >-
+      Veille passionnante sur les papiers de recherche en rendu graphique,
+      simulation physique temps réel et IA générative.
+    en: >-
+      Exciting visual breakdowns of cutting-edge papers in graphics, real-time
+      physics simulation, and AI research.

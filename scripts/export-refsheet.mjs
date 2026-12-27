@@ -1,16 +1,19 @@
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { access, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { chromium } from "playwright";
+
+const execFileAsync = promisify(execFile);
 
 export const VIEWPORT_WIDTH = 1920;
 export const VIEWPORT_HEIGHT = 1080;
 export const DEVICE_SCALE_FACTOR = 2;
-export const EXPECTED_PNG_WIDTH = VIEWPORT_WIDTH * DEVICE_SCALE_FACTOR;
-export const EXPECTED_PNG_HEIGHT = VIEWPORT_HEIGHT * DEVICE_SCALE_FACTOR;
+export const EXPECTED_PNG_WIDTH = 3840;
+export const EXPECTED_PNG_HEIGHT = 2160;
 export const EXPORT_LOCALES = Object.freeze(["fr", "en"]);
-
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const PNG_EXT = ["", "png"].join(".");
 const PDF_EXT = ["", "pdf"].join(".");
@@ -191,16 +194,7 @@ async function exportSingleLocale(context, origin, downloadsDir, locale) {
     const pdfName = buildExportFileName(locale, "pdf");
     await writeFile(path.join(downloadsDir, pngName), pngBuffer);
     await writeFile(path.join(downloadsDir, pdfName), pdfBuffer);
-
-    return {
-      locale,
-      png: `/downloads/${pngName}`,
-      pngWidth: dims.width,
-      pngHeight: dims.height,
-      pngBytes: pngBuffer.byteLength,
-      pdf: `/downloads/${pdfName}`,
-      pdfBytes: pdfBuffer.byteLength,
-    };
+    return { locale, png: `/downloads/${pngName}`, pdf: `/downloads/${pdfName}` };
   } finally {
     await page.close();
   }
@@ -210,6 +204,13 @@ export async function exportRefSheets(options = {}) {
   const distDir = path.resolve(options.distDir ?? "dist");
   const downloadsDir = path.join(distDir, "downloads");
   const locales = options.locales ?? EXPORT_LOCALES;
+  if (options.launchBrowser === undefined) {
+    try {
+      await access(chromium.executablePath());
+    } catch {
+      await execFileAsync("pnpm", ["exec", "playwright", "install", "chromium"]);
+    }
+  }
   const launchBrowser = options.launchBrowser ?? (() => chromium.launch({ headless: true }));
 
   await mkdir(downloadsDir, { recursive: true });

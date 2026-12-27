@@ -1,3 +1,4 @@
+---
 # Gumroad Products Catalog — Easy to edit! Add/remove entries below.
 - id: gg-all
   category: animation-vfx
@@ -9,8 +10,13 @@
     fr: "Galaxy Gadget — Pack COMPLET (ALL Emotes)"
     en: "Galaxy Gadget — ALL Emotes Bundle"
   summary:
-    fr: "Le bundle complet Galaxy Gadget réunissant les 4 packs d'emotes cartoon VRChat (Mad, Bad, Cute & Special) avec effets VFX et animations prêtes à l'emploi."
-    en: "The complete Galaxy Gadget VRChat cartoon emote bundle combining all 4 packs (Mad, Bad, Cute & Special) with ready-to-use animations and VFX."
+    fr: >-
+      Le bundle complet Galaxy Gadget réunissant les 4 packs d'emotes cartoon
+      VRChat (Mad, Bad, Cute & Special) avec effets VFX et animations prêtes à
+      l'emploi.
+    en: >-
+      The complete Galaxy Gadget VRChat cartoon emote bundle combining all 4
+      packs (Mad, Bad, Cute & Special) with ready-to-use animations and VFX.
   techTags:
     - "VRChat Emotes"
     - "All 4 Packs"
@@ -27,8 +33,12 @@
     fr: "Galaxy Gadget — Mad Pack"
     en: "Galaxy Gadget — Mad Pack"
   summary:
-    fr: "Emotes cartoon explosives et colères comiques pour avatars VRChat avec effets visuels dynamiques."
-    en: "Explosive cartoon rage and playful chaotic emotes for VRChat avatars with punchy VFX."
+    fr: >-
+      Emotes cartoon explosives et colères comiques pour avatars VRChat avec
+      effets visuels dynamiques.
+    en: >-
+      Explosive cartoon rage and playful chaotic emotes for VRChat avatars with
+      punchy VFX.
   techTags:
     - "VRChat Emotes"
     - "Mad Pack"
@@ -44,8 +54,12 @@
     fr: "Galaxy Gadget — Bad Pack"
     en: "Galaxy Gadget — Bad Pack"
   summary:
-    fr: "Emotes malicieuses, flops cartoon et nuages de malchance inspirés de l'animation classique."
-    en: "Mischievous cartoon gags, comedic fails, and storm-cloud emotes for VRChat."
+    fr: >-
+      Emotes malicieuses, flops cartoon et nuages de malchance inspirés de
+      l'animation classique.
+    en: >-
+      Mischievous cartoon gags, comedic fails, and storm-cloud emotes for
+      VRChat.
   techTags:
     - "VRChat Emotes"
     - "Bad Pack"
@@ -61,8 +75,12 @@
     fr: "Galaxy Gadget — Cute Pack"
     en: "Galaxy Gadget — Cute Pack"
   summary:
-    fr: "Emotes adorables, cœurs, étoiles et animations kawaii pour tes sessions VRChat."
-    en: "Adorable sparkles, cozy cartoon emotes, and cute animated props for VRChat."
+    fr: >-
+      Emotes adorables, cœurs, étoiles et animations kawaii pour tes sessions
+      VRChat.
+    en: >-
+      Adorable sparkles, cozy cartoon emotes, and cute animated props for
+      VRChat.
   techTags:
     - "VRChat Emotes"
     - "Cute Pack"
@@ -78,8 +96,12 @@
     fr: "Galaxy Gadget — Special Pack"
     en: "Galaxy Gadget — Special Pack"
   summary:
-    fr: "Emotes cosmiques spéciales et gadgets galactiques signature de la collection Galaxy Gadget."
-    en: "Signature cosmic emotes and galactic cartoon gadgets from the Galaxy Gadget series."
+    fr: >-
+      Emotes cosmiques spéciales et gadgets galactiques signature de la
+      collection Galaxy Gadget.
+    en: >-
+      Signature cosmic emotes and galactic cartoon gadgets from the Galaxy
+      Gadget series.
   techTags:
     - "VRChat Emotes"
     - "Special Pack"

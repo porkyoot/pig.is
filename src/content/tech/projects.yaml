@@ -1,3 +1,4 @@
+---
 - id: repo-pig-is
   repoName: pig.is
   url: "https://github.com/porkyoot/pig.is"
@@ -8,8 +9,12 @@
   fallbackStars: 12
   fallbackUpdated: "2026-12-23"
   summary:
-    fr: "Ce site personnel Candy XP / Frutiger Aero : Astro 7, React 19, Panda CSS, M3E, Three.js & ciel WebGL."
-    en: "This Candy XP / Frutiger Aero personal site: Astro 7, React 19, Panda CSS, M3E, Three.js & WebGL night sky."
+    fr: >-
+      Ce site personnel Candy XP / Frutiger Aero : Astro 7, React 19, Panda CSS,
+      M3E, Three.js & ciel WebGL.
+    en: >-
+      This Candy XP / Frutiger Aero personal site: Astro 7, React 19, Panda CSS,
+      M3E, Three.js & WebGL night sky.
 - id: repo-gumctl
   repoName: gumctl
   url: "https://github.com/porkyoot/gumctl"
@@ -19,8 +24,12 @@
   fallbackStars: 8
   fallbackUpdated: "2026-12-18"
   summary:
-    fr: "Outil CLI Rust de gouvernance dotfiles, paquets Arch/Hyprland et audits anti-drift système."
-    en: "Rust CLI for dotfiles governance, Arch/Hyprland package parity, and anti-drift system audits."
+    fr: >-
+      Outil CLI Rust de gouvernance dotfiles, paquets Arch/Hyprland et audits
+      anti-drift système.
+    en: >-
+      Rust CLI for dotfiles governance, Arch/Hyprland package parity, and
+      anti-drift system audits.
 - id: repo-vr-shaders
   repoName: snorklin-shaders
   url: "https://github.com/porkyoot"
@@ -30,8 +39,12 @@
   fallbackStars: 15
   fallbackUpdated: "2026-12-12"
   summary:
-    fr: "Expériences HLSL de relativité générale, aurores célestes et outils Python d'automatisation Unity/VRChat."
-    en: "General Relativity & celestial aurora HLSL experiments plus Python automation scripts for Unity/VRChat."
+    fr: >-
+      Expériences HLSL de relativité générale, aurores célestes et outils Python
+      d'automatisation Unity/VRChat.
+    en: >-
+      General Relativity & celestial aurora HLSL experiments plus Python
+      automation scripts for Unity/VRChat.
 - id: repo-esp32-lab
   repoName: esp32-starlight
   url: "https://github.com/porkyoot"
@@ -41,5 +54,9 @@
   fallbackStars: 6
   fallbackUpdated: "2026-12-05"
   summary:
-    fr: "Firmwares ESP32 / ESPHome pour enseignes néon pilotées par MQTT et compagnon mobile Kotlin."
-    en: "ESP32 / ESPHome firmware for MQTT-driven neon desk signs with a Kotlin mobile companion."
+    fr: >-
+      Firmwares ESP32 / ESPHome pour enseignes néon pilotées par MQTT et
+      compagnon mobile Kotlin.
+    en: >-
+      ESP32 / ESPHome firmware for MQTT-driven neon desk signs with a Kotlin
+      mobile companion.

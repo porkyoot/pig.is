@@ -1,3 +1,4 @@
+---
 - id: space-jwst-deepfield
   observatory: "James Webb (JWST)"
   image: /images/tech/jwst-deepfield.svg
@@ -7,8 +8,13 @@
     fr: "Lentilles gravitationnelles & galaxies primordiales (JWST)"
     en: "Gravitational Lensing & Early Galaxies (JWST)"
   commentary:
-    fr: "Ces arcs lumineux déformés par la gravité d'amas massifs sont exactement ce qui m'a donné envie d'écrire un shader de trou noir relativiste en HLSL !"
-    en: "These luminous arcs bent by massive galaxy clusters are literally what inspired my General Relativity black hole HLSL shader!"
+    fr: >-
+      Ces arcs lumineux déformés par la gravité d'amas massifs sont exactement
+      ce qui m'a donné envie d'écrire un shader de trou noir relativiste en HLSL
+      !
+    en: >-
+      These luminous arcs bent by massive galaxy clusters are literally what
+      inspired my General Relativity black hole HLSL shader!
   tags:
     - "Infrared"
     - "Gravitational Lensing"
@@ -22,8 +28,13 @@
     fr: "Relevé grand champ infrarouge & exoplanètes (Roman)"
     en: "Wide-Field Infrared Survey & Exoplanets (Roman)"
   commentary:
-    fr: "Avec un champ de vision 100x plus large que Hubble à résolution équivalente, Roman va cartographier la matière noire et des milliers d'exoplanètes par microlentille."
-    en: "With a field of view 100x wider than Hubble at matching sharpness, Roman will map dark matter and uncover thousands of microlensing exoplanets."
+    fr: >-
+      Avec un champ de vision 100x plus large que Hubble à résolution
+      équivalente, Roman va cartographier la matière noire et des milliers
+      d'exoplanètes par microlentille.
+    en: >-
+      With a field of view 100x wider than Hubble at matching sharpness, Roman
+      will map dark matter and uncover thousands of microlensing exoplanets.
   tags:
     - "Wide-Field IR"
     - "Dark Energy"
