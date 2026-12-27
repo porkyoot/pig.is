@@ -130,14 +130,6 @@
   display: block;
 }
 
-.pig-ref-splitImg[data-item="earring-ribbon"] {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-  transform: scale(1.16);
-}
-
 /* Vibrant Fanart Rules & 3D Credits Styling */
 .pig-ref-fanartHeading {
   display: inline-flex;
