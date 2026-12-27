@@ -94,12 +94,13 @@ const ARTWORK_FIXTURES: readonly ArtworkItem[] = [
 ];
 
 describe("creative domain portals, filters & version extraction", () => {
-  it("exposes all four storefront portals with exact handles, brandKeys, URLs, and localized copy", () => {
+  it("exposes all five storefront portals with exact handles, brandKeys, URLs, and localized copy", () => {
     expect(STOREFRONT_PORTALS.map((p) => [p.id, p.brandKey, p.handle, p.url])).toEqual([
       ["portal-gumroad", "gumroad", "@porky00t", "https://porky00t.gumroad.com"],
       ["portal-furaffinity", "furaffinity", "@porkyoot", "https://www.furaffinity.net/user/porkyoot"],
       ["portal-deviantart", "deviantart", "@porkyoot", "https://www.deviantart.com/porkyoot"],
       ["portal-github", "github", "@porkyoot", "https://github.com/porkyoot"],
+      ["portal-soundcloud", "soundcloud", "porkyoot/likes", "https://soundcloud.com/porkyoot/likes"],
     ]);
     for (const portal of STOREFRONT_PORTALS) {
       expect(portal.title.fr.length).toBeGreaterThan(3);

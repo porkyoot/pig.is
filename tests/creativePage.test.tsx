@@ -98,6 +98,7 @@ describe("Creative domain filters & portals", () => {
       "portal-furaffinity",
       "portal-deviantart",
       "portal-github",
+      "portal-soundcloud",
     ]);
   });
 });

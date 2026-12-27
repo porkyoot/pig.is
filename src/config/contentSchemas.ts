@@ -19,6 +19,7 @@ export const brandKeySchema = z.enum([
   "furaffinity",
   "vrchat",
   "steam",
+  "soundcloud",
   "minecraft",
   "nintendoSwitch",
 ]);

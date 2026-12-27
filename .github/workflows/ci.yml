@@ -105,6 +105,9 @@ jobs:
       - name: Install dependencies from frozen lockfile
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright Chromium headless shell for dynamic refsheet export
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Build and deploy Cloudflare Worker & Static Assets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

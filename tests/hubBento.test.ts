@@ -19,7 +19,7 @@ import { getConstellationTheme, resolveBrandBubbleColors } from "../src/tokens/c
 const ENTRIES = rawLinks as readonly ConstellationEntry[];
 
 describe("constellation graph pure builder and actions", () => {
-  test("centers 4 interconnected hubs around origin with 14 outer satellites and dashed bridges", () => {
+  test("centers 4 interconnected hubs around origin with 16 outer satellites and dashed bridges", () => {
     const graph = buildConstellationGraph(ENTRIES);
     const hubs = graph.nodes.filter((n) => n.kind === "hub");
     const satellites = graph.nodes.filter((n) => n.kind === "satellite");
@@ -27,7 +27,7 @@ describe("constellation graph pure builder and actions", () => {
     const backbone = graph.links.filter((l) => l.kind === "backbone");
 
     expect(hubs).toHaveLength(4);
-    expect(satellites).toHaveLength(14);
+    expect(satellites).toHaveLength(16);
     expect(backbone).toHaveLength(6);
     expect(dashed.length).toBeGreaterThanOrEqual(3);
 

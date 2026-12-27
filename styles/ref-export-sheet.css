@@ -1,0 +1,185 @@
+/* Concise 16:9 (1920x1080) Artist Reference Sheet — Shell, Header & Flat Swatches */
+
+@page {
+  size: 120rem 67.5rem;
+  margin: 0;
+}
+
+.ref-export-body {
+  margin: 0;
+  padding: 0;
+  inline-size: var(--ref-export-width);
+  block-size: var(--ref-export-height);
+  min-block-size: var(--ref-export-height);
+  max-block-size: var(--ref-export-height);
+  overflow: hidden;
+  background-image: var(--ref-export-bg-sky);
+  background-attachment: scroll;
+  color: var(--ref-export-ink);
+  font-family: var(--fonts-body);
+}
+
+.ref-export-body::before {
+  background-image: var(--ref-export-bg-stars);
+  background-size: var(--ref-export-bg-stars-size);
+  background-position: 0 0;
+  opacity: 0.9;
+  animation: none;
+}
+
+.ref-export-canvas {
+  position: relative;
+  z-index: var(--ref-export-z-content);
+  box-sizing: border-box;
+  inline-size: var(--ref-export-width);
+  block-size: var(--ref-export-height);
+  padding: 1.125rem 1.375rem;
+  display: grid;
+  grid-template-rows: var(--ref-export-row-header) var(--ref-export-row-mid) var(--ref-export-row-bot);
+  gap: 0.875rem;
+}
+
+.ref-export-panel {
+  box-sizing: border-box;
+  border-radius: var(--radii-large);
+  border: var(--ref-export-border-med) solid var(--ref-export-panel-border);
+  background: var(--ref-export-panel-bg);
+  box-shadow: var(--ref-export-panel-shadow);
+}
+
+.ref-export-panel--pink {
+  border-color: var(--ref-export-panel-border-pink);
+}
+
+.ref-export-panel--gold {
+  border-color: var(--ref-export-panel-border-gold);
+}
+
+.ref-export-header {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.58fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 1rem;
+  block-size: var(--ref-export-row-header);
+}
+
+.ref-export-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+
+.ref-export-titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: nowrap;
+}
+
+.ref-export-title {
+  margin: 0;
+  font-family: var(--fonts-display);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ref-export-ink);
+}
+
+.ref-export-pronouns {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radii-full);
+  border: var(--ref-export-border-med) solid var(--ref-export-pill-border);
+  background: var(--ref-export-pill-bg);
+  color: var(--ref-export-ink-cyan);
+  font-family: var(--fonts-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.ref-export-species {
+  margin: 0;
+  color: var(--ref-export-ink-muted);
+  font-family: var(--fonts-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ref-export-paletteWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ref-export-paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ref-export-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.45rem;
+  border-radius: var(--radii-medium);
+  border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);
+  background: var(--ref-export-tile-bg);
+  min-inline-size: 0;
+}
+
+.ref-export-swatchChip {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  flex-shrink: 0;
+  border-radius: var(--radii-small);
+  border: var(--ref-export-border-thick) solid var(--ref-export-swatch-ring);
+  box-sizing: border-box;
+}
+
+.ref-export-swatchChip[data-swatch="pink"] {
+  background-color: var(--ref-export-flat-pink);
+}
+.ref-export-swatchChip[data-swatch="rose"] {
+  background-color: var(--ref-export-flat-rose);
+}
+.ref-export-swatchChip[data-swatch="sky"] {
+  background-color: var(--ref-export-flat-sky);
+}
+.ref-export-swatchChip[data-swatch="blue"] {
+  background-color: var(--ref-export-flat-blue);
+}
+.ref-export-swatchChip[data-swatch="green"] {
+  background-color: var(--ref-export-flat-green);
+}
+.ref-export-swatchChip[data-swatch="gold"] {
+  background-color: var(--ref-export-flat-gold);
+}
+.ref-export-swatchChip[data-swatch="cyan"] {
+  background-color: var(--ref-export-flat-cyan);
+}
+
+.ref-export-swatchMeta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.15;
+}
+
+.ref-export-swatchHex {
+  font-family: var(--fonts-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ref-export-ink);
+}
+
+.ref-export-swatchLabel {
+  font-family: var(--fonts-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ref-export-ink-muted);
+  line-height: 1.1;
+}

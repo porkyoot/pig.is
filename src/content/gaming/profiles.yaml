@@ -5,10 +5,20 @@ profiles:
     iconName: vrpano
     handle: "porkyoot"
     copyValue: "porkyoot"
-    url: "https://vrchat.com"
+    url: "https://vrchat.com/home/user/porkyoot"
     note:
       fr: "Social VR, mondes cosy & avatars DIY"
       en: "Social VR, cozy worlds & DIY avatars"
+  - id: profile-steam
+    platform: "Steam"
+    brandKey: steam
+    iconName: sports_esports
+    handle: "porkyoot"
+    copyValue: "porkyoot"
+    url: "https://steamcommunity.com/id/porkyoot"
+    note:
+      fr: "Profil Steam (steamcommunity.com/id/porkyoot) · PCVR & soirées co-op"
+      en: "Steam profile (steamcommunity.com/id/porkyoot) · PCVR & co-op nights"
   - id: profile-minecraft
     platform: "Minecraft"
     iconName: deployed_code

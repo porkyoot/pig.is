@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { buildRefsheetDownloadPath } from "../src/config/refSheetCatalog";
 
 test.describe("Cloudflare Workers Edge negotiation, SEO & redirects", () => {
   test("serves preferred language on canonical / based on Accept-Language and Cookie", async ({
@@ -48,7 +49,26 @@ test.describe("Cloudflare Workers Edge negotiation, SEO & redirects", () => {
 
     const shortLink = await request.get("/twitch", { maxRedirects: 0 });
     expect(shortLink.status()).toBe(302);
-    expect(shortLink.headers().location).toBe("https://twitch.tv/porkyute");
+    expect(shortLink.headers().location).toBe("https://twitch.tv/porkyoot");
+
+    const steamLink = await request.get("/steam", { maxRedirects: 0 });
+    expect(steamLink.status()).toBe(302);
+    expect(steamLink.headers().location).toBe("https://steamcommunity.com/id/porkyoot");
+
+    const soundcloudLink = await request.get("/soundcloud", { maxRedirects: 0 });
+    expect(soundcloudLink.status()).toBe(302);
+    expect(soundcloudLink.headers().location).toBe("https://soundcloud.com/porkyoot/likes");
+
+    const refPngRes = await request.get(buildRefsheetDownloadPath("fr", "png"));
+    expect(refPngRes.status()).toBe(200);
+    const refPngBytes = await refPngRes.body();
+    expect(refPngBytes.readUInt32BE(16)).toBe(3840);
+    expect(refPngBytes.readUInt32BE(20)).toBe(2160);
+
+    const refPdfRes = await request.get(buildRefsheetDownloadPath("fr", "pdf"));
+    expect(refPdfRes.status()).toBe(200);
+    const refPdfBytes = await refPdfRes.body();
+    expect(refPdfBytes.subarray(0, 5).toString("ascii")).toBe("%PDF-");
 
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
@@ -142,6 +162,11 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
     await page.goto("/creative/");
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.getByRole("button", { name: "v1" })).toBeVisible();
+    await expect(page.locator('a[href="https://soundcloud.com/porkyoot/likes"]')).toBeVisible();
+
+    await page.goto("/gaming/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator('a[href="https://steamcommunity.com/id/porkyoot"]')).toBeVisible();
 
     await page.goto("/tech/");
     await expect(page.locator("h1")).toBeVisible();

@@ -1,0 +1,221 @@
+---
+import boogalooLatin400Url from "@fontsource/boogaloo/files/boogaloo-latin-400-normal.woff2?url";
+import pacificoLatin400Url from "@fontsource/pacifico/files/pacifico-latin-400-normal.woff2?url";
+import snigletLatin400Url from "@fontsource/sniglet/files/sniglet-latin-400-normal.woff2?url";
+import snigletLatin800Url from "@fontsource/sniglet/files/sniglet-latin-800-normal.woff2?url";
+import recursiveLatinFullUrl from "@fontsource-variable/recursive/files/recursive-latin-full-normal.woff2?url";
+import "../../styles/theme-entry";
+import {
+  ANATOMY_ANNOTATIONS,
+  CONCISE_ANATOMY_NOTES,
+  CONCISE_SWATCH_LABELS,
+  getExportAccessories,
+  getExportConstellations,
+  getExportKeyExpressions,
+  getExportMarkings,
+  OFFICIAL_PALETTE,
+  REF_EXPORT_COPY,
+  TURNAROUND_POSES,
+} from "../config/refExportCatalog";
+import type { Locale } from "../i18n/translator";
+
+type Props = {
+  readonly locale: Locale;
+};
+
+const { locale } = Astro.props;
+const constellations = getExportConstellations();
+const markings = getExportMarkings();
+const accessories = getExportAccessories();
+const keyExpressions = getExportKeyExpressions();
+
+const PRELOADED_FONTS = [
+  pacificoLatin400Url,
+  snigletLatin400Url,
+  snigletLatin800Url,
+  boogalooLatin400Url,
+  recursiveLatinFullUrl,
+] as const;
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{REF_EXPORT_COPY.pageTitle[locale]}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {PRELOADED_FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+</head>
+<body class="ref-export-body">
+  <main id="main-content" class="ref-export-canvas">
+    <header class="ref-export-panel ref-export-panel--pink ref-export-header">
+      <div class="ref-export-identity">
+        <div class="ref-export-titleRow">
+          <h1 class="ref-export-title">Étoile 🌟</h1>
+          <span class="ref-export-pronouns">{REF_EXPORT_COPY.pronouns[locale]}</span>
+        </div>
+        <p class="ref-export-species">{REF_EXPORT_COPY.speciesLine[locale]}</p>
+      </div>
+
+      <section class="ref-export-paletteWrap" aria-label={REF_EXPORT_COPY.paletteHeading[locale]}>
+        <div class="ref-export-paletteGrid">
+          {
+            OFFICIAL_PALETTE.map((swatch) => (
+              <div class="ref-export-swatch" data-export-swatch={swatch.swatchId}>
+                <span class="ref-export-swatchChip" data-swatch={swatch.swatchId} aria-hidden="true" />
+                <span class="ref-export-swatchMeta">
+                  <code class="ref-export-swatchHex">{swatch.hex}</code>
+                  <span class="ref-export-swatchLabel">
+                    {CONCISE_SWATCH_LABELS[swatch.swatchId]?.[locale] ?? swatch.label[locale]}
+                  </span>
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </header>
+
+    <div class="ref-export-midRow">
+      <section class="ref-export-panel ref-export-stagePanel" aria-labelledby="export-turnaround-heading">
+        <h2 id="export-turnaround-heading" class="ref-export-secHead">
+          <span>✦ {REF_EXPORT_COPY.turnaroundHeading[locale]}</span>
+          <span>{REF_EXPORT_COPY.turnaroundMeta[locale]}</span>
+        </h2>
+        <div class="ref-export-posesGrid">
+          {
+            TURNAROUND_POSES.map((pose) => (
+              <figure class="ref-export-poseSlot">
+                <div class="ref-export-poseArt">
+                  <img
+                    src={pose.imageSrc}
+                    alt={pose.label[locale]}
+                    data-pose={pose.id}
+                    class="ref-export-poseImg"
+                    decoding="sync"
+                  />
+                </div>
+                <figcaption class="ref-export-poseCap">{pose.label[locale]}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </section>
+
+      <section
+        class="ref-export-panel ref-export-panel--pink ref-export-anatomyPanel"
+        aria-labelledby="export-anatomy-heading"
+      >
+        <h2 id="export-anatomy-heading" class="ref-export-secHead ref-export-secHead--pink">
+          <span>✦ {REF_EXPORT_COPY.anatomyHeading[locale]}</span>
+        </h2>
+        <ol class="ref-export-anatomyList">
+          {
+            ANATOMY_ANNOTATIONS.map((item) => {
+              const conciseNote = CONCISE_ANATOMY_NOTES[item.id]?.[locale] ?? item.detail[locale];
+              return (
+                <li class="ref-export-anatomyItem">
+                  <span class="ref-export-pinBadge" data-pin={item.id}>
+                    {item.number}
+                  </span>
+                  <span class="ref-export-anatomyCopy">
+                    <strong class="ref-export-anatomyTitle">{item.label[locale]}</strong>
+                    <span class="ref-export-anatomyNote">{conciseNote}</span>
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </section>
+    </div>
+
+    <div class="ref-export-botRow">
+      <section class="ref-export-panel ref-export-botPanel" aria-labelledby="export-const-heading">
+        <h2 id="export-const-heading" class="ref-export-secHead">
+          <span>✦ {REF_EXPORT_COPY.constellationsHeading[locale]}</span>
+        </h2>
+        <div class="ref-export-constGrid">
+          {
+            constellations.map((item) => (
+              <figure class="ref-export-tile">
+                <img src={item.imageSrc} alt={item.label[locale]} class="ref-export-tileImg" decoding="sync" />
+                <figcaption class="ref-export-tileCap">{item.label[locale]}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="ref-export-panel ref-export-botPanel" aria-labelledby="export-markings-heading">
+        <h2 id="export-markings-heading" class="ref-export-secHead">
+          <span>✦ {REF_EXPORT_COPY.markingsHeading[locale]}</span>
+        </h2>
+        <div class="ref-export-markingsStack">
+          <div class="ref-export-markingsRow">
+            {
+              markings.map((item) => (
+                <figure class={`ref-export-tile${item.id === "belly-star" ? " ref-export-tile--checker" : ""}`}>
+                  <img
+                    src={item.imageSrc}
+                    alt={item.label[locale]}
+                    class="ref-export-tileImg"
+                    decoding="sync"
+                  />
+                  <figcaption class="ref-export-tileCap">
+                    {item.id === "belly-star" ? REF_EXPORT_COPY.bellyStarShort[locale] : item.label[locale]}
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="ref-export-accRow">
+            {
+              accessories.map((item) => {
+                const note =
+                  item.id === "led-scarf"
+                    ? REF_EXPORT_COPY.accessoryScarfNote[locale]
+                    : REF_EXPORT_COPY.accessoryRibbonNote[locale];
+                return (
+                  <div class="ref-export-accCard">
+                    <img src={item.imageSrc} alt={item.label[locale]} class="ref-export-accImg" decoding="sync" />
+                    <div class="ref-export-accMeta">
+                      <strong class="ref-export-accTitle">{item.label[locale]}</strong>
+                      <span class="ref-export-accNote">{note}</span>
+                    </div>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="ref-export-panel ref-export-panel--gold ref-export-botPanel"
+        aria-labelledby="export-expr-heading"
+      >
+        <h2 id="export-expr-heading" class="ref-export-secHead ref-export-secHead--gold">
+          <span>✦ {REF_EXPORT_COPY.expressionsHeading[locale]}</span>
+        </h2>
+        <div class="ref-export-exprCol">
+          <div class="ref-export-exprGrid">
+            {
+              keyExpressions.map((expr) => (
+                <figure class="ref-export-tile" data-export-expr={expr.id}>
+                  <img src={expr.imageSrc} alt={expr.label[locale]} class="ref-export-tileImg" decoding="sync" />
+                  <figcaption class="ref-export-tileCap">{expr.label[locale]}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="ref-export-rulesBar">
+            <span class="ref-export-rulePill">♥ {REF_EXPORT_COPY.ruleChubby[locale]}</span>
+            <span class="ref-export-rulePill">✦ {REF_EXPORT_COPY.ruleSfw[locale]}</span>
+            <span class="ref-export-rulePill">{REF_EXPORT_COPY.creditPill[locale]}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>

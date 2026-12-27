@@ -4,9 +4,16 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { SnackbarHost } from "../src/components/molecules/SnackbarHost";
 import { CharacterRefSheet } from "../src/components/organisms/CharacterRefSheet";
 import { getModelPreset } from "../src/config/models";
+import {
+  getExportAccessories,
+  getExportConstellations,
+  getExportKeyExpressions,
+  getExportMarkings,
+} from "../src/config/refExportCatalog";
 import { EXPRESSION_SHEET_ITEMS, MARKINGS_AND_ACCESSORIES } from "../src/config/refExpressionsCatalog";
 import {
   ANATOMY_ANNOTATIONS,
+  buildRefsheetDownloadPath,
   FANART_GUIDELINES,
   OFFICIAL_PALETTE,
   REF_BANNER_COPY,
@@ -66,6 +73,17 @@ describe("Official Reference Sheet catalog & T-Pose 3D config", () => {
     expect(MARKINGS_AND_ACCESSORIES).toHaveLength(11);
     expect(MARKINGS_AND_ACCESSORIES.filter((m) => m.category === "constellation")).toHaveLength(6);
     expect(EXPRESSION_SHEET_ITEMS).toHaveLength(12);
+    expect(getExportConstellations()).toHaveLength(6);
+    expect(getExportMarkings()).toHaveLength(3);
+    expect(getExportAccessories()).toHaveLength(2);
+    expect(getExportKeyExpressions().map((e) => e.id)).toEqual([
+      "standard",
+      "smirk",
+      "happy",
+      "starry-eyed",
+      "booped",
+      "grumpy",
+    ]);
     expect(FANART_GUIDELINES).toHaveLength(3);
     expect(REF_CREDITS.baseAvatarName).toBe("AmaamaDaifukuDragons v1.0.3");
     expect(REF_BANNER_COPY.title).toBe("ÉTOILE · OFFICIAL REFERENCE SHEET");
@@ -109,6 +127,16 @@ describe("CharacterRefSheet interactive behavior", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: REF_BANNER_COPY.title })).toBeTruthy();
+    const pngLink = screen.getByRole("link", {
+      name: "Télécharger la Ref Sheet artiste en PNG 4K (16:9)",
+    });
+    const pdfLink = screen.getByRole("link", {
+      name: "Télécharger la Ref Sheet artiste en PDF vectoriel (16:9)",
+    });
+    expect(pngLink.getAttribute("href")).toBe(buildRefsheetDownloadPath("fr", "png"));
+    expect(pdfLink.getAttribute("href")).toBe(buildRefsheetDownloadPath("fr", "pdf"));
+    fireEvent.click(pngLink);
+    expect(screen.getByText(/Téléchargement de la Ref Sheet lancé/)).toBeTruthy();
     expect(screen.getByText(/ref_turnaround\.exe/)).toBeTruthy();
     expect(screen.getByText(/color_palette\.gpl/)).toBeTruthy();
     expect(screen.getByText(/expressions\.dat/)).toBeTruthy();

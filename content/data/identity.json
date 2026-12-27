@@ -158,6 +158,20 @@
           "slug": "/vrchat",
           "targetUrl": "https://vrchat.com/home/user/porkyoot",
           "iconId": "vrchat"
+        },
+        {
+          "id": "steam",
+          "name": { "fr": "Steam", "en": "Steam" },
+          "slug": "/steam",
+          "targetUrl": "https://steamcommunity.com/id/porkyoot",
+          "iconId": "steam"
+        },
+        {
+          "id": "soundcloud",
+          "name": { "fr": "SoundCloud · J'aime", "en": "SoundCloud · Likes" },
+          "slug": "/soundcloud",
+          "targetUrl": "https://soundcloud.com/porkyoot/likes",
+          "iconId": "soundcloud"
         }
       ]
     }

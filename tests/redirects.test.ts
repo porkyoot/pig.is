@@ -5,7 +5,7 @@ import { getAllShortLinks } from "../src/config/siteCatalog";
 import { getRefCopy } from "../src/i18n/refCopy";
 
 describe("short redirects and /ref copy", () => {
-  test("exposes all 10 short slugs with https destination URLs", () => {
+  test("exposes all 12 short slugs with https destination URLs", () => {
     const links = getAllShortLinks();
     expect(links.map((link) => link.slug)).toEqual([
       "/twitch",
@@ -18,6 +18,8 @@ describe("short redirects and /ref copy", () => {
       "/twitter",
       "/fa",
       "/vrchat",
+      "/steam",
+      "/soundcloud",
     ]);
     for (const link of links) {
       expect(link.targetUrl.startsWith("https://")).toBe(true);

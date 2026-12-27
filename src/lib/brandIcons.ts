@@ -5,6 +5,7 @@ import {
   siFuraffinity,
   siGithub,
   siGumroad,
+  siSoundcloud,
   siSteam,
   siTelegram,
   siTiktok,
@@ -58,6 +59,7 @@ const BRAND_ICONS = {
   furaffinity: toEntry(siFuraffinity),
   vrchat: toEntry(siVrchat),
   steam: toEntry(siSteam),
+  soundcloud: toEntry(siSoundcloud),
   minecraft: MINECRAFT_FALLBACK,
   nintendoSwitch: NINTENDO_SWITCH_FALLBACK,
 } as const satisfies Record<string, BrandIconEntry>;

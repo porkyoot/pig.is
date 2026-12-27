@@ -43,6 +43,25 @@ export const REF_BANNER_COPY = {
   } satisfies LocalizedString,
 } as const;
 
+export function buildRefsheetFilename(locale: "fr" | "en", format: "png" | "pdf"): string {
+  return [`etoile-refsheet-${locale}`, format].join(".");
+}
+
+export function buildRefsheetDownloadPath(locale: "fr" | "en", format: "png" | "pdf"): string {
+  return `/downloads/${buildRefsheetFilename(locale, format)}`;
+}
+
+export const REF_EXPORT_DOWNLOADS = {
+  fr: {
+    png: buildRefsheetDownloadPath("fr", "png"),
+    pdf: buildRefsheetDownloadPath("fr", "pdf"),
+  },
+  en: {
+    png: buildRefsheetDownloadPath("en", "png"),
+    pdf: buildRefsheetDownloadPath("en", "pdf"),
+  },
+} as const;
+
 export const TURNAROUND_POSES: readonly TurnaroundPoseItem[] = [
   {
     id: "front",

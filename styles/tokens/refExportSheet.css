@@ -1,0 +1,91 @@
+/* Downloadable 16:9 Artist Ref Sheet Tokens — Cosmic Dark Backdrop & Flat Eyedropper Swatches */
+
+:root {
+  --ref-export-width: 1920px;
+  --ref-export-height: 1080px;
+  --ref-export-row-header: 94px;
+  --ref-export-row-mid: 542px;
+  --ref-export-row-bot: 380px;
+  --ref-export-const-grid-h: 318px;
+  --ref-export-mark-top-h: 170px;
+  --ref-export-mark-bot-h: 140px;
+  --ref-export-expr-grid-h: 282px;
+  --ref-export-z-bg: 0;
+  --ref-export-z-content: 1;
+
+  /* Imaginative Dark-Mode Cosmic Sky (aligned with pig.is Nuit Étoilée & NightSky) */
+  --ref-export-bg-sky:
+    radial-gradient(54rem 34rem at 12% 10%, rgba(244, 158, 197, 0.24) 0%, transparent 66%),
+    radial-gradient(52rem 36rem at 88% 14%, rgba(88, 213, 232, 0.24) 0%, transparent 66%),
+    radial-gradient(46rem 30rem at 52% 48%, rgba(168, 244, 255, 0.12) 0%, transparent 68%),
+    radial-gradient(44rem 28rem at 82% 92%, rgba(255, 196, 56, 0.14) 0%, transparent 64%),
+    radial-gradient(48rem 30rem at 18% 90%, rgba(117, 201, 96, 0.13) 0%, transparent 64%),
+    linear-gradient(155deg, #0b0e26 0%, #14173c 42%, #1d1946 76%, #261b48 100%);
+
+  --ref-export-bg-stars:
+    radial-gradient(circle at 34px 28px, rgba(255, 255, 255, 0.78) 1.4px, transparent 2px),
+    radial-gradient(circle at 142px 86px, rgba(168, 244, 255, 0.74) 1.7px, transparent 2.3px),
+    radial-gradient(circle at 238px 44px, rgba(244, 158, 197, 0.72) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 88px 164px, rgba(255, 226, 150, 0.72) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 296px 146px, rgba(255, 255, 255, 0.56) 1.1px, transparent 1.7px);
+  --ref-export-bg-stars-size: 330px 210px;
+
+  /* Frosted Dark Cosmic Panels & Tiles */
+  --ref-export-panel-bg: rgba(18, 21, 50, 0.78);
+  --ref-export-panel-border: rgba(168, 244, 255, 0.3);
+  --ref-export-panel-border-pink: rgba(244, 158, 197, 0.38);
+  --ref-export-panel-border-gold: rgba(255, 196, 56, 0.36);
+  --ref-export-panel-shadow: 0 12px 28px -10px rgba(4, 6, 22, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --ref-export-stage-aura:
+    radial-gradient(
+      ellipse 72% 62% at 50% 48%,
+      rgba(88, 213, 232, 0.16) 0%,
+      rgba(244, 158, 197, 0.08) 52%,
+      transparent 80%
+    ),
+    linear-gradient(180deg, rgba(15, 18, 44, 0.55) 0%, rgba(11, 14, 36, 0.84) 100%);
+  --ref-export-ground-shadow: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(6, 8, 26, 0.68) 0%,
+    rgba(88, 213, 232, 0.14) 55%,
+    transparent 76%
+  );
+
+  --ref-export-tile-bg: #0d1029;
+  --ref-export-tile-border: rgba(168, 244, 255, 0.24);
+  --ref-export-checker-a: #101432;
+  --ref-export-checker-b: #1e234f;
+  --ref-export-checker-pattern:
+    linear-gradient(45deg, var(--ref-export-checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ref-export-checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ref-export-checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ref-export-checker-b) 75%);
+  --ref-export-checker-size: 16px 16px;
+  --ref-export-checker-pos: 0 0, 0 8px, 8px -8px, -8px 0;
+
+  /* Cosmic Ink & Accents */
+  --ref-export-ink: #fff4fb;
+  --ref-export-ink-muted: #ced7f6;
+  --ref-export-ink-cyan: #c4f7ff;
+  --ref-export-ink-pink: #ffc9e2;
+  --ref-export-ink-gold: #ffe59e;
+  --ref-export-ink-green: #c2f7b2;
+  --ref-export-title-gradient: linear-gradient(92deg, #fff5c0 0%, #ffd6eb 52%, #a8f4ff 100%);
+
+  --ref-export-pill-bg: rgba(12, 15, 38, 0.84);
+  --ref-export-pill-border: rgba(168, 244, 255, 0.42);
+  --ref-export-swatch-ring: #ffffff;
+  --ref-export-border-thin: 1px;
+  --ref-export-border-med: 1.5px;
+  --ref-export-border-thick: 2.5px;
+
+  /* 100% Flat Eyedropper-Safe Official Swatch Fills (Zero Gradient / Zero Alpha) */
+  --ref-export-flat-pink: #f49ec5;
+  --ref-export-flat-rose: #c64976;
+  --ref-export-flat-sky: #58d5e8;
+  --ref-export-flat-blue: #267fd4;
+  --ref-export-flat-green: #75c960;
+  --ref-export-flat-gold: #ffc438;
+  --ref-export-flat-cyan: #a8f4ff;
+}

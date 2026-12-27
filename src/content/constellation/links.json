@@ -28,8 +28,8 @@
     "hubTone": "gaming",
     "group": "gaming",
     "description": {
-      "fr": "VRChat, Minecraft & Nintendo",
-      "en": "VRChat, Minecraft & Nintendo"
+      "fr": "VRChat, Steam, Minecraft & Nintendo",
+      "en": "VRChat, Steam, Minecraft & Nintendo"
     }
   },
   {
@@ -39,8 +39,8 @@
     "hubTone": "creative",
     "group": "creative",
     "description": {
-      "fr": "Shaders 3D, galeries 2D & Vibecode",
-      "en": "3D shaders, 2D galleries & Vibecode"
+      "fr": "Shaders 3D, galeries 2D, SoundCloud & Vibecode",
+      "en": "3D shaders, 2D galleries, SoundCloud & Vibecode"
     }
   },
   {
@@ -126,6 +126,17 @@
     "group": "gaming"
   },
   {
+    "id": "sat-steam",
+    "kind": "satellite",
+    "label": { "fr": "Steam", "en": "Steam" },
+    "handle": "id/porkyoot",
+    "url": "https://steamcommunity.com/id/porkyoot",
+    "brandKey": "steam",
+    "parentHub": "hub-gaming",
+    "secondaryHubs": ["hub-perso"],
+    "group": "gaming"
+  },
+  {
     "id": "sat-minecraft",
     "kind": "satellite",
     "label": { "fr": "Minecraft", "en": "Minecraft" },
@@ -173,6 +184,17 @@
     "url": "https://www.furaffinity.net/user/porkyoot",
     "brandKey": "furaffinity",
     "parentHub": "hub-creative",
+    "group": "creative"
+  },
+  {
+    "id": "sat-soundcloud",
+    "kind": "satellite",
+    "label": { "fr": "SoundCloud · J'aime", "en": "SoundCloud · Likes" },
+    "handle": "porkyoot/likes",
+    "url": "https://soundcloud.com/porkyoot/likes",
+    "brandKey": "soundcloud",
+    "parentHub": "hub-creative",
+    "secondaryHubs": ["hub-perso"],
     "group": "creative"
   },
   {

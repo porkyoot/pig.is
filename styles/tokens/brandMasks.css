@@ -118,6 +118,10 @@
   -webkit-mask-image: url("/icons/brands/steam.svg");
   mask-image: url("/icons/brands/steam.svg");
 }
+.pig-brand-glyph[data-brand="soundcloud"] {
+  -webkit-mask-image: url("/icons/brands/soundcloud.svg");
+  mask-image: url("/icons/brands/soundcloud.svg");
+}
 .pig-brand-glyph[data-brand="minecraft"] {
   -webkit-mask-image: url("/icons/brands/minecraft.svg");
   mask-image: url("/icons/brands/minecraft.svg");
@@ -165,7 +169,10 @@
   background-color: #000000;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="steam"] {
-  background-color: #000000;
+  background-color: #1b66c9;
+}
+.pig-brand-glyph[data-use-brand-color="true"][data-brand="soundcloud"] {
+  background-color: #ff5500;
 }
 .pig-brand-glyph[data-use-brand-color="true"][data-brand="minecraft"] {
   background-color: #5b9e47;

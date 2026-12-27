@@ -34,6 +34,14 @@ tasks:
     desc: Generate Panda CSS tokens and build Astro static site
     cmds:
       - pnpm run build
+  build:refsheet:
+    desc: Render downloadable 16:9 PNG (4K) and vector PDF artist refsheets into dist/downloads/
+    cmds:
+      - pnpm run build:refsheet
+  build:full:
+    desc: Build Astro static site and export downloadable Playwright PNG/PDF refsheets
+    cmds:
+      - pnpm run build:full
   test:
     desc: Run unit, component, and property-based test suite with Vitest and LCOV
     cmds:

@@ -17,6 +17,7 @@ const NEGOTIATED_PATHS: Readonly<Record<string, string>> = {
 };
 
 const HTML_CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=86400";
+const DOWNLOAD_CACHE_CONTROL = "public, max-age=3600, stale-while-revalidate=86400";
 const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const MEDIA_CACHE_CONTROL = "public, max-age=2592000, stale-while-revalidate=86400";
 
@@ -32,6 +33,9 @@ function buildVariantPath(locale: Locale, canonicalRoute: string): string {
 function resolveAssetCacheControl(pathname: string): string | null {
   if (pathname.startsWith("/_astro/") || pathname.startsWith("/fonts/")) {
     return IMMUTABLE_CACHE_CONTROL;
+  }
+  if (pathname.startsWith("/downloads/")) {
+    return DOWNLOAD_CACHE_CONTROL;
   }
   if (
     pathname.startsWith("/icons/") ||

@@ -26,6 +26,7 @@ export type BrandGlyphId =
   | "gumroad"
   | "deviantart"
   | "steam"
+  | "soundcloud"
   | "minecraft"
   | "nintendo-switch";
 
@@ -45,6 +46,7 @@ const LIBRARY_BRAND_IDS: ReadonlySet<BrandGlyphId> = new Set([
   "gumroad",
   "deviantart",
   "steam",
+  "soundcloud",
   "minecraft",
   "nintendo-switch",
 ]);
@@ -77,6 +79,7 @@ const BRAND_ASSET_BY_ID: Readonly<Record<BrandGlyphId, string>> = {
   gumroad: "/icons/brands/gumroad.svg",
   deviantart: "/icons/brands/deviantart.svg",
   steam: "/icons/brands/steam.svg",
+  soundcloud: "/icons/brands/soundcloud.svg",
   minecraft: "/icons/brands/minecraft.svg",
   "nintendo-switch": "/icons/brands/nintendo-switch.svg",
 };

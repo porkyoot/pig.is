@@ -20,6 +20,7 @@ type ButtonProps = {
   readonly leading?: ReactNode;
   readonly href?: string | undefined;
   readonly target?: "_blank" | "_self" | undefined;
+  readonly download?: boolean | string | undefined;
   readonly disabled?: boolean;
   readonly className?: string;
   readonly onClick?: (() => void) | undefined;
@@ -56,18 +57,21 @@ function renderButtonInner(
   );
 }
 
-function renderExternalAnchor(args: {
+function renderDirectAnchor(args: {
   readonly href: string;
   readonly ariaLabel: string;
   readonly className: string;
+  readonly target: "_blank" | "_self" | undefined;
+  readonly download: boolean | string | undefined;
   readonly onClick: (() => void) | undefined;
   readonly content: ReactNode;
 }) {
   return (
     <a
       href={args.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={args.target}
+      rel={args.target === "_blank" ? "noopener noreferrer" : undefined}
+      download={args.download}
       aria-label={args.ariaLabel}
       className={args.className}
       onClick={args.onClick}
@@ -126,16 +130,19 @@ export function Button(props: ButtonProps) {
   const candyClass = variant === "candy" ? " candy-xp-button" : "";
   const composedClass = `${button({ variant })}${candyClass}${props.className ? ` ${props.className}` : ""}`;
 
-  const rendered =
-    props.href !== undefined && props.target === "_blank"
-      ? renderExternalAnchor({
-          href: props.href,
-          ariaLabel: props.ariaLabel,
-          className: composedClass,
-          onClick: props.onClick,
-          content: renderButtonInner(props.leading, props.iconName, props.label, props.children),
-        })
-      : renderM3eButton({ props, className: composedClass });
+  const useDirectAnchor =
+    props.href !== undefined && (props.target === "_blank" || props.download !== undefined);
+  const rendered = useDirectAnchor
+    ? renderDirectAnchor({
+        href: props.href ?? "",
+        ariaLabel: props.ariaLabel,
+        className: composedClass,
+        target: props.target,
+        download: props.download,
+        onClick: props.onClick,
+        content: renderButtonInner(props.leading, props.iconName, props.label, props.children),
+      })
+    : renderM3eButton({ props, className: composedClass });
 
   if (props.tooltip !== undefined) {
     return (

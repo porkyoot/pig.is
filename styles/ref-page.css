@@ -16,6 +16,13 @@
   padding: 1.25rem 1.5rem;
 }
 
+.pig-ref-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .pig-ref-banner__title {
   margin: 0;
   font-family: var(--fonts-heading);

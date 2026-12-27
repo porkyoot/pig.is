@@ -1,0 +1,192 @@
+/* Concise 16:9 Artist Reference Sheet — Turnaround Stage & Numbered Anatomy Key */
+
+.ref-export-midRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.75fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  min-block-size: 0;
+}
+
+.ref-export-stagePanel {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.95rem 0.7rem;
+  background: var(--ref-export-stage-aura);
+  min-block-size: 0;
+}
+
+.ref-export-secHead {
+  margin: 0 0 0.45rem;
+  font-family: var(--fonts-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ref-export-ink-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ref-export-secHead--pink {
+  color: var(--ref-export-ink-pink);
+}
+
+.ref-export-secHead--gold {
+  color: var(--ref-export-ink-gold);
+}
+
+.ref-export-posesGrid {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.ref-export-poseSlot {
+  margin: 0;
+  block-size: 100%;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.ref-export-poseArt {
+  position: relative;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-block-size: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ref-export-poseArt::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: 0;
+  block-size: 1.1rem;
+  background: var(--ref-export-ground-shadow);
+  z-index: var(--ref-export-z-bg);
+}
+
+.ref-export-poseImg {
+  position: relative;
+  z-index: var(--ref-export-z-content);
+  max-inline-size: 100%;
+  max-block-size: 27.5rem;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ref-export-poseImg[data-pose="gargoyle"] {
+  max-block-size: 22.8rem;
+}
+
+.ref-export-poseCap {
+  padding: 0.16rem 0.7rem;
+  border-radius: var(--radii-full);
+  background: var(--ref-export-pill-bg);
+  border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);
+  font-family: var(--fonts-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ref-export-ink);
+}
+
+.ref-export-anatomyPanel {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.85rem;
+  min-block-size: 0;
+}
+
+.ref-export-anatomyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ref-export-anatomyItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: var(--radii-medium);
+  background: var(--ref-export-tile-bg);
+  border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);
+}
+
+.ref-export-pinBadge {
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  border-radius: var(--radii-full);
+  border: var(--ref-export-border-med) solid var(--ref-export-swatch-ring);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonts-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.ref-export-pinBadge[data-pin="snout"] {
+  background: var(--ref-pin-snout-bg);
+  color: var(--ref-pin-snout-ink);
+}
+.ref-export-pinBadge[data-pin="ears"] {
+  background: var(--ref-pin-ears-bg);
+  color: var(--ref-pin-ears-ink);
+}
+.ref-export-pinBadge[data-pin="wings"] {
+  background: var(--ref-pin-wings-bg);
+  color: var(--ref-pin-wings-ink);
+}
+.ref-export-pinBadge[data-pin="belly"] {
+  background: var(--ref-pin-belly-bg);
+  color: var(--ref-pin-belly-ink);
+}
+.ref-export-pinBadge[data-pin="scarf"] {
+  background: var(--ref-pin-scarf-bg);
+  color: var(--ref-pin-scarf-ink);
+}
+.ref-export-pinBadge[data-pin="tail"] {
+  background: var(--ref-pin-tail-bg);
+  color: var(--ref-pin-tail-ink);
+}
+.ref-export-pinBadge[data-pin="paws"] {
+  background: var(--ref-pin-paws-bg);
+  color: var(--ref-pin-paws-ink);
+}
+
+.ref-export-anatomyCopy {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.2;
+}
+
+.ref-export-anatomyTitle {
+  font-family: var(--fonts-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ref-export-ink);
+}
+
+.ref-export-anatomyNote {
+  font-size: 0.72rem;
+  color: var(--ref-export-ink-muted);
+}

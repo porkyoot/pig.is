@@ -1,0 +1,160 @@
+/* Downloadable 16:9 Artist Ref Sheet — Bottom 3-Column Reference Strip */
+
+.ref-export-botRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.96fr) minmax(0, 1.22fr);
+  gap: 0.75rem;
+  min-block-size: 0;
+}
+
+.ref-export-botPanel {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.85rem 0.6rem;
+  block-size: var(--ref-export-row-bot);
+  overflow: hidden;
+}
+
+.ref-export-constGrid {
+  block-size: var(--ref-export-const-grid-h);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ref-export-tile {
+  margin: 0;
+  block-size: 100%;
+  min-block-size: 0;
+  box-sizing: border-box;
+  border-radius: var(--radii-medium);
+  border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);
+  background-color: var(--ref-export-tile-bg);
+  padding: 0.28rem 0.35rem;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 0.15rem;
+  overflow: hidden;
+}
+
+.ref-export-tile--checker {
+  background-color: var(--ref-export-checker-a);
+  background-image: var(--ref-export-checker-pattern);
+  background-size: var(--ref-export-checker-size);
+  background-position: var(--ref-export-checker-pos);
+}
+
+.ref-export-tileImg {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ref-export-tileCap {
+  font-family: var(--fonts-heading);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ref-export-ink);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ref-export-markingsStack {
+  block-size: var(--ref-export-const-grid-h);
+  display: grid;
+  grid-template-rows: var(--ref-export-mark-top-h) var(--ref-export-mark-bot-h);
+  gap: 0.5rem;
+}
+
+.ref-export-markingsRow {
+  block-size: var(--ref-export-mark-top-h);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ref-export-accRow {
+  block-size: var(--ref-export-mark-bot-h);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ref-export-accCard {
+  min-block-size: 0;
+  border-radius: var(--radii-medium);
+  border: var(--ref-export-border-thin) solid var(--ref-export-tile-border);
+  background: var(--ref-export-tile-bg);
+  padding: 0.35rem 0.5rem;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ref-export-accImg {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  object-fit: contain;
+  display: block;
+}
+
+.ref-export-accMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-inline-size: 0;
+}
+
+.ref-export-accTitle {
+  font-family: var(--fonts-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ref-export-ink-green);
+}
+
+.ref-export-accNote {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--ref-export-ink-muted);
+}
+
+.ref-export-exprCol {
+  block-size: var(--ref-export-const-grid-h);
+  display: grid;
+  grid-template-rows: var(--ref-export-expr-grid-h) auto;
+  gap: 0.35rem;
+}
+
+.ref-export-exprGrid {
+  block-size: var(--ref-export-expr-grid-h);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.ref-export-rulesBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.ref-export-rulePill {
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radii-full);
+  background: var(--ref-export-pill-bg);
+  border: var(--ref-export-border-thin) solid var(--ref-export-pill-border);
+  font-family: var(--fonts-heading);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--ref-export-ink);
+}

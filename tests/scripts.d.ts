@@ -40,3 +40,45 @@ declare module "*sync-setup-csv.mjs" {
     readonly downloadImages?: boolean;
   }): Promise<SyncedGearEntry[]>;
 }
+
+declare module "*export-refsheet.mjs" {
+  export const VIEWPORT_WIDTH: number;
+  export const VIEWPORT_HEIGHT: number;
+  export const DEVICE_SCALE_FACTOR: number;
+  export const EXPECTED_PNG_WIDTH: number;
+  export const EXPECTED_PNG_HEIGHT: number;
+  export const EXPORT_LOCALES: readonly string[];
+
+  export type ExportMetrics = {
+    readonly scrollWidth: number;
+    readonly scrollHeight: number;
+    readonly brokenImages: readonly string[];
+    readonly swatchCount: number;
+    readonly expressionCount: number;
+  };
+
+  export type RefsheetAssetEntry = {
+    readonly locale: string;
+    readonly png: string;
+    readonly pngWidth: number;
+    readonly pngHeight: number;
+    readonly pngBytes: number;
+    readonly pdf: string;
+    readonly pdfBytes: number;
+  };
+
+  export function buildExportFileName(locale: string, ext: "png" | "pdf"): string;
+  export function resolveMimeType(filePath: string): string;
+  export function resolveSafeDistPath(distDir: string, rawUrlPath: string): string | null;
+  export function startStaticDistServer(
+    distDir: string,
+  ): Promise<{ readonly origin: string; readonly close: () => Promise<void> }>;
+  export function parsePngDimensions(pngBuffer: Buffer): { readonly width: number; readonly height: number };
+  export function validatePdfBuffer(pdfBuffer: Buffer): void;
+  export function validateExportMetrics(locale: string, metrics: ExportMetrics): void;
+  export function exportRefSheets(options?: {
+    readonly distDir?: string;
+    readonly locales?: readonly string[];
+    readonly launchBrowser?: () => Promise<unknown>;
+  }): Promise<{ readonly aspectRatio: string; readonly assets: readonly RefsheetAssetEntry[] }>;
+}

@@ -83,6 +83,17 @@ export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
       en: "HLSL sources, Unity tools & open-source projects",
     },
   },
+  {
+    id: "portal-soundcloud",
+    brandKey: "soundcloud",
+    handle: "porkyoot/likes",
+    url: "https://soundcloud.com/porkyoot/likes",
+    title: { fr: "SoundCloud · J'aime", en: "SoundCloud · Likes" },
+    note: {
+      fr: "Coups de cœur audio : chiptune kawaii, happy hardcore, psytrance & breakcore",
+      en: "Liked tracks: sparkling chiptune, happy hardcore, psytrance & breakcore",
+    },
+  },
 ];
 
 export function filterGumroadAssets(

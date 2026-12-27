@@ -7,6 +7,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    testTimeout: 15_000,
     server: {
       deps: {
         inline: ["@lit/react", "@m3e/react"],

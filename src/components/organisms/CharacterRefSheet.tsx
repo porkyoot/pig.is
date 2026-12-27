@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
-import { REF_BANNER_COPY } from "../../config/refSheetCatalog";
+import { buildRefsheetFilename, REF_BANNER_COPY, REF_EXPORT_DOWNLOADS } from "../../config/refSheetCatalog";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
+import { showSnackbar } from "../../runtime/snackbar";
 import { type LocalizedString, t } from "../../stores/uiStore";
 import { Badge } from "../atoms/Badge";
+import { Button } from "../atoms/Button";
 import { RefTurnaroundViewer } from "../molecules/RefTurnaroundViewer";
 import { ExpressionsGridCard } from "./ExpressionsGridCard";
 import { FanartCreditsCard } from "./FanartCreditsCard";
@@ -17,6 +19,20 @@ const COPY = {
   turnaroundSubtitle: {
     fr: "Vues Face, Profil, Dos & Gargoyle · Annotations interactives",
     en: "Front, Side, Back & Gargoyle views · Interactive annotations",
+  },
+  dlPngLabel: { fr: "PNG 4K", en: "PNG 4K" },
+  dlPngAria: {
+    fr: "Télécharger la Ref Sheet artiste en PNG 4K (16:9)",
+    en: "Download artist Ref Sheet as 4K PNG (16:9)",
+  },
+  dlPdfLabel: { fr: "PDF", en: "PDF" },
+  dlPdfAria: {
+    fr: "Télécharger la Ref Sheet artiste en PDF vectoriel (16:9)",
+    en: "Download artist Ref Sheet as vector PDF (16:9)",
+  },
+  dlToast: {
+    fr: "Téléchargement de la Ref Sheet lancé",
+    en: "Ref Sheet download started",
   },
 } as const satisfies Record<string, LocalizedString>;
 
@@ -43,6 +59,43 @@ function renderSecondaryBentoRows(locale: Locale) {
   );
 }
 
+function renderBannerActions(locale: Locale) {
+  const downloads = REF_EXPORT_DOWNLOADS[locale];
+  const notifyDownload = (format: string) => {
+    showSnackbar({
+      text: `${t(COPY.dlToast, locale)} (${format})`,
+      iconName: "download",
+      tone: "success",
+    });
+  };
+
+  return (
+    <div className="pig-ref-banner__actions">
+      <Button
+        label={t(COPY.dlPngLabel, locale)}
+        ariaLabel={t(COPY.dlPngAria, locale)}
+        tooltip={t(COPY.dlPngAria, locale)}
+        iconName="image"
+        variant="candy"
+        href={downloads.png}
+        download={buildRefsheetFilename(locale, "png")}
+        onClick={() => notifyDownload("PNG 4K")}
+      />
+      <Button
+        label={t(COPY.dlPdfLabel, locale)}
+        ariaLabel={t(COPY.dlPdfAria, locale)}
+        tooltip={t(COPY.dlPdfAria, locale)}
+        iconName="picture_as_pdf"
+        variant="tonal"
+        href={downloads.pdf}
+        download={buildRefsheetFilename(locale, "pdf")}
+        onClick={() => notifyDownload("PDF")}
+      />
+      <Badge label="#EtoileArt" tone="accent" variant="glass" />
+    </div>
+  );
+}
+
 export function CharacterRefSheet({
   initialLocale = "fr",
   children,
@@ -59,7 +112,7 @@ export function CharacterRefSheet({
           <h1 className="pig-ref-banner__title">{REF_BANNER_COPY.title}</h1>
           <p className="pig-ref-banner__subtitle">{t(REF_BANNER_COPY.subtitle, locale)}</p>
         </div>
-        <Badge label="#EtoileArt" tone="accent" variant="glass" />
+        {renderBannerActions(locale)}
       </section>
 
       <div className="pig-ref-bentoTop">

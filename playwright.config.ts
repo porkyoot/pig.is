@@ -23,7 +23,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm run build && pnpm exec wrangler dev --ip 127.0.0.1 --port 8788",
+    command: "pnpm run build:full && pnpm exec wrangler dev --ip 127.0.0.1 --port 8788",
     url: "http://127.0.0.1:8788",
     reuseExistingServer: !isCi,
     timeout: 120_000,

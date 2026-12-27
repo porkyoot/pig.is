@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { buildRefsheetDownloadPath } from "../src/config/refSheetCatalog";
 import worker, { type Env } from "../src/worker";
 
 function resolveInputHref(input: Request | URL | string): string {
@@ -41,6 +42,7 @@ describe("Cloudflare Worker edge locale negotiation", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("Content-Language")).toBe("fr");
     expect(res.headers.get("Vary")).toBe("Accept-Language, Cookie");
+    expect(res.headers.get("Cache-Control")).toBe("public, max-age=300, stale-while-revalidate=86400");
     expect(await res.text()).toBe("rendered:/i18n-variants/fr/");
     expect(fetchedUrls).toEqual(["/i18n-variants/fr/"]);
   });
@@ -112,10 +114,45 @@ describe("Cloudflare Worker edge locale negotiation", () => {
     expect(fetchedUrls).toEqual(["/404.html"]);
   });
 
-  it("passes static assets and short links straight through to ASSETS", async () => {
+  it("passes static assets and short links straight through to ASSETS with coherent Cache-Control", async () => {
     const { env, fetchedUrls } = createMockEnv();
     const res = await worker.fetch(new Request("https://pig.is/brand/logo.svg"), env);
     expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toBeNull();
     expect(fetchedUrls).toEqual(["/brand/logo.svg"]);
+
+    for (const immutablePath of ["/_astro/app-bundle", "/fonts/DSEG7Classic-Bold.woff2"]) {
+      const immRes = await worker.fetch(new Request(`https://pig.is${immutablePath}`), env);
+      expect(immRes.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
+    }
+
+    for (const mediaPath of [
+      "/icons/brands/steam.svg",
+      "/images/etoile/profile-avatar.webp",
+      "/models/Etoile5_Cutepose.glb",
+      "/textures/sky-probe",
+    ]) {
+      const mediaRes = await worker.fetch(new Request(`https://pig.is${mediaPath}`), env);
+      expect(mediaRes.headers.get("Cache-Control")).toBe(
+        "public, max-age=2592000, stale-while-revalidate=86400",
+      );
+    }
+
+    const dlPath = buildRefsheetDownloadPath("fr", "png");
+    const dlRes = await worker.fetch(new Request(`https://pig.is${dlPath}`), env);
+    expect(dlRes.status).toBe(200);
+    expect(dlRes.headers.get("Cache-Control")).toBe("public, max-age=3600, stale-while-revalidate=86400");
+
+    const customEnv: Env = {
+      ASSETS: {
+        fetch: async () =>
+          new Response("cached", {
+            status: 200,
+            headers: { "Cache-Control": "private, no-store" },
+          }),
+      },
+    };
+    const preserved = await worker.fetch(new Request("https://pig.is/_astro/pre-cached"), customEnv);
+    expect(preserved.headers.get("Cache-Control")).toBe("private, no-store");
   });
 });

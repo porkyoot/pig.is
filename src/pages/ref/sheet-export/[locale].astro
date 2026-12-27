@@ -1,0 +1,23 @@
+---
+import type { Locale } from "../../../i18n/translator";
+import RefExportSheetDocument from "../../../layouts/RefExportSheetDocument.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "fr" as const } }, { params: { locale: "en" as const } }];
+}
+
+const { locale } = Astro.params as { readonly locale: Locale };
+---
+
+<!doctype html>
+{
+  locale === "en" ? (
+    <html lang="en" data-theme="dark">
+      <RefExportSheetDocument locale="en" />
+    </html>
+  ) : (
+    <html lang="fr" data-theme="dark">
+      <RefExportSheetDocument locale="fr" />
+    </html>
+  )
+}
