@@ -22,6 +22,10 @@ const SAMPLE_NINTENDO: GamingNintendoData = {
   dreamAddress: "DA-4321-8765-2109",
   nativeFruit: { fr: "Pêches & Citrons cosmiques", en: "Peaches & Cosmic Lemons" },
   statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
+  villagers: [
+    { id: "agnes", name: "Agnes", iconPath: "/images/villagers/agnes.png" },
+    { id: "sasha", name: "Sasha", iconPath: "/images/villagers/sasha.png" },
+  ],
 };
 
 const SAMPLE_PROFILES: readonly GamingProfileItem[] = [

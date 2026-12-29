@@ -5,6 +5,7 @@ import { GamingHandlesCard } from "../../components/organisms/GamingHandlesCard"
 import { Hub3DShowcase } from "../../components/organisms/Hub3DShowcase";
 import { MinecraftMapCard } from "../../components/organisms/MinecraftMapCard";
 import { NintendoSwitchConnectCard } from "../../components/organisms/NintendoSwitchConnectCard";
+import { ROQUILLE_VILLAGERS } from "../../config/villagers";
 import {
   type GamingMinecraftMapConfig,
   type GamingNintendoData,
@@ -36,6 +37,7 @@ const nintendoData: GamingNintendoData = nintendoRaw[0]?.data ?? {
   creatorId: "MA-6160-5088-5288",
   nativeFruit: { fr: "Orange · Hémisphère Nord", en: "Orange · Northern Hemisphere" },
   statusNote: { fr: "Soirées Mario Kart & ACNH !", en: "Mario Kart & ACNH nights!" },
+  villagers: ROQUILLE_VILLAGERS,
 };
 const profiles: readonly GamingProfileItem[] = profilesRaw[0]?.data.profiles ?? [];
 const playstyleTags: readonly GamingPlaystyleTag[] = profilesRaw[0]?.data.playstyleTags ?? [];

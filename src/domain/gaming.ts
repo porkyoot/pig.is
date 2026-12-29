@@ -27,6 +27,12 @@ export type GamingShowcaseEntry = {
   readonly chips: readonly GamingShowcaseChip[];
 };
 
+export type GamingVillagerItem = {
+  readonly id: string;
+  readonly name: string;
+  readonly iconPath: string;
+};
+
 export type GamingNintendoData = {
   readonly handle: string;
   readonly friendCode: string;
@@ -35,6 +41,7 @@ export type GamingNintendoData = {
   readonly creatorId?: string | undefined;
   readonly nativeFruit: LocalizedString;
   readonly statusNote: LocalizedString;
+  readonly villagers?: readonly GamingVillagerItem[] | undefined;
 };
 
 export type GamingProfileItem = {

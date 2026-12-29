@@ -1,6 +1,6 @@
 import "./bento-home.css";
 import "./ref-entry";
-import "./gaming-page.css";
+import "./gaming-entry";
 import "./creative-page.css";
 import "./tech-entry";
 import "./setup-page.css";

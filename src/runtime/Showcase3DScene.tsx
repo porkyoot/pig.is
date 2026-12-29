@@ -15,6 +15,13 @@ import { configureMeshMaterials } from "./threeMaterials";
 
 type OrbitControlsHandle = ComponentRef<typeof OrbitControls>;
 
+function resolvePedestalBottomY(preset: ModelPreset): number {
+  if (preset.pedestal.style === "sift-grass" || preset.pedestal.style === "acnh-grass") {
+    return -preset.pedestal.height;
+  }
+  return preset.id === "etoile5-cutepose" ? -0.38 : -0.02;
+}
+
 function prepareModelScene(sourceScene: THREE.Object3D, preset: ModelPreset) {
   const clonedScene = cloneSkinnedScene(sourceScene);
   clonedScene.scale.setScalar(preset.modelScale);
@@ -23,9 +30,11 @@ function prepareModelScene(sourceScene: THREE.Object3D, preset: ModelPreset) {
     pixelArt: preset.pixelArt,
     shaderMode: isAcnh ? "acnh" : "default",
   });
-  const hasBlockPedestal = preset.pedestal.style === "sift-grass" || isAcnh;
-  const bottomY = hasBlockPedestal ? -preset.pedestal.height : -0.02;
-  const bounds = measureModelWithPedestal(clonedScene, preset.pedestal.ringOuter, bottomY);
+  const bounds = measureModelWithPedestal(
+    clonedScene,
+    preset.pedestal.ringOuter,
+    resolvePedestalBottomY(preset),
+  );
   return { clonedScene, mtoonMaterials, bounds };
 }
 
@@ -71,6 +80,7 @@ function RotatingModel(args: {
 
   return (
     <group ref={groupRef}>
+      {renderPedestal(preset.pedestal)}
       <primitive object={prepared.clonedScene} />
     </group>
   );
@@ -186,7 +196,6 @@ export function Showcase3DScene({
   return (
     <>
       <StageLights preset={preset} animated={animated} />
-      {renderPedestal(preset.pedestal)}
       <Suspense fallback={null}>
         <RotatingModel
           modelUrl={modelUrl}

@@ -1,6 +1,6 @@
 import { css } from "../../../styled-system/css";
 import { typography } from "../../../styled-system/recipes";
-import type { GamingNintendoData } from "../../domain/gaming";
+import type { GamingNintendoData, GamingVillagerItem } from "../../domain/gaming";
 import { useHydratedLocale } from "../../hooks/useHydratedLocale";
 import type { Locale } from "../../i18n/translator";
 import { copyTextToClipboard } from "../../runtime/browserShell";
@@ -34,6 +34,7 @@ const COPY = {
   dreamLabel: { fr: "Code Onirique", en: "Dream Address" },
   creatorLabel: { fr: "Code Créateur", en: "Creator ID" },
   islandPrefix: { fr: "Île ACNH :", en: "ACNH Island:" },
+  villagersLabel: { fr: "Habitants de l'île", en: "Island Villagers" },
   copiedFriend: { fr: "Code Ami Switch copié", en: "Switch Friend Code copied" },
   copiedDream: { fr: "Code Onirique ACNH copié", en: "ACNH Dream Address copied" },
   copiedCreator: { fr: "Code Créateur ACNH copié", en: "ACNH Creator ID copied" },
@@ -143,6 +144,38 @@ function renderSwitchScreen(args: {
   );
 }
 
+function renderVillagersGrid(
+  villagers: readonly GamingVillagerItem[] | undefined,
+  islandName: string,
+  locale: Locale,
+) {
+  if (villagers === undefined || villagers.length === 0) {
+    return null;
+  }
+  const heading = `${t(COPY.villagersLabel, locale)} · ${islandName}`;
+  return (
+    <section className="pig-villagers-section" aria-label={heading}>
+      <p className={`${typography({ role: "label" })} pig-villagers-heading`}>{heading}</p>
+      <ul className="pig-villagers-grid">
+        {villagers.map((villager) => (
+          <li key={villager.id} className="pig-villager-tile" title={villager.name}>
+            <img
+              src={villager.iconPath}
+              alt={villager.name}
+              className="pig-villager-avatar"
+              loading="lazy"
+              decoding="async"
+              width={48}
+              height={48}
+            />
+            <span className="pig-villager-name">{villager.name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const COPIED_BY_KIND: Readonly<Record<CopyCodeKind, LocalizedString>> = {
   friend: COPY.copiedFriend,
   dream: COPY.copiedDream,
@@ -183,6 +216,7 @@ export function NintendoSwitchConnectCard({
           {renderSwitchScreen({ data, locale, onCopy: handleCopy })}
           {renderJoyCon("right")}
         </div>
+        {renderVillagersGrid(data.villagers, data.islandName, locale)}
         <p className={typography({ role: "body" })}>{t(data.statusNote, locale)}</p>
       </div>
     </WindowCard>

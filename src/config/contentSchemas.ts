@@ -57,6 +57,15 @@ export const gamingNintendoSchema = z.object({
   creatorId: z.string().min(1).optional(),
   nativeFruit: localizedTextSchema,
   statusNote: localizedTextSchema,
+  villagers: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        name: z.string().min(1),
+        iconPath: z.string().min(1),
+      }),
+    )
+    .optional(),
 });
 
 export const gamingProfilesSchema = z.object({

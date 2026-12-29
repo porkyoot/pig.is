@@ -1,0 +1,57 @@
+/* ACNH Island Villagers Portrait Grid */
+
+.pig-villagers-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pig-villagers-heading {
+  margin: 0;
+  color: var(--colors-on-surface-variant);
+}
+
+.pig-villagers-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.pig-villager-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.25rem;
+  border-radius: var(--radii-large);
+  border: var(--border-widths-hairline) solid var(--gaming-tile-border);
+  background: var(--gaming-tile-bg);
+  min-inline-size: 0;
+}
+
+.pig-villager-avatar {
+  inline-size: 3rem;
+  block-size: 3rem;
+  object-fit: contain;
+  display: block;
+}
+
+.pig-villager-name {
+  font-family: var(--fonts-body);
+  font-size: 0.72rem;
+  line-height: 1.15;
+  color: var(--colors-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 30rem) {
+  .pig-villagers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
