@@ -4,8 +4,10 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { type ComponentRef, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clone as cloneSkinnedScene } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { ModelPreset, PedestalSpec } from "../config/models";
 import { NEON_STAR_PEDESTAL_PALETTE } from "../tokens/neonPedestalPalette";
+import { AcnhGrassPedestal } from "./AcnhGrassPedestal";
 import { NeonStarPedestal } from "./NeonStarPedestal";
 import { SiftGrassPedestal } from "./SiftGrassPedestal";
 import { computeFittedCamera, type ModelBoundsSummary, measureModelWithPedestal } from "./threeCameraFit";
@@ -36,13 +38,12 @@ function SoulLanternLight({ animated }: { readonly animated: boolean }) {
 
 function RotatingModel(args: {
   readonly modelUrl: string;
-  readonly pixelArt: boolean;
+  readonly preset: ModelPreset;
   readonly animated: boolean;
   readonly onDemand: boolean;
-  readonly pedestal: PedestalSpec;
   readonly onBoundsMeasured: (bounds: ModelBoundsSummary) => void;
 }) {
-  const { modelUrl, pixelArt, animated, onDemand, pedestal, onBoundsMeasured } = args;
+  const { modelUrl, preset, animated, onDemand, onBoundsMeasured } = args;
   const groupRef = useRef<THREE.Group | null>(null);
   const invalidate = useThree((state) => state.invalidate);
   const gltf = useLoader(GLTFLoader, modelUrl, (loader) => {
@@ -50,12 +51,14 @@ function RotatingModel(args: {
   });
 
   const prepared = useMemo(() => {
-    const clonedScene = gltf.scene.clone(true);
-    const mtoonMaterials = configureMeshMaterials(clonedScene, pixelArt);
-    const bottomY = pedestal.style === "sift-grass" ? -pedestal.height : -0.02;
-    const bounds = measureModelWithPedestal(clonedScene, pedestal.ringOuter, bottomY);
+    const clonedScene = cloneSkinnedScene(gltf.scene);
+    clonedScene.scale.setScalar(preset.modelScale);
+    const mtoonMaterials = configureMeshMaterials(clonedScene, preset.pixelArt);
+    const hasBlockPedestal = preset.pedestal.style === "sift-grass" || preset.pedestal.style === "acnh-grass";
+    const bottomY = hasBlockPedestal ? -preset.pedestal.height : -0.02;
+    const bounds = measureModelWithPedestal(clonedScene, preset.pedestal.ringOuter, bottomY);
     return { clonedScene, mtoonMaterials, bounds };
-  }, [gltf.scene, pixelArt, pedestal]);
+  }, [gltf.scene, preset]);
 
   useEffect(() => {
     onBoundsMeasured(prepared.bounds);
@@ -171,6 +174,13 @@ function renderPedestal(spec: PedestalSpec) {
       </Suspense>
     );
   }
+  if (spec.style === "acnh-grass") {
+    return (
+      <Suspense fallback={null}>
+        <AcnhGrassPedestal />
+      </Suspense>
+    );
+  }
   return <NeonStarPedestal spec={spec} />;
 }
 
@@ -201,10 +211,9 @@ export function Showcase3DScene({
       <Suspense fallback={null}>
         <RotatingModel
           modelUrl={modelUrl}
-          pixelArt={preset.pixelArt}
+          preset={preset}
           animated={animated}
           onDemand={onDemand}
-          pedestal={preset.pedestal}
           onBoundsMeasured={setBounds}
         />
       </Suspense>

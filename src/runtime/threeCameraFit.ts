@@ -18,13 +18,32 @@ const MIN_ASPECT = 0.35;
 const FIT_PADDING = 1.02;
 const DEPTH_BIAS = 0.16;
 
+function computeSceneBounds(scene: THREE.Object3D): THREE.Box3 {
+  scene.updateWorldMatrix(true, true);
+  const box = new THREE.Box3();
+  const meshBox = new THREE.Box3();
+  scene.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh)) {
+      return;
+    }
+    const geom = obj.geometry as THREE.BufferGeometry;
+    if (geom.boundingBox === null) {
+      geom.computeBoundingBox();
+    }
+    if (geom.boundingBox !== null) {
+      meshBox.copy(geom.boundingBox).applyMatrix4(obj.matrixWorld);
+      box.union(meshBox);
+    }
+  });
+  return box;
+}
+
 export function measureModelWithPedestal(
   scene: THREE.Object3D,
   pedestalOuterRadius: number,
   pedestalBottomY = -0.02,
 ): ModelBoundsSummary {
-  scene.updateWorldMatrix(true, true);
-  const box = new THREE.Box3().setFromObject(scene);
+  const box = computeSceneBounds(scene);
   if (box.isEmpty()) {
     return {
       center: { x: 0, y: 0.35, z: 0 },

@@ -73,7 +73,7 @@
 
 - id: acnh-etoile
   anchorId: acnh
-  presetId: etoile5-cutepose
+  presetId: etoile-acnh
   tone: accent
   iconName: park
   title:
@@ -83,11 +83,11 @@
     fr: "Animal Crossing: New Horizons · Habitant 3D & île cosy"
     en: "Animal Crossing: New Horizons · 3D Villager & Cozy Island"
   modelPath: /models/etoile-acnh.glb
+  fallbackModelPath: /models/Etoile_ACNH.glb
   dreamAddress: "DA-6650-7402-4172"
-  comingSoon: true
   placeholderNote:
-    fr: "Modèle 3D Animal Crossing en préparation — bientôt disponible !"
-    en: "Animal Crossing 3D villager coming soon!"
+    fr: "Déposer /public/models/etoile-acnh.glb pour afficher cet habitant 3D."
+    en: "Drop /public/models/etoile-acnh.glb to display this 3D villager."
   chips:
     - id: acnh-asset
       iconName: forest

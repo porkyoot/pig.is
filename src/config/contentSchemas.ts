@@ -29,7 +29,7 @@ const toneSchema = z.enum(["primary", "secondary", "tertiary", "accent"]);
 export const gamingShowcaseSchema = z.object({
   id: z.string().min(1),
   anchorId: z.string().min(1),
-  presetId: z.enum(["etoile5-cutepose", "etoile5-tpose", "etoile-minecraft-lantern"]),
+  presetId: z.enum(["etoile5-cutepose", "etoile5-tpose", "etoile-minecraft-lantern", "etoile-acnh"]),
   tone: toneSchema,
   iconName: z.string().min(1),
   title: localizedTextSchema,
