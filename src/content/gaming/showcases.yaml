@@ -9,27 +9,15 @@
     en: "etoile_vrchat.glb"
   subtitle:
     fr: >-
-      VRChat 3D · Modifs 3D fait maison sur base avatar japonais (assistance
-      technique / vibecode)
+      Base AmaamaDaifukuDragons (modifs maison) · Face Tracking (Project Babble)
     en: >-
-      VRChat 3D · Homemade 3D mods on a Japanese base avatar (tech assistance /
-      vibecode)
+      AmaamaDaifukuDragons base (homemade mods) · Face Tracking (Project Babble)
   modelPath: /models/etoile-vrchat.glb
   fallbackModelPath: /models/Etoile5_Cutepose.glb
   placeholderNote:
     fr: "Déposer /public/models/etoile-vrchat.glb pour afficher cet avatar 3D."
     en: "Drop /public/models/etoile-vrchat.glb to display this 3D avatar."
   chips:
-    - id: vrchat-base
-      iconName: deployed_code
-      label:
-        fr: "Fait maison · Base japonaise (AmaamaDaifukuDragons)"
-        en: "Homemade · Japanese Base (AmaamaDaifukuDragons)"
-    - id: vrchat-ft
-      iconName: face
-      label:
-        fr: "Face Tracking (Project Babble)"
-        en: "Face Tracking (Project Babble)"
     - id: vrchat-handle
       iconName: badge
       label:
@@ -45,8 +33,8 @@
     fr: "etoile_minecraft.glb"
     en: "etoile_minecraft.glb"
   subtitle:
-    fr: "Minecraft 3D · Modèle CPM 2.1 & Lanterne des âmes"
-    en: "Minecraft 3D · CPM 2.1 Voxel Model & Soul Lantern"
+    fr: "Modèle voxel CPM 2.1 · Lanterne des âmes · Fabric / Quilt Modded"
+    en: "CPM 2.1 voxel model · Soul Lantern · Fabric / Quilt Modded"
   modelPath: /models/etoile-minecraft.glb
   fallbackModelPath: /models/Etoile_Minecraft_Lantern.glb
   placeholderNote:
@@ -55,16 +43,6 @@
       voxel.
     en: "Drop /public/models/etoile-minecraft.glb to display this voxel avatar."
   chips:
-    - id: mc-voxel
-      iconName: view_in_ar
-      label:
-        fr: "Custom Voxel Skin & Model"
-        en: "Custom Voxel Skin & Model"
-    - id: mc-modded
-      iconName: extension
-      label:
-        fr: "Fabric / Quilt Modded"
-        en: "Fabric / Quilt Modded"
     - id: mc-handle
       iconName: badge
       label:
@@ -80,29 +58,12 @@
     fr: "etoile_acnh.glb"
     en: "etoile_acnh.glb"
   subtitle:
-    fr: "Animal Crossing: New Horizons · Habitant 3D & île cosy"
-    en: "Animal Crossing: New Horizons · 3D Villager & Cozy Island"
+    fr: "Île Roquille (Orange) · DA-6650-7402-4172 · MA-6160-5088-5288"
+    en: "Roquille Island (Orange) · DA-6650-7402-4172 · MA-6160-5088-5288"
   modelPath: /models/etoile-acnh.glb
   fallbackModelPath: /models/Etoile_ACNH.glb
   dreamAddress: "DA-6650-7402-4172"
   placeholderNote:
     fr: "Déposer /public/models/etoile-acnh.glb pour afficher cet habitant 3D."
     en: "Drop /public/models/etoile-acnh.glb to display this 3D villager."
-  chips:
-    - id: acnh-asset
-      iconName: forest
-      label:
-        fr: "Île Roquille · Orange"
-        en: "Roquille Island · Orange"
-    - id: acnh-dream
-      iconName: bedtime
-      copyValue: "DA-6650-7402-4172"
-      label:
-        fr: "Dream ID : 6650-7402-4172"
-        en: "Dream ID: 6650-7402-4172"
-    - id: acnh-creator
-      iconName: brush
-      copyValue: "MA-6160-5088-5288"
-      label:
-        fr: "Creator ID : 6160-5088-5288"
-        en: "Creator ID: 6160-5088-5288"
+  chips: []

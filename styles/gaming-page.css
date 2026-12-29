@@ -64,6 +64,21 @@
   flex: 1 1 auto;
 }
 
+.pig-gaming-anchor > astro-island {
+  display: flex;
+  flex-direction: column;
+}
+
+.pig-gaming-anchor > astro-island > * {
+  flex: 1 1 auto;
+  block-size: 100%;
+}
+
+.pig-gaming-row3 header[slot="header"] {
+  min-block-size: 9.35rem;
+  align-content: space-between;
+}
+
 /* Pastel Nintendo Switch Console */
 .pig-switch-console {
   display: grid;

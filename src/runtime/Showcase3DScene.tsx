@@ -6,34 +6,27 @@ import type * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneSkinnedScene } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { ModelPreset, PedestalSpec } from "../config/models";
-import { NEON_STAR_PEDESTAL_PALETTE } from "../tokens/neonPedestalPalette";
 import { AcnhGrassPedestal } from "./AcnhGrassPedestal";
 import { NeonStarPedestal } from "./NeonStarPedestal";
 import { SiftGrassPedestal } from "./SiftGrassPedestal";
+import { StageLights } from "./StageLights";
 import { computeFittedCamera, type ModelBoundsSummary, measureModelWithPedestal } from "./threeCameraFit";
-import { configureMeshMaterials, toVec3 } from "./threeMaterials";
+import { configureMeshMaterials } from "./threeMaterials";
 
 type OrbitControlsHandle = ComponentRef<typeof OrbitControls>;
 
-function SoulLanternLight({ animated }: { readonly animated: boolean }) {
-  const lightRef = useRef<THREE.PointLight | null>(null);
-  useFrame((state) => {
-    if (lightRef.current === null || !animated) {
-      return;
-    }
-    const t = state.clock.elapsedTime;
-    lightRef.current.intensity = 0.14 + Math.sin(t * 5.2) * 0.015 + Math.sin(t * 8.7) * 0.008;
+function prepareModelScene(sourceScene: THREE.Object3D, preset: ModelPreset) {
+  const clonedScene = cloneSkinnedScene(sourceScene);
+  clonedScene.scale.setScalar(preset.modelScale);
+  const isAcnh = preset.pedestal.style === "acnh-grass";
+  const mtoonMaterials = configureMeshMaterials(clonedScene, {
+    pixelArt: preset.pixelArt,
+    shaderMode: isAcnh ? "acnh" : "default",
   });
-  return (
-    <pointLight
-      ref={lightRef}
-      color={NEON_STAR_PEDESTAL_PALETTE.cyanHex}
-      position={[0.3, 0.34, 0.26]}
-      intensity={0.14}
-      distance={1.1}
-      decay={2}
-    />
-  );
+  const hasBlockPedestal = preset.pedestal.style === "sift-grass" || isAcnh;
+  const bottomY = hasBlockPedestal ? -preset.pedestal.height : -0.02;
+  const bounds = measureModelWithPedestal(clonedScene, preset.pedestal.ringOuter, bottomY);
+  return { clonedScene, mtoonMaterials, bounds };
 }
 
 function RotatingModel(args: {
@@ -50,15 +43,7 @@ function RotatingModel(args: {
     loader.register((parser) => new MToonMaterialLoaderPlugin(parser));
   });
 
-  const prepared = useMemo(() => {
-    const clonedScene = cloneSkinnedScene(gltf.scene);
-    clonedScene.scale.setScalar(preset.modelScale);
-    const mtoonMaterials = configureMeshMaterials(clonedScene, preset.pixelArt);
-    const hasBlockPedestal = preset.pedestal.style === "sift-grass" || preset.pedestal.style === "acnh-grass";
-    const bottomY = hasBlockPedestal ? -preset.pedestal.height : -0.02;
-    const bounds = measureModelWithPedestal(clonedScene, preset.pedestal.ringOuter, bottomY);
-    return { clonedScene, mtoonMaterials, bounds };
-  }, [gltf.scene, preset]);
+  const prepared = useMemo(() => prepareModelScene(gltf.scene, preset), [gltf.scene, preset]);
 
   useEffect(() => {
     onBoundsMeasured(prepared.bounds);
@@ -71,7 +56,7 @@ function RotatingModel(args: {
     }
   }, [animated, onDemand, invalidate]);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     for (const mat of prepared.mtoonMaterials) {
       mat.update(delta);
     }
@@ -79,7 +64,6 @@ function RotatingModel(args: {
       return;
     }
     groupRef.current.rotation.y += delta * 0.42;
-    groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.8) * 0.014 + 0.016;
     if (onDemand) {
       invalidate();
     }
@@ -198,15 +182,10 @@ export function Showcase3DScene({
   readonly resetSignal: number;
 }) {
   const [bounds, setBounds] = useState<ModelBoundsSummary | null>(null);
-  const keyPos = useMemo(() => toVec3(preset.keyPos), [preset.keyPos]);
-  const rimPos = useMemo(() => toVec3(preset.rimPos), [preset.rimPos]);
 
   return (
     <>
-      <ambientLight intensity={preset.lighting.ambient} />
-      <directionalLight position={keyPos} intensity={preset.lighting.key} />
-      <directionalLight position={rimPos} intensity={preset.lighting.rim} />
-      {preset.hasLanternLight ? <SoulLanternLight animated={animated} /> : null}
+      <StageLights preset={preset} animated={animated} />
       {renderPedestal(preset.pedestal)}
       <Suspense fallback={null}>
         <RotatingModel

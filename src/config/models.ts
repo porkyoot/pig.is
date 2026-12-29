@@ -121,7 +121,7 @@ export const MODEL_CATALOG: Record<ModelId, ModelPreset> = {
     maxDistance: 3.4,
     keyPos: { x: 1.6, y: 2.8, z: 2.4 },
     rimPos: { x: -1.6, y: 1.4, z: -1.6 },
-    lighting: { ambient: 0.86, key: 1.35, rim: 0.45 },
+    lighting: { ambient: 0.95, key: 1.15, rim: 0.38 },
     pixelArt: false,
     hasLanternLight: false,
     pedestal: {
