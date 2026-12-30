@@ -78,4 +78,7 @@ tasks:
   clean:
     desc: Remove build outputs, Storybook bundle, test reports, and local caches
     cmds:
-      - rm -rf dist .astro storybook-static styled-system coverage reports test-results playwright-report .stryker-tmp .wrangler .garde-fou-cache *.tsbuildinfo
+      - >-
+        rm -rf dist .astro storybook-static styled-system coverage reports
+        test-results playwright-report .stryker-tmp .wrangler
+        .garde-fou-cache *.tsbuildinfo
