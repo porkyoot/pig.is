@@ -13,7 +13,7 @@ tasks:
     cmds:
       - pnpm run dev
   dev:cf:
-    desc: Build site and run local Cloudflare Workers preview via Wrangler
+    desc: Build site and run local Cloudflare dev preview via cf
     cmds:
       - pnpm run build
       - pnpm run cf:dev
@@ -80,5 +80,5 @@ tasks:
     cmds:
       - >-
         rm -rf dist .astro storybook-static styled-system coverage reports
-        test-results playwright-report .stryker-tmp .wrangler
+        test-results playwright-report .stryker-tmp .wrangler .cloudflare
         .garde-fou-cache *.tsbuildinfo

@@ -61,3 +61,7 @@ test-results/
 .agents/refs/badge-88x31.jpeg
 .agents/refs/etoile/
 .agents/refs/mockups/
+
+.dev.vars*
+!.dev.vars.example
+.cloudflare/
