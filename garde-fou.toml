@@ -47,7 +47,6 @@ vulns = "auto"
 [paths]
 ignore_paths = []
 entrypoints = [
-  "src/worker.ts",
   "vitest.config.ts",
   "stryker.config.mjs",
   "postcss.config.mjs",

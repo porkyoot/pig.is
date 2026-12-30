@@ -1,4 +1,8 @@
-# Cloudflare Workers Static Assets short redirects — synced with content/data/identity.json
+# Cloudflare Workers Static Assets redirects — legacy locale prefixes + synced social shortlinks
+/fr / 301
+/fr/* /:splat 301
+/en / 301
+/en/* /:splat 301
 /twitch https://twitch.tv/porkyoot 302
 /youtube https://youtube.com/@porkyoot 302
 /tiktok https://tiktok.com/@porkyoot 302

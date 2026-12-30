@@ -1,51 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { buildRefsheetDownloadPath } from "../src/config/refSheetCatalog";
 
-test.describe("Cloudflare Workers Edge negotiation, SEO & redirects", () => {
-  test("serves preferred language on canonical / based on Accept-Language and Cookie", async ({
-    request,
-  }) => {
-    const frRes = await request.get("/", {
-      headers: { "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.5" },
-    });
-    expect(frRes.status()).toBe(200);
-    expect(frRes.headers()["content-language"]).toBe("fr");
-    expect(frRes.headers().vary).toContain("Accept-Language");
-    const frHtml = await frRes.text();
-    expect(frHtml).toContain('lang="fr"');
-    expect(frHtml).toContain("Aller au contenu principal");
-
-    const enRes = await request.get("/", {
-      headers: { "Accept-Language": "en-US,en;q=0.9" },
-    });
-    expect(enRes.status()).toBe(200);
-    expect(enRes.headers()["content-language"]).toBe("en");
-    const enHtml = await enRes.text();
-    expect(enHtml).toContain('lang="en"');
-    expect(enHtml).toContain("Skip to main content");
-
-    const cookieOverride = await request.get("/", {
-      headers: {
-        "Accept-Language": "en-US,en;q=0.9",
-        Cookie: "pig-is-locale=fr",
-      },
-    });
-    expect(cookieOverride.headers()["content-language"]).toBe("fr");
-  });
-
-  test("redirects legacy /fr/* and /en/* with 301, shields /i18n-variants/*, and serves SEO & GLB assets", async ({
-    request,
-  }) => {
+test.describe("Cloudflare Static Assets redirects, SEO & media", () => {
+  test("redirects legacy /fr/* and /en/* with 301 and serves SEO & GLB assets", async ({ request }) => {
     const frRedirect = await request.get("/fr/about", { maxRedirects: 0 });
     expect(frRedirect.status()).toBe(301);
-    expect(frRedirect.headers().location).toMatch(/\/about\/$/);
+    expect(frRedirect.headers().location).toMatch(/\/about\/?$/);
 
     const enRedirect = await request.get("/en/", { maxRedirects: 0 });
     expect(enRedirect.status()).toBe(301);
     expect(enRedirect.headers().location).toMatch(/\/$/);
-
-    const internalVariant = await request.get("/i18n-variants/fr/", { maxRedirects: 0 });
-    expect(internalVariant.status()).toBe(404);
 
     const shortLink = await request.get("/twitch", { maxRedirects: 0 });
     expect(shortLink.status()).toBe(302);

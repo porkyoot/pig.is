@@ -84,6 +84,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Disallow: /i18n-variants/
 
 Sitemap: https://pig.is/sitemap.xml

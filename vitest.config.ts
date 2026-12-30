@@ -18,13 +18,7 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "lcov"],
       reportsDirectory: "./coverage",
-      include: [
-        "src/domain/**/*.ts",
-        "src/i18n/**/*.ts",
-        "src/config/**/*.ts",
-        "src/tokens/**/*.ts",
-        "src/worker.ts",
-      ],
+      include: ["src/domain/**/*.ts", "src/i18n/**/*.ts", "src/config/**/*.ts", "src/tokens/**/*.ts"],
     },
   },
 });

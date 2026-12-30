@@ -34,10 +34,19 @@ describe("short redirects and /ref copy", () => {
       .filter((line) => line.length > 0 && !line.startsWith("#"))
       .map((line) => line.split(/\s+/));
 
+    const legacyLocaleRedirects = entries.filter((parts) => parts[2] === "301");
+    expect(legacyLocaleRedirects).toEqual([
+      ["/fr", "/", "301"],
+      ["/fr/*", "/:splat", "301"],
+      ["/en", "/", "301"],
+      ["/en/*", "/:splat", "301"],
+    ]);
+
+    const shortLinkEntries = entries.filter((parts) => parts[2] !== "301");
     const links = getAllShortLinks();
-    expect(entries).toHaveLength(links.length);
+    expect(shortLinkEntries).toHaveLength(links.length);
     for (const link of links) {
-      expect(entries).toContainEqual([link.slug, link.targetUrl, "302"]);
+      expect(shortLinkEntries).toContainEqual([link.slug, link.targetUrl, "302"]);
     }
   });
 

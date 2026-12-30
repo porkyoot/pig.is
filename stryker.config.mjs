@@ -4,7 +4,7 @@ export default {
   testRunner: "vitest",
   cleanTempDir: "always",
   concurrency: 8,
-  mutate: ["src/domain/**/*.ts", "src/i18n/translator.ts", "src/worker.ts"],
+  mutate: ["src/domain/**/*.ts", "src/i18n/translator.ts"],
   reporters: ["clear-text", "json"],
   jsonReporter: {
     fileName: "reports/mutation/mutation.json",

@@ -33,7 +33,7 @@ Every dynamic section is driven by a small, self-documented YAML/JSON file so up
 
 ```mermaid
 flowchart TD
-  Edge["Cloudflare Worker Edge (src/worker.ts)"] -->|"Accept-Language & Cookie"| Pages["Astro 7 Static Routes (src/pages/)"]
+  Edge["Cloudflare Workers Static Assets"] -->|"SPA/Static + _redirects & _headers"| Pages["Astro 7 Static Routes (src/pages/)"]
   Contenus["Contenus (content/) — MDX Prose & Bilingual JSON Catalogs"] --> Catalog["Typed Catalog Bridge (src/config/siteCatalog.ts)"]
   Texte["Texte (locales/en.json, locales/fr.json) — Symmetric Plain-Text i18n"] --> I18n["Pure Translator (src/i18n/)"]
   Forme["Forme (styles/, panda.config.ts) — MD3 Tokens & Recipes"] --> Islands["Code (src/components/) — Atomic React 19 Islands"]
@@ -46,14 +46,14 @@ flowchart TD
 
 ### Repository Layout
 
-| Domain           | Directory / Entrypoint                                                                                   | Responsibility                                                                                                                     |
-| :--------------- | :------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
-| **Code**         | [`src/domain/`](./src/domain), [`src/components/`](./src/components), [`src/worker.ts`](./src/worker.ts) | Pure domain logic, Atomic Design React 19 UI (`atoms -> molecules -> organisms`), Astro routing, and Cloudflare Worker edge entry  |
-| **Forme**        | [`styles/`](./styles), [`panda.config.ts`](./panda.config.ts)                                            | MD3 semantic color tokens, Starry Candy Glass recipes, separated Spatial/Effects spring curves, and CSS brand icon masks           |
-| **Texte**        | [`locales/en.json`](./locales/en.json), [`locales/fr.json`](./locales/fr.json)                           | 100% key-symmetric English and French plain-text UI dictionaries                                                                   |
-| **Contenus**     | [`content/`](./content)                                                                                  | Bilingual editorial MDX pages (`about.mdx`) and structured JSON catalogs (identity, lore, character ref, and 19 workstation items) |
-| **Asset**        | [`public/`](./public)                                                                                    | Sanitized brand SVGs, optimized WebP workstation photography, edge `_redirects`, and Git LFS `.glb` 3D character models            |
-| **Verification** | [`tests/`](./tests), [`e2e/`](./e2e), [`garde-fou.toml`](./garde-fou.toml)                               | Unit, SSR, RTL component, `fast-check` property, Stryker mutation, Playwright E2E, and `garde-fou` architectural rules             |
+| Domain           | Directory / Entrypoint                                                         | Responsibility                                                                                                                     |
+| :--------------- | :----------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| **Code**         | [`src/domain/`](./src/domain), [`src/components/`](./src/components)           | Pure domain logic, Atomic Design React 19 UI (`atoms -> molecules -> organisms`), and Astro routing                                |
+| **Forme**        | [`styles/`](./styles), [`panda.config.ts`](./panda.config.ts)                  | MD3 semantic color tokens, Starry Candy Glass recipes, separated Spatial/Effects spring curves, and CSS brand icon masks           |
+| **Texte**        | [`locales/en.json`](./locales/en.json), [`locales/fr.json`](./locales/fr.json) | 100% key-symmetric English and French plain-text UI dictionaries                                                                   |
+| **Contenus**     | [`content/`](./content)                                                        | Bilingual editorial MDX pages (`about.mdx`) and structured JSON catalogs (identity, lore, character ref, and 19 workstation items) |
+| **Asset**        | [`public/`](./public)                                                          | Sanitized brand SVGs, optimized WebP workstation photography, edge `_redirects`, and Git LFS `.glb` 3D character models            |
+| **Verification** | [`tests/`](./tests), [`e2e/`](./e2e), [`garde-fou.toml`](./garde-fou.toml)     | Unit, SSR, RTL component, `fast-check` property, Stryker mutation, Playwright E2E, and `garde-fou` architectural rules             |
 
 ## Getting Started
 
