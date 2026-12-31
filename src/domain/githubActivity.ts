@@ -19,12 +19,15 @@ export type GithubLatestProject = {
   readonly stars: number;
   readonly updatedAt: string;
   readonly description: string;
+  readonly defaultBranch?: string | undefined;
+  readonly featuredImageUrl?: string | undefined;
 };
 
 type RawGithubRepo = GithubRepoApiItem & {
   readonly description?: unknown;
   readonly language?: unknown;
   readonly fork?: unknown;
+  readonly default_branch?: unknown;
 };
 
 const LEVEL_MAP: Readonly<Record<string, 0 | 1 | 2 | 3 | 4>> = {
@@ -90,7 +93,60 @@ function normalizeRepoItem(repo: RawGithubRepo): GithubLatestProject | null {
     stars,
     updatedAt,
     description: readNonEmptyString(repo.description, ""),
+    defaultBranch: readNonEmptyString(repo.default_branch, "main"),
   };
+}
+
+const BADGE_URL_PATTERN =
+  /(?:shields\.io|badgen\.net|codecov\.io|coveralls\.io|travis-ci|circleci\.com|sonarcloud\.io|codacy\.com|\/actions\/workflows\/|badge\.svg|\/badge\b)/i;
+
+function isBadgeImageUrl(url: string): boolean {
+  return BADGE_URL_PATTERN.test(url);
+}
+
+function resolveReadmeImageUrl(rawUrl: string, repoPath: string, branch: string): string | undefined {
+  const cleaned = rawUrl.trim().replace(/^<|>$/g, "").split(/\s+/)[0] ?? "";
+  if (cleaned.length === 0 || isBadgeImageUrl(cleaned)) {
+    return undefined;
+  }
+  if (cleaned.startsWith("https://")) {
+    return cleaned;
+  }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(cleaned)) {
+    return undefined;
+  }
+  const relative = cleaned.replace(/^\.?\//, "");
+  if (relative.length === 0 || relative.includes("..")) {
+    return undefined;
+  }
+  return `https://raw.githubusercontent.com/${repoPath}/${encodeURIComponent(branch)}/${relative}`;
+}
+
+export function extractReadmeFeaturedImage(
+  markdown: string,
+  repoPath: string,
+  branch = "main",
+): string | undefined {
+  const mdRegex = /!\[[^\]]*\]\(([^)]+)\)/g;
+  const htmlRegex = /<img[^>]+src=["']([^"']+)["']/gi;
+  const candidates: string[] = [];
+  for (const match of markdown.matchAll(mdRegex)) {
+    if (match[1] !== undefined) {
+      candidates.push(match[1]);
+    }
+  }
+  for (const match of markdown.matchAll(htmlRegex)) {
+    if (match[1] !== undefined) {
+      candidates.push(match[1]);
+    }
+  }
+  for (const raw of candidates) {
+    const resolved = resolveReadmeImageUrl(raw, repoPath, branch);
+    if (resolved !== undefined) {
+      return resolved;
+    }
+  }
+  return undefined;
 }
 
 export function mapLatestGithubRepos(

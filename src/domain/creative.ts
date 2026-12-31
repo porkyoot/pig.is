@@ -69,14 +69,14 @@ const ARTWORK_DISPLAY_ORDER: Readonly<Record<string, number>> = {
 
 export const STOREFRONT_PORTALS: readonly StorefrontPortalItem[] = [
   {
-    id: "portal-gumroad",
-    brandKey: "gumroad",
-    handle: "@porky00t",
-    url: "https://porky00t.gumroad.com",
-    title: { fr: "Gumroad Store", en: "Gumroad Store" },
+    id: "portal-jinxxy",
+    iconName: "storefront",
+    handle: "@porkyoot",
+    url: "https://jinxxy.com/porkyoot",
+    title: { fr: "Jinxxy Store", en: "Jinxxy Store" },
     note: {
-      fr: "Galaxy Gadget Emotes & packs VFX VRChat",
-      en: "Galaxy Gadget Emotes & VRChat VFX packs",
+      fr: "Shaders VRChat & packs d'emotes Galaxy Gadget",
+      en: "VRChat shaders & Galaxy Gadget emote packs",
     },
   },
   {

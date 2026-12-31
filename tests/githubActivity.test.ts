@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFallbackGithubActivity,
+  extractReadmeFeaturedImage,
   mapLatestGithubRepos,
   parseGithubContributionsHtml,
 } from "../src/domain/githubActivity";
@@ -90,6 +91,7 @@ describe("mapLatestGithubRepos normalization & limits", () => {
       stars: 17,
       updatedAt: "2026-12-24",
       description: "Cosmic site",
+      defaultBranch: "main",
     });
     expect(defaultSix[1]).toEqual({
       id: "gh-nohttps",
@@ -99,9 +101,38 @@ describe("mapLatestGithubRepos normalization & limits", () => {
       stars: 0,
       updatedAt: "",
       description: "",
+      defaultBranch: "main",
     });
     expect(defaultSix[2]?.stars).toBe(0);
 
     expect(mapLatestGithubRepos(raw, 2).map((r) => r.repoName)).toEqual(["Pig.Is", "NoHttps"]);
+  });
+});
+
+describe("extractReadmeFeaturedImage", () => {
+  it("skips badges and resolves relative markdown or HTML image URLs", () => {
+    const md = [
+      "![CI](https://github.com/porkyoot/demo/actions/workflows/ci.yml/badge.svg)",
+      "![License](https://img.shields.io/badge/license-MIT-blue)",
+      "![Preview](./docs/preview.webp)",
+    ].join("\n");
+    expect(extractReadmeFeaturedImage(md, "porkyoot/demo", "main")).toBe(
+      "https://raw.githubusercontent.com/porkyoot/demo/main/docs/preview.webp",
+    );
+
+    const html = '<p><img src="https://example.com/hero.png" alt="Hero" /></p>';
+    expect(extractReadmeFeaturedImage(html, "porkyoot/demo", "master")).toBe("https://example.com/hero.png");
+  });
+
+  it("rejects insecure schemes, path traversal, and badge-only READMEs", () => {
+    expect(
+      extractReadmeFeaturedImage(
+        "![Bad](http://insecure.example/a.png)\n![Data](data:image/png;base64,abc)",
+        "p/r",
+      ),
+    ).toBeUndefined();
+    expect(extractReadmeFeaturedImage("![Traversal](../secret.png)", "p/r")).toBeUndefined();
+    expect(extractReadmeFeaturedImage("![Badge](https://badgen.net/npm/v/x)", "p/r")).toBeUndefined();
+    expect(extractReadmeFeaturedImage("# Plain README", "p/r")).toBeUndefined();
   });
 });

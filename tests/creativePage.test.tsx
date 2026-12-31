@@ -94,7 +94,7 @@ describe("Creative domain filters & portals", () => {
     expect(filterArtworks(SAMPLE_ARTWORKS, "all", "v3").map((i) => i.id)).toEqual(["art-1"]);
     expect(extractArtworkVersions(SAMPLE_ARTWORKS)).toEqual(["v1", "v3"]);
     expect(STOREFRONT_PORTALS.map((p) => p.id)).toEqual([
-      "portal-gumroad",
+      "portal-jinxxy",
       "portal-furaffinity",
       "portal-deviantart",
       "portal-github",
@@ -122,10 +122,10 @@ describe("Creative Workshop interactive components", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("ÉTOILE'S CREATIVE WORKSHOP & ASSETS");
-    expect(screen.getByText("gumroad_assets.dat").textContent).toBe("gumroad_assets.dat");
+    expect(screen.getByText("jinxxy_assets.dat").textContent).toBe("jinxxy_assets.dat");
     expect(screen.getByText("storefront_hubs.md").textContent).toBe("storefront_hubs.md");
     expect(screen.getByText("art_gallery.dat").textContent).toBe("art_gallery.dat");
-    expect(screen.getByText("Gumroad Store").textContent).toBe("Gumroad Store");
+    expect(screen.getByText("Jinxxy Store").textContent).toBe("Jinxxy Store");
     expect(screen.queryByText(/SoundCloud/i)).toBeNull();
     expect(screen.queryByText("Animations & VFX")).toBeNull();
 

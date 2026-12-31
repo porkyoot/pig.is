@@ -1,5 +1,6 @@
 import {
   buildFallbackGithubActivity,
+  extractReadmeFeaturedImage,
   type GithubActivitySummary,
   type GithubLatestProject,
   mapLatestGithubRepos,
@@ -67,6 +68,18 @@ export async function fetchGithubActivityAtBuild(): Promise<GithubActivitySummar
   return parsed.days.length > 0 ? parsed : buildFallbackGithubActivity(GITHUB_USER);
 }
 
+async function attachReadmeFeaturedImage(project: GithubLatestProject): Promise<GithubLatestProject> {
+  const branch = project.defaultBranch ?? "main";
+  const repoPath = `${GITHUB_USER}/${project.repoName}`;
+  const readmeUrl = `https://raw.githubusercontent.com/${repoPath}/${encodeURIComponent(branch)}/README.md`;
+  const markdown = await fetchTextWithTimeout(readmeUrl, "text/plain");
+  if (markdown === null) {
+    return project;
+  }
+  const featuredImageUrl = extractReadmeFeaturedImage(markdown, repoPath, branch);
+  return featuredImageUrl !== undefined ? { ...project, featuredImageUrl } : project;
+}
+
 export async function fetchLatestGithubProjectsAtBuild(
   fallback: readonly GithubLatestProject[],
 ): Promise<readonly GithubLatestProject[]> {
@@ -80,7 +93,10 @@ export async function fetchLatestGithubProjectsAtBuild(
       return fallback;
     }
     const mapped = mapLatestGithubRepos(parsed, 6);
-    return mapped.length > 0 ? mapped : fallback;
+    if (mapped.length === 0) {
+      return fallback;
+    }
+    return await Promise.all(mapped.map(attachReadmeFeaturedImage));
   } catch {
     return fallback;
   }

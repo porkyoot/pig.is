@@ -46,6 +46,9 @@ jobs:
         run: pnpm run test
 
       - name: Build Panda CSS tokens, Astro bundle, and dynamic RefSheets
+        env:
+          JINXXY_API_KEY: ${{ secrets.JINXXY_API_KEY }}
+          JINXXY_CREATOR_HANDLE: ${{ secrets.JINXXY_CREATOR_HANDLE }}
         run: pnpm run build
 
       - name: Build static Storybook workbench
@@ -83,6 +86,9 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Execute Playwright E2E suite against Wrangler edge preview
+        env:
+          JINXXY_API_KEY: ${{ secrets.JINXXY_API_KEY }}
+          JINXXY_CREATOR_HANDLE: ${{ secrets.JINXXY_CREATOR_HANDLE }}
         run: pnpm run test:e2e
 
       - name: Upload Playwright HTML report on failure
@@ -128,4 +134,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          JINXXY_API_KEY: ${{ secrets.JINXXY_API_KEY }}
+          JINXXY_CREATOR_HANDLE: ${{ secrets.JINXXY_CREATOR_HANDLE }}
         run: pnpm run cf:deploy

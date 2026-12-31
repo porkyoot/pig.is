@@ -1,37 +1,62 @@
 ---
-# Gumroad Products Catalog — Easy to edit! Add/remove entries below.
-- id: gg-all
-  category: animation-vfx
-  isFree: false
-  priceLabel: "$10.70"
-  previewImage: /images/creative/gumroad-gg-all.webp
-  gumroadUrl: "https://porky00t.gumroad.com/l/gg-ALL"
+# Jinxxy Products Fallback Catalog — live data is fetched at build time via JINXXY_API_KEY.
+- id: dark-relativity
+  category: shader
+  isFree: true
+  priceLabel: "Free / $0+"
+  previewImage: /images/creative/jinxxy-dark-relativity.webp
+  gumroadUrl: "https://jinxxy.com/porkyoot/7SRLP"
   title:
-    fr: "Galaxy Gadget — Pack COMPLET (ALL Emotes)"
-    en: "Galaxy Gadget — ALL Emotes Bundle"
+    fr: "Dark Relativity Shaders"
+    en: "Dark Relativity Shaders"
   summary:
     fr: >-
-      Le bundle complet Galaxy Gadget réunissant les 4 packs d'emotes cartoon
-      VRChat (Mad, Bad, Cute & Special) avec effets VFX et animations prêtes à
-      l'emploi.
+      Shaders de relativité générale et restreinte (trou noir de Kerr/Schwarzschild,
+      trou de ver d'Ellis et contraction de Lorentz) pour mondes et avatars VRChat
+      (PC & Quest).
     en: >-
-      The complete Galaxy Gadget VRChat cartoon emote bundle combining all 4
-      packs (Mad, Bad, Cute & Special) with ready-to-use animations and VFX.
+      Physically grounded General & Special Relativity shaders (Kerr/Schwarzschild
+      black hole, Ellis wormhole, and Lorentz contraction) for VRChat worlds and
+      avatars (PC & Quest).
   techTags:
-    - "VRChat Emotes"
-    - "All 4 Packs"
-    - "Cartoon VFX"
-    - "UnityPackage"
+    - "VRChat"
+    - "Space"
+    - "Blackhole"
+    - "Wormhole"
+
+- id: woter-shader
+  category: shader
+  isFree: true
+  priceLabel: "Free / $0+"
+  previewImage: /images/creative/jinxxy-woter-shader.webp
+  gumroadUrl: "https://jinxxy.com/porkyoot/6oDWt"
+  title:
+    fr: "Woter Shaders"
+    en: "Woter Shaders"
+  summary:
+    fr: >-
+      Suite de shaders d'eau directionnelle ultra-rapide pour VRChat (PC & Quest)
+      avec caustiques 1M-rayons, vagues interactives, projecteur de plafond et
+      panneau de contrôle UdonSharp.
+    en: >-
+      Ultra-fast directional water shader suite for VRChat (PC & Quest) with
+      1M-ray caustics, interactive wakes, ceiling light projection, and an
+      UdonSharp wall control panel.
+  techTags:
+    - "VRChat"
+    - "Water"
+    - "World"
+    - "Pool"
 
 - id: gg-mad
   category: animation-vfx
   isFree: false
-  priceLabel: "$4.28"
+  priceLabel: "$5.00+"
   previewImage: /images/creative/gumroad-gg-mad.webp
-  gumroadUrl: "https://porky00t.gumroad.com/l/gg-mad"
+  gumroadUrl: "https://jinxxy.com/porkyoot/gg-mad"
   title:
-    fr: "Galaxy Gadget — Mad Pack"
-    en: "Galaxy Gadget — Mad Pack"
+    fr: "Galaxy Gadget - Mad Pack"
+    en: "Galaxy Gadget - Mad Pack"
   summary:
     fr: >-
       Emotes cartoon explosives et colères comiques pour avatars VRChat avec
@@ -40,19 +65,20 @@
       Explosive cartoon rage and playful chaotic emotes for VRChat avatars with
       punchy VFX.
   techTags:
-    - "VRChat Emotes"
-    - "Mad Pack"
-    - "Particle VFX"
+    - "Emotes"
+    - "Cartoon"
+    - "Fire"
+    - "Particles"
 
 - id: gg-bad
   category: animation-vfx
   isFree: false
-  priceLabel: "$4.28"
+  priceLabel: "$5.00+"
   previewImage: /images/creative/gumroad-gg-bad.webp
-  gumroadUrl: "https://porky00t.gumroad.com/l/gg-bad"
+  gumroadUrl: "https://jinxxy.com/porkyoot/gg-bad"
   title:
-    fr: "Galaxy Gadget — Bad Pack"
-    en: "Galaxy Gadget — Bad Pack"
+    fr: "Galaxy Gadget - Bad Pack"
+    en: "Galaxy Gadget - Bad Pack"
   summary:
     fr: >-
       Emotes malicieuses, flops cartoon et nuages de malchance inspirés de
@@ -61,19 +87,20 @@
       Mischievous cartoon gags, comedic fails, and storm-cloud emotes for
       VRChat.
   techTags:
-    - "VRChat Emotes"
-    - "Bad Pack"
-    - "Cartoon VFX"
+    - "Emotes"
+    - "Cartoon"
+    - "Funny"
+    - "Particles"
 
 - id: gg-cute
   category: animation-vfx
   isFree: false
-  priceLabel: "$4.28"
+  priceLabel: "$5.00+"
   previewImage: /images/creative/gumroad-gg-cute.webp
-  gumroadUrl: "https://porky00t.gumroad.com/l/gg-cute"
+  gumroadUrl: "https://jinxxy.com/porkyoot/QjTf8"
   title:
-    fr: "Galaxy Gadget — Cute Pack"
-    en: "Galaxy Gadget — Cute Pack"
+    fr: "Galaxy Gadget - Cute Pack"
+    en: "Galaxy Gadget - Cute Pack"
   summary:
     fr: >-
       Emotes adorables, cœurs, étoiles et animations kawaii pour tes sessions
@@ -82,19 +109,20 @@
       Adorable sparkles, cozy cartoon emotes, and cute animated props for
       VRChat.
   techTags:
-    - "VRChat Emotes"
-    - "Cute Pack"
-    - "Kawaii VFX"
+    - "Emotes"
+    - "Cute"
+    - "Kawaii"
+    - "Particles"
 
 - id: gg-special
   category: animation-vfx
   isFree: false
-  priceLabel: "$4.28"
+  priceLabel: "$5.00+"
   previewImage: /images/creative/gumroad-gg-special.webp
-  gumroadUrl: "https://porky00t.gumroad.com/l/gg-special"
+  gumroadUrl: "https://jinxxy.com/porkyoot/gg-special"
   title:
-    fr: "Galaxy Gadget — Special Pack"
-    en: "Galaxy Gadget — Special Pack"
+    fr: "Galaxy Gadget - Special Pack"
+    en: "Galaxy Gadget - Special Pack"
   summary:
     fr: >-
       Emotes cosmiques spéciales et gadgets galactiques signature de la
@@ -103,6 +131,7 @@
       Signature cosmic emotes and galactic cartoon gadgets from the Galaxy
       Gadget series.
   techTags:
-    - "VRChat Emotes"
-    - "Special Pack"
-    - "Galaxy VFX"
+    - "Emotes"
+    - "Particles"
+    - "Cartoon"
+    - "Magic"

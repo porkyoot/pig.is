@@ -49,6 +49,7 @@ const latestProjects: readonly TechEnrichedProject[] = latestRepos.map((repo) =>
   fallbackUpdated: repo.updatedAt,
   stars: repo.stars,
   updatedAt: repo.updatedAt,
+  ...(repo.featuredImageUrl !== undefined ? { featuredImageUrl: repo.featuredImageUrl } : {}),
   summary: {
     fr: repo.description.length > 0 ? repo.description : `Dépôt open-source @porkyoot/${repo.repoName}`,
     en: repo.description.length > 0 ? repo.description : `Open-source repository @porkyoot/${repo.repoName}`,

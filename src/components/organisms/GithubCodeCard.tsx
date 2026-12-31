@@ -119,6 +119,11 @@ function RepoRow({ repo, locale }: { readonly repo: TechEnrichedProject; readonl
   const openLabel = `${t(COPY.openRepoPrefix, locale)} ${repo.repoName}`;
   return (
     <li className="pig-tech-repoCard">
+      {repo.featuredImageUrl !== undefined && (
+        <a href={repo.url} target="_blank" rel="noopener noreferrer" className="pig-tech-repoMedia">
+          <img src={repo.featuredImageUrl} alt={repo.repoName} className="pig-tech-repoImg" loading="lazy" />
+        </a>
+      )}
       <header className={topRowStyle}>
         <a href={repo.url} target="_blank" rel="noopener noreferrer" className="pig-tech-repoLink">
           <strong className={typography({ role: "title" })}>{repo.repoName}</strong>

@@ -207,6 +207,18 @@
 .pig-tech-repoLink:hover {
   text-decoration: underline;
 }
+.pig-tech-repoMedia {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radii-medium);
+}
+.pig-tech-repoImg {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  max-block-size: 10.5rem;
+  object-fit: cover;
+  display: block;
+}
 
 .pig-tech-githubBtn {
   display: inline-flex;

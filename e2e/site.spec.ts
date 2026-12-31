@@ -128,8 +128,8 @@ test.describe("Interactive Bento Hub, Setup Catalog, and Multi-Page Routes", () 
 
     await page.goto("/creative/");
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator('a[href="https://porky00t.gumroad.com"]').first()).toBeVisible();
-    await expect(page.locator(".pig-creative-assetCard")).toHaveCount(5);
+    await expect(page.locator('a[href="https://jinxxy.com/porkyoot"]').first()).toBeVisible();
+    await expect(page.locator(".pig-creative-assetCard")).toHaveCount(6);
     await expect(page.locator('a[href*="soundcloud"]')).toHaveCount(0);
 
     await page.goto("/gaming/");

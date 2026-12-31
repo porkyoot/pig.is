@@ -4,21 +4,24 @@ import { GumroadAssetGrid } from "../../components/organisms/GumroadAssetGrid";
 import { type BannerActionItem, PageHeroBanner } from "../../components/organisms/PageHeroBanner";
 import { StorefrontPortalsCard } from "../../components/organisms/StorefrontPortalsCard";
 import type { GumroadAssetItem } from "../../domain/creative";
+import { loadJinxxyCatalog } from "../../lib/jinxxyCatalog";
 import BaseDesktopLayout from "../../layouts/BaseDesktopLayout.astro";
 
-const gumroadRaw = await getCollection("creativeGumroad");
+const fallbackRaw = await getCollection("creativeGumroad");
+const fallbackAssets: readonly GumroadAssetItem[] = fallbackRaw.map((entry) => entry.data);
 
-const GUMROAD_ORDER: Readonly<Record<string, number>> = {
-  "gg-all": 0,
-  "gg-mad": 1,
-  "gg-bad": 2,
-  "gg-cute": 3,
-  "gg-special": 4,
+const JINXXY_ORDER: Readonly<Record<string, number>> = {
+  "dark-relativity": 0,
+  "woter-shader": 1,
+  "gg-mad": 2,
+  "gg-bad": 3,
+  "gg-cute": 4,
+  "gg-special": 5,
 };
 
-const gumroadAssets: readonly GumroadAssetItem[] = gumroadRaw
-  .map((entry) => entry.data)
-  .sort((a, b) => (GUMROAD_ORDER[a.id] ?? 99) - (GUMROAD_ORDER[b.id] ?? 99));
+const jinxxyAssets: readonly GumroadAssetItem[] = [...(await loadJinxxyCatalog(fallbackAssets))].sort(
+  (a, b) => (JINXXY_ORDER[a.id] ?? 99) - (JINXXY_ORDER[b.id] ?? 99),
+);
 
 const BANNER = {
   title: {
@@ -26,22 +29,21 @@ const BANNER = {
     en: "ÉTOILE'S CREATIVE WORKSHOP & ASSETS",
   },
   subtitle: {
-    fr: "Packs d'animations & emotes cartoon Galaxy Gadget pour VRChat sur Gumroad + portails FurAffinity, deviantArt & GitHub",
-    en: "Galaxy Gadget cartoon animation & emote packs for VRChat on Gumroad + FurAffinity, deviantArt & GitHub portals",
+    fr: "Shaders VRChat (Dark Relativity & Woter) et packs d'emotes Galaxy Gadget sur Jinxxy + portails FurAffinity, deviantArt & GitHub",
+    en: "VRChat shaders (Dark Relativity & Woter) and Galaxy Gadget emote packs on Jinxxy + FurAffinity, deviantArt & GitHub portals",
   },
 } as const;
 
 const BANNER_ACTIONS: readonly BannerActionItem[] = [
   {
-    id: "creative-gumroad",
-    label: { fr: "Gumroad @porky00t", en: "Gumroad @porky00t" },
+    id: "creative-jinxxy",
+    label: { fr: "Jinxxy @porkyoot", en: "Jinxxy @porkyoot" },
     tooltip: {
-      fr: "Ouvrir la boutique Gumroad @porky00t",
-      en: "Open @porky00t Gumroad store",
+      fr: "Ouvrir la boutique Jinxxy @porkyoot",
+      en: "Open @porkyoot Jinxxy store",
     },
-    href: "https://porky00t.gumroad.com",
+    href: "https://jinxxy.com/porkyoot",
     target: "_blank",
-    brandKey: "gumroad",
     tone: "primary",
   },
 ];
@@ -49,7 +51,7 @@ const BANNER_ACTIONS: readonly BannerActionItem[] = [
 
 <BaseDesktopLayout
   title="ÉTOILE'S CREATIVE WORKSHOP & ASSETS — pig.is"
-  description="Packs d'animations et emotes cartoon Galaxy Gadget pour VRChat sur Gumroad, et portails créatifs FurAffinity, deviantArt & GitHub."
+  description="Shaders VRChat (Dark Relativity & Woter) et packs d'emotes cartoon Galaxy Gadget sur Jinxxy, et portails créatifs FurAffinity, deviantArt & GitHub."
   activePath="/creative/"
   initialLocale="fr"
 >
@@ -62,6 +64,6 @@ const BANNER_ACTIONS: readonly BannerActionItem[] = [
       client:visible
     />
     <StorefrontPortalsCard initialLocale="fr" client:visible />
-    <GumroadAssetGrid assets={gumroadAssets} initialLocale="fr" client:visible />
+    <GumroadAssetGrid assets={jinxxyAssets} initialLocale="fr" client:visible />
   </div>
 </BaseDesktopLayout>

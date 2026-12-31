@@ -36,6 +36,7 @@ export type TechProjectYaml = {
 export type TechEnrichedProject = TechProjectYaml & {
   readonly stars: number;
   readonly updatedAt: string;
+  readonly featuredImageUrl?: string | undefined;
 };
 
 export type TechSpaceCuration = {

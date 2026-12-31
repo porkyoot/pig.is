@@ -16,21 +16,21 @@ import { Chip } from "../atoms/Chip";
 import { IconButton } from "../atoms/IconButton";
 import { WindowCard } from "./WindowCard";
 
-const GUMROAD_STORE_URL = "https://porky00t.gumroad.com";
+const JINXXY_STORE_URL = "https://jinxxy.com/porkyoot";
 
 const stackStyle = css({ display: "flex", flexDirection: "column", gap: "4" });
 const summaryStyle = css({ color: "onSurfaceVariant", margin: "0" });
 
 const COPY = {
-  title: { fr: "gumroad_assets.dat", en: "gumroad_assets.dat" },
+  title: { fr: "jinxxy_assets.dat", en: "jinxxy_assets.dat" },
   subtitle: {
-    fr: "Packs d'animations & emotes cartoon Galaxy Gadget pour VRChat",
-    en: "Galaxy Gadget VRChat cartoon animation & emote packs",
+    fr: "Shaders VRChat & packs d'emotes cartoon Galaxy Gadget",
+    en: "VRChat shaders & Galaxy Gadget cartoon emote packs",
   },
-  storeBadge: { fr: "Gumroad", en: "Gumroad" },
-  storeTooltip: { fr: "Ouvrir la boutique Gumroad @porky00t", en: "Open @porky00t Gumroad store" },
-  filterAria: { fr: "Filtrer les créations Gumroad", en: "Filter Gumroad assets" },
-  downloadCta: { fr: "Ouvrir sur Gumroad", en: "Open on Gumroad" },
+  storeBadge: { fr: "Jinxxy", en: "Jinxxy" },
+  storeTooltip: { fr: "Ouvrir la boutique Jinxxy @porkyoot", en: "Open @porkyoot Jinxxy store" },
+  filterAria: { fr: "Filtrer les créations Jinxxy", en: "Filter Jinxxy assets" },
+  downloadCta: { fr: "Ouvrir sur Jinxxy", en: "Open on Jinxxy" },
   emptyState: { fr: "Aucun asset dans cette catégorie.", en: "No assets in this category." },
 } as const satisfies Record<string, LocalizedString>;
 
@@ -163,8 +163,7 @@ export function GumroadAssetGrid({
           ariaLabel={t(COPY.storeTooltip, locale)}
           tooltipPlacement="bottom"
           tooltipAlign="end"
-          brandKey="gumroad"
-          href={GUMROAD_STORE_URL}
+          href={JINXXY_STORE_URL}
           target="_blank"
         />
       }

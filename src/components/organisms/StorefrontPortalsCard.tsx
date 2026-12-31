@@ -21,8 +21,8 @@ const COPY = {
   openPrefix: { fr: "Ouvrir", en: "Open" },
   aboutTechHeading: { fr: "À propos des créations", en: "About the Creations" },
   aboutTechBody: {
-    fr: "Packs d'animations et d'emotes cartoon Galaxy Gadget prêts à l'emploi pour VRChat sur Gumroad, accompagnés des galeries FurAffinity & deviantArt ainsi que de mes outils et shaders open-source sur GitHub.",
-    en: "Ready-to-use Galaxy Gadget cartoon animation and emote packs for VRChat on Gumroad, alongside FurAffinity & deviantArt galleries and open-source tools & shaders on GitHub.",
+    fr: "Shaders VRChat (Dark Relativity & Woter) et packs d'emotes cartoon Galaxy Gadget disponibles sur Jinxxy, accompagnés des galeries FurAffinity & deviantArt ainsi que de mes outils et shaders open-source sur GitHub.",
+    en: "VRChat shaders (Dark Relativity & Woter) and Galaxy Gadget cartoon emote packs available on Jinxxy, alongside FurAffinity & deviantArt galleries and open-source tools & shaders on GitHub.",
   },
 } as const satisfies Record<string, LocalizedString>;
 

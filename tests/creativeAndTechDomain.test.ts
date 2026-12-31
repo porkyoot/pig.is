@@ -98,7 +98,7 @@ const ARTWORK_FIXTURES: readonly ArtworkItem[] = [
 describe("creative domain portals, filters & version extraction", () => {
   it("exposes all four storefront portals without SoundCloud and with localized copy", () => {
     expect(STOREFRONT_PORTALS.map((p) => [p.id, p.brandKey, p.handle, p.url])).toEqual([
-      ["portal-gumroad", "gumroad", "@porky00t", "https://porky00t.gumroad.com"],
+      ["portal-jinxxy", undefined, "@porkyoot", "https://jinxxy.com/porkyoot"],
       ["portal-furaffinity", "furaffinity", "@porkyoot", "https://www.furaffinity.net/user/porkyoot"],
       ["portal-deviantart", "deviantart", "@porkyoot", "https://www.deviantart.com/porkyoot"],
       ["portal-github", "github", "@porkyoot", "https://github.com/porkyoot"],
