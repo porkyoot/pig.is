@@ -1,5 +1,5 @@
 ---
-# Jinxxy Products Fallback Catalog — live data is fetched at build time via JINXXY_API_KEY.
+# Jinxxy Products Fallback Catalog — fetched at build time via JINXXY_API_KEY.
 - id: dark-relativity
   category: shader
   isFree: true
@@ -11,13 +11,13 @@
     en: "Dark Relativity Shaders"
   summary:
     fr: >-
-      Shaders de relativité générale et restreinte (trou noir de Kerr/Schwarzschild,
-      trou de ver d'Ellis et contraction de Lorentz) pour mondes et avatars VRChat
-      (PC & Quest).
+      Shaders de relativité générale et restreinte (trou noir de Kerr et
+      Schwarzschild, trou de ver d'Ellis et contraction de Lorentz) pour mondes
+      et avatars VRChat (PC & Quest).
     en: >-
-      Physically grounded General & Special Relativity shaders (Kerr/Schwarzschild
-      black hole, Ellis wormhole, and Lorentz contraction) for VRChat worlds and
-      avatars (PC & Quest).
+      Physically grounded General & Special Relativity shaders (Kerr and
+      Schwarzschild black hole, Ellis wormhole, and Lorentz contraction) for
+      VRChat worlds and avatars (PC & Quest).
   techTags:
     - "VRChat"
     - "Space"
@@ -35,8 +35,8 @@
     en: "Woter Shaders"
   summary:
     fr: >-
-      Suite de shaders d'eau directionnelle ultra-rapide pour VRChat (PC & Quest)
-      avec caustiques 1M-rayons, vagues interactives, projecteur de plafond et
+      Suite de shaders d'eau directionnelle pour VRChat (PC & Quest) avec
+      caustiques 1M-rayons, vagues interactives, projecteur de plafond et
       panneau de contrôle UdonSharp.
     en: >-
       Ultra-fast directional water shader suite for VRChat (PC & Quest) with
